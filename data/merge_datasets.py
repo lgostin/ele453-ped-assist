@@ -54,9 +54,9 @@ def guess_class(name: str, classes: List[str]) -> Optional[str]:
         out = "crosswalk"
     elif "traffic" in toks or "vehicle" in toks or "car" in toks:
         out = None                                   # car traffic lights etc.
-    elif toks & {"dont", "don", "stop", "red", "hand", "r"}:
+    elif toks & {"dont", "don", "stop", "red", "hand"}:
         out = "ped_dont_walk"
-    elif toks & {"walk", "green", "go", "man", "g"}:
+    elif toks & {"walk", "green", "go", "man"}:
         out = "ped_walk"
     else:
         out = None
@@ -84,6 +84,18 @@ class Writer:
         for s in ("train", "val", "test"):
             os.makedirs(os.path.join(out, "images", s), exist_ok=True)
             os.makedirs(os.path.join(out, "labels", s), exist_ok=True)
+
+    def add_array(self, img, stem_src: str, lines: List[str], source: str, split: str, group: str):
+        import cv2
+        stem = f"{source}__{stem_src}"
+        cv2.imwrite(os.path.join(self.out, "images", split, stem + ".jpg"), img,
+                    [cv2.IMWRITE_JPEG_QUALITY, 92])
+        with open(os.path.join(self.out, "labels", split, stem + ".txt"), "w") as f:
+            f.write("\n".join(lines) + ("\n" if lines else ""))
+        self.rows.append([f"images/{split}/{stem}.jpg", source, split, group, len(lines)])
+        self.counts[split]["images"] += 1
+        for ln in lines:
+            self.counts[split][int(ln.split()[0])] += 1
 
     def add(self, img_path: str, lines: List[str], source: str, split: str, group: str):
         stem = f"{source}__{os.path.splitext(os.path.basename(img_path))[0]}"
@@ -117,6 +129,52 @@ def remap_lines(lines: List[str], cmap: Dict[int, int]) -> List[str]:
 
 
 # ---------------------------------------------------------------- adapters
+def zoom_crop(img_path: str, lines: List[str], zmin: float, zmax: float, rng: random.Random):
+    """Crop a window 1/z the size of the image around one labelled object.
+
+    Simulates walking up to the object: the object becomes z times larger
+    relative to the frame. Boxes are clipped to the crop; a box is kept if at
+    least half of its area is inside. Returns (crop_bgr, new_lines).
+    """
+    import cv2
+    im = cv2.imread(img_path)
+    H, W = im.shape[:2]
+    boxes = [(int(l.split()[0]), *map(float, l.split()[1:5])) for l in lines]
+    k, cx, cy, bw, bh = rng.choice(boxes)
+    z = rng.uniform(zmin, zmax)
+    cw, ch = W / z, H / z
+    # put the object somewhere in the middle 60% of the crop, not always dead centre
+    ox = cx * W - cw * rng.uniform(0.2, 0.8)
+    oy = cy * H - ch * rng.uniform(0.2, 0.8)
+    ox = min(max(ox, 0), W - cw); oy = min(max(oy, 0), H - ch)
+    x0, y0, x1, y1 = int(ox), int(oy), int(ox + cw), int(oy + ch)
+    crop = im[y0:y1, x0:x1]
+    out = []
+    for k2, a, b, c, d in boxes:
+        bx0, by0 = (a - c / 2) * W, (b - d / 2) * H
+        bx1, by1 = (a + c / 2) * W, (b + d / 2) * H
+        ix0, iy0 = max(bx0, x0), max(by0, y0)
+        ix1, iy1 = min(bx1, x1), min(by1, y1)
+        if ix1 <= ix0 or iy1 <= iy0:
+            continue
+        if (ix1 - ix0) * (iy1 - iy0) < 0.5 * (bx1 - bx0) * (by1 - by0):
+            continue
+        nw, nh = (ix1 - ix0) / (x1 - x0), (iy1 - iy0) / (y1 - y0)
+        ncx = ((ix0 + ix1) / 2 - x0) / (x1 - x0)
+        ncy = ((iy0 + iy1) / 2 - y0) / (y1 - y0)
+        out.append(f"{k2} {ncx:.6f} {ncy:.6f} {nw:.6f} {nh:.6f}")
+    return crop, out
+
+
+def _bucket(img_path: str) -> float:
+    """Stable 0..1 hash of the original photo name. Roboflow names augmented
+    copies '<orig>_jpg.rf.<hash>.jpg', so everything before '.rf.' identifies
+    the source photo."""
+    import hashlib
+    base = os.path.basename(img_path).split(".rf.")[0]
+    return int(hashlib.md5(base.encode()).hexdigest()[:8], 16) / 0xFFFFFFFF
+
+
 def yolo_names(root: str) -> List[str]:
     y = yaml.safe_load(open(os.path.join(root, "data.yaml")))
     names = y["names"]
@@ -131,6 +189,8 @@ def add_yolo_source(src: dict, root: str, classes, w: Optional[Writer]) -> Count
         f"{n} -> {classes[cmap[i]] if i in cmap else 'DROP'}" for i, n in enumerate(names)))
     if w is None:
         return stats
+    carve = float(src.get("carve_val", 0.0))
+    rng = random.Random(1234)
     for sd in sorted(os.listdir(root)):
         split = SPLIT_ALIASES.get(sd)
         if not split or not os.path.isdir(os.path.join(root, sd, "images")):
@@ -138,6 +198,9 @@ def add_yolo_source(src: dict, root: str, classes, w: Optional[Writer]) -> Count
         for img in sorted(glob.glob(os.path.join(root, sd, "images", "*"))):
             if not img.lower().endswith(IMG_EXT):
                 continue
+            split = SPLIT_ALIASES[sd]
+            if carve and split == "train" and _bucket(img) < carve:
+                split = "val"   # carved by ORIGINAL photo, so augmented copies stay together
             lab = os.path.join(root, sd, "labels", os.path.splitext(os.path.basename(img))[0] + ".txt")
             raw = open(lab).read().split("\n") if os.path.exists(lab) else []
             raw = [r for r in raw if r.strip()]
@@ -145,7 +208,14 @@ def add_yolo_source(src: dict, root: str, classes, w: Optional[Writer]) -> Count
             if raw and not lines:
                 stats["skipped_all_dropped"] += 1
                 continue
-            w.add(img, lines, src["name"], split, sd)
+            zoom = src.get("zoom")
+            if zoom and lines:
+                crop, zl = zoom_crop(img, lines, zoom[0], zoom[1], rng)
+                stem = os.path.splitext(os.path.basename(img))[0]
+                w.add_array(crop, stem + "_zoom", zl, src["name"], split, sd)
+                stats["zoomed"] += 1
+            else:
+                w.add(img, lines, src["name"], split, sd)
             stats[split] += 1
     return stats
 

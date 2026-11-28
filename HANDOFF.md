@@ -1,119 +1,152 @@
-# Handoff: ELE 453 pedestrian crossing assistance
+# Handoff: ELE 453 pedestrian crossing assistance (status as of Sat 2026-11-28, 6:30 pm)
 
-You are picking up a project that was started in another Claude session. Read
-this file and `README.md` before doing anything.
+**For the Claude session on the RTX 5060 Ti desktop.** The previous session
+worked on Lola's laptop (`laptop-9ekm59bn`, `C:\ele453project`). It couldn't
+reach the desktop, so the work moves to you. Read this whole document first.
 
-## Who / what / when
+## Context
 
-- **Lola Gostin** (Syracuse EE) and **Daniel Mejia**, ELE 453/653 Image and
-  Video Processing final project. **Due this week.** Prefer working results
-  over extra features.
-- System: a camera pipeline for visually impaired pedestrians at crossings.
-  It finds the APS/pushbutton first, falls back to the pedestrian signal state,
-  and announces only path-relevant hazards. It runs on a laptop CPU now and on
-  a Google Coral Edge TPU later.
-- **Daniel has the Coral.** Lola works on a Windows laptop with no Coral. All
-  of Lola's work must run without it.
-- Lola is learning this material. When you explain something, show each step,
-  define symbols, and write any math so it renders.
+- **Project:** ELE 453/653 Image and Video Processing final project by Lola
+  Gostin and Daniel Mejia. **It's due this week.** Working results matter more
+  than features.
+- **The system:** a camera pipeline that helps visually impaired pedestrians at
+  crossings. It finds the APS pushbutton first, falls back to the pedestrian
+  signal state, and announces only path-relevant hazards. The project spec is
+  `Final Video and Image processing project.pdf` in this Project.
+- **Hardware:** Daniel has the Coral Edge TPU. Lola's laptop has no NVIDIA GPU.
+  **The desktop's RTX 5060 Ti (16 GB) is for training only.** Lola uses that
+  card for other work too, so keep batch sizes reasonable and don't leave jobs
+  running for no reason.
+- **How to explain:** Lola is learning this material. Show every step, define
+  symbols, write math so it renders, and use visuals where they help.
+
+## Getting the code and data onto the desktop
+
+Lola copies `C:\ele453project\ped-assist-transfer.zip` from the laptop to the
+desktop (USB, network share, Sync, or similar). It contains the repo (git
+history included) and `datasets/merged/` (the finished training set, about
+240 MB). It does **not** contain `.venv`, the raw downloads, or the Roboflow
+key.
+
+On the desktop, after unzipping:
+1. `datasets/merged/data.yaml` stores an **absolute path from the laptop**
+   (`C:\ele453project\ped-assist\datasets\merged`). Edit its `path:` line to
+   the new location, or training won't find the images.
+2. **Make the environment.** RTX 50-series cards need PyTorch built for
+   CUDA 12.8 or newer. Older builds install fine and then fail as soon as
+   training starts.
+   ```powershell
+   py -3.11 -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+   .\.venv\Scripts\python.exe -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name(0))"
+   .\.venv\Scripts\python.exe -m pytest -q      # expect 13 passed
+   ```
+3. If the remote shell bridge times out (about 140 s on the laptop), start long
+   jobs in the background with `Start-Process` and a log file. The laptop
+   setup used a `bg.ps1` wrapper for this.
 
 ## Decisions already made (don't reopen them)
 
-1. **No Syracuse data collection.** The project uses public datasets only.
-   Lola may record a few minutes of unlabeled phone video for the demo and a
-   qualitative check, but nothing from it is labeled.
-2. **Two models**, not one merged model:
-   - **Model A:** pretrained COCO YOLOv8n for person/car/bus/truck/motorcycle/bicycle. No training.
-   - **Model B:** fine-tuned YOLOv8n for `aps_button, ped_walk, ped_dont_walk, crosswalk`.
+1. **Public datasets only.** No Syracuse data collection. Lola may record
+   unlabeled phone video for the demo.
+2. **Two models.**
+   - **Model A:** pretrained COCO `yolov8n.pt` (people and vehicles), with no training.
+   - **Model B:** fine-tuned for `aps_button, ped_walk, ped_dont_walk, crosswalk`.
+3. **PTL / ImVisible (Shanghai) is TEST ONLY.** It's never used for training.
+   `eval/ptl_signal_eval.py` reports accuracy, reject rate and the **dangerous
+   error** rate (WALK predicted when the truth is DON'T WALK).
+4. **Safety rule in code:** the system can only speak what's in
+   `ped_assist/phrases.py`. Never add a phrase meaning "clear", "safe" or
+   "no cars". The tests enforce this.
+5. Segmentation and OCR are dropped.
 
-   The reason is that merged datasets have partial labels, so an unlabeled car
-   would become "background" during training.
-3. **PTL / ImVisible (Shanghai) is TEST ONLY.** It has image-level labels and
-   no signal boxes. `eval/ptl_signal_eval.py` uses it as a never-seen-city test
-   and reports the dangerous error rate (WALK predicted when the truth is
-   DON'T WALK). Never add PTL, or a Roboflow copy of it, to training.
-4. **Safety rule, enforced in code:** the system can only speak the sentences
-   in `ped_assist/phrases.py`. Never add a phrase meaning "clear", "safe" or
-   "no cars". The tests check this.
-5. Free-space segmentation and OCR are **dropped** (they were stretch goals).
+## What happened on the laptop today (data)
 
-## What already works (verified in the other session)
+| Source | Status | Notes |
+|---|---|---|
+| Roboflow `garbage-y0auo/ped-push-button` | **used** | Actually a ~200-class US street-asset set from a car camera. Only `PED_PUSHBUTTON` → `aps_button` is kept. It had no val split, so 15% of photos were carved out, grouped by original photo (each photo has 3 augmented copies named `<orig>.rf.<hash>`). |
+| Roboflow `detection-abvhl/crosswalk_traffic_lights` (Korea) | **used** | G/R pedestrian signal + zebra crossing; checked visually and correct. |
+| Roboflow `uci-senior-project/pedestrian-signals` (US) | **used**, new | US walk person / orange hand; labels correct. Many images are photos of a laptop screen taken with a fisheye camera. That's a limitation to mention in the report. |
+| Roboflow `it-xeoi4/crosswalk-tl4e7` | disabled | Boxes don't line up with crosswalks. |
+| Ampel-Pilot (Germany) | disabled | The S3 image download returns 404 (dead link). |
+| PTL / ImVisible | downloaded on the laptop | Test set only. **Not in the transfer zip** (~0.8 GB). To evaluate on the desktop, re-download it with `data/download.py --ptl` (Hugging Face mirror). The annotation CSVs come from `git clone https://github.com/samuelyu2002/ImVisible`; Windows git couldn't reach GitHub on the laptop, so check whether it can on the desktop. |
 
-- `python -m pytest -q` → 13 alert-logic tests pass.
-- `python run.py --source video.mp4 --out debug.mp4` ran end to end with
-  YOLOv8n on CPU: about 15 FPS at 640×480 and 64 ms per frame. It writes
-  `alerts.csv` and a summary JSON.
-- `data/merge_datasets.py` was tested on the **real Ampel-Pilot SQL
-  annotations** (3696 images, 4311 boxes, red→`ped_dont_walk`,
-  green→`ped_walk`) with placeholder images. Block splitting was checked: none
-  of the 74 blocks crosses train/val/test.
-- `train/train_infra.py` and `eval/ptl_signal_eval.py` ran on dummy data (the
-  scripts work; the scores were meaningless).
+**Pushbutton size fix (important).** In the source photos the median button is
+1.5% of the frame, which is **4.7 px at 320 input** and can't be detected.
+`merge_datasets.py` now **crops around a button at a random 3–5× zoom**
+(`zoom: [3.0, 5.0]` in `sources.yaml`, function `zoom_crop()`). That
+imitates the user standing near the pole. The expected button size after
+cropping is about 15–25 px at 320. **This hasn't been measured on the
+merged data yet; do it first** (see "Next steps").
 
-## Not verified yet (start here)
+**Class-guess bug fixed.** The automatic class-name guesser used to treat the
+single letters `r`/`g` as red/green. Sign codes like `NO PARKING_R7-1` would
+have become `ped_dont_walk`. Those tokens are removed, and every source now
+has an explicit `map:`.
 
-- **No real images were downloaded.** The other environment couldn't reach
-  Roboflow, S3, Hugging Face or Google Drive.
-- `data/download.py` has never run for real. The Roboflow `version: null`
-  ("latest version") logic is the most likely thing to break. If it fails, set
-  explicit version numbers in `data/sources.yaml`.
-- `train/export_edgetpu.py` was never run. It needs Linux x86-64 (WSL or
-  Colab), not native Windows.
-- The pycoral backend and `configs/pipeline_coral.yaml` are untested. They're
-  Daniel's to run on the Coral.
+### Merged dataset (`datasets/merged`, built 6:25 pm)
 
-## Plan, in order
+| split | images | aps_button | ped_walk | ped_dont_walk | crosswalk |
+|---|---|---|---|---|---|
+| train | 4270 | 1907 | 1196 | 1100 | 809 |
+| val | 633 | 306 | 116 | 152 | 246 |
+| test | 273 | 111 | 63 | 76 | 122 |
 
-1. **Environment (Windows).** Check `python --version` (3.10–3.12 is the
-   safest for ultralytics) and `nvidia-smi` for a GPU. Then:
-   `python -m venv .venv; .venv\Scripts\activate; pip install -r requirements.txt roboflow`
-   With an NVIDIA GPU, install the CUDA build of torch from pytorch.org.
-   Run `python -m pytest -q`.
-2. **Roboflow key.** Ask Lola for it (roboflow.com → Settings → API Keys).
-   Don't commit it. Use the `ROBOFLOW_API_KEY` environment variable.
-3. **Download.** Run `python data/download.py`, then `--ampel` and `--ptl`.
-   The Ampel set is a split zip (.zip/.z01/.z02/.z03). On Windows, join and
-   extract it with 7-Zip (`7z x ampelpilot_dataset.zip`), or use WSL `zip -s 0`.
-4. **Check the sources with your own eyes.** Look at about 20 images per
-   Roboflow source (you can read images). Disable any source with
-   elevator/door buttons or car traffic lights (`enabled: false`). Run
-   `python data/merge_datasets.py --inspect` and check every class mapping.
-5. **Merge.** Run `python data/merge_datasets.py` (`--link` saves disk space if
-   symlinks work). Record the per-split, per-class counts table for the report.
-6. **Quick sanity train.** Run
-   `python train/train_infra.py --epochs 3 --fraction 0.1`. Then the full
-   training: 60 epochs on a GPU, or on Google Colab if there's no GPU. On a
-   CPU, use about 20–30 epochs at `--imgsz 320`.
-7. **Evaluate.** Record test mAP per class (printed by the training script).
-   Run `eval/ptl_signal_eval.py` on `testing_file.csv` (accuracy, reject rate,
-   dangerous error rate).
-8. **Demo run.** Run `python run.py --source <phone video> --out demo.mp4`.
-   Record FPS, latency, alerts per minute, and repeated alerts.
-9. **Export for Daniel.** Run `train/export_edgetpu.py` for both `infra` and
-   `yolov8n` in WSL or Colab. Note how many ops the compiler log says were
-   mapped to the Edge TPU. Send him `models/*.tflite` and `configs/pipeline_coral.yaml`.
+## What has NOT been done
 
-## Things to watch out for
+- No real training run yet. On the CPU it would have taken 2–3 hours, so it
+  moved to the GPU.
+- The pushbutton size after zoom hasn't been measured.
+- The Edge TPU export hasn't been run. It needs Linux x86-64 (WSL or Colab);
+  native Windows can't do it.
+- The pycoral / Coral path is untested. That's Daniel's to run.
 
-- `train_infra.py` sets `fliplr=0.0` on purpose. Mirroring would swap
-  left/right direction cues.
-- Newer ultralytics versions nest output under `runs/detect/...` unless
-  `project` is an absolute path. The script already handles this. Keep it that
-  way, because `configs/pipeline.yaml` expects `runs/infra/weights/best.pt`.
-- Domain gap: the training signals are German or Chinese-style. US signals use
-  a walking person and an orange hand, so expect worse results on Syracuse
-  video. Write this up as a limitation and don't try to fix it this week.
-- The alert thresholds are in `configs/pipeline.yaml` (`alerts:`). Tune them
-  on the demo video if there are too many or too few alerts.
-- Don't rewrite the architecture. Small fixes only. The deadline is this week.
+## Next steps (in order)
 
-## Report numbers to collect
+1. Set up the environment (above) and confirm `torch.cuda.is_available()` is `True`.
+2. **Check the zoom result.** For train labels of
+   `ped_push_button__*`, class 0, print p10/median/p90 of
+   `max(w, h) × 320`. Also make a contact sheet:
+   `$env:SHEET_FILTER="ped_push_button"; python tools/contact_sheet.py datasets/merged out.jpg 16`
+   (`contact_sheet.py` reads the merged `images/<split>/` layout) and look at
+   it. If the median is still under about 12 px, train at `--imgsz 416` or 640.
+3. **Quick run:** `python train/train_infra.py --epochs 3 --fraction 0.2 --device 0`.
+4. **Full run:** `python train/train_infra.py --epochs 80 --device 0 --batch 32`.
+   Patience 15 is already set. Record per-class AP50 on the test set (printed
+   at the end).
+5. **If there's time, compare** `--imgsz 320` vs `416`/`640`, and
+   `--model yolov8n.pt` vs `yolov8s.pt`. Report accuracy against latency,
+   because the Coral needs a small model.
+6. **PTL evaluation:** run `eval/ptl_signal_eval.py` with `--csv` pointed at
+   `testing_file.csv`.
+7. **Demo:** `python run.py --source <phone video> --out demo.mp4` with both
+   models. Get the numbers from the summary JSON.
+8. **Export for Daniel** with `train/export_edgetpu.py` in WSL or Colab, then
+   send him `models/*_edgetpu.tflite` and `configs/pipeline_coral.yaml`.
+9. Copy `runs/infra/weights/best.pt` back to the laptop
+   (`C:\ele453project\ped-assist\runs\infra\weights\`) if Lola wants to run
+   demos there.
 
-| Proposal metric | Where it comes from |
+## Watch out for
+
+- `train_infra.py` sets `fliplr=0.0` on purpose (mirroring would swap left/right cues).
+- It also passes an absolute `project=` path, so weights land in
+  `runs/infra/weights/best.pt`. `configs/pipeline.yaml` expects that path.
+- **Partial labels:** pushbutton photos also contain unlabeled pedestrian
+  signals, so they count as background during training. Mention this in the
+  report as a limitation. Don't try to fix it this week.
+- The Roboflow key isn't in the zip. It's in `C:\ele453project\.roboflow_key`
+  on the laptop. Lola can copy it if downloads are needed. Never put it in a
+  repo file or in chat output; load it into `ROBOFLOW_API_KEY` from the file.
+
+## Numbers for the report
+
+| Proposal metric | Source |
 |---|---|
-| APS/pushbutton precision, recall, mAP | `train_infra.py` test output (`aps_button` row) |
-| Signal state accuracy + unknown/reject | `eval/ptl_signal_eval.py` |
+| APS/pushbutton precision, recall, mAP | `train_infra.py` test output |
+| Signal state accuracy, reject rate, dangerous errors | `eval/ptl_signal_eval.py` |
 | False/repeated alerts per minute | `run.py` summary on demo video |
-| Latency, FPS | `run.py` summary (CPU now, Coral from Daniel) |
+| Latency / FPS | `run.py` summary (CPU, GPU, and Coral from Daniel) |
 | Quantization effect | `yolo val` on float vs INT8 vs edgetpu `.tflite` |
-| Generalization | PTL (unseen city) + Ampel block-split test |
+| Generalization | PTL (unseen city) |

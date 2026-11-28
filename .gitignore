@@ -10,3 +10,7 @@ models/
 alerts*.csv
 alerts*_summary.json
 ptl_eval.json
+
+.roboflow_key
+logs/
+bg.ps1
