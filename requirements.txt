@@ -1,0 +1,9 @@
+ultralytics>=8.1
+opencv-python
+numpy
+pyyaml
+pytest
+# optional:
+# roboflow        - dataset downloads (data/download.py)
+# pyttsx3         - offline text-to-speech on laptops
+# tflite-runtime  - Coral / Edge TPU inference

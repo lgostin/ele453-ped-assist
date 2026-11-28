@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+datasets/
+runs/
+models/
+*.pt
+*.mp4
+alerts*.csv
+alerts*_summary.json
+ptl_eval.json
