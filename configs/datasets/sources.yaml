@@ -1,0 +1,100 @@
+# Dataset registry for the dataset tooling in data/ (audit, adapters, preparation).
+# Paths are relative to `datasets_root`, which is relative to the external data root
+# ($PED_ASSIST_DATA_ROOT; see data/common.py). Integrated from the IMGVID_Final workspace (configs/datasets.yaml).
+# Original files are read-only inputs: no script writes inside datasets_root.
+
+datasets_root: datasets
+
+datasets:
+  ceymo:
+    name: CeyMo Road Marking Detection (unofficial HF YOLO redistribution)
+    dir: CeyMo
+    adapter: yolo_det
+    task: object_detection
+    images: data/images/{split}
+    labels: data/labels/{split}
+    splits: [train, valid, test]
+    class_names: [bus_lane, cycle_lane, diamond, junction_box, left_arrow,
+                  pedestrian_crossing, right_arrow, straight_arrow, slow,
+                  straight_left_arrow, straight_right_arrow]
+    official_test: test        # official CeyMo test set (untouched by redistributor)
+    resplittable: [train, valid]  # valid was a seeded random 15% carve-out of official train
+    license: MIT (per official GitHub repo; redistribution README)
+    provenance: Jayasinghe et al., WACV 2022; Sri Lanka; dashcam (vehicle) viewpoint
+    include: true
+
+  fpv:
+    name: FPVCrosswalk2025 (first-person crosswalk segmentation)
+    dir: "FPVCrosswalk2025 A dataset for first-person view crosswalk segmentation in adverse weather and lighting conditions"
+    adapter: fpv_seg
+    task: semantic_segmentation
+    official_test: null
+    resplittable: [all]
+    license: UNDOCUMENTED (no README/LICENSE shipped in the local copy)
+    provenance: Real-world smartphone video frames + synthetic images; per-folder weather tags
+    include: true
+
+  ptl:
+    name: PTL Crossing Check (re-packaged ImVisible Pedestrian-Traffic-Lights)
+    dir: PTL
+    adapter: ptl_cls
+    task: image_classification+coordinate_regression
+    splits: [train, validation, test]
+    official_test: test        # original LytNet/PTL split
+    resplittable: []
+    license: MIT (ImVisible repository)
+    provenance: Yu, Lee, Kim (LytNet 2019); Shanghai, China; pedestrian viewpoint
+    include: true
+
+  tlony:
+    name: Traffic Lights of New York (TLoNY)
+    dir: TLoNY
+    adapter: tlony_det
+    task: object_detection
+    class_names: [red, green, yellow, redyellow, unknown, pedred, pedgreen, pedunknown]
+    official_test: null
+    resplittable: []
+    license: MIT (HF dataset card); images sourced from Unsplash
+    provenance: Turkcan 2025, ERC Smart Street Scapes; New York City
+    include: true
+
+  roboflow_pedlight:
+    name: Roboflow "pedestrian traffic light" v1 (crosswalk-pedestrian light)
+    dir: pedestrian traffic light.v1-crosswalk-pedestrian-light.yolov8
+    adapter: yolo_det
+    task: object_detection
+    images: "{split}/images"
+    labels: "{split}/labels"
+    splits: [train, valid, test]
+    class_names: [go, green, green_pedestrian_light, not-go, pedestrian Traffic Light,
+                  red, red_pedestrian_light, signal-light]
+    official_test: test
+    resplittable: [train, valid]
+    license: CC BY 4.0 (Roboflow Universe export)
+    provenance: Roboflow user upload, mixed unknown sources; resized 512x512 (stretch)
+    include: true
+
+  walkscapes:
+    name: WalkScapes (pedestrian-view semantic segmentation, Poland)
+    dir: walkscapes-dataset-data-main
+    adapter: walkscapes_seg
+    task: semantic_segmentation
+    splits: [train, val, test]
+    class_names: {0: road, 1: sidewalk, 2: wall, 3: obstacle, 4: ground, 5: sky,
+                  6: person, 7: vehicle, 8: vegetation, 9: bike_path, 10: zebra,
+                  11: animal, 12: train, 13: water, 255: void}
+    official_test: test
+    resplittable: []
+    license: CC BY-NC 4.0 + Terms of Use (non-commercial only; commercial model training prohibited)
+    provenance: Chabros et al., Applied Sciences 2026; 10 Polish cities; smartphone
+    include: true
+
+  ampel_pilot:
+    name: Ampel-Pilot (repository only)
+    dir: Ampel-Pilot-Dataset-master
+    adapter: none
+    task: object_detection (images absent)
+    license: MIT
+    provenance: Hochschule Augsburg / Univ. Tuebingen; Germany
+    include: false
+    exclude_reason: Training photographs are not present (only SQL dump, YOLOv2 weights, 5 preview images).

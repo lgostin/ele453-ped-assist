@@ -1,0 +1,255 @@
+{
+  "nested_policy": "keep",
+  "link_modes_used": {
+    "hardlink": 1249
+  },
+  "nested_same_class_pairs": {
+    "roboflow_pedlight": {
+      "images_with_nested": 348,
+      "pairs": 371
+    },
+    "tlony": {
+      "images_with_nested": 3,
+      "pairs": 3
+    }
+  },
+  "images_by_status": {
+    "roboflow_pedlight": {
+      "excluded_class": 1263,
+      "excluded_leak": 109,
+      "included": 1099
+    },
+    "tlony": {
+      "excluded_class": 1,
+      "excluded_leak": 0,
+      "included": 150
+    }
+  },
+  "exclusion_reasons": [
+    {
+      "dataset": "roboflow_pedlight",
+      "exclusion_reason": "'pedestrian Traffic Light' box without a contained state box",
+      "n": 39
+    },
+    {
+      "dataset": "roboflow_pedlight",
+      "exclusion_reason": "contains 'green_pedestrian_light' (exclude_image)",
+      "n": 1222
+    },
+    {
+      "dataset": "roboflow_pedlight",
+      "exclusion_reason": "contains 'signal-light' (exclude_image)",
+      "n": 2
+    },
+    {
+      "dataset": "roboflow_pedlight",
+      "exclusion_reason": "regrouped_from_train; group_also_in_test",
+      "n": 84
+    },
+    {
+      "dataset": "roboflow_pedlight",
+      "exclusion_reason": "regrouped_from_valid; group_also_in_test",
+      "n": 25
+    },
+    {
+      "dataset": "tlony",
+      "exclusion_reason": "contains 'redyellow' (exclude_image)",
+      "n": 1
+    }
+  ],
+  "included_images_by_split": {
+    "roboflow_pedlight": {
+      "test": 119,
+      "train": 853,
+      "val": 127
+    },
+    "tlony": {
+      "test": 0,
+      "train": 127,
+      "val": 23
+    }
+  },
+  "boxes_by_class_split": {
+    "ped_go": {
+      "test": 124,
+      "train": 923,
+      "val": 154
+    },
+    "ped_stop": {
+      "test": 55,
+      "train": 471,
+      "val": 71
+    },
+    "ped_unknown": {
+      "test": 0,
+      "train": 154,
+      "val": 36
+    },
+    "veh_green": {
+      "test": 0,
+      "train": 144,
+      "val": 23
+    },
+    "veh_red": {
+      "test": 0,
+      "train": 235,
+      "val": 33
+    },
+    "veh_unknown": {
+      "test": 0,
+      "train": 329,
+      "val": 80
+    },
+    "veh_yellow": {
+      "test": 0,
+      "train": 15,
+      "val": 0
+    }
+  },
+  "boxes_by_class_dataset": {
+    "ped_go": {
+      "roboflow_pedlight": 1152,
+      "tlony": 49
+    },
+    "ped_stop": {
+      "roboflow_pedlight": 439,
+      "tlony": 158
+    },
+    "ped_unknown": {
+      "roboflow_pedlight": 0,
+      "tlony": 190
+    },
+    "veh_green": {
+      "roboflow_pedlight": 0,
+      "tlony": 167
+    },
+    "veh_red": {
+      "roboflow_pedlight": 0,
+      "tlony": 268
+    },
+    "veh_unknown": {
+      "roboflow_pedlight": 0,
+      "tlony": 409
+    },
+    "veh_yellow": {
+      "roboflow_pedlight": 0,
+      "tlony": 15
+    }
+  },
+  "boxes_by_style": [
+    {
+      "target": "ped_go",
+      "style": "intl_figure",
+      "n": 471
+    },
+    {
+      "target": "ped_go",
+      "style": "mixed_unknown",
+      "n": 681
+    },
+    {
+      "target": "ped_go",
+      "style": "us_hand_figure",
+      "n": 49
+    },
+    {
+      "target": "ped_stop",
+      "style": "intl_figure",
+      "n": 280
+    },
+    {
+      "target": "ped_stop",
+      "style": "mixed_unknown",
+      "n": 159
+    },
+    {
+      "target": "ped_stop",
+      "style": "us_hand_figure",
+      "n": 158
+    },
+    {
+      "target": "ped_unknown",
+      "style": "us_hand_figure",
+      "n": 190
+    },
+    {
+      "target": "veh_green",
+      "style": "n/a",
+      "n": 167
+    },
+    {
+      "target": "veh_red",
+      "style": "n/a",
+      "n": 268
+    },
+    {
+      "target": "veh_unknown",
+      "style": "n/a",
+      "n": 409
+    },
+    {
+      "target": "veh_yellow",
+      "style": "n/a",
+      "n": 15
+    }
+  ],
+  "box_short_side_px640_quantiles_by_dataset": {
+    "roboflow_pedlight": {
+      "0.1": 51.9,
+      "0.25": 85.0,
+      "0.5": 126.2,
+      "0.75": 183.1,
+      "0.9": 255.0
+    },
+    "tlony": {
+      "0.1": 1.5,
+      "0.25": 2.6,
+      "0.5": 5.6,
+      "0.75": 12.4,
+      "0.9": 25.8
+    }
+  },
+  "ptl_image_level": {
+    "by_split_status": {
+      "test": {
+        "excluded_leak": 0,
+        "included": 739
+      },
+      "train": {
+        "excluded_leak": 595,
+        "included": 2861
+      },
+      "validation": {
+        "excluded_leak": 81,
+        "included": 783
+      }
+    },
+    "clean_eval_counts": {
+      "test": {
+        "false": 228,
+        "true": 511
+      },
+      "validation": {
+        "false": 265,
+        "true": 599
+      }
+    },
+    "target_counts": {
+      "UNMAPPED": {
+        "test": 184,
+        "train": 913,
+        "validation": 219
+      },
+      "ped_go": {
+        "test": 329,
+        "train": 1527,
+        "validation": 410
+      },
+      "ped_stop": {
+        "test": 226,
+        "train": 1016,
+        "validation": 235
+      }
+    }
+  }
+}

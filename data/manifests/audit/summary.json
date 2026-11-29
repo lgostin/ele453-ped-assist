@@ -1,0 +1,493 @@
+{
+  "ceymo": {
+    "name": "CeyMo Road Marking Detection (unofficial HF YOLO redistribution)",
+    "task": "object_detection",
+    "license": "MIT (per official GitHub repo; redistribution README)",
+    "provenance": "Jayasinghe et al., WACV 2022; Sri Lanka; dashcam (vehicle) viewpoint",
+    "n_image_files": 2887,
+    "n_annotated_photos": 2887,
+    "n_unlabeled_photos": 0,
+    "n_unreadable": 0,
+    "label_status": {
+      "ok": 2887
+    },
+    "split_counts": {
+      "train": 1784,
+      "test": 788,
+      "valid": 315
+    },
+    "formats": {
+      "JPEG": 2887
+    },
+    "exif_rotated": 0,
+    "resolutions_top": {
+      "1920x1080": 2887
+    },
+    "n_distinct_resolutions": 1,
+    "aspect_ratio_quantiles": {
+      "0.0": 1.778,
+      "0.05": 1.778,
+      "0.5": 1.778,
+      "0.95": 1.778,
+      "1.0": 1.778
+    },
+    "luma_bins": {
+      "normal": 2515,
+      "dark": 362,
+      "dim": 9,
+      "bright": 1
+    },
+    "issues_by_code": [
+      {
+        "severity": "info",
+        "code": "extreme_aspect",
+        "n": 50
+      },
+      {
+        "severity": "warning",
+        "code": "cross_split_duplicate",
+        "n": 1547
+      }
+    ],
+    "n_boxes": 4706,
+    "boxes_per_image": {
+      "mean": 1.63,
+      "max": 8
+    },
+    "class_counts": {
+      "straight_arrow": 1440,
+      "diamond": 1047,
+      "pedestrian_crossing": 839,
+      "right_arrow": 352,
+      "straight_left_arrow": 241,
+      "bus_lane": 191,
+      "junction_box": 172,
+      "left_arrow": 162,
+      "slow": 100,
+      "cycle_lane": 82,
+      "straight_right_arrow": 80
+    },
+    "box_px640_short_side_quantiles": {
+      "0.05": 5.8,
+      "0.25": 11.7,
+      "0.5": 21.0,
+      "0.75": 36.0,
+      "0.95": 65.3
+    },
+    "box_native_short_side_quantiles": {
+      "0.05": 17.3,
+      "0.25": 35.0,
+      "0.5": 63.0,
+      "0.75": 108.0,
+      "0.95": 196.0
+    }
+  },
+  "fpv": {
+    "name": "FPVCrosswalk2025 (first-person crosswalk segmentation)",
+    "task": "semantic_segmentation",
+    "license": "UNDOCUMENTED (no README/LICENSE shipped in the local copy)",
+    "provenance": "Real-world smartphone video frames + synthetic images; per-folder weather tags",
+    "n_image_files": 3450,
+    "n_annotated_photos": 3300,
+    "n_unlabeled_photos": 150,
+    "n_unreadable": 0,
+    "label_status": {
+      "ok": 3300,
+      "unlabeled": 150
+    },
+    "split_counts": {
+      "unsplit": 3300
+    },
+    "formats": {
+      "JPEG": 3450
+    },
+    "exif_rotated": 0,
+    "resolutions_top": {
+      "640x360": 3450
+    },
+    "n_distinct_resolutions": 1,
+    "aspect_ratio_quantiles": {
+      "0.0": 1.778,
+      "0.05": 1.778,
+      "0.5": 1.778,
+      "0.95": 1.778,
+      "1.0": 1.778
+    },
+    "luma_bins": {
+      "normal": 3028,
+      "bright": 336,
+      "dim": 81,
+      "dark": 5
+    },
+    "issues_by_code": [],
+    "condition_counts": {
+      "synthetic/standard": 1500,
+      "synthetic/sunny": 600,
+      "synthetic/night": 300,
+      "synthetic/cloudy": 300,
+      "synthetic/rainy": 300,
+      "real/sunny": 120,
+      "real/cloudy": 60,
+      "real/night": 60,
+      "real/rainy": 60
+    },
+    "fg_frac_quantiles": {
+      "0.0": 0.036,
+      "0.05": 0.143,
+      "0.5": 0.316,
+      "0.95": 0.471,
+      "1.0": 0.724
+    },
+    "n_empty_masks": 0,
+    "n_real_videos": 163
+  },
+  "ptl": {
+    "name": "PTL Crossing Check (re-packaged ImVisible Pedestrian-Traffic-Lights)",
+    "task": "image_classification+coordinate_regression",
+    "license": "MIT (ImVisible repository)",
+    "provenance": "Yu, Lee, Kim (LytNet 2019); Shanghai, China; pedestrian viewpoint",
+    "n_image_files": 5059,
+    "n_annotated_photos": 5059,
+    "n_unlabeled_photos": 0,
+    "n_unreadable": 0,
+    "label_status": {
+      "ok": 5059
+    },
+    "split_counts": {
+      "train": 3456,
+      "validation": 864,
+      "test": 739
+    },
+    "formats": {
+      "JPEG": 5059
+    },
+    "exif_rotated": 0,
+    "resolutions_top": {
+      "876x657": 5059
+    },
+    "n_distinct_resolutions": 1,
+    "aspect_ratio_quantiles": {
+      "0.0": 1.333,
+      "0.05": 1.333,
+      "0.5": 1.333,
+      "0.95": 1.333,
+      "1.0": 1.333
+    },
+    "luma_bins": {
+      "normal": 4980,
+      "dim": 70,
+      "bright": 9
+    },
+    "issues_by_code": [
+      {
+        "severity": "info",
+        "code": "near_endpoint_above_far",
+        "n": 1
+      },
+      {
+        "severity": "warning",
+        "code": "cross_split_duplicate",
+        "n": 686
+      }
+    ],
+    "class_counts": {
+      "red": 1477,
+      "green": 1303,
+      "countdown_green": 963,
+      "countdown_blank": 904,
+      "none": 412
+    },
+    "blocked_counts": {
+      "false": 3981,
+      "true": 1078
+    },
+    "photographer_counts": {
+      "john": 1862,
+      "sam": 1638,
+      "heon": 1087,
+      "unprefixed": 472
+    },
+    "heading_deg_quantiles": {
+      "0.0": -82.4,
+      "0.05": -64.9,
+      "0.5": -1.4,
+      "0.95": 63.6,
+      "1.0": 175.4
+    }
+  },
+  "tlony": {
+    "name": "Traffic Lights of New York (TLoNY)",
+    "task": "object_detection",
+    "license": "MIT (HF dataset card); images sourced from Unsplash",
+    "provenance": "Turkcan 2025, ERC Smart Street Scapes; New York City",
+    "n_image_files": 151,
+    "n_annotated_photos": 151,
+    "n_unlabeled_photos": 0,
+    "n_unreadable": 0,
+    "label_status": {
+      "ok": 151
+    },
+    "split_counts": {
+      "train": 128,
+      "val": 23
+    },
+    "formats": {
+      "JPEG": 151
+    },
+    "exif_rotated": 0,
+    "resolutions_top": {
+      "4000x6000": 18,
+      "5472x3648": 13,
+      "6000x4000": 8,
+      "3648x5472": 5,
+      "3024x4032": 5,
+      "5184x3456": 3,
+      "3000x4000": 2,
+      "3376x6000": 2
+    },
+    "n_distinct_resolutions": 99,
+    "aspect_ratio_quantiles": {
+      "0.0": 0.562,
+      "0.05": 0.64,
+      "0.5": 0.75,
+      "0.95": 1.777,
+      "1.0": 2.333
+    },
+    "luma_bins": {
+      "normal": 78,
+      "dim": 51,
+      "bright": 11,
+      "dark": 11
+    },
+    "issues_by_code": [],
+    "n_boxes": 1279,
+    "boxes_per_image": {
+      "mean": 8.47,
+      "max": 50
+    },
+    "class_counts": {
+      "unknown": 414,
+      "red": 271,
+      "pedunknown": 191,
+      "green": 175,
+      "pedred": 162,
+      "pedgreen": 49,
+      "yellow": 16,
+      "redyellow": 1
+    },
+    "box_px640_short_side_quantiles": {
+      "0.05": 1.0,
+      "0.25": 2.5,
+      "0.5": 5.6,
+      "0.75": 12.3,
+      "0.95": 51.4
+    },
+    "box_native_short_side_quantiles": {
+      "0.05": 7.5,
+      "0.25": 18.0,
+      "0.5": 38.0,
+      "0.75": 96.7,
+      "0.95": 428.0
+    }
+  },
+  "roboflow_pedlight": {
+    "name": "Roboflow \"pedestrian traffic light\" v1 (crosswalk-pedestrian light)",
+    "task": "object_detection",
+    "license": "CC BY 4.0 (Roboflow Universe export)",
+    "provenance": "Roboflow user upload, mixed unknown sources; resized 512x512 (stretch)",
+    "n_image_files": 2471,
+    "n_annotated_photos": 2471,
+    "n_unlabeled_photos": 0,
+    "n_unreadable": 0,
+    "label_status": {
+      "ok": 2471
+    },
+    "split_counts": {
+      "train": 2095,
+      "valid": 254,
+      "test": 122
+    },
+    "formats": {
+      "JPEG": 2471
+    },
+    "exif_rotated": 0,
+    "resolutions_top": {
+      "512x512": 2471
+    },
+    "n_distinct_resolutions": 1,
+    "aspect_ratio_quantiles": {
+      "0.0": 1.0,
+      "0.05": 1.0,
+      "0.5": 1.0,
+      "0.95": 1.0,
+      "1.0": 1.0
+    },
+    "luma_bins": {
+      "normal": 1228,
+      "dim": 706,
+      "dark": 299,
+      "bright": 238
+    },
+    "issues_by_code": [
+      {
+        "severity": "warning",
+        "code": "cross_split_duplicate",
+        "n": 358
+      },
+      {
+        "severity": "warning",
+        "code": "tiny_box",
+        "n": 1
+      }
+    ],
+    "n_boxes": 3799,
+    "boxes_per_image": {
+      "mean": 1.54,
+      "max": 8
+    },
+    "class_counts": {
+      "green_pedestrian_light": 1282,
+      "green": 769,
+      "pedestrian Traffic Light": 761,
+      "go": 511,
+      "not-go": 286,
+      "red": 176,
+      "red_pedestrian_light": 12,
+      "signal-light": 2
+    },
+    "box_px640_short_side_quantiles": {
+      "0.05": 51.2,
+      "0.25": 105.0,
+      "0.5": 161.9,
+      "0.75": 252.8,
+      "0.95": 430.0
+    },
+    "box_native_short_side_quantiles": {
+      "0.05": 41.0,
+      "0.25": 84.0,
+      "0.5": 129.5,
+      "0.75": 202.2,
+      "0.95": 344.0
+    }
+  },
+  "walkscapes": {
+    "name": "WalkScapes (pedestrian-view semantic segmentation, Poland)",
+    "task": "semantic_segmentation",
+    "license": "CC BY-NC 4.0 + Terms of Use (non-commercial only; commercial model training prohibited)",
+    "provenance": "Chabros et al., Applied Sciences 2026; 10 Polish cities; smartphone",
+    "n_image_files": 1503,
+    "n_annotated_photos": 1503,
+    "n_unlabeled_photos": 0,
+    "n_unreadable": 0,
+    "label_status": {
+      "ok": 1503
+    },
+    "split_counts": {
+      "train": 1057,
+      "val": 224,
+      "test": 222
+    },
+    "formats": {
+      "JPEG": 1031,
+      "PNG": 472
+    },
+    "exif_rotated": 0,
+    "resolutions_top": {
+      "2592x4608": 263,
+      "1536x2048": 256,
+      "3072x4096": 249,
+      "864x1920": 241,
+      "1080x1920": 202,
+      "1844x4000": 101,
+      "3024x4032": 94,
+      "3213x5712": 44
+    },
+    "n_distinct_resolutions": 15,
+    "aspect_ratio_quantiles": {
+      "0.0": 0.45,
+      "0.05": 0.45,
+      "0.5": 0.562,
+      "0.95": 0.75,
+      "1.0": 1.778
+    },
+    "luma_bins": {
+      "normal": 1452,
+      "dim": 26,
+      "bright": 25
+    },
+    "issues_by_code": [
+      {
+        "severity": "warning",
+        "code": "cross_split_duplicate",
+        "n": 5
+      }
+    ],
+    "class_pixel_frac": {
+      "road": 0.04633,
+      "sidewalk": 0.35445,
+      "wall": 0.12018,
+      "obstacle": 0.02537,
+      "ground": 0.05319,
+      "sky": 0.08494,
+      "person": 0.00725,
+      "vehicle": 0.0196,
+      "vegetation": 0.15521,
+      "bike_path": 0.02309,
+      "zebra": 0.07235,
+      "animal": 5e-05,
+      "train": 0.00569,
+      "water": 8e-05,
+      "void": 0.03222
+    },
+    "class_image_presence": {
+      "road": 1133,
+      "sidewalk": 1488,
+      "wall": 1407,
+      "obstacle": 1422,
+      "ground": 1091,
+      "sky": 1292,
+      "person": 605,
+      "vehicle": 1121,
+      "vegetation": 1430,
+      "bike_path": 310,
+      "zebra": 581,
+      "animal": 16,
+      "train": 50,
+      "water": 5,
+      "void": 1503
+    }
+  },
+  "ampel_pilot": {
+    "name": "Ampel-Pilot (repository only)",
+    "included": false,
+    "exclude_reason": "Training photographs are not present (only SQL dump, YOLOv2 weights, 5 preview images).",
+    "sql_rows_images": 3696,
+    "sql_rows_objects": 4311,
+    "image_files_present": 5
+  },
+  "_global": {
+    "group_thresh": 6,
+    "report_thresh": 10,
+    "seq_gap": 2,
+    "seq_dist": 16,
+    "pairs_by_kind": {
+      "exact": 11,
+      "near": 4675,
+      "sequence": 1609
+    },
+    "n_photos": 15521,
+    "n_dup_pairs_grouped": 4612,
+    "pair_distance_hist": {
+      "0": 869,
+      "2": 529,
+      "4": 729,
+      "6": 876,
+      "8": 629,
+      "10": 1516,
+      "12": 315,
+      "14": 391,
+      "16": 441
+    },
+    "n_leak_groups_multi_split": 15
+  }
+}

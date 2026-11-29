@@ -1,0 +1,328 @@
+{
+  "status_by_dataset": {
+    "ceymo": {
+      "excluded_leak": 531,
+      "included": 2356
+    },
+    "fpv": {
+      "excluded_leak": 0,
+      "included": 3300
+    },
+    "ptl": {
+      "excluded_leak": 676,
+      "included": 4383
+    },
+    "walkscapes": {
+      "excluded_leak": 5,
+      "included": 1498
+    }
+  },
+  "presence_by_dataset_split": [
+    {
+      "dataset": "ceymo",
+      "split": "test",
+      "crosswalk_present": "0",
+      "n": 560
+    },
+    {
+      "dataset": "ceymo",
+      "split": "test",
+      "crosswalk_present": "1",
+      "n": 228
+    },
+    {
+      "dataset": "ceymo",
+      "split": "train",
+      "crosswalk_present": "0",
+      "n": 963
+    },
+    {
+      "dataset": "ceymo",
+      "split": "train",
+      "crosswalk_present": "1",
+      "n": 368
+    },
+    {
+      "dataset": "ceymo",
+      "split": "val",
+      "crosswalk_present": "0",
+      "n": 181
+    },
+    {
+      "dataset": "ceymo",
+      "split": "val",
+      "crosswalk_present": "1",
+      "n": 56
+    },
+    {
+      "dataset": "fpv",
+      "split": "test",
+      "crosswalk_present": "1",
+      "n": 91
+    },
+    {
+      "dataset": "fpv",
+      "split": "train",
+      "crosswalk_present": "1",
+      "n": 3118
+    },
+    {
+      "dataset": "fpv",
+      "split": "val",
+      "crosswalk_present": "1",
+      "n": 91
+    },
+    {
+      "dataset": "ptl",
+      "split": "test",
+      "crosswalk_present": "1",
+      "n": 739
+    },
+    {
+      "dataset": "ptl",
+      "split": "train",
+      "crosswalk_present": "1",
+      "n": 2861
+    },
+    {
+      "dataset": "ptl",
+      "split": "val",
+      "crosswalk_present": "1",
+      "n": 783
+    },
+    {
+      "dataset": "walkscapes",
+      "split": "test",
+      "crosswalk_present": "0",
+      "n": 159
+    },
+    {
+      "dataset": "walkscapes",
+      "split": "test",
+      "crosswalk_present": "1",
+      "n": 60
+    },
+    {
+      "dataset": "walkscapes",
+      "split": "test",
+      "crosswalk_present": "unknown",
+      "n": 3
+    },
+    {
+      "dataset": "walkscapes",
+      "split": "train",
+      "crosswalk_present": "0",
+      "n": 614
+    },
+    {
+      "dataset": "walkscapes",
+      "split": "train",
+      "crosswalk_present": "1",
+      "n": 435
+    },
+    {
+      "dataset": "walkscapes",
+      "split": "train",
+      "crosswalk_present": "unknown",
+      "n": 5
+    },
+    {
+      "dataset": "walkscapes",
+      "split": "val",
+      "crosswalk_present": "0",
+      "n": 135
+    },
+    {
+      "dataset": "walkscapes",
+      "split": "val",
+      "crosswalk_present": "1",
+      "n": 85
+    },
+    {
+      "dataset": "walkscapes",
+      "split": "val",
+      "crosswalk_present": "unknown",
+      "n": 2
+    }
+  ],
+  "presence_totals_by_split": {
+    "test": {
+      "0": 719,
+      "1": 1118,
+      "unknown": 3
+    },
+    "train": {
+      "0": 1577,
+      "1": 6782,
+      "unknown": 5
+    },
+    "val": {
+      "0": 316,
+      "1": 1015,
+      "unknown": 2
+    }
+  },
+  "clean_eval": [
+    {
+      "dataset": "ceymo",
+      "split_official": "test",
+      "clean_eval": false,
+      "n": 302
+    },
+    {
+      "dataset": "ceymo",
+      "split_official": "test",
+      "clean_eval": true,
+      "n": 486
+    },
+    {
+      "dataset": "ptl",
+      "split_official": "test",
+      "clean_eval": false,
+      "n": 228
+    },
+    {
+      "dataset": "ptl",
+      "split_official": "test",
+      "clean_eval": true,
+      "n": 511
+    },
+    {
+      "dataset": "ptl",
+      "split_official": "validation",
+      "clean_eval": false,
+      "n": 265
+    },
+    {
+      "dataset": "ptl",
+      "split_official": "validation",
+      "clean_eval": true,
+      "n": 599
+    },
+    {
+      "dataset": "walkscapes",
+      "split_official": "test",
+      "clean_eval": false,
+      "n": 2
+    },
+    {
+      "dataset": "walkscapes",
+      "split_official": "test",
+      "clean_eval": true,
+      "n": 220
+    },
+    {
+      "dataset": "walkscapes",
+      "split_official": "val",
+      "clean_eval": false,
+      "n": 1
+    },
+    {
+      "dataset": "walkscapes",
+      "split_official": "val",
+      "clean_eval": true,
+      "n": 223
+    }
+  ],
+  "fpv_split_by_condition": {
+    "real/cloudy": {
+      "test": 18,
+      "train": 24,
+      "val": 18
+    },
+    "real/night": {
+      "test": 18,
+      "train": 24,
+      "val": 18
+    },
+    "real/rainy": {
+      "test": 18,
+      "train": 24,
+      "val": 18
+    },
+    "real/sunny": {
+      "test": 37,
+      "train": 46,
+      "val": 37
+    },
+    "synthetic/cloudy": {
+      "test": 0,
+      "train": 300,
+      "val": 0
+    },
+    "synthetic/night": {
+      "test": 0,
+      "train": 300,
+      "val": 0
+    },
+    "synthetic/rainy": {
+      "test": 0,
+      "train": 300,
+      "val": 0
+    },
+    "synthetic/standard": {
+      "test": 0,
+      "train": 1500,
+      "val": 0
+    },
+    "synthetic/sunny": {
+      "test": 0,
+      "train": 600,
+      "val": 0
+    }
+  },
+  "fpv_real_videos_by_split": {
+    "test": 50,
+    "train": 62,
+    "val": 51
+  },
+  "seg_images_by_split_tier": {
+    "test": {
+      "partial": 91,
+      "strict": 222
+    },
+    "train": {
+      "partial": 3118,
+      "strict": 1054
+    },
+    "val": {
+      "partial": 91,
+      "strict": 222
+    }
+  },
+  "det_images_by_split_tier": {
+    "test": {
+      "partial": 91,
+      "strict": 1010
+    },
+    "train": {
+      "partial": 3118,
+      "strict": 2385
+    },
+    "val": {
+      "partial": 91,
+      "strict": 459
+    }
+  },
+  "det_boxes_by_dataset": {
+    "ceymo": {
+      "sum": 652,
+      "mean": 0.28
+    },
+    "fpv": {
+      "sum": 3300,
+      "mean": 1.0
+    },
+    "walkscapes": {
+      "sum": 1113,
+      "mean": 0.74
+    }
+  },
+  "walkscapes_crosswalk_frac_quantiles_positive": {
+    "0.1": 0.004,
+    "0.25": 0.0262,
+    "0.5": 0.1422,
+    "0.75": 0.3592,
+    "0.9": 0.5033
+  }
+}

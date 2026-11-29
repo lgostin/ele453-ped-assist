@@ -1,0 +1,39 @@
+# Coral Edge TPU configuration (for Daniel's device).
+# Option 1 (simplest): our YOLO models exported with deployment/coral/export_edgetpu.py
+#                      (outputs in artifacts/exports/),
+#                      run through ultralytics + tflite_runtime.
+# Option 2: Google's pretrained SSD COCO model through pycoral (backend: pycoral).
+
+speech: espeak
+
+models:
+  - role: hazard
+    backend: ultralytics
+    weights: artifacts/exports/yolov8n_full_integer_quant_edgetpu.tflite
+    imgsz: 320
+    conf: 0.35
+    keep: [person, car, bus, truck, motorcycle, bicycle]
+
+  # Alternative hazard model via pycoral (disable the one above if you use this)
+  - role: hazard
+    enabled: false
+    backend: pycoral
+    weights: artifacts/exports/ssd_mobilenet_v2_coco_quant_postprocess_edgetpu.tflite
+    labels: artifacts/exports/coco_labels.txt
+    conf: 0.35
+    keep: [person, car, bus, truck, motorcycle, bicycle]
+
+  - role: infra
+    backend: ultralytics
+    weights: artifacts/exports/infra_full_integer_quant_edgetpu.tflite
+    imgsz: 320
+    conf: 0.30
+    keep: [aps_button, ped_walk, ped_dont_walk, crosswalk]
+
+tracker:
+  iou_thresh: 0.3
+  max_misses: 8
+  min_hits: 3
+
+alerts:
+  signal_only_without_aps: true

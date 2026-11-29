@@ -1,0 +1,48 @@
+{
+  "traffic_signals/yolo_v1": {
+    "n_images": 1249,
+    "n_identical_to_original": 1249,
+    "errors": [],
+    "n_errors": 0,
+    "box_counts": {
+      "test:0": 124,
+      "test:1": 55,
+      "train:0": 923,
+      "train:1": 471,
+      "train:3": 154,
+      "train:4": 235,
+      "train:5": 15,
+      "train:6": 144,
+      "train:7": 329,
+      "val:0": 154,
+      "val:1": 71,
+      "val:3": 36,
+      "val:4": 33,
+      "val:6": 23,
+      "val:7": 80
+    }
+  },
+  "crossing_context/det_v1": {
+    "n_images": 7154,
+    "n_identical_to_original": 7154,
+    "errors": [],
+    "n_errors": 0,
+    "box_counts": {
+      "test:0": 414,
+      "train:0": 4341,
+      "val:0": 310
+    }
+  },
+  "crossing_context/seg_v1": {
+    "n_masks": 4798,
+    "mask_values_seen": [
+      0,
+      1,
+      255
+    ],
+    "n_errors": 0,
+    "errors": []
+  },
+  "ts_leak_groups_spanning_splits": 0,
+  "cc_presence_leak_groups_spanning_splits": 0
+}

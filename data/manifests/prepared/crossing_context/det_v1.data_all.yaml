@@ -1,0 +1,10 @@
+# Snapshot of <data root>/prepared/crossing_context/det_v1/data_all.yaml (class ids + split lists).
+# Record only: train from the live file in the data root, whose path: is absolute.
+path: <data root>/prepared/crossing_context/det_v1
+train: lists/train_all.txt
+val: lists/val_all.txt
+test: lists/test_all.txt
+nc: 1
+names:
+  0: crosswalk
+note: strict excludes FPV (unlabeled non-target crosswalks in background)

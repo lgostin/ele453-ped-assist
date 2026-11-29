@@ -1,0 +1,79 @@
+# BASELINE: public datasets merged into one YOLO dataset for the baseline Model B
+# (infrastructure detector). Used by data/download/download.py and
+# data/preparation/merge_baseline.py; downloads land in <data root>/baseline/raw/<name>.
+# The datasets for the new subsystems are registered in sources.yaml + ontology.yaml.
+#
+# Unified classes (order = YOLO class id):
+classes: [aps_button, ped_walk, ped_dont_walk, crosswalk]
+
+# `map` turns each source's own class names into unified names.
+# Classes not listed are DROPPED (their boxes are removed). If `map` is
+# omitted, merge_baseline.py guesses from the name and prints what it did -
+# check that printout before training.
+#
+# BEFORE TRAINING: open each Roboflow page and look at ~20 images. Drop any
+# source whose "buttons" are elevator/door buttons, or whose "signals" are
+# car traffic lights rather than pedestrian signals.
+
+sources:
+  # ---------------- pushbuttons
+  - name: ped_push_button
+    type: roboflow
+    workspace: garbage-y0auo
+    project: ped-push-button
+    version: null            # null = latest; set a number to pin it
+    # Actually a ~200-class US street-asset set (signs, poles, ramps...).
+    # Keep ONLY the pushbutton class; everything else is dropped.
+    map: {PED_PUSHBUTTON: aps_button}
+    carve_val: 0.15          # source has no valid split; take 15% of train photos
+    # Buttons are ~1.5% of the frame (car-mounted camera, far away): ~5 px at
+    # 320 input = undetectable. Crop around a button at 3-5x zoom to simulate
+    # the user standing near the pole. See zoom_crop() in merge_baseline.py.
+    zoom: [3.0, 5.0]
+
+  - name: push_buttons_small
+    type: roboflow
+    workspace: ai-robot
+    project: push-buttons
+    version: null
+    enabled: false           # 185 imgs, VERIFY these are street buttons first
+
+  # ---------------- crosswalk + pedestrian signal boxes
+  - name: crosswalk_traffic_lights
+    type: roboflow
+    workspace: detection-abvhl
+    project: crosswalk_traffic_lights
+    version: null
+    map: {G_Signal: ped_walk, R_Signal: ped_dont_walk, Zebra_Cross: crosswalk}
+
+  - name: crosswalk_small
+    type: roboflow
+    workspace: it-xeoi4
+    project: crosswalk-tl4e7
+    version: null
+    enabled: false           # checked 2026-11-28: boxes don't line up with crosswalks
+
+  # ---------------- pedestrian signals (US walk / hand)
+  - name: uci_pedestrian_signals
+    type: roboflow
+    workspace: uci-senior-project
+    project: pedestrian-signals
+    version: null
+    map: {"Don-t Walk": ped_dont_walk, Walk: ped_walk}
+
+  # ---------------- pedestrian signals (Germany)
+  # DISABLED 2026-11-28: the S3 image download now returns 404; only the
+  # annotations (SQL dump) survive. Re-enable only if the images resurface.
+  - name: ampel_pilot
+    enabled: false
+    type: ampel
+    # expected at <data root>/baseline/raw/ampel_pilot (images + database/ampelpilot_data.sql)
+    map: {Red: ped_dont_walk, Green: ped_walk}
+    val_frac: 0.15
+    test_frac: 0.10
+    block_size: 50           # see merge_baseline.py: split in blocks, not frames
+
+# PTL / ImVisible (Shanghai) is NOT merged: it has no signal boxes, only an
+# image-level label. We keep it as an unseen-city TEST set instead
+# (evaluation/benchmarks/ptl_signal_eval.py). Do not add a Roboflow copy of PTL to training
+# if you report PTL results.
