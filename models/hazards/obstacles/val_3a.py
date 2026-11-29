@@ -58,6 +58,7 @@ def main():
 
     from ultralytics import YOLO  # imported after arg parsing so --help works without it
 
+    a.out = a.out.resolve()   # list paths in data.yaml must be absolute
     a.out.mkdir(parents=True, exist_ok=True)
     if a.data:
         data = yaml.safe_load(a.data.read_text(encoding="utf-8"))
