@@ -1,0 +1,124 @@
+{
+  "per_source": {
+    "roboflow_pedlight": {
+      "split": "test",
+      "mAP50": 0.7914,
+      "mAP50-95": 0.3693,
+      "per_class": {
+        "ped_go": {
+          "P": 0.878,
+          "R": 0.754,
+          "AP50": 0.843
+        },
+        "ped_stop": {
+          "P": 0.859,
+          "R": 0.655,
+          "AP50": 0.739
+        }
+      }
+    },
+    "ped_push_button": {
+      "split": "test",
+      "mAP50": 0.6915,
+      "mAP50-95": 0.2332,
+      "per_class": {
+        "aps_button": {
+          "P": 0.77,
+          "R": 0.757,
+          "AP50": 0.691
+        }
+      }
+    },
+    "tlony": {
+      "split": "val",
+      "mAP50": 0.1485,
+      "mAP50-95": 0.0706,
+      "per_class": {
+        "ped_go": {
+          "P": 1.0,
+          "R": 0.0,
+          "AP50": 0.006
+        },
+        "ped_stop": {
+          "P": 0.405,
+          "R": 0.071,
+          "AP50": 0.127
+        },
+        "ped_unknown": {
+          "P": 0.516,
+          "R": 0.056,
+          "AP50": 0.102
+        },
+        "veh_red": {
+          "P": 0.347,
+          "R": 0.209,
+          "AP50": 0.231
+        },
+        "veh_green": {
+          "P": 0.387,
+          "R": 0.174,
+          "AP50": 0.174
+        },
+        "veh_unknown": {
+          "P": 0.348,
+          "R": 0.237,
+          "AP50": 0.251
+        }
+      }
+    }
+  },
+  "ptl_image_level": {
+    "all": {
+      "images": 609,
+      "accuracy_on_lit": 0.1279,
+      "accuracy_when_answered": 1.0,
+      "reject_rate": 0.8721,
+      "unsafe_go": "1/280",
+      "unsafe_go_rate": 0.0036,
+      "confusion[truth][pred]": {
+        "go": {
+          "go": 62,
+          "stop": 0,
+          "unknown": 267
+        },
+        "stop": {
+          "go": 0,
+          "stop": 9,
+          "unknown": 217
+        },
+        "none": {
+          "go": 1,
+          "stop": 1,
+          "unknown": 52
+        }
+      }
+    },
+    "clean": {
+      "images": 462,
+      "accuracy_on_lit": 0.132,
+      "accuracy_when_answered": 1.0,
+      "reject_rate": 0.868,
+      "unsafe_go": "1/241",
+      "unsafe_go_rate": 0.0041,
+      "confusion[truth][pred]": {
+        "go": {
+          "go": 46,
+          "stop": 0,
+          "unknown": 175
+        },
+        "stop": {
+          "go": 0,
+          "stop": 8,
+          "unknown": 180
+        },
+        "none": {
+          "go": 1,
+          "stop": 1,
+          "unknown": 51
+        }
+      }
+    }
+  },
+  "conf": 0.4,
+  "imgsz": 640
+}
