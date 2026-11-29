@@ -11,7 +11,11 @@ Outputs: prepared/traffic_signals/
            manifest_ptl_image_level.csv       PTL image-level signal labels (NO boxes)
            stats.json
 
-    python scripts/prepare_traffic_signals.py [--link-mode hardlink|symlink|copy] [--dry-run]
+    python data/preparation/prepare_traffic_signals.py [--version v1|v2] [--link-mode hardlink|symlink|copy] [--dry-run]
+
+--version v1 (default) uses TLoNY + Roboflow ped-light exactly as before. v2 adds the UCI US signals and
+the Roboflow "pedestrian traffic lights" set (largely PTL photos with boxes) and writes yolo_v2/ plus
+manifests and stats with a _v2 suffix, so v1 outputs are never overwritten.
 """
 from __future__ import annotations
 
@@ -28,16 +32,23 @@ from data.common import AUDIT_DIR, PREPARED_DIR, abs_from_rel, dumps, load_regis
 from data.preparation.export import link_or_copy, safe_name, write_data_yaml, write_manifest, write_yolo_label  # noqa: E402
 from data.preparation.ontology import SignalMapper, load_ontology  # noqa: E402
 from data.preparation.splits import assign, clean_eval_flag  # noqa: E402
+from data.adapters.parsers import roboflow_source_stem  # noqa: E402
 
 OUT = PREPARED_DIR / "traffic_signals"
 DET_SOURCES = {"tlony": {"mode": "official"},
-               "roboflow_pedlight": {"mode": "regroup_trainval", "val_frac": 0.15}}
+               "roboflow_pedlight": {"mode": "regroup_trainval", "val_frac": 0.15},
+               "uci_pedsignals": {"mode": "regroup_trainval", "val_frac": 0.15},
+               "rf_pedtl": {"mode": "regroup_trainval", "val_frac": 0.15}}
+VERSIONS = {"v1": ["tlony", "roboflow_pedlight"],
+            "v2": ["tlony", "roboflow_pedlight", "uci_pedsignals", "rf_pedtl"]}
 # Classes each source actually annotates. Absence of a box for any OTHER class is "unknown", not
 # background: a trainer must mask those class losses (e.g. Roboflow images contain unlabeled vehicle
-# signals and countdown displays). ped_countdown is annotated by no source.
+# signals and countdown displays). ped_countdown boxes exist only in rf_pedtl (v2).
 ANNOTATED_CLASSES = {"tlony": ["ped_go", "ped_stop", "ped_unknown", "veh_red", "veh_yellow", "veh_green",
                                "veh_unknown"],
-                     "roboflow_pedlight": ["ped_go", "ped_stop"]}
+                     "roboflow_pedlight": ["ped_go", "ped_stop"],
+                     "uci_pedsignals": ["ped_go", "ped_stop"],
+                     "rf_pedtl": ["ped_go", "ped_stop", "ped_countdown"]}
 
 
 def nested_same_class(boxes: list[dict]) -> int:
@@ -65,12 +76,21 @@ def resolve_nested(boxes: list[dict], policy: str) -> list[dict]:
     return [b for k, b in enumerate(boxes) if k not in drop]
 
 
-def build_detection(samples, objects, onto, seed, nested_policy="keep"):
+def ptl_eval_keys(samples) -> tuple[set, set]:
+    """Leak groups and lower-case file stems of PTL validation/test photos (the image-level eval set)."""
+    ev = samples[(samples["dataset"] == "ptl") & samples["split_official"].isin(["validation", "test"])]
+    return set(ev["leak_group"]), {Path(r).stem.lower() for r in ev["image_rel"]}
+
+
+def build_detection(samples, objects, onto, seed, nested_policy="keep", sources=tuple(VERSIONS["v1"])):
     rows, boxes = [], []
     objs_by_uid = {u: g.sort_values("idx").to_dict("records") for u, g in objects.groupby("uid")}
-    det = samples[samples["dataset"].isin(DET_SOURCES)].copy()
-    det = assign(det, DET_SOURCES, seed)
-    mappers = {ds: SignalMapper(onto, ds) for ds in DET_SOURCES}
+    det = samples[samples["dataset"].isin(sources)].copy()
+    det = assign(det, {k: DET_SOURCES[k] for k in sources}, seed)
+    mappers = {ds: SignalMapper(onto, ds) for ds in sources}
+    # a box-labelled copy of a PTL eval photo must never train the detector that PTL evaluates:
+    # match by leak group (pixels) and, for the PTL-derived Roboflow set, by original file name too
+    ptl_groups, ptl_stems = ptl_eval_keys(samples) if "rf_pedtl" in sources else (set(), set())
     for r in det.to_dict("records"):
         src = objs_by_uid.get(r["uid"], [])
         tgt, class_reason = mappers[r["dataset"]].map_image(src)
@@ -85,6 +105,10 @@ def build_detection(samples, objects, onto, seed, nested_policy="keep"):
             status, reason = "excluded_class", class_reason
         elif status == "excluded_leak":
             reason = r["split_reason"]
+        elif r["split"] in ("train", "val") and (
+                r["leak_group"] in ptl_groups or
+                roboflow_source_stem(Path(r["image_rel"]).stem).lower() in ptl_stems):
+            status, reason = "excluded_leak", "same photo as a PTL validation/test image"
         rows.append({
             "sample_id": r["uid"], "dataset": r["dataset"], "original_image": r["image_rel"],
             "original_annotation": r["ann_rel"], "official_split": r["split_official"],
@@ -128,8 +152,8 @@ def build_ptl(samples, onto, seed):
     return pd.DataFrame(out)
 
 
-def export_yolo(reg, man, boxes, onto, link_mode):
-    root = OUT / "yolo_v1"
+def export_yolo(reg, man, boxes, onto, link_mode, version="v1"):
+    root = OUT / f"yolo_{version}"
     if root.exists():
         assert PREPARED_DIR in root.resolve().parents
         shutil.rmtree(root)   # generated directory only (links/labels); originals are untouched
@@ -156,8 +180,9 @@ def export_yolo(reg, man, boxes, onto, link_mode):
         splits["test"] = "images/test"
     write_data_yaml(root / "data.yaml", root, splits, names,
                     {"ontology_version": onto["traffic_signals"]["version"],
-                     "annotated_classes_by_source": ANNOTATED_CLASSES,
-                     "note": "ped_countdown (2) has no training boxes yet. ped_go != safe to cross."})
+                     "annotated_classes_by_source": {k: ANNOTATED_CLASSES[k] for k in VERSIONS[version]},
+                     "note": ("ped_countdown (2) has no training boxes yet. " if version == "v1" else
+                              "ped_countdown (2) boxes come only from rf_pedtl. ") + "ped_go != safe to cross."})
     return used, prepared_paths
 
 
@@ -168,22 +193,24 @@ def main():
     ap.add_argument("--nested-policy", default="keep", choices=["keep", "outer", "inner"],
                     help="same-class nested boxes (Roboflow housing+lamp): keep both (default), outer, inner")
     ap.add_argument("--dry-run", action="store_true", help="build manifests only, do not write images/labels")
+    ap.add_argument("--version", default="v1", choices=sorted(VERSIONS), help="source set (v1 = original)")
     args = ap.parse_args()
     reg = load_registry()
     onto = load_ontology()
     samples = pd.read_csv(AUDIT_DIR / "samples.csv", dtype={"phash": str})
     objects = pd.read_csv(AUDIT_DIR / "objects.csv")
 
-    man, boxes = build_detection(samples, objects, onto, args.seed, args.nested_policy)
+    man, boxes = build_detection(samples, objects, onto, args.seed, args.nested_policy, VERSIONS[args.version])
+    sfx = "" if args.version == "v1" else f"_{args.version}"   # v1 file names unchanged
     ptl = build_ptl(samples, onto, args.seed)
     used = {}
     if not args.dry_run:
-        used, paths = export_yolo(reg, man, boxes, onto, args.link_mode)
+        used, paths = export_yolo(reg, man, boxes, onto, args.link_mode, args.version)
         man["prepared_image"] = man["sample_id"].map(lambda u: paths.get(u, ("", ""))[0])
         man["prepared_label"] = man["sample_id"].map(lambda u: paths.get(u, ("", ""))[1])
-    write_manifest(man, OUT / "manifest_detection.csv")
-    write_manifest(boxes, OUT / "manifest_boxes.csv")
-    write_manifest(ptl, OUT / "manifest_ptl_image_level.csv")
+    write_manifest(man, OUT / f"manifest_detection{sfx}.csv")
+    write_manifest(boxes, OUT / f"manifest_boxes{sfx}.csv")
+    write_manifest(ptl, OUT / f"manifest_ptl_image_level{sfx}.csv")
 
     stats = {
         "nested_policy": args.nested_policy,
@@ -212,7 +239,7 @@ def main():
             "target_counts": ptl.groupby(["target_ped_state", "official_split"]).size().unstack(fill_value=0)
                                 .to_dict("index")},
     }
-    (OUT / "stats.json").write_text(json.dumps(stats, indent=2, default=str), encoding="utf-8")
+    (OUT / f"stats{sfx}.json").write_text(json.dumps(stats, indent=2, default=str), encoding="utf-8")
     print(json.dumps(stats, indent=1, default=str))
 
 

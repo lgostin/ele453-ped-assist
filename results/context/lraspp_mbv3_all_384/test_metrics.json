@@ -1,0 +1,12 @@
+{
+  "best_val_iou": 0.8945406674718264,
+  "test_iou_all": 0.8635951286193613,
+  "test_iou_by_source": {
+    "fpv": 0.8982212725617336,
+    "walkscapes": 0.775657276410188
+  },
+  "test_images_by_source": {
+    "fpv": 91,
+    "walkscapes": 222
+  }
+}
