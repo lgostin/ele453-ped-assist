@@ -4,6 +4,8 @@ Requires reports/audit/ from audit_datasets.py.
 
     python scripts/make_contact_sheets.py                    # everything
     python scripts/make_contact_sheets.py --only samples     # samples | crops | pairs
+    python data/audit/make_contact_sheets.py --audit-dir <data root>/reports/audit_hazards \
+        --out <data root>/reports/figures/contact_sheets_hazards --crop-datasets rod guidecane hrp4k
 """
 from __future__ import annotations
 
@@ -87,9 +89,9 @@ def sample_sheets(reg, samples, objects, masks, n_per_sheet, seed):
                 OUT / "samples_fpv_seed.jpg", quality=88)
 
 
-def crop_sheets(reg, samples, objects, per_class, seed):
+def crop_sheets(reg, samples, objects, per_class, seed, datasets):
     paths = samples.set_index("uid")["image_rel"]
-    for ds in ("roboflow_pedlight", "tlony", "ceymo"):
+    for ds in datasets:
         o = objects[objects["dataset"] == ds]
         if ds == "ceymo":
             o = o[o["cls_name"] == "pedestrian_crossing"]
@@ -151,21 +153,26 @@ def pair_sheets(reg, samples, pairs, per_dist, seed):
 
 
 def main():
+    global OUT
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--only", choices=["samples", "crops", "pairs"])
     ap.add_argument("--n", type=int, default=16, help="tiles per stratified sheet")
     ap.add_argument("--seed", type=int, default=453)
+    ap.add_argument("--audit-dir", type=Path, default=AUDIT_DIR, help="output folder of audit_datasets.py")
+    ap.add_argument("--out", type=Path, default=OUT)
+    ap.add_argument("--crop-datasets", nargs="+", default=["roboflow_pedlight", "tlony", "ceymo"])
     args = ap.parse_args()
+    OUT = ensure_dir(args.out)
     reg = load_registry()
-    ensure_dir(OUT)
-    samples = pd.read_csv(AUDIT_DIR / "samples.csv", dtype={"phash": str})
-    objects = pd.read_csv(AUDIT_DIR / "objects.csv")
-    masks = pd.read_csv(AUDIT_DIR / "masks.csv") if (AUDIT_DIR / "masks.csv").exists() else pd.DataFrame()
-    pairs = pd.read_csv(AUDIT_DIR / "dup_pairs.csv")
+    audit = args.audit_dir
+    samples = pd.read_csv(audit / "samples.csv", dtype={"phash": str})
+    objects = pd.read_csv(audit / "objects.csv")
+    masks = pd.read_csv(audit / "masks.csv") if (audit / "masks.csv").exists() else pd.DataFrame()
+    pairs = pd.read_csv(audit / "dup_pairs.csv")
     if args.only in (None, "samples"):
         sample_sheets(reg, samples, objects, masks, args.n, args.seed)
     if args.only in (None, "crops"):
-        crop_sheets(reg, samples, objects, 48, args.seed)
+        crop_sheets(reg, samples, objects, 48, args.seed, args.crop_datasets)
     if args.only in (None, "pairs"):
         pair_sheets(reg, samples, pairs, 12, args.seed)
 

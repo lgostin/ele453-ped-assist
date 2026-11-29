@@ -89,6 +89,57 @@ datasets:
     provenance: Chabros et al., Applied Sciences 2026; 10 Polish cities; smartphone
     include: true
 
+  # Model 3 sources. include: false keeps them out of the default (Models 1 and 2) audit; audit them with
+  #   python data/audit/audit_datasets.py --datasets rod guidecane hrp4k --out <data root>/reports/audit_hazards
+  rod:
+    name: ROD-Dataset, Real-Time Obstacle Detection (HF Abtinzandi/Obstacle-Detection-Dataset-YOLO)
+    dir: ROD
+    adapter: yolo_det
+    task: object_detection
+    images: "{split}/images"
+    labels: "{split}/labels"
+    splits: [train, valid, test]
+    class_names: [Bike, Building, Car, Person, Stairs, Traffic sign, Electrical Pole, Road, Motorcycle,
+                  Dustbin, Dog, Manhole, Tree, Guard rail, Pedestrian crosswalk, Truck, Bus, Bench,
+                  Traffic Cone, Fire hydrant, Teraffic Barrel, Plant Pot, Electrical Box, Chair, Bicycle Rack]
+    polygons: to_box               # 5,138 label lines are polygons (33 files mix them with boxes)
+    official_test: test
+    resplittable: [train, valid]   # the official split leaks augmented copies across splits
+    license: MIT for the release; the 26 integrated Roboflow Universe collections keep their own licences (not listed)
+    provenance: Amirkabir University of Technology; 26 Roboflow Universe collections + own photos (Canada, Iran)
+    include: false
+
+  guidecane:
+    name: GuideCaneOD v1.0 (GitHub yolo0731/GuideCaneOD release)
+    dir: GuideCaneOD
+    adapter: yolo_det
+    task: object_detection
+    images: "images/{split}"
+    labels: "labels/{split}"
+    splits: [train, val, test]
+    class_names: [person, dog, bike_moto, vehicle, blind_road, crosswalk, red_light, green_light, pole,
+                  roadblock, short_post, hydrant, barrier, tree, trash_bin, stairs, sign]
+    official_test: test
+    resplittable: []               # frozen group-based split (8,790 groups); group manifest not shipped
+    license: labels CC BY-NC 4.0; images not covered (WOTR MIT, VIDVIP redistributed with author permission)
+    provenance: filtered, re-annotated subsets of WOTR and VIDVIP; pedestrian viewpoint
+    include: false
+
+  hrp4k:
+    name: HRP4K road pothole detection (unofficial HF mirror dronefreak/HRP4K of Zenodo V1.00)
+    dir: HRP4K
+    adapter: yolo_det
+    task: object_detection
+    images: "data/images/{split}"
+    labels: "data/labels/{split}"
+    splits: [train, valid, test]
+    class_names: [pothole]
+    official_test: test
+    resplittable: []
+    license: CC BY 4.0
+    provenance: Chen et al., Scientific Data 2026; perspective-view road images; 1,917 train images missing upstream
+    include: false
+
   ampel_pilot:
     name: Ampel-Pilot (repository only)
     dir: Ampel-Pilot-Dataset-master

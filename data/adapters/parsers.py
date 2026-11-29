@@ -23,11 +23,13 @@ def _issue(dataset, code, detail, uid="", path="", severity="warning"):
 
 
 # --------------------------------------------------------------------------- YOLO text
-def parse_yolo_text(text: str, n_classes: int) -> tuple[list[dict], list[tuple[str, str]]]:
+def parse_yolo_text(text: str, n_classes: int, polygons_to_boxes: bool = False
+                    ) -> tuple[list[dict], list[tuple[str, str]]]:
     """Parse a YOLO detection label file. Returns (objects, [(code, detail), ...]).
 
-    Objects carry cls_id, xc, yc, w, h (normalized) and the 1-based line number.
-    Lines that are polygons (odd token count > 5) or malformed are reported, not coerced.
+    Objects carry cls_id, xc, yc, w, h (normalized), the 1-based line number and `polygon`.
+    Polygon lines (odd token count > 5) are reported, not coerced, unless polygons_to_boxes is set:
+    then they become their enclosing box and are reported as info (code polygon_to_box).
     """
     objs, probs = [], []
     for ln, raw in enumerate(text.splitlines(), 1):
@@ -40,8 +42,13 @@ def parse_yolo_text(text: str, n_classes: int) -> tuple[list[dict], list[tuple[s
         except ValueError:
             probs.append(("malformed_line", f"line {ln}: non-numeric '{line[:60]}'"))
             continue
-        if len(tok) != 5:
-            kind = "polygon_line" if len(tok) > 5 and len(tok) % 2 == 1 else "malformed_line"
+        is_polygon = len(tok) >= 7 and len(tok) % 2 == 1
+        if is_polygon and polygons_to_boxes:
+            xs, ys = vals[1::2], vals[2::2]
+            vals = [vals[0], (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2, max(xs) - min(xs), max(ys) - min(ys)]
+            probs.append(("polygon_to_box", f"line {ln}: {len(xs)} points"))
+        elif len(tok) != 5:
+            kind = "polygon_line" if is_polygon else "malformed_line"
             probs.append((kind, f"line {ln}: {len(tok)} tokens"))
             continue
         c, xc, yc, w, h = vals
@@ -51,7 +58,7 @@ def parse_yolo_text(text: str, n_classes: int) -> tuple[list[dict], list[tuple[s
         if any(math.isnan(v) or math.isinf(v) for v in vals):
             probs.append(("nan_coord", f"line {ln}"))
             continue
-        objs.append({"cls_id": int(c), "xc": xc, "yc": yc, "w": w, "h": h, "line": ln})
+        objs.append({"cls_id": int(c), "xc": xc, "yc": yc, "w": w, "h": h, "line": ln, "polygon": is_polygon})
     return objs, probs
 
 
@@ -78,9 +85,11 @@ def _yolo_samples(reg, key, cfg, split, img_dir: Path, lbl_dir: Path, group_fn=N
                                  uid=uid, path=rel, severity="error"))
             s["label_status"] = "missing"
         else:
-            objs, probs = parse_yolo_text(lp.read_text(encoding="utf-8", errors="replace"), len(names))
+            objs, probs = parse_yolo_text(lp.read_text(encoding="utf-8", errors="replace"), len(names),
+                                          polygons_to_boxes=cfg.get("polygons") == "to_box")
             for code, det in probs:
-                issues.append(_issue(key, code, det, uid=uid, path=s["ann_rel"], severity="error"))
+                issues.append(_issue(key, code, det, uid=uid, path=s["ann_rel"],
+                                     severity="info" if code == "polygon_to_box" else "error"))
             s["label_status"] = "empty" if not objs and not probs else "ok"
             for i, o in enumerate(objs):
                 o.update(uid=uid, idx=i, cls_name=names[o["cls_id"]], dataset=key)
@@ -105,28 +114,49 @@ def ceymo_group(stem: str) -> str:
     return f"ceymo:{m.group(1)}" if m else ""
 
 
+def rod_source_groups(root: Path) -> dict[str, str]:
+    """ROD renamed every Roboflow file to IMG_xxxxx; rename_map.csv keeps the old name.
+
+    The Roboflow source stem identifies the uploaded photo, so its augmented copies share it. Generic
+    stems ('1', 'images') also collide across unrelated collections: this over-groups, which is the
+    safe direction for leakage. Pixel evidence is checked separately.
+    """
+    with open(root / "rename_map.csv", newline="", encoding="utf-8") as f:
+        return {r["new_stem"]: f"rod:{roboflow_source_stem(r['old_stem'])}" for r in csv.DictReader(f)}
+
+
 def parse_yolo_dataset(reg, key):
     cfg = reg["datasets"][key]
     root = dataset_dir(reg, key)
     out = ([], [], [])
+    rod_groups = rod_source_groups(root) if key == "rod" else {}
     for split in cfg["splits"]:
         if key == "roboflow_pedlight":
             gfn = lambda p: f"rf:{roboflow_source_stem(p.stem)}"  # noqa: E731
         elif key == "ceymo":
             gfn = lambda p: ceymo_group(p.stem)  # noqa: E731
+        elif key == "rod":
+            gfn = lambda p: rod_groups.get(p.stem, "")  # noqa: E731
         else:
             gfn = None
-        res = _yolo_samples(reg, key, cfg, split, root / cfg["images"].format(split=split),
-                            root / cfg["labels"].format(split=split), group_fn=gfn)
-        for acc, part in zip(out, res):
-            acc.extend(part)
-    if key == "ceymo":
-        out[2].extend(_check_ceymo_jsonl(reg, root, cfg, out[0], out[1]))
+        img_dir = root / cfg["images"].format(split=split)
+        lbl_dir = root / cfg["labels"].format(split=split)
+        # Hugging Face caps a folder at 10k files, so large splits are sharded into subfolders (ROD train/0, 1)
+        subdirs = sorted(p.name for p in img_dir.iterdir() if p.is_dir()) if img_dir.is_dir() else []
+        for sub in subdirs or [""]:
+            res = _yolo_samples(reg, key, cfg, split, img_dir / sub, lbl_dir / sub, group_fn=gfn)
+            for acc, part in zip(out, res):
+                acc.extend(part)
+    if key in ("ceymo", "hrp4k"):
+        out[2].extend(_check_metadata_jsonl(reg, key, root, cfg, out[1]))
     return out
 
 
-def _check_ceymo_jsonl(reg, root, cfg, samples, objects):
-    """Cross-check YOLO txt against the redistributor's metadata.jsonl (COCO xywh pixels)."""
+def _check_metadata_jsonl(reg, key, root, cfg, objects):
+    """Cross-check YOLO txt against the redistributor's metadata.jsonl (COCO xywh pixels).
+
+    CeyMo stores class ids (`categories`), HRP4K class names (`category`); the class lists must agree.
+    """
     issues = []
     by_uid = {}
     for o in objects:
@@ -134,17 +164,18 @@ def _check_ceymo_jsonl(reg, root, cfg, samples, objects):
     for split in cfg["splits"]:
         f = root / "data" / "images" / split / "metadata.jsonl"
         if not f.exists():
-            issues.append(_issue("ceymo", "missing_metadata_jsonl", str(f)))
+            issues.append(_issue(key, "missing_metadata_jsonl", str(f)))
             continue
         for line in f.read_text(encoding="utf-8").splitlines():
             if not line.strip():
                 continue
             r = json.loads(line)
-            uid = f"ceymo:data/images/{split}/{r['file_name']}"
+            uid = f"{key}:data/images/{split}/{r['file_name']}"
             yolo = sorted(by_uid.get(uid, []))
-            meta = sorted(r["objects"]["categories"])
+            ids = r["objects"].get("categories")
+            meta = sorted(ids if ids is not None else [cfg["class_names"].index(c) for c in r["objects"]["category"]])
             if yolo != meta:
-                issues.append(_issue("ceymo", "jsonl_yolo_mismatch",
+                issues.append(_issue(key, "jsonl_yolo_mismatch",
                                      f"yolo={yolo} jsonl={meta}", uid=uid, severity="error"))
     return issues
 

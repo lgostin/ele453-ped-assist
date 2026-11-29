@@ -37,6 +37,14 @@ class TestYoloParsing(unittest.TestCase):
     def test_empty_file(self):
         self.assertEqual(parse_yolo_text("", 3), ([], []))
 
+    def test_polygon_to_box(self):
+        # Triangle (0.1, 0.2), (0.5, 0.2), (0.3, 0.6) -> enclosing box centre (0.3, 0.4), size 0.4 x 0.4
+        objs, probs = parse_yolo_text("2 0.1 0.2 0.5 0.2 0.3 0.6\n1 0.5 0.5 0.1 0.1\n", 3, polygons_to_boxes=True)
+        self.assertEqual([o["cls_id"] for o in objs], [2, 1])
+        np.testing.assert_allclose([objs[0][k] for k in ("xc", "yc", "w", "h")], [0.3, 0.4, 0.4, 0.4])
+        self.assertEqual([o["polygon"] for o in objs], [True, False])
+        self.assertEqual([c for c, _ in probs], ["polygon_to_box"])
+
 
 class TestBoxValidation(unittest.TestCase):
     def test_flags(self):
