@@ -1,6 +1,12 @@
 # Model 3 incoming datasets: preparation plan (2026-11-28)
 
-Status (updated 2026-11-28, Phase 2A): **ROD, GuideCaneOD and HRP4K are verified, registered and audited**
+Status (updated 2026-11-29, Phase 2B): **all six datasets are verified, registered and audited.** The 3A ontology
+(`hazards_3a` v1) is approved and GuideCaneOD is prepared (`prepared/hazards_3a/`, `results/hazards/3a_guidecane_v1/`).
+RDD2022, IndianFootpath and ProjectSidewalk: `results/hazards/ground_audit_v1/README.md`, which corrects this plan:
+the RDD2022 mirror's `pothole` class is mostly manholes and road markings (use the official XML release), all three
+official splits leak, and ProjectSidewalk's `SurfaceProblem.zip` exists (9,092 Street View crops with point labels).
+
+Earlier status (2026-11-28, Phase 2A): **ROD, GuideCaneOD and HRP4K are verified, registered and audited**
 (`results/hazards/dataset_audit_v1/README.md`); a Model 3A ontology is *proposed* (`ontology.yaml`, `hazards_3a`)
 and nothing is prepared. Indian Footpath, RDD2022 and Project Sidewalk are still downloading; the rest of this plan
 applies to them. Corrections from the audit: ROD's 541 name-based cross-split groups are 357 pixel-confirmed groups

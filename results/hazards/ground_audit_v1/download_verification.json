@@ -1,0 +1,38 @@
+[
+ {
+  "folder": "RDD2022",
+  "mode": "huggingface_etag",
+  "n_files": 76787,
+  "n_ok": 76787,
+  "mismatch": [],
+  "no_metadata": [],
+  "commits": [
+   "e26867b906e9f74b7b45b5da77e0bed0e3fd9f7e"
+  ],
+  "stale_incomplete_cache_files": 3,
+  "extensions": {
+   ".gitattributes": 1,
+   ".jpg": 38386,
+   ".jsonl": 13,
+   ".md": 1,
+   ".txt": 38385,
+   ".yaml": 1
+  }
+ },
+ {
+  "folder": "ProjectSidewalk",
+  "mode": "huggingface_etag",
+  "n_files": 2,
+  "n_ok": 2,
+  "mismatch": [],
+  "no_metadata": [],
+  "commits": [
+   "6e3a116a3c228dd35bcd72f6e5fb921f6ebb6a50"
+  ],
+  "stale_incomplete_cache_files": 0,
+  "extensions": {
+   ".md": 1,
+   ".zip": 1
+  }
+ }
+]

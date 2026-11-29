@@ -4,6 +4,7 @@
 """
 from __future__ import annotations
 
+import json
 import os
 import sys
 import tempfile
@@ -223,6 +224,44 @@ class TestMasks(unittest.TestCase):
             pj = os.path.join(d, "f.png")
             Image.fromarray(j).save(pj)
             self.assertEqual(int(mask_to_binary(pj, "fpv").sum()), 100)
+
+
+class TestModel3Sources(unittest.TestCase):
+    def test_rdd2022_sequence_key(self):
+        self.assertEqual(sequence_key("rdd2022", "RDD2022/data/images/train/shard_000/China_Drone_000001.jpg"),
+                         ("rdd2022:China_Drone", 1))
+        self.assertEqual(sequence_key("rdd2022", "x/United_States_000012.jpg"), ("rdd2022:United_States", 12))
+
+    def test_hazards_3a_mapping_complete(self):
+        import yaml
+        from data.preparation.plan_hazards_3a import target_of
+        reg = yaml.safe_load((Path(__file__).resolve().parents[2] / "configs" / "datasets" / "sources.yaml").read_text())
+        h = load_ontology()["hazards_3a"]
+        rules = target_of(h["sources"]["guidecane"], include_candidates=False)
+        self.assertEqual(set(rules), set(reg["datasets"]["guidecane"]["class_names"]))
+        # every kept target is one of the 12 approved classes; candidates never reach training
+        self.assertEqual({t for t in rules.values() if t}, set(h["classes"].values()))
+        rod = target_of(h["sources"]["rod"], include_candidates=False)
+        self.assertFalse(set(rod.values()) & set(h["candidate_classes"]))
+
+    def test_project_sidewalk_adapter(self):
+        from data.adapters.parsers import parse_project_sidewalk
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d) / "PS" / "Validated" / "SurfaceProblem"
+            (root / "csv").mkdir(parents=True)
+            (root / "crops").mkdir()
+            for name in ("gsv-oradell-1-SurfaceProblem.png", "gsv-oradell-2-SurfaceProblem.png"):
+                (root / "crops" / name).write_bytes(b"x")
+            (root / "csv" / "train.csv").write_text(
+                "filename,normalized_x,normalized_y,cracks,grass\n"
+                "gsv-oradell-1-SurfaceProblem.png,0.5,0.75,1,0\n")
+            reg = {"_root": Path(d).resolve(), "datasets": {"project_sidewalk": {
+                "dir": "PS", "root": "Validated/SurfaceProblem", "splits": ["train"], "class_names": ["cracks", "grass"]}}}
+            samples, objects, issues = parse_project_sidewalk(reg)
+            self.assertEqual(len(samples), 1)
+            self.assertEqual(json.loads(samples[0]["attrs"]), {"x": 0.5, "y": 0.75, "tags": ["cracks"]})
+            self.assertEqual(samples[0]["condition"], "oradell")
+            self.assertEqual([i["code"] for i in issues], ["orphan_image"])   # crop 2 is in no csv
 
 
 if __name__ == "__main__":

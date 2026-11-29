@@ -1,7 +1,8 @@
 # Model 3: environmental perception
 
-**Owner:** Daniel (confirmed). **Status:** 3A runs in the baseline and standalone (COCO yolov8n, no training),
-benchmarked at 320–960 px. 3B: first classical-proposal experiment done; no network trained; architecture open.
+**Owner:** Daniel (confirmed). **Status:** 3A runs in the baseline and standalone (COCO yolov8n), benchmarked at
+320–960 px; the first trained 3A (12 classes, GuideCaneOD) is `3a_guidecane_v1`. 3B: Canny proposals concluded
+(not adopted); supervised detector recommended (`results/hazards/ground_audit_v1/`), not trained yet.
 
 ## Responsibility
 
@@ -9,7 +10,7 @@ Always-on perception of the user's surroundings, independent of crossing context
 
 | Part | What | Status |
 |---|---|---|
-| **3A** general obstacles | COCO-pretrained YOLO detector (person, car, bus, truck, motorcycle, bicycle in the baseline) | baseline Model A, runs today |
+| **3A** general obstacles | YOLOv8n; baseline uses COCO weights, trained 12-class version from GuideCaneOD | baseline Model A runs today; 3A v1 trained |
 | **3B** ground hazards | experimental: detection, segmentation, or classical edge-based region proposals + CNN classification | **optional**; adopt only if experiments show it adds value |
 | spatial interpretation | tracking, geometry, walking-corridor estimation, optional depth | baseline versions in `ped_assist/tracking/` and `ped_assist/geometry/` |
 
@@ -19,7 +20,8 @@ folder into `obstacles/`, `ground/` and `spatial/` only when their implementatio
 | | |
 |---|---|
 | Agreed | always on; 3A uses a COCO-pretrained YOLO; spatial interpretation uses tracking, geometry and the walking corridor |
-| Open | whether 3B is adopted, and which of the three approaches; ground-hazard data source (no dataset is prepared yet; WalkScapes has `obstacle`, `wall` and `ground` classes); depth sensor use; 3A class list and input size |
+| Decided (2026-11-29) | 3A ontology `hazards_3a` v1 (12 classes, `configs/datasets/ontology.yaml`); first 3A trains on GuideCaneOD only at 640 px; ROD kept for a later supplementary experiment; Canny proposals not used for 3B |
+| Open | whether the trained 3A replaces COCO weights in the runtime; 3B adoption and its ontology; depth sensor use |
 
 ## Existing implementation to build on
 
@@ -35,6 +37,7 @@ Tracking, geometry and alerts are **shared runtime**. Agree changes to them with
 | File | What |
 |---|---|
 | `obstacles/inference.py` | 3A on images: pretrained YOLO through the shared `UltralyticsDetector`; weights, input size, confidence, classes and device are options |
+| `obstacles/train_3a.py` | 3A training with the Ultralytics API: COCO yolov8n start, 640 px, 100 epochs, patience 15, batch 32, AMP, RAM cache, seed 42, checkpoint every 5 epochs; `--resume` |
 | `ground/proposals.py` | 3B approach 3, step 1: ground region → Gaussian → Canny → closing → components → filter → NMS → padded crops, in original-image coordinates |
 | `experiments/benchmark.py` | 3A latency per stage, end-to-end and peak GPU memory at several input sizes |
 | `experiments/visualize.py` | figure of every proposal stage, candidate counts, sizes and latency |
@@ -43,6 +46,8 @@ Tracking, geometry and alerts are **shared runtime**. Agree changes to them with
 | `experiments/label_completeness.py` | COCO yolov8n as an independent annotator: unlabelled people, vehicles, ... per dataset |
 
 ```powershell
+python data/preparation/prepare_hazards_3a.py --audit-dir <data root>/reports/audit_hazards   # prepared/hazards_3a/
+python models/hazards/obstacles/train_3a.py                       # -> artifacts/runs/hazards/3a_guidecane_v1/
 python models/hazards/obstacles/inference.py --source <image or folder> --device 0
 python models/hazards/experiments/benchmark.py --source <image folder> --device 0
 python models/hazards/experiments/visualize.py --images <img> [<img> ...]
@@ -55,8 +60,11 @@ Pretrained weights download to `artifacts/weights/pretrained/` (checksum in
 Results: `results/hazards/obstacles_pretrained_v0/` (3A benchmark and failure cases),
 `results/hazards/ground_proposals_v0/` (proposal figures and failure modes),
 `results/hazards/dataset_audit_v1/` (ROD / GuideCaneOD / HRP4K audit, leakage, proposed 3A ontology and training set),
-`results/hazards/proposals_hrp4k_v1/` (edge-proposal recall on HRP4K: 2 % at IoU 0.25, not worth pursuing).
+`results/hazards/proposals_hrp4k_v1/` (edge-proposal recall on HRP4K: 2 % at IoU 0.25, not worth pursuing),
+`results/hazards/train_3a_smoke/` (3-epoch pipeline check, resume test, memory and epoch time),
+`results/hazards/3a_guidecane_v1/` (prepared 3A set and the first training run, validation only),
+`results/hazards/ground_audit_v1/` (RDD2022 / IndianFootpath / ProjectSidewalk audit and the 3B recommendation).
 Incoming data: `docs/datasets/HAZARDS_DATA_PLAN.md`.
 
-Training, evaluation, segmentation, classification and export scripts are added when those stages start.
+Evaluation, segmentation, classification and export scripts are added when those stages start.
 Training outputs go to `artifacts/runs/`; results summaries go to `results/hazards/`.

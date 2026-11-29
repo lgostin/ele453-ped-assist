@@ -1,0 +1,15 @@
+dataset,severity,code,n
+hrp4k,warning,cross_split_duplicate,19
+hrp4k,warning,exif_rotation,1
+indian_footpath,warning,cross_split_duplicate,30
+indian_footpath,warning,exif_rotation,9
+indian_footpath,warning,mask_not_binary,47
+project_sidewalk,warning,cross_split_duplicate,262
+rdd2022,info,cross_class_overlap,53
+rdd2022,info,extreme_aspect,235
+rdd2022,warning,cross_split_duplicate,2836
+rdd2022,warning,duplicate_box,16
+rdd2022,warning,exif_rotation,2
+rdd2022,warning,tiny_box,3
+rdd2022+hrp4k,warning,cross_dataset_duplicate,4
+rdd2022+project_sidewalk,warning,cross_dataset_duplicate,3

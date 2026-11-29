@@ -1,0 +1,18 @@
+splits_spanned,n_groups
+"('rdd2022/test', 'rdd2022/train')",327
+"('rdd2022/train', 'rdd2022/valid')",323
+"('project_sidewalk/test', 'project_sidewalk/train')",153
+"('rdd2022/test', 'rdd2022/train', 'rdd2022/valid')",112
+"('rdd2022/test', 'rdd2022/valid')",50
+"('indian_footpath/train', 'indian_footpath/val')",14
+"('indian_footpath/test', 'indian_footpath/train')",9
+"('indian_footpath/test', 'indian_footpath/val')",7
+"('hrp4k/train', 'hrp4k/valid')",7
+"('hrp4k/test', 'hrp4k/train')",3
+"('hrp4k/train', 'rdd2022/train')",2
+"('project_sidewalk/test', 'rdd2022/train')",1
+"('hrp4k/test', 'rdd2022/train')",1
+"('hrp4k/test', 'rdd2022/test')",1
+"('hrp4k/test', 'hrp4k/valid')",1
+"('project_sidewalk/train', 'rdd2022/test', 'rdd2022/train')",1
+"('project_sidewalk/train', 'rdd2022/train')",1

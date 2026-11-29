@@ -50,8 +50,8 @@ Each developer can use a different path; no tracked file contains it.
 | `download/download.py` | baseline downloads: Roboflow (`ROBOFLOW_API_KEY`), PTL, Ampel-Pilot | baseline `data/download.py` |
 | `download/verify_downloads.py` | re-hash downloads against Hugging Face etags or `sha256sum` lists | Model 3 |
 | `adapters/parsers.py` | one adapter per dataset: enumerate samples, parse native labels (no pixel decode) | IMGVID_Final |
-| `audit/` | `audit_datasets.py` (full decode, validation, duplicates, leakage), `imagescan`, `validate`, `dedup`, `viz`, `make_contact_sheets.py`, `make_figures.py`, `verify_prepared.py`; `contact_sheet.py` (baseline quick YOLO grid) | IMGVID_Final + baseline `tools/` |
-| `preparation/` | `prepare_traffic_signals.py` (Model 2), `prepare_crossing_context.py` (Model 1), `ontology`, `splits` (leak-aware), `export`; `merge_baseline.py` (baseline Model B set) | IMGVID_Final + baseline `data/merge_datasets.py` |
+| `audit/` | `audit_datasets.py` (full decode, validation, duplicates, leakage), `imagescan`, `validate`, `dedup`, `viz`, `make_contact_sheets.py`, `make_figures.py`, `verify_prepared.py`, `cross_dataset_duplicates.py`; `contact_sheet.py` (baseline quick YOLO grid) | IMGVID_Final + baseline `tools/` |
+| `preparation/` | `prepare_traffic_signals.py` (Model 2), `prepare_crossing_context.py` (Model 1), `prepare_hazards_3a.py` / `plan_hazards_3a.py` (Model 3A), `ontology`, `splits` (leak-aware), `export`; `merge_baseline.py` (baseline Model B set) | IMGVID_Final + baseline `data/merge_datasets.py` |
 | `manifests/` | small tracked summaries of the audit and prepared sets | copied from the data root |
 
 Configuration:
@@ -80,7 +80,17 @@ python data/download/verify_downloads.py --hf <datasets>/ROD <datasets>/HRP4K --
 python data/audit/audit_datasets.py --datasets rod guidecane hrp4k --out "$env:PED_ASSIST_DATA_ROOT/reports/audit_hazards"
 python data/audit/make_contact_sheets.py --audit-dir <that folder> --out <data root>/reports/figures/contact_sheets_hazards --crop-datasets rod guidecane hrp4k
 python data/preparation/plan_hazards_3a.py --audit-dir <that folder> --out <folder>   # dry run, writes no prepared data
+python data/preparation/prepare_hazards_3a.py --audit-dir <that folder>                # prepared/hazards_3a/ (GuideCaneOD only)
+
+# 3B ground-hazard candidates; IndianFootpath and ProjectSidewalk are zips, extracted next to the archive first
+python data/download/verify_downloads.py --hf <datasets>/RDD2022 <datasets>/ProjectSidewalk
+python data/audit/audit_datasets.py --datasets rdd2022 indian_footpath project_sidewalk hrp4k --out "$env:PED_ASSIST_DATA_ROOT/reports/audit_ground"
+python data/audit/cross_dataset_duplicates.py --audit-dirs <data root>/reports/audit <data root>/reports/audit_hazards <data root>/reports/audit_ground --out <data root>/reports/audit_cross
 ```
+
+IndianFootpath (Zenodo) has no hash list: compare `md5sum` with the Zenodo record API. Ultralytics rewrites
+JPEGs that lack an end-of-image marker; version 8.4 swaps in a new file, so a hard-linked original is not
+changed (checked for GuideCaneOD), but keep that in mind before using another trainer on hard links.
 
 `make_figures.py` and `verify_prepared.py` take no arguments: they start writing to
 `<data root>/reports/` immediately, even with `--help`.

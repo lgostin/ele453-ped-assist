@@ -147,7 +147,7 @@ def parse_yolo_dataset(reg, key):
             res = _yolo_samples(reg, key, cfg, split, img_dir / sub, lbl_dir / sub, group_fn=gfn)
             for acc, part in zip(out, res):
                 acc.extend(part)
-    if key in ("ceymo", "hrp4k"):
+    if key in ("ceymo", "hrp4k", "rdd2022"):
         out[2].extend(_check_metadata_jsonl(reg, key, root, cfg, out[1]))
     return out
 
@@ -155,22 +155,23 @@ def parse_yolo_dataset(reg, key):
 def _check_metadata_jsonl(reg, key, root, cfg, objects):
     """Cross-check YOLO txt against the redistributor's metadata.jsonl (COCO xywh pixels).
 
-    CeyMo stores class ids (`categories`), HRP4K class names (`category`); the class lists must agree.
+    CeyMo stores class ids (`categories`), HRP4K and RDD2022 class names (`category`); the class lists
+    must agree. RDD2022 keeps one metadata.jsonl per image shard folder.
     """
     issues = []
     by_uid = {}
     for o in objects:
         by_uid.setdefault(o["uid"], []).append(o["cls_id"])
     for split in cfg["splits"]:
-        f = root / "data" / "images" / split / "metadata.jsonl"
-        if not f.exists():
-            issues.append(_issue(key, "missing_metadata_jsonl", str(f)))
-            continue
-        for line in f.read_text(encoding="utf-8").splitlines():
+        files = sorted((root / "data" / "images" / split).rglob("metadata.jsonl"))
+        if not files:
+            issues.append(_issue(key, "missing_metadata_jsonl", f"data/images/{split}"))
+        lines = [(f, line) for f in files for line in f.read_text(encoding="utf-8").splitlines()]
+        for f, line in lines:
             if not line.strip():
                 continue
             r = json.loads(line)
-            uid = f"{key}:data/images/{split}/{r['file_name']}"
+            uid = f"{key}:{f.parent.relative_to(root).as_posix()}/{r['file_name']}"
             yolo = sorted(by_uid.get(uid, []))
             ids = r["objects"].get("categories")
             meta = sorted(ids if ids is not None else [cfg["class_names"].index(c) for c in r["objects"]["category"]])
@@ -276,10 +277,11 @@ def parse_ptl(reg, key="ptl"):
 
 # --------------------------------------------------------------------------- segmentation
 def _pair_masks(reg, key, img_dir: Path, mask_dir: Path, mask_suffix: str, split: str, condition: str,
-                group_fn=None):
+                group_fn=None, img_ext=None, mask_ext=None):
     samples, issues = [], []
-    imgs = list_images(img_dir)
-    masks = {p.stem: p for p in list_images(mask_dir)}
+    # img_ext / mask_ext separate images from masks when both share one folder (IndianFootpath)
+    imgs = [p for p in list_images(img_dir) if img_ext is None or p.suffix.lower() == img_ext]
+    masks = {p.stem: p for p in list_images(mask_dir) if mask_ext is None or p.suffix.lower() == mask_ext}
     used = set()
     for p in imgs:
         rel = rel_to_root(p, reg)
@@ -312,6 +314,56 @@ def parse_walkscapes(reg, key="walkscapes"):
             row["attrs"] = json.dumps({"series": m.group(1) if m else ""})
         samples += s
         issues += i
+    return samples, [], issues
+
+
+def parse_indian_footpath(reg, key="indian_footpath"):
+    """JPEG photo and PNG damage mask side by side; severity (low / medium / high) from annotations.csv."""
+    cfg = reg["datasets"][key]
+    root = dataset_dir(reg, key)
+    with open(root / "annotations.csv", newline="", encoding="utf-8") as f:
+        severity = {Path(r["Image_name"]).stem: r["Footpath Damage Severity levels"] for r in csv.DictReader(f)}
+    samples, issues = [], []
+    for split in cfg["splits"]:
+        d = root / cfg["images"].format(split=split)
+        s, i = _pair_masks(reg, key, d, d, "", split.lower(), "", img_ext=".jpg", mask_ext=".png")
+        for row in s:
+            sev = severity.get(Path(row["image_rel"]).stem)
+            row["attrs"] = json.dumps({"severity": sev})
+            if sev is None:
+                i.append(_issue(key, "missing_severity", "not in annotations.csv", uid=row["uid"]))
+        samples += s
+        issues += i
+    return samples, [], issues
+
+
+def parse_project_sidewalk(reg, key="project_sidewalk"):
+    """Street View crops, each with ONE labelled point (normalised x, y) and multi-label surface tags."""
+    cfg = reg["datasets"][key]
+    root = dataset_dir(reg, key) / cfg["root"]
+    samples, issues, seen = [], [], set()
+    for split in cfg["splits"]:
+        with open(root / "csv" / f"{split}.csv", newline="", encoding="utf-8") as f:
+            rows = list(csv.DictReader(f))
+        for r in rows:
+            p = root / "crops" / r["filename"]
+            rel = rel_to_root(p, reg)
+            uid = f"{key}:{rel.split('/', 1)[1]}"
+            if not p.exists():
+                issues.append(_issue(key, "missing_image", "listed in csv", uid=uid, severity="error"))
+                continue
+            seen.add(p.name)
+            tags = [c for c in cfg["class_names"] if r[c] == "1"]
+            samples.append({"uid": uid, "dataset": key, "split_official": split, "image_rel": rel,
+                            "ann_rel": rel_to_root(root / "csv" / f"{split}.csv", reg), "ann_format": "point_csv",
+                            "task": "point_multilabel", "group_hint": "",
+                            "condition": r["filename"].split("-")[1],   # city
+                            "attrs": json.dumps({"x": float(r["normalized_x"]), "y": float(r["normalized_y"]),
+                                                 "tags": tags}),
+                            "label_status": "ok" if tags else "empty"})
+    for p in sorted((root / "crops").iterdir()):
+        if p.name not in seen:
+            issues.append(_issue(key, "orphan_image", "crop not in any csv", path=rel_to_root(p, reg)))
     return samples, [], issues
 
 
@@ -348,6 +400,8 @@ _SEQ_PATTERNS = {
     "walkscapes": re.compile(r"^(poland(?:_\d+)*)_(\d+)$"),
     "ceymo": re.compile(r"^()(\d+)[a-z]?$"),
     "fpv": re.compile(r"^(img_[a-z]+)_(\d+)$"),
+    "rdd2022": re.compile(r"^([A-Za-z_]+?)_(\d+)$"),        # Japan_000123, China_Drone_000001
+    "indian_footpath": re.compile(r"^()(\d+)$"),
 }
 
 
@@ -368,6 +422,8 @@ ADAPTERS = {
     "ptl_cls": parse_ptl,
     "walkscapes_seg": parse_walkscapes,
     "fpv_seg": parse_fpv,
+    "indian_footpath_seg": parse_indian_footpath,
+    "project_sidewalk_points": parse_project_sidewalk,
 }
 
 

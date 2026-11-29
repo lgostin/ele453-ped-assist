@@ -109,8 +109,9 @@ crossing_context:
 # team approves it. Evidence: results/hazards/dataset_audit_v1/README.md and the crop sheets in
 # <data root>/reports/figures/contact_sheets_hazards/.
 hazards_3a:
-  version: 0
-  status: proposed
+  version: 1
+  # approved 2026-11-29 (12 classes, candidates excluded). First baseline trains on GuideCaneOD only
+  status: approved
   classes: {0: person, 1: two_wheeler, 2: vehicle, 3: dog, 4: pole, 5: bollard, 6: cone_barrel,
             7: barrier, 8: stairs, 9: trash_bin, 10: fire_hydrant, 11: tree}
   # ROD-only classes: product / stock photos, no pedestrian-view examples, no pedestrian-view test data
@@ -128,7 +129,8 @@ hazards_3a:
       dog:         {target: dog,         basis: documented}
       pole:        {target: pole,        basis: verified, note: "all pole types: sign, signal, lamp, utility. 20% of boxes < 8 px wide at 640"}
       short_post:  {target: bollard,     basis: verified, note: "bollards, chained posts, a few sign stands and U-rails. Median 8 px wide at 640"}
-      roadblock:   {target: cone_barrel, basis: verified, note: "cones, flexible delineator posts, a few barrels ('temporary roadblock')"}
+      roadblock:   {target: cone_barrel, basis: verified,
+                    note: "portable traffic devices: about half cones, most of the rest flexible delineator posts, few barrels and water barriers"}
       barrier:     {target: barrier,     basis: verified, note: "pedestrian railings and fences at the sidewalk edge"}
       stairs:      {target: stairs,      basis: verified, note: "whole outdoor flights"}
       trash_bin:   {target: trash_bin,   basis: documented}
