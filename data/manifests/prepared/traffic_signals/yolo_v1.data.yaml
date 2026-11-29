@@ -1,0 +1,30 @@
+# Snapshot of <data root>/prepared/traffic_signals/yolo_v1/data.yaml (class ids + split lists).
+# Record only: train from the live file in the data root, whose path: is absolute.
+path: <data root>/prepared/traffic_signals/yolo_v1
+train: images/train
+val: images/val
+test: images/test
+nc: 8
+names:
+  0: ped_go
+  1: ped_stop
+  2: ped_countdown
+  3: ped_unknown
+  4: veh_red
+  5: veh_yellow
+  6: veh_green
+  7: veh_unknown
+ontology_version: 1
+annotated_classes_by_source:
+  tlony:
+  - ped_go
+  - ped_stop
+  - ped_unknown
+  - veh_red
+  - veh_yellow
+  - veh_green
+  - veh_unknown
+  roboflow_pedlight:
+  - ped_go
+  - ped_stop
+note: ped_countdown (2) has no training boxes yet. ped_go != safe to cross.

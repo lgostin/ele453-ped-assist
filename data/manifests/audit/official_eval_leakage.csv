@@ -1,0 +1,10 @@
+eval_set,no_link,linked
+CeyMo / val,9,306
+CeyMo / test,486,302
+PTL / val,599,265
+PTL / test,511,228
+Roboflow ped-light / val,84,170
+Roboflow ped-light / test,45,77
+WalkScapes / val,223,1
+WalkScapes / test,220,2
+TLoNY / val,23,0

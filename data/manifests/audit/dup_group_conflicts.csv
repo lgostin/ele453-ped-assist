@@ -1,0 +1,13 @@
+splits_spanned,n_groups
+"('roboflow_pedlight/train', 'roboflow_pedlight/valid')",155
+"('ptl/train', 'ptl/validation')",123
+"('ceymo/train', 'ceymo/valid')",117
+"('ptl/test', 'ptl/train')",98
+"('roboflow_pedlight/test', 'roboflow_pedlight/train')",66
+"('ptl/test', 'ptl/validation')",30
+"('roboflow_pedlight/test', 'roboflow_pedlight/valid')",16
+"('ptl/test', 'ptl/train', 'ptl/validation')",14
+"('ceymo/test', 'ceymo/train')",8
+"('roboflow_pedlight/test', 'roboflow_pedlight/train', 'roboflow_pedlight/valid')",7
+"('ceymo/test', 'ceymo/train', 'ceymo/valid')",3
+"('fpv/unsplit', 'ptl/train')",1

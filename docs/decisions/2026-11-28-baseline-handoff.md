@@ -1,3 +1,12 @@
+> **Historical record** (moved from `HANDOFF.md` during the 2026-11-28 repository refactor;
+> text below unchanged). It describes the two-model baseline. For the current architecture see
+> `ARCHITECTURE.md`; for current paths see `README.md`. Path changes since then:
+> `train/` → `models/baseline/`, `eval/` → `evaluation/benchmarks/`, `tools/` → `data/audit/`,
+> `data/download.py` → `data/download/download.py`, `data/merge_datasets.py` →
+> `data/preparation/merge_baseline.py`, `datasets/raw|merged` → `<data root>/baseline/raw|merged`,
+> `runs/` → `artifacts/runs/`, `models/*.tflite` → `artifacts/exports/`,
+> `configs/pipeline*.yaml` → `configs/runtime/{desktop,coral}.yaml`, `*.bat` → `scripts/windows/`.
+
 # Handoff: ELE 453 pedestrian crossing assistance (status as of Sat 2026-11-28, 6:30 pm)
 
 **For the Claude session on the RTX 5060 Ti desktop.** The previous session

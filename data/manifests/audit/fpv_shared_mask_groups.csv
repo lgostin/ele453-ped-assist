@@ -1,0 +1,12 @@
+condition,n_mask_groups
+synthetic/standard + synthetic/sunny,6
+synthetic/rainy + synthetic/standard,5
+synthetic/standard + synthetic/standard,4
+synthetic/night + synthetic/standard,4
+synthetic/cloudy + synthetic/standard,3
+synthetic/night + synthetic/rainy,2
+synthetic/rainy + synthetic/sunny,2
+synthetic/cloudy + synthetic/sunny,1
+synthetic/cloudy + synthetic/night,1
+synthetic/sunny + synthetic/sunny,1
+synthetic/night + synthetic/standard + synthetic/standard,1

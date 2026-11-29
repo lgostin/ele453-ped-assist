@@ -1,9 +1,15 @@
-# Model B — yolov8n, 320 px input (main model)
+# Baseline Model B — yolov8n, 320 px input (infrastructure detector)
 
 Trained 2026-11-28 on an RTX 5060 Ti with `run_gpu_training.bat`
 (`train/train_infra.py --epochs 80 --device 0 --batch 32`, imgsz 320, patience 15, `fliplr=0`).
-Early-stopped at epoch 78; best epoch 63; 12.4 min total. `best.pt` here is a copy of
-`runs/infra/weights/best.pt`, the file `configs/pipeline.yaml` loads.
+Early-stopped at epoch 78; best epoch 63; 12.4 min total.
+
+**Paths since the 2026-11-28 refactor.** The training script is now
+`models/baseline/train_infra.py` and the batch file is `scripts/windows/run_gpu_training.bat`.
+The weights are no longer tracked: `weights.yaml` in this folder records their SHA-256 and the
+commit that holds them. `python scripts/restore_baseline_weights.py` puts them at
+`artifacts/weights/baseline/infra_yolov8n_320/best.pt`, which `configs/runtime/desktop.yaml`
+loads. `args.yaml` is the unmodified ultralytics record, so its paths are from the original machine.
 
 ## Test split (273 images, never used for training or model selection)
 

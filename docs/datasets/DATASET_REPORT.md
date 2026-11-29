@@ -2,13 +2,29 @@
 
 *Generated 2026-11-28. Phase 1–3 complete; **no model training has been started.** Handoff for architectural review.*
 
+> **Location note (added 2026-11-28 during the repository refactor).** This report was
+> written in the separate `IMGVID_Final` workspace and is preserved here unchanged except
+> for paths. The code now lives in this repository and the data stay outside it:
+>
+> | In this report | Now |
+> |---|---|
+> | `scripts/imgvid/`, `scripts/*.py` | `data/adapters/`, `data/audit/`, `data/preparation/` |
+> | `configs/datasets.yaml`, `configs/ontology.yaml` | `configs/datasets/sources.yaml`, `configs/datasets/ontology.yaml` |
+> | `datasets/`, `prepared/`, `reports/audit/`, `reports/figures/` | under the data root `$PED_ASSIST_DATA_ROOT` |
+> | `figures/*.png` | `docs/datasets/figures/` (tracked copies) |
+> | `figures/contact_sheets/`, `figures/prepared/` | `<data root>/reports/figures/...` (not tracked; ~3.5 MB of JPGs) |
+>
+> Small summaries (`summary.json`, leakage tables, `stats.json`, `verify_prepared.json`) are
+> tracked in `data/manifests/`. "Model 1" and "Model 2" here match ARCHITECTURE.md
+> (crossing context; signals and infrastructure).
+
 **Evidence tags used throughout**
 
 - **[V] Verified**: measured programmatically over the full dataset, or confirmed on contact or crop sheets.
 - **[A] Assumption**: inferred and not proven. It needs a re-check before you rely on it.
 - **[R] Recommendation**: a proposal for the architecture review to accept or reject.
 
-All numbers come from `reports/audit/*.csv|json`, `prepared/*/stats.json` and `reports/verify_prepared.json`. Re-running `scripts/audit_datasets.py` regenerates them (see the [appendix](#appendix-a--reproducing-everything)).
+All numbers come from `reports/audit/*.csv|json`, `prepared/*/stats.json` and `reports/verify_prepared.json`. Re-running `data/audit/audit_datasets.py` regenerates them (see the [appendix](#appendix-a--reproducing-everything)).
 
 > **Safety note.** `ped_go` means a pedestrian signal *displays* a go indication. It is never evidence that crossing is safe: turning vehicles, red-light runners, signal faults and blocked crossings all remain. No label, mapping or metric in this report should be read otherwise.
 
@@ -305,7 +321,7 @@ Groups are built by union-find over three kinds of evidence:
 
 ## 7. Unified class mappings
 
-The authoritative file is `configs/ontology.yaml`. A unit test fails if any source class lacks a mapping.
+The authoritative file is `configs/datasets/ontology.yaml`. A unit test fails if any source class lacks a mapping.
 
 ### 7.1 Model 2 detection ontology (v1)
 
@@ -360,7 +376,7 @@ Per-box attribute `style` ∈ {`intl_figure`, `us_hand_figure`, `mixed_unknown`}
 
 ## 8. Dataset preparation status
 
-All outputs were checked by `scripts/verify_prepared.py`, which re-reads only the exported files:
+All outputs were checked by `data/audit/verify_prepared.py`, which re-reads only the exported files:
 
 - every label parses;
 - class IDs are in range;
@@ -558,21 +574,22 @@ These are estimates, not measurements. Hardware: RTX 5080 16 GB, Ryzen 9 9950X3D
 ## Appendix A — Reproducing everything
 
 ```
-cd G:\Projects\IMGVID_Final
-python scripts/audit_datasets.py            # ~1 min first run (full decode, all cores but two), seconds when cached
-python scripts/make_contact_sheets.py       # stratified sample, crop and duplicate-pair sheets
-python scripts/prepare_traffic_signals.py   # [--nested-policy keep|outer|inner] [--link-mode hardlink|copy]
-python scripts/prepare_crossing_context.py
-python scripts/verify_prepared.py
-python scripts/make_figures.py
-python -m unittest discover -s scripts/tests -v
+cd <repository root>
+$env:PED_ASSIST_DATA_ROOT = "G:/Projects/IMGVID_Final"   # your data root
+python data/audit/audit_datasets.py            # ~1 min first run (full decode, all cores but two), seconds when cached
+python data/audit/make_contact_sheets.py       # stratified sample, crop and duplicate-pair sheets
+python data/preparation/prepare_traffic_signals.py   # [--nested-policy keep|outer|inner] [--link-mode hardlink|copy]
+python data/preparation/prepare_crossing_context.py
+python data/audit/verify_prepared.py
+python data/audit/make_figures.py
+python -m unittest discover -s tests/data -t . -v
 ```
 
 **Structure**
 
-- `configs/datasets.yaml`: registry, paths, licences.
-- `configs/ontology.yaml`: all mappings.
-- `scripts/imgvid/`: parsers, scan, validate, dedup, splits, ontology, export, viz.
+- `configs/datasets/sources.yaml`: registry, paths, licences.
+- `configs/datasets/ontology.yaml`: all mappings.
+- `data/adapters/` (parsers), `data/audit/` (scan, validate, dedup, viz), `data/preparation/` (splits, ontology, export).
 - `reports/audit/`: `samples.csv`, `objects.csv`, `masks.csv`, `issues.csv`, `dup_pairs.csv`, `leakage_summary.csv`, `summary.json`.
 - `prepared/`: training views and manifests.
 
@@ -612,12 +629,12 @@ All sheets are in `figures/contact_sheets/`. Seed 453 is used throughout; each d
 
 | Sample sheet (PTL) | Crops (Roboflow `pedestrian Traffic Light`) |
 |---|---|
-| ![](figures/contact_sheets/samples_ptl_1.jpg) | ![](figures/contact_sheets/crops_roboflow_pedlight_pedestrian_Traffic_Light.jpg) |
+| `<data root>/reports/figures/contact_sheets/samples_ptl_1.jpg` | `<data root>/reports/figures/contact_sheets/crops_roboflow_pedlight_pedestrian_Traffic_Light.jpg` |
 | **FPV — only the approached crosswalk is masked** | **TLoNY `pedunknown` = side/back views** |
-| ![](figures/contact_sheets/samples_fpv_1.jpg) | ![](figures/contact_sheets/crops_tlony_pedunknown.jpg) |
+| `<data root>/reports/figures/contact_sheets/samples_fpv_1.jpg` | `<data root>/reports/figures/contact_sheets/crops_tlony_pedunknown.jpg` |
 | **Roboflow quarantined subset** | **Burst shots across PTL train/test (d ≤ 6)** |
-| ![](figures/contact_sheets/crops_roboflow_pedlight_green_pedestrian_light.jpg) | ![](figures/contact_sheets/pairs_dist06.jpg) |
+| `<data root>/reports/figures/contact_sheets/crops_roboflow_pedlight_green_pedestrian_light.jpg` | `<data root>/reports/figures/contact_sheets/pairs_dist06.jpg` |
 | **Prepared Model 2 labels** | **Prepared Model 1 masks** |
-| ![](figures/prepared/traffic_signals_yolo_v1.jpg) | ![](figures/prepared/crossing_seg_v1.jpg) |
+| `<data root>/reports/figures/prepared/traffic_signals_yolo_v1.jpg` | `<data root>/reports/figures/prepared/crossing_seg_v1.jpg` |
 
 ![box sizes](figures/box_size_ecdf_640.png)

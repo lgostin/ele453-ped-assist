@@ -75,5 +75,5 @@ sources:
 
 # PTL / ImVisible (Shanghai) is NOT merged: it has no signal boxes, only an
 # image-level label. We keep it as an unseen-city TEST set instead
-# (eval/ptl_signal_eval.py). Do not add a Roboflow copy of PTL to training
+# (evaluation/benchmarks/ptl_signal_eval.py). Do not add a Roboflow copy of PTL to training
 # if you report PTL results.
