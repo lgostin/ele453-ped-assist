@@ -29,6 +29,25 @@ Read `ARCHITECTURE.md` (what the system is, and what is agreed vs open) and `CON
 - **Don't make unrelated changes**: no drive-by refactors or reformatting.
 - Don't start training or long GPU jobs unless asked. The desktop GPU is shared with other work.
 
+## Code style
+
+This is a university image and video processing project, not production software. The work that
+matters is image processing, computer vision, neural network training and edge acceleration. The code
+around it should add as little complexity as possible.
+
+- Put simplicity, readability and educational value first. Write straightforward, idiomatic Python.
+- Use OpenCV, NumPy, PyTorch, TorchVision and Ultralytics instead of reimplementing what they already do.
+- Use functions rather than classes, unless persistent state really needs a class.
+- Avoid unnecessary abstractions: no wrappers, frameworks, factories or design patterns that aren't needed.
+- Aim for 50–150 lines per Python file; 200 is a flexible upper limit. Don't split a cohesive
+  implementation into pieces just to meet a line count.
+- Keep functions focused and easy to follow. Use descriptive names for variables and functions.
+- Write simple single-line comments in the `# Comment here` style. Don't use banners, repeated
+  characters, section dividers or boxed comments.
+- Comments explain algorithmic decisions, assumptions and non-obvious behaviour, not what the code plainly says.
+- Keep documentation concise. Don't add placeholder files or speculative functionality.
+- Preserve existing working functionality. Don't rewrite existing code only to make it follow these rules.
+
 ## Environment
 
 - Both developers work on Windows. Use PowerShell syntax, and activate the venv with `.venv\Scripts\activate`.
