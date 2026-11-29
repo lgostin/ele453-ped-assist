@@ -1,0 +1,58 @@
+[
+ {
+  "folder": "ROD",
+  "mode": "huggingface_etag",
+  "n_files": 48661,
+  "n_ok": 48661,
+  "mismatch": [],
+  "no_metadata": [],
+  "commits": [
+   "103b38ccb6c80be269e5c7288e63b828d6f54e0b"
+  ],
+  "stale_incomplete_cache_files": 4,
+  "extensions": {
+   ".csv": 6,
+   ".gitattributes": 1,
+   ".jpg": 24326,
+   ".md": 1,
+   ".txt": 24326,
+   ".yaml": 1
+  }
+ },
+ {
+  "folder": "HRP4K",
+  "mode": "huggingface_etag",
+  "n_files": 8179,
+  "n_ok": 8179,
+  "mismatch": [],
+  "no_metadata": [],
+  "commits": [
+   "c3ef82f057f77c4653c73fd98ed8213c338005c9"
+  ],
+  "stale_incomplete_cache_files": 0,
+  "extensions": {
+   ".gitattributes": 1,
+   ".jpg": 4087,
+   ".jsonl": 3,
+   ".md": 1,
+   ".txt": 4086,
+   ".yaml": 1
+  }
+ },
+ {
+  "list": "GuideCaneOD/SHA256SUMS",
+  "root": "GuideCaneOD",
+  "mode": "sha256sum",
+  "n_listed": 6,
+  "n_ok": 6,
+  "mismatch": [],
+  "missing": [],
+  "extensions": {
+   ".gz": 1,
+   ".part-aa": 1,
+   ".part-ab": 1,
+   ".part-ac": 1,
+   ".tar": 2
+  }
+ }
+]

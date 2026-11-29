@@ -38,6 +38,9 @@ Tracking, geometry and alerts are **shared runtime**. Agree changes to them with
 | `ground/proposals.py` | 3B approach 3, step 1: ground region → Gaussian → Canny → closing → components → filter → NMS → padded crops, in original-image coordinates |
 | `experiments/benchmark.py` | 3A latency per stage, end-to-end and peak GPU memory at several input sizes |
 | `experiments/visualize.py` | figure of every proposal stage, candidate counts, sizes and latency |
+| `experiments/eval_proposals.py` | proposal recall at IoU 0.25 / 0.50 against YOLO labels (HRP4K), proposals per image, latency, failure sheet |
+| `experiments/rod_leakage.py` | checks ROD's cross-split Roboflow source-stem groups with flip / rotation-aware pHash |
+| `experiments/label_completeness.py` | COCO yolov8n as an independent annotator: unlabelled people, vehicles, ... per dataset |
 
 ```powershell
 python models/hazards/obstacles/inference.py --source <image or folder> --device 0
@@ -50,7 +53,9 @@ Pretrained weights download to `artifacts/weights/pretrained/` (checksum in
 `results/hazards/obstacles_pretrained_v0/weights.yaml`); bulk outputs go to `artifacts/hazards/`.
 
 Results: `results/hazards/obstacles_pretrained_v0/` (3A benchmark and failure cases),
-`results/hazards/ground_proposals_v0/` (proposal figures and failure modes).
+`results/hazards/ground_proposals_v0/` (proposal figures and failure modes),
+`results/hazards/dataset_audit_v1/` (ROD / GuideCaneOD / HRP4K audit, leakage, proposed 3A ontology and training set),
+`results/hazards/proposals_hrp4k_v1/` (edge-proposal recall on HRP4K: 2 % at IoU 0.25, not worth pursuing).
 Incoming data: `docs/datasets/HAZARDS_DATA_PLAN.md`.
 
 Training, evaluation, segmentation, classification and export scripts are added when those stages start.

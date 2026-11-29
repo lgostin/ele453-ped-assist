@@ -1,0 +1,197 @@
+{
+  "rod": {
+    "images": 1500,
+    "images_with_unmatched": 144,
+    "by_coco_class": {
+      "bench": {
+        "other_class": 26,
+        "same_class": 30,
+        "unmatched": 2,
+        "unmatched_per_100_images": 0.1
+      },
+      "bicycle": {
+        "other_class": 1,
+        "same_class": 11,
+        "unmatched": 4,
+        "unmatched_per_100_images": 0.3
+      },
+      "bus": {
+        "other_class": 11,
+        "same_class": 65,
+        "unmatched": 6,
+        "unmatched_per_100_images": 0.4
+      },
+      "car": {
+        "other_class": 1,
+        "same_class": 199,
+        "unmatched": 97,
+        "unmatched_per_100_images": 6.5
+      },
+      "chair": {
+        "other_class": 0,
+        "same_class": 25,
+        "unmatched": 13,
+        "unmatched_per_100_images": 0.9
+      },
+      "dog": {
+        "other_class": 1,
+        "same_class": 31,
+        "unmatched": 0,
+        "unmatched_per_100_images": 0.0
+      },
+      "fire hydrant": {
+        "other_class": 16,
+        "same_class": 13,
+        "unmatched": 0,
+        "unmatched_per_100_images": 0.0
+      },
+      "motorcycle": {
+        "other_class": 2,
+        "same_class": 56,
+        "unmatched": 6,
+        "unmatched_per_100_images": 0.4
+      },
+      "person": {
+        "other_class": 6,
+        "same_class": 261,
+        "unmatched": 103,
+        "unmatched_per_100_images": 6.9
+      },
+      "potted plant": {
+        "other_class": 0,
+        "same_class": 7,
+        "unmatched": 11,
+        "unmatched_per_100_images": 0.7
+      },
+      "stop sign": {
+        "other_class": 0,
+        "same_class": 5,
+        "unmatched": 2,
+        "unmatched_per_100_images": 0.1
+      },
+      "truck": {
+        "other_class": 3,
+        "same_class": 45,
+        "unmatched": 8,
+        "unmatched_per_100_images": 0.5
+      }
+    },
+    "other_class_hits": {
+      "bench": {
+        "Pedestrian crosswalk": 8,
+        "Guard rail": 7,
+        "Dustbin": 4
+      },
+      "bicycle": {
+        "Person": 1
+      },
+      "bus": {
+        "Car": 9,
+        "Truck": 2
+      },
+      "car": {
+        "Bus": 1
+      },
+      "dog": {
+        "Person": 1
+      },
+      "fire hydrant": {
+        "Traffic Cone": 11,
+        "Teraffic Barrel": 5
+      },
+      "motorcycle": {
+        "Person": 1,
+        "Road": 1
+      },
+      "person": {
+        "Dog": 2,
+        "Chair": 2,
+        "Bike": 1
+      },
+      "truck": {
+        "Bus": 2,
+        "Motorcycle": 1
+      }
+    }
+  },
+  "guidecane": {
+    "images": 1500,
+    "images_with_unmatched": 177,
+    "by_coco_class": {
+      "bicycle": {
+        "other_class": 0,
+        "same_class": 72,
+        "unmatched": 10,
+        "unmatched_per_100_images": 0.7
+      },
+      "bus": {
+        "other_class": 2,
+        "same_class": 48,
+        "unmatched": 5,
+        "unmatched_per_100_images": 0.3
+      },
+      "car": {
+        "other_class": 2,
+        "same_class": 761,
+        "unmatched": 91,
+        "unmatched_per_100_images": 6.1
+      },
+      "dog": {
+        "other_class": 0,
+        "same_class": 72,
+        "unmatched": 0,
+        "unmatched_per_100_images": 0.0
+      },
+      "fire hydrant": {
+        "other_class": 9,
+        "same_class": 69,
+        "unmatched": 2,
+        "unmatched_per_100_images": 0.1
+      },
+      "motorcycle": {
+        "other_class": 0,
+        "same_class": 92,
+        "unmatched": 9,
+        "unmatched_per_100_images": 0.6
+      },
+      "person": {
+        "other_class": 5,
+        "same_class": 709,
+        "unmatched": 87,
+        "unmatched_per_100_images": 5.8
+      },
+      "stop sign": {
+        "other_class": 0,
+        "same_class": 46,
+        "unmatched": 5,
+        "unmatched_per_100_images": 0.3
+      },
+      "truck": {
+        "other_class": 32,
+        "same_class": 121,
+        "unmatched": 7,
+        "unmatched_per_100_images": 0.5
+      }
+    },
+    "other_class_hits": {
+      "bus": {
+        "bike_moto": 2
+      },
+      "car": {
+        "bike_moto": 2
+      },
+      "fire hydrant": {
+        "roadblock": 8,
+        "vehicle": 1
+      },
+      "person": {
+        "tree": 3,
+        "hydrant": 1,
+        "vehicle": 1
+      },
+      "truck": {
+        "bike_moto": 32
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+pair,kind,n_pairs
+rod/train | rod/train,near,6173
+guidecane/val | guidecane/val,near,1825
+guidecane/train | guidecane/train,near,1415
+rod/train | rod/valid,near,1245
+guidecane/test | guidecane/test,near,677
+rod/test | rod/train,near,623
+rod/train | rod/train,exact,493
+rod/valid | rod/valid,near,221
+rod/test | rod/valid,near,209
+hrp4k/train | hrp4k/train,near,181
+hrp4k/valid | hrp4k/valid,near,79
+rod/test | rod/test,near,70
+hrp4k/test | hrp4k/test,near,60
+rod/train | rod/valid,exact,54
+rod/valid | rod/valid,exact,17
+hrp4k/train | hrp4k/valid,near,15
+rod/test | rod/train,exact,14
+guidecane/train | guidecane/train,exact,14
+rod/test | rod/valid,exact,9
+hrp4k/test | hrp4k/train,near,3
+guidecane/train | hrp4k/train,near,1
+guidecane/train | hrp4k/valid,near,1
+guidecane/test | hrp4k/valid,near,1
+hrp4k/test | hrp4k/valid,near,1

@@ -1,0 +1,33 @@
+{
+  "n_images": 900,
+  "n_images_with_gt": 600,
+  "n_gt": 1037,
+  "proposals_per_image_mean": 0.28,
+  "proposals_per_image_median": 0.0,
+  "images_with_zero_proposals": 738,
+  "latency_ms_median": 4.81,
+  "latency_ms_p95": 5.59,
+  "gt_centre_in_roi_frac": 0.7223,
+  "recall@0.25": 0.001,
+  "recall@0.25_centre_in_roi": 0.0013,
+  "recall@0.25_by_size": {
+    "small": 0.0,
+    "medium": 0.0,
+    "large": 0.0029
+  },
+  "proposals_per_found_gt@0.25": 248.0,
+  "recall@0.5": 0.0,
+  "recall@0.5_centre_in_roi": 0.0,
+  "recall@0.5_by_size": {
+    "small": 0.0,
+    "medium": 0.0,
+    "large": 0.0
+  },
+  "proposals_per_found_gt@0.5": null,
+  "size_tercile_edges_rel": [
+    0.0034,
+    0.0168,
+    0.0305,
+    0.2241
+  ]
+}

@@ -1,0 +1,7 @@
+dataset,split,excluded_leak,included,eval_unique,negatives_included
+guidecane,test,0,2294,1879,82
+guidecane,train,0,10684,0,305
+guidecane,val,0,2259,1662,177
+rod,test,0,1045,999,0
+rod,train,538,13367,0,0
+rod,val,0,2359,1599,0

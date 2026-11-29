@@ -1,8 +1,11 @@
 # Model 3 incoming datasets: preparation plan (2026-11-28)
 
-Status: **plan only.** The datasets below are downloading into `<data root>/datasets/` with
-`download_hazards.sh`, which lives in the data workspace outside the repo. Nothing has been registered, parsed, merged or
-prepared, and the hazard ontology is not final. Do this work only after each download finishes and verifies.
+Status (updated 2026-11-28, Phase 2A): **ROD, GuideCaneOD and HRP4K are verified, registered and audited**
+(`results/hazards/dataset_audit_v1/README.md`); a Model 3A ontology is *proposed* (`ontology.yaml`, `hazards_3a`)
+and nothing is prepared. Indian Footpath, RDD2022 and Project Sidewalk are still downloading; the rest of this plan
+applies to them. Corrections from the audit: ROD's 541 name-based cross-split groups are 357 pixel-confirmed groups
+plus 233 generic-name collisions, and pixel evidence adds 707 cross-split pairs under different names; ROD stores
+5,138 boxes as polygons; GuideCaneOD's release ships no `labels/*.cache` files and no group manifest.
 
 Evidence labels used below (same as `configs/datasets/ontology.yaml`):
 **verified** = checked on the local files; **documented** = stated on the dataset's page or README (read
