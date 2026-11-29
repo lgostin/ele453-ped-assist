@@ -1,0 +1,26 @@
+{
+  "branch": "feat/spatial-perception (worktree), base commit 5ebb12f; code as committed with these results",
+  "device": "CPU only: AMD Ryzen 9 9950X3D; detectors 4 torch threads; spatial stages timed with cv2.setNumThreads(1)",
+  "libraries": {"opencv": "5.1.0", "numpy": "2.4.6", "torch": "2.11.0+cu128", "ultralytics": "8.4.220"},
+  "datasets": {
+    "walkscapes_val": "224 images, official val split (dataset/imgs/val + masks/val); horizon parameters tuned on the first 200 train images only",
+    "indian_footpath_val": "81 images, prepared/hazards_3b/yolo_v1 val (artifacts/runs/hazards/eval_3b/val_indian_footpath.txt); masks from the original dataset"
+  },
+  "weights": {
+    "3a": {"file": "artifacts/runs/hazards/3a_guidecane_v1/weights/best.pt", "sha256": "a751b7d245a33d5f158c17ce956d186b3ce752863edeafbe6dbf253d38414c39"},
+    "coco": {"file": "artifacts/weights/pretrained/yolov8n.pt", "sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36"},
+    "3b": {"file": "artifacts/runs/hazards/3b_surface_damage_v1b/weights/best.pt", "sha256": "56a9d0265ec366652bb0ad8b7ad1b32b00e07391fe6fb62dd92d40bb0899f923"}
+  },
+  "detector_settings": "frames resized to a 960 px long side, imgsz 640, cached at conf 0.25, evaluated at conf >= 0.35 (runtime threshold)",
+  "commands": [
+    "python models/hazards/experiments/spatial_detections.py --images <walkscapes>/dataset/imgs/val --weights <3a best.pt> --out artifacts/hazards/spatial/det_3a_walkscapes_val.json",
+    "python models/hazards/experiments/spatial_detections.py --images <walkscapes>/dataset/imgs/val --weights <yolov8n.pt> --classes person,bicycle,car,motorcycle,bus,truck,fire hydrant,stop sign,parking meter,bench,dog,chair,potted plant,suitcase,traffic light --out artifacts/hazards/spatial/det_coco_walkscapes_val.json",
+    "python models/hazards/experiments/spatial_detections.py --images artifacts/runs/hazards/eval_3b/val_indian_footpath.txt --weights <3b best.pt> --out artifacts/hazards/spatial/det_3b_indianfootpath_val.json",
+    "python models/hazards/experiments/spatial_tune_horizon.py --images <walkscapes>/dataset/imgs/train --limit 200 --out artifacts/hazards/spatial/tune_horizon_train.json",
+    "python models/hazards/experiments/spatial_eval.py --dets artifacts/hazards/spatial/det_3a_walkscapes_val.json --out artifacts/hazards/spatial/static_3a",
+    "python models/hazards/experiments/spatial_eval.py --dets artifacts/hazards/spatial/det_coco_walkscapes_val.json --out artifacts/hazards/spatial/static_coco",
+    "python models/hazards/experiments/spatial_motion.py --weights <3a best.pt> --names poland_000191.png,poland_2_000072.jpg,poland_3_000011.jpg --out artifacts/hazards/spatial/motion",
+    "python models/hazards/experiments/spatial_examples.py --dets-3a artifacts/hazards/spatial/det_3a_walkscapes_val.json --static-3a artifacts/hazards/spatial/static_3a/per_image.json --dets-3b artifacts/hazards/spatial/det_3b_indianfootpath_val.json --out artifacts/hazards/spatial/figures"
+  ],
+  "motion_base_image_rule": "per photo series (poland_, poland_2_, poland_3_): first val image with vanishing-point confidence >= 0.9 and >= 2 objects in the corridor and >= 1 outside (3A, conf >= 0.4, visible contact)"
+}

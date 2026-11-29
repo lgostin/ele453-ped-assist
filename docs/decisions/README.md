@@ -13,6 +13,7 @@ record that supersedes the old one. Don't rewrite history.
 | [0005](0005-optional-ground-hazard-model.md) | Specialized ground-hazard perception (Model 3B) is optional | Accepted (as experimental) |
 | [0006](0006-hardware-independent-interfaces.md) | Hardware-independent model interfaces | Accepted; new contracts open |
 | [0007](0007-shared-external-evaluation-partition.md) | Shared leakage-aware external evaluation partition | Proposed |
+| [0008](0008-spatial-perception-interface.md) | Spatial perception interface with the shared runtime | Proposed |
 
 Historical: [`2026-11-28-baseline-handoff.md`](2026-11-28-baseline-handoff.md), the session handoff
 for the two-model baseline, including the decisions made then (public data only, PTL as

@@ -1,0 +1,438 @@
+{
+  "images": 200,
+  "prior_violation": 0.15368082119278664,
+  "grid": [
+    {
+      "canny": [
+        30,
+        90
+      ],
+      "min_length": 0.03,
+      "hough_threshold": 15,
+      "work_width": 320,
+      "found": 0.755,
+      "violation": 0.12879092243671006,
+      "violation_when_found": 0.12132172423041798
+    },
+    {
+      "canny": [
+        30,
+        90
+      ],
+      "min_length": 0.03,
+      "hough_threshold": 15,
+      "work_width": 480,
+      "found": 0.75,
+      "violation": 0.12694951952053246,
+      "violation_when_found": 0.1264470456162403
+    },
+    {
+      "canny": [
+        30,
+        90
+      ],
+      "min_length": 0.03,
+      "hough_threshold": 25,
+      "work_width": 320,
+      "found": 0.74,
+      "violation": 0.10568888023390734,
+      "violation_when_found": 0.09005312903384552
+    },
+    {
+      "canny": [
+        30,
+        90
+      ],
+      "min_length": 0.03,
+      "hough_threshold": 25,
+      "work_width": 480,
+      "found": 0.725,
+      "violation": 0.151685287741695,
+      "violation_when_found": 0.1519358591533856
+    },
+    {
+      "canny": [
+        30,
+        90
+      ],
+      "min_length": 0.05,
+      "hough_threshold": 15,
+      "work_width": 320,
+      "found": 0.605,
+      "violation": 0.13552180554577764,
+      "violation_when_found": 0.1295450607630407
+    },
+    {
+      "canny": [
+        30,
+        90
+      ],
+      "min_length": 0.05,
+      "hough_threshold": 15,
+      "work_width": 480,
+      "found": 0.435,
+      "violation": 0.13528235620544385,
+      "violation_when_found": 0.13559735493465494
+    },
+    {
+      "canny": [
+        30,
+        90
+      ],
+      "min_length": 0.05,
+      "hough_threshold": 25,
+      "work_width": 320,
+      "found": 0.54,
+      "violation": 0.13030215244658078,
+      "violation_when_found": 0.11577025358563502
+    },
+    {
+      "canny": [
+        30,
+        90
+      ],
+      "min_length": 0.05,
+      "hough_threshold": 25,
+      "work_width": 480,
+      "found": 0.495,
+      "violation": 0.14327433954657554,
+      "violation_when_found": 0.14885393892568696
+    },
+    {
+      "canny": [
+        30,
+        90
+      ],
+      "min_length": 0.08,
+      "hough_threshold": 15,
+      "work_width": 320,
+      "found": 0.2,
+      "violation": 0.14370323972548613,
+      "violation_when_found": 0.13508445966125404
+    },
+    {
+      "canny": [
+        30,
+        90
+      ],
+      "min_length": 0.08,
+      "hough_threshold": 15,
+      "work_width": 480,
+      "found": 0.16,
+      "violation": 0.15003559989375292,
+      "violation_when_found": 0.12199593552427127
+    },
+    {
+      "canny": [
+        30,
+        90
+      ],
+      "min_length": 0.08,
+      "hough_threshold": 25,
+      "work_width": 320,
+      "found": 0.23,
+      "violation": 0.15562782931207259,
+      "violation_when_found": 0.16584174102950736
+    },
+    {
+      "canny": [
+        30,
+        90
+      ],
+      "min_length": 0.08,
+      "hough_threshold": 25,
+      "work_width": 480,
+      "found": 0.175,
+      "violation": 0.14866836024357574,
+      "violation_when_found": 0.12372731579126263
+    },
+    {
+      "canny": [
+        40,
+        120
+      ],
+      "min_length": 0.03,
+      "hough_threshold": 15,
+      "work_width": 320,
+      "found": 0.78,
+      "violation": 0.10912450569507405,
+      "violation_when_found": 0.09745494038581395
+    },
+    {
+      "canny": [
+        40,
+        120
+      ],
+      "min_length": 0.03,
+      "hough_threshold": 15,
+      "work_width": 480,
+      "found": 0.74,
+      "violation": 0.12041266432941602,
+      "violation_when_found": 0.10766796536787582
+    },
+    {
+      "canny": [
+        40,
+        120
+      ],
+      "min_length": 0.03,
+      "hough_threshold": 25,
+      "work_width": 320,
+      "found": 0.77,
+      "violation": 0.1140307146390709,
+      "violation_when_found": 0.10168802668003628
+    },
+    {
+      "canny": [
+        40,
+        120
+      ],
+      "min_length": 0.03,
+      "hough_threshold": 25,
+      "work_width": 480,
+      "found": 0.72,
+      "violation": 0.14729523783272266,
+      "violation_when_found": 0.14136838053491607
+    },
+    {
+      "canny": [
+        40,
+        120
+      ],
+      "min_length": 0.05,
+      "hough_threshold": 15,
+      "work_width": 320,
+      "found": 0.44,
+      "violation": 0.13976107094715573,
+      "violation_when_found": 0.13299917208868395
+    },
+    {
+      "canny": [
+        40,
+        120
+      ],
+      "min_length": 0.05,
+      "hough_threshold": 15,
+      "work_width": 480,
+      "found": 0.345,
+      "violation": 0.14433616524760848,
+      "violation_when_found": 0.1278476883638582
+    },
+    {
+      "canny": [
+        40,
+        120
+      ],
+      "min_length": 0.05,
+      "hough_threshold": 25,
+      "work_width": 320,
+      "found": 0.495,
+      "violation": 0.13799894205578486,
+      "violation_when_found": 0.13208311543815124
+    },
+    {
+      "canny": [
+        40,
+        120
+      ],
+      "min_length": 0.05,
+      "hough_threshold": 25,
+      "work_width": 480,
+      "found": 0.37,
+      "violation": 0.15345943668872514,
+      "violation_when_found": 0.16506957027541583
+    },
+    {
+      "canny": [
+        40,
+        120
+      ],
+      "min_length": 0.08,
+      "hough_threshold": 15,
+      "work_width": 320,
+      "found": 0.16,
+      "violation": 0.1446582694499439,
+      "violation_when_found": 0.12236308252061848
+    },
+    {
+      "canny": [
+        40,
+        120
+      ],
+      "min_length": 0.08,
+      "hough_threshold": 15,
+      "work_width": 480,
+      "found": 0.145,
+      "violation": 0.15315227080346241,
+      "violation_when_found": 0.13806833919545178
+    },
+    {
+      "canny": [
+        40,
+        120
+      ],
+      "min_length": 0.08,
+      "hough_threshold": 25,
+      "work_width": 320,
+      "found": 0.16,
+      "violation": 0.15114382596899245,
+      "violation_when_found": 0.14579306676146664
+    },
+    {
+      "canny": [
+        40,
+        120
+      ],
+      "min_length": 0.08,
+      "hough_threshold": 25,
+      "work_width": 480,
+      "found": 0.13,
+      "violation": 0.15110447306212169,
+      "violation_when_found": 0.1275909827500261
+    },
+    {
+      "canny": [
+        60,
+        160
+      ],
+      "min_length": 0.03,
+      "hough_threshold": 15,
+      "work_width": 320,
+      "found": 0.755,
+      "violation": 0.11187510596783262,
+      "violation_when_found": 0.10128204720358543
+    },
+    {
+      "canny": [
+        60,
+        160
+      ],
+      "min_length": 0.03,
+      "hough_threshold": 15,
+      "work_width": 480,
+      "found": 0.61,
+      "violation": 0.15231527280229631,
+      "violation_when_found": 0.13351868758211702
+    },
+    {
+      "canny": [
+        60,
+        160
+      ],
+      "min_length": 0.03,
+      "hough_threshold": 25,
+      "work_width": 320,
+      "found": 0.765,
+      "violation": 0.11530964755060889,
+      "violation_when_found": 0.10153376894789325
+    },
+    {
+      "canny": [
+        60,
+        160
+      ],
+      "min_length": 0.03,
+      "hough_threshold": 25,
+      "work_width": 480,
+      "found": 0.68,
+      "violation": 0.12948977545245166,
+      "violation_when_found": 0.11304755544476923
+    },
+    {
+      "canny": [
+        60,
+        160
+      ],
+      "min_length": 0.05,
+      "hough_threshold": 15,
+      "work_width": 320,
+      "found": 0.32,
+      "violation": 0.13470631615519094,
+      "violation_when_found": 0.11117781354183626
+    },
+    {
+      "canny": [
+        60,
+        160
+      ],
+      "min_length": 0.05,
+      "hough_threshold": 15,
+      "work_width": 480,
+      "found": 0.245,
+      "violation": 0.14050104173299272,
+      "violation_when_found": 0.10670113256463035
+    },
+    {
+      "canny": [
+        60,
+        160
+      ],
+      "min_length": 0.05,
+      "hough_threshold": 25,
+      "work_width": 320,
+      "found": 0.33,
+      "violation": 0.1467384460164422,
+      "violation_when_found": 0.14598444544735442
+    },
+    {
+      "canny": [
+        60,
+        160
+      ],
+      "min_length": 0.05,
+      "hough_threshold": 25,
+      "work_width": 480,
+      "found": 0.22,
+      "violation": 0.1445341242672,
+      "violation_when_found": 0.12696331825332596
+    },
+    {
+      "canny": [
+        60,
+        160
+      ],
+      "min_length": 0.08,
+      "hough_threshold": 15,
+      "work_width": 320,
+      "found": 0.11,
+      "violation": 0.14010611796547967,
+      "violation_when_found": 0.07347940721193966
+    },
+    {
+      "canny": [
+        60,
+        160
+      ],
+      "min_length": 0.08,
+      "hough_threshold": 15,
+      "work_width": 480,
+      "found": 0.11,
+      "violation": 0.14237917555368718,
+      "violation_when_found": 0.06892392106054807
+    },
+    {
+      "canny": [
+        60,
+        160
+      ],
+      "min_length": 0.08,
+      "hough_threshold": 25,
+      "work_width": 320,
+      "found": 0.135,
+      "violation": 0.14393452151996977,
+      "violation_when_found": 0.10823976368998019
+    },
+    {
+      "canny": [
+        60,
+        160
+      ],
+      "min_length": 0.08,
+      "hough_threshold": 25,
+      "work_width": 480,
+      "found": 0.11,
+      "violation": 0.14278864353650605,
+      "violation_when_found": 0.06593462026170757
+    }
+  ]
+}

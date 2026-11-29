@@ -1,0 +1,102 @@
+{
+  "detections": {
+    "weights": "artifacts/runs/hazards/3a_guidecane_v1/weights/best.pt",
+    "sha256": "a751b7d245a33d5f158c17ce956d186b3ce752863edeafbe6dbf253d38414c39",
+    "imgsz": 640,
+    "conf": 0.25,
+    "long_side": 960,
+    "device": "cpu",
+    "threads": 4,
+    "images": 224,
+    "median_detector_ms": 10.9
+  },
+  "min_conf": 0.35,
+  "config": {
+    "focal_ratio": 0.75,
+    "corridor_half_width": 0.45,
+    "path_margin": 0.5,
+    "lookahead": 10.0,
+    "near": 3.0,
+    "mid": 6.0,
+    "edge_margin": 0.02
+  },
+  "images": 224,
+  "prior_horizon": {
+    "people": 47,
+    "median_h_over_v": 1.8508670520231216,
+    "robust_cv": 0.518347962755836
+  },
+  "prior_near_corridor": {
+    "mean_walkable": 0.9813353368068617,
+    "mean_non_walkable": 0.01866466319313829,
+    "mean_sky": 0.0,
+    "images_mostly_not_walkable": 1,
+    "images_with_sky_over_5pct": 0
+  },
+  "prior_contact": {
+    "objects": 848,
+    "median_abs_row_err_pct_H": 0.19270833333333276,
+    "p90_abs_row_err_pct_H": 0.878124999999999,
+    "distance_within_10pct": 0.7366071428571429
+  },
+  "vp_horizon": {
+    "people": 60,
+    "median_h_over_v": 1.111379294120391,
+    "robust_cv": 0.1383457097049946
+  },
+  "vp_near_corridor": {
+    "mean_walkable": 0.9608526384592123,
+    "mean_non_walkable": 0.037479643681298004,
+    "mean_sky": 0.0016677178594897122,
+    "images_mostly_not_walkable": 3,
+    "images_with_sky_over_5pct": 2
+  },
+  "vp_contact": {
+    "objects": 848,
+    "median_abs_row_err_pct_H": 0.19270833333333276,
+    "p90_abs_row_err_pct_H": 0.878124999999999,
+    "distance_within_10pct": 0.8263157894736842
+  },
+  "vp_found_share": 0.8125,
+  "ground_region": {
+    "images": 223,
+    "median_iou": 0.7294509042339619,
+    "median_obstacle_called_ground": 0.0005075678943346298
+  },
+  "corridor_obstacles": {
+    "labelled": 81,
+    "found_by_detector": 0.7037037037037037,
+    "found_by_blobs": 0.8148148148148148,
+    "found_by_either": 0.9629629629629629,
+    "blobs_per_image": 1.1160714285714286,
+    "blobs_on_labelled_obstacle": 0.224
+  },
+  "latency_ms960": {
+    "horizon": {
+      "median": 8.042900000873487,
+      "p95": 13.252854994061636
+    },
+    "geometry": {
+      "median": 0.17985000158660114,
+      "p95": 0.3450550080742687
+    },
+    "ground": {
+      "median": 3.2084500053315423,
+      "p95": 4.308814997784793
+    }
+  },
+  "latency_ms640": {
+    "horizon": {
+      "median": 6.689050009299535,
+      "p95": 12.335900002653942
+    },
+    "geometry": {
+      "median": 0.1735499972710386,
+      "p95": 0.3431099998124409
+    },
+    "ground": {
+      "median": 2.6035999981104396,
+      "p95": 3.7726699913037005
+    }
+  }
+}
