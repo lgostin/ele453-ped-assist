@@ -21,6 +21,11 @@ test-only, the phrase whitelist). Those decisions still apply unless a record he
 the `cross_dataset_duplicates.py` investigation and the resource safeguards).
 [`2026-11-29-model3-phase4-handoff.md`](2026-11-29-model3-phase4-handoff.md): Model 3 phase 4 proposal (v2 views,
 global leak groups, class-loss masking, training campaign awaiting approval).
+[`2026-11-29-masked-loss-note-for-model2.md`](2026-11-29-masked-loss-note-for-model2.md): why Model 2's per-source
+class-loss masking fails under mosaic (reproduced by a test) and the corrected Model 3 implementation; for Lola.
+
+**Branch reconciliation:** this branch's `0007-shared-external-evaluation-partition.md` and `models-1-2/v1`'s
+`0007-models-1-2-v1.md` share the number 0007; renumber one at merge.
 
 Source of truth for the current architecture: the "Current System Architecture" section of the
 team's shared Google Doc, summarized in [`ARCHITECTURE.md`](../../ARCHITECTURE.md). The original

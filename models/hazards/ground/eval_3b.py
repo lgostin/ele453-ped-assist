@@ -3,6 +3,10 @@
     python models/hazards/ground/eval_3b.py --weights artifacts/runs/hazards/3b_surface_damage_v1/weights/best.pt
     python models/hazards/ground/eval_3b.py --weights ... --split test        # final evaluation only
     python models/hazards/ground/eval_3b.py --weights ... --view v2   # v2 view: + rdd2022, walkscapes verified negatives
+    python models/hazards/ground/eval_3b.py --weights <unified 13-class>.pt --view v2   # surface_damage of a unified model
+
+A multi-class (unified) model is evaluated on the same images in the 13-class view (environment/yolo_v1), whose
+labels carry the surface_damage id; only that class is predicted and scored.
 
 For each source (indian_footpath, hrp4k) on one prepared split:
 1. Conventional detection metrics from Ultralytics val: precision, recall, mAP50, mAP50-95.
@@ -77,11 +81,11 @@ def region_box(m: np.ndarray) -> tuple:
     return xs.min(), ys.min(), xs.max() + 1, ys.max() + 1
 
 
-def region_metrics(model, rows: pd.DataFrame, imgsz, conf, device) -> dict:
+def region_metrics(model, rows: pd.DataFrame, imgsz, conf, device, classes=None) -> dict:
     found, sev, n_pred, n_on, neg_dets, n_neg, neg_hit = [], [], 0, 0, 0, 0, 0
     area_p, area_pd, area_d, area_img, best_iou, size_ratio = [], 0, [], 0, [], []
     paths = [str(PREPARED / p) for p in rows["prepared_image"]]
-    for r, row in zip(predict_batches(model, paths, imgsz=imgsz, conf=conf, device=device),
+    for r, row in zip(predict_batches(model, paths, imgsz=imgsz, conf=conf, device=device, classes=classes),
                       rows.to_dict("records")):
         H, W = r.orig_shape
         s = RASTER / max(H, W)
@@ -130,13 +134,13 @@ def region_metrics(model, rows: pd.DataFrame, imgsz, conf, device) -> dict:
     return out
 
 
-def v2_manifest() -> pd.DataFrame:
-    """Rows of the v2 3B view (data/preparation/prepare_hazards_v2.py) in the v1 manifest's columns."""
+def v2_manifest(root: Path) -> pd.DataFrame:
+    """Rows of a v2 view (data/preparation/prepare_hazards_v2.py) in the v1 manifest's columns, absolute paths."""
     m = pd.read_csv(PREPARED_DIR / "environment" / "manifest_v2_pool.csv")
     m = m[m["dataset"] != "guidecane"]
     names = [Path(safe_name(d, r)) for d, r in zip(m["dataset"], m["image_rel"])]
-    return m.assign(prepared_image=[f"yolo_v2/images/{s}/{n}" for s, n in zip(m["split"], names)],
-                    prepared_label=[f"yolo_v2/labels/{s}/{n.stem}.txt" for s, n in zip(m["split"], names)],
+    return m.assign(prepared_image=[(root / "images" / s / n).as_posix() for s, n in zip(m["split"], names)],
+                    prepared_label=[(root / "labels" / s / f"{n.stem}.txt").as_posix() for s, n in zip(m["split"], names)],
                     n_target_boxes=m["n_boxes"])
 
 
@@ -155,25 +159,30 @@ def main():
 
     a.out = a.out.resolve()   # list paths in data.yaml must be absolute
     a.out.mkdir(parents=True, exist_ok=True)
-    m = v2_manifest() if a.view == "v2" else pd.read_csv(PREPARED / "manifest_images.csv")
+    model = YOLO(str(a.weights))
+    unified = len(model.names) > 1
+    root = PREPARED_DIR / "environment" / "yolo_v1" if unified else PREPARED / f"yolo_{a.view}"
+    assert a.view == "v2" or not unified, "a unified model exists only for the v2 data"
+    damage = [k for k, v in model.names.items() if v == "surface_damage"]
+    m = v2_manifest(root) if a.view == "v2" else pd.read_csv(PREPARED / "manifest_images.csv")
     m = m[(m["status"] == "included") & (m["split"] == a.split)]
     audit = pd.read_csv(REPORTS_DIR / "audit_ground" / "samples.csv", usecols=["uid", "mask_abs", "attrs"], low_memory=False)
     m = m.merge(audit, on="uid", how="left")   # WalkScapes is not in the ground audit: no mask, no severity
     m["severity"] = [json.loads(x).get("severity", "") if isinstance(x, str) else "" for x in m["attrs"]]
-    model = YOLO(str(a.weights))
     results = {}
     for source, rows in m.groupby("dataset"):
         lst = a.out / f"{a.split}_{source}.txt"
         lst.write_text("".join((PREPARED / p).as_posix() + "\n" for p in rows["prepared_image"]), encoding="utf-8")
-        data = {"path": (PREPARED / f"yolo_{a.view}").as_posix(), "train": lst.as_posix(), "val": lst.as_posix(),
-                "names": {0: "surface_damage"}}
+        # only surface_damage has boxes in these images, and Ultralytics averages over classes with boxes,
+        # so for a unified model the means below are the surface_damage values
+        data = {"path": root.as_posix(), "train": lst.as_posix(), "val": lst.as_posix(), "names": dict(model.names)}
         (a.out / "data.yaml").write_text(yaml.safe_dump(data), encoding="utf-8")
         r = model.val(data=str(a.out / "data.yaml"), split="val", imgsz=a.imgsz, device=a.device,
                       project=str(a.out), name=f"{a.split}_{source}", exist_ok=True, plots=False, verbose=False)
         results[source] = {"images": len(rows), "boxes": int(rows["n_target_boxes"].sum()),
                            "precision": round(float(r.box.mp), 4), "recall": round(float(r.box.mr), 4),
                            "mAP50": round(float(r.box.map50), 4), "mAP50_95": round(float(r.box.map), 4),
-                           "region": region_metrics(model, rows, a.imgsz, a.conf, a.device)}
+                           "region": region_metrics(model, rows, a.imgsz, a.conf, a.device, damage)}
         print(source, json.dumps(results[source], indent=1), flush=True)
     res = {"split": a.split, "view": a.view, "weights": a.weights.name, "imgsz": a.imgsz, "by_source": results}
     (a.out / f"metrics_{a.split}_{a.view}.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
