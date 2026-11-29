@@ -1,0 +1,168 @@
+{
+  "link_modes_used": {
+    "hardlink": 15237
+  },
+  "verification": {
+    "images_checked": 15237,
+    "boxes_checked": 112174,
+    "problems": 0,
+    "examples": []
+  },
+  "images_by_split": {
+    "test": 2294,
+    "train": 10684,
+    "val": 2259
+  },
+  "negative_images_by_split": {
+    "test": 82,
+    "train": 305,
+    "val": 177
+  },
+  "empty_source_label_files": 150,
+  "boxes_by_class_split": {
+    "barrier": {
+      "test": 619,
+      "train": 2912,
+      "val": 622
+    },
+    "bollard": {
+      "test": 936,
+      "train": 3555,
+      "val": 1236
+    },
+    "cone_barrel": {
+      "test": 1845,
+      "train": 5502,
+      "val": 1267
+    },
+    "dog": {
+      "test": 179,
+      "train": 715,
+      "val": 116
+    },
+    "fire_hydrant": {
+      "test": 197,
+      "train": 952,
+      "val": 202
+    },
+    "person": {
+      "test": 3179,
+      "train": 14667,
+      "val": 3132
+    },
+    "pole": {
+      "test": 3169,
+      "train": 14922,
+      "val": 3174
+    },
+    "stairs": {
+      "test": 101,
+      "train": 600,
+      "val": 100
+    },
+    "trash_bin": {
+      "test": 422,
+      "train": 1992,
+      "val": 422
+    },
+    "tree": {
+      "test": 2285,
+      "train": 9774,
+      "val": 2210
+    },
+    "two_wheeler": {
+      "test": 1268,
+      "train": 5521,
+      "val": 1395
+    },
+    "vehicle": {
+      "test": 3441,
+      "train": 16035,
+      "val": 3510
+    }
+  },
+  "images_by_class_split": {
+    "barrier": {
+      "test": 198,
+      "train": 1294,
+      "val": 232
+    },
+    "bollard": {
+      "test": 100,
+      "train": 1144,
+      "val": 85
+    },
+    "cone_barrel": {
+      "test": 337,
+      "train": 1719,
+      "val": 386
+    },
+    "dog": {
+      "test": 75,
+      "train": 615,
+      "val": 85
+    },
+    "fire_hydrant": {
+      "test": 168,
+      "train": 916,
+      "val": 190
+    },
+    "person": {
+      "test": 997,
+      "train": 4436,
+      "val": 1056
+    },
+    "pole": {
+      "test": 1058,
+      "train": 5512,
+      "val": 1137
+    },
+    "stairs": {
+      "test": 99,
+      "train": 508,
+      "val": 97
+    },
+    "trash_bin": {
+      "test": 344,
+      "train": 1530,
+      "val": 373
+    },
+    "tree": {
+      "test": 697,
+      "train": 4010,
+      "val": 622
+    },
+    "two_wheeler": {
+      "test": 788,
+      "train": 2159,
+      "val": 383
+    },
+    "vehicle": {
+      "test": 1126,
+      "train": 5256,
+      "val": 1214
+    }
+  },
+  "dropped_boxes_by_source_class": {
+    "blind_road": 12321,
+    "crosswalk": 5712,
+    "green_light": 1623,
+    "red_light": 1902,
+    "sign": 2990
+  },
+  "duplicate_boxes_removed": 1,
+  "box_short_side_px640_median_by_class": {
+    "barrier": 45.7,
+    "bollard": 8.2,
+    "cone_barrel": 16.6,
+    "dog": 121.2,
+    "fire_hydrant": 43.0,
+    "person": 22.5,
+    "pole": 13.5,
+    "stairs": 78.7,
+    "trash_bin": 40.9,
+    "tree": 17.5,
+    "two_wheeler": 31.4,
+    "vehicle": 33.0
+  }
+}
