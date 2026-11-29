@@ -95,16 +95,24 @@ def get_fpv(dst: Path) -> None:
     (inner[0] if len(inner) == 1 else tmp).rename(dst)
 
 
-def get_roboflow_pedlight(dst: Path) -> None:
-    # Roboflow Universe s-workspace-cosh1/pedestrian-traffic-light-pbbl6, version 1 (CC BY 4.0), YOLOv8 export
+def roboflow_export(workspace: str, project: str, version: int, dst: Path) -> None:
+    # YOLOv8 export of one fixed Roboflow Universe version (CC BY 4.0 for every source below)
     from roboflow import Roboflow
     rf = Roboflow(api_key=os.environ["ROBOFLOW_API_KEY"])
-    version = rf.workspace("s-workspace-cosh1").project("pedestrian-traffic-light-pbbl6").version(1)
-    version.download("yolov8", location=str(dst))
+    rf.workspace(workspace).project(project).version(version).download("yolov8", location=str(dst))
 
 
-GETTERS = {"ceymo": get_ceymo, "ptl": get_ptl, "tlony": get_tlony,
-           "walkscapes": get_walkscapes, "fpv": get_fpv, "roboflow_pedlight": get_roboflow_pedlight}
+# registry key -> (workspace, project, version). Versions are fixed so downloads are reproducible;
+# versions with Roboflow augmentation are avoided where the project offers one without.
+ROBOFLOW = {
+    "roboflow_pedlight": ("s-workspace-cosh1", "pedestrian-traffic-light-pbbl6", 1),
+    "uci_pedsignals": ("uci-senior-project", "pedestrian-signals", 10),      # every version is augmented
+    "rf_pedtl": ("imagelable-a", "pedestrian-traffic-lights", 16),
+    "rf_combined": ("computervision-k6ypi", "combined-proj", 2),
+}
+
+GETTERS = {"ceymo": get_ceymo, "ptl": get_ptl, "tlony": get_tlony, "walkscapes": get_walkscapes, "fpv": get_fpv,
+           **{k: (lambda dst, a=v: roboflow_export(*a, dst)) for k, v in ROBOFLOW.items()}}
 
 
 def main() -> int:

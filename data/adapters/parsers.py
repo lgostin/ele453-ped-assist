@@ -105,13 +105,25 @@ def ceymo_group(stem: str) -> str:
     return f"ceymo:{m.group(1)}" if m else ""
 
 
+_TS_RE = re.compile(r"^(\d{4}-\d{2}-\d{2}-\d{2}_\d{2})_\d{2}-\d+$")
+
+
+def rf_pedtl_group(stem: str) -> str:
+    """imagelable-a contains video frames named <date>-<hh>_<mm>_<ss>-<id>: group by minute (same clip)."""
+    src = roboflow_source_stem(stem)
+    m = _TS_RE.match(src)
+    return f"rfpedtl:{m.group(1)}" if m else f"rf:{src}"
+
+
 def parse_yolo_dataset(reg, key):
     cfg = reg["datasets"][key]
     root = dataset_dir(reg, key)
     out = ([], [], [])
     for split in cfg["splits"]:
-        if key == "roboflow_pedlight":
+        if key in ("roboflow_pedlight", "uci_pedsignals", "rf_combined"):
             gfn = lambda p: f"rf:{roboflow_source_stem(p.stem)}"  # noqa: E731
+        elif key == "rf_pedtl":
+            gfn = lambda p: rf_pedtl_group(p.stem)  # noqa: E731
         elif key == "ceymo":
             gfn = lambda p: ceymo_group(p.stem)  # noqa: E731
         else:

@@ -27,7 +27,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from data.common import DATA_ROOT, PREPARED_DIR  # noqa: E402
 
 PTL_TRUTH = {"red": "stop", "green": "go", "countdown_green": "go", "none": "none"}
-EVAL_LISTS = {"roboflow_pedlight": "test", "ped_push_button": "test", "tlony": "val"}
+EVAL_LISTS = {"roboflow_pedlight": "test", "ped_push_button": "test", "tlony": "val",
+              "uci_pedsignals": "test", "rf_pedtl": "test", "rf_combined": "test"}  # missing lists are skipped
 
 
 def per_source(model, data: dict, view: Path, imgsz: int, out: Path) -> dict:
@@ -99,9 +100,10 @@ def main():
     ap.add_argument("--view", type=Path, default=PREPARED_DIR / "signals_aps_v1")
     ap.add_argument("--imgsz", type=int, default=640)
     ap.add_argument("--conf", type=float, default=0.40)
+    ap.add_argument("--out", type=Path, default=None, help="default: <run>/eval next to the weights folder")
     a = ap.parse_args()
-    out = a.weights.parents[1] / "eval"
-    out.mkdir(exist_ok=True)
+    out = a.out or a.weights.parents[1] / "eval"
+    out.mkdir(parents=True, exist_ok=True)
     model = YOLO(str(a.weights))
     data = yaml.safe_load((a.view / "data.yaml").read_text(encoding="utf-8"))
     res = {"per_source": per_source(model, data, a.view, a.imgsz, out),
