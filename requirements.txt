@@ -3,7 +3,11 @@ opencv-python
 numpy
 pyyaml
 pytest
+# dataset tooling in data/ (and its tests in tests/data/)
+pandas
+Pillow
+matplotlib
 # optional:
-# roboflow        - dataset downloads (data/download.py)
+# roboflow        - baseline dataset downloads (data/download/download.py)
 # pyttsx3         - offline text-to-speech on laptops
 # tflite-runtime  - Coral / Edge TPU inference

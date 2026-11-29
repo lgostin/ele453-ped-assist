@@ -1,0 +1,105 @@
+# Unified label ontology and source -> target mappings (v1, 2026-11-28).
+#
+# Conventions
+#   target   : unified class name, or one of the special actions below
+#   action   : keep            box/label is used with `target`
+#              drop_box        box removed (redundant: its information is carried by another box);
+#                              image kept only if `require_contained_state` is satisfied
+#              exclude_image   whole image removed from the prepared set (never turned into background)
+#   style    : appearance family of a pedestrian signal (preserved as a manifest attribute):
+#              intl_figure  = red standing / green walking figure (EU, East Asia, ...)
+#              us_hand_figure = orange/red hand + white walking figure (MUTCD, North America)
+#              mixed_unknown = class pools both families; style not known per box
+#   basis    : verified    = confirmed on crop/contact sheets (<data root>/reports/figures/contact_sheets)
+#              documented  = stated in dataset documentation
+#              assumption  = inferred (e.g. from geography); must be re-checked
+#
+# SAFETY: ped_go means "the pedestrian signal displays a go indication". It is NOT evidence that
+# crossing is safe (turning vehicles, red-light runners, signal faults, blocked crossings).
+
+traffic_signals:
+  version: 1
+  classes:            # detection class ids for the coarse export (YOLO order)
+    0: ped_go          # lit go indication: green walking figure (intl) OR white walking figure (US)
+    1: ped_stop        # lit stop indication: red standing figure (intl) OR orange hand (US), steady or flashing
+    2: ped_countdown   # numeric countdown display. RESERVED: no source provides countdown boxes
+    3: ped_unknown     # pedestrian head visible, state not determinable (side/back view, dark, occluded)
+    4: veh_red
+    5: veh_yellow
+    6: veh_green
+    7: veh_unknown     # vehicle head visible, state not determinable (side/back view, unlit, occluded)
+
+  sources:
+    tlony:            # box granularity: whole signal head (housing)
+      red:        {target: veh_red,     action: keep, basis: verified}
+      green:      {target: veh_green,   action: keep, basis: verified}
+      yellow:     {target: veh_yellow,  action: keep, basis: verified}
+      redyellow:  {target: null,        action: exclude_image, basis: documented,
+                   note: "1 instance. Red+yellow (pre-green) has no unified class; mapping it to red, yellow or unknown would invent semantics."}
+      unknown:    {target: veh_unknown, action: keep, basis: verified,
+                   note: "Crops show heads seen from side/back or unlit; consistent with README 'color unclear'."}
+      pedred:     {target: ped_stop,    action: keep, style: us_hand_figure, basis: verified,
+                   note: "Orange hand. A few boxes enclose orange countdown digits (US countdown runs during flashing DON'T WALK)."}
+      pedgreen:   {target: ped_go,      action: keep, style: us_hand_figure, basis: verified,
+                   note: "White walking figure; a few dark/unlit or mislabelled boxes observed."}
+      pedunknown: {target: ped_unknown, action: keep, style: us_hand_figure, basis: verified,
+                   note: "Mostly housings seen from side/back."}
+
+    roboflow_pedlight:   # box granularity is MIXED: lamp-only, whole head, and nested duplicates
+      go:          {target: ped_go,   action: keep, style: intl_figure, basis: verified,
+                    note: "Korean sub-collection. Some heads carry two 'go' boxes (housing + lamp)."}
+      not-go:      {target: ped_stop, action: keep, style: intl_figure, basis: verified,
+                    note: "Korean sub-collection; occasional green-figure mislabel observed."}
+      green:       {target: ped_go,   action: keep, style: mixed_unknown, basis: verified,
+                    note: "Lit go-lamp boxes. Mostly intl green figures, but also US white figures, 'WALK' text and at least one bicycle signal."}
+      red:         {target: ped_stop, action: keep, style: mixed_unknown, basis: verified,
+                    note: "Lit stop-lamp boxes, red figures and a few red hands; many low-resolution."}
+      pedestrian Traffic Light:
+                   {target: null, action: drop_box, require_contained_state: true, basis: verified,
+                    note: "Whole-housing box with NO state. State is carried by the nested green/red lamp box. Images whose housing box contains no state box are excluded (the head would otherwise be an unlabeled positive)."}
+      green_pedestrian_light:
+                   {target: null, action: exclude_image, basis: verified,
+                    note: "Train-only sub-collection of augmented copies (rotation/shear/noise/blur) despite the export claiming no augmentation; ~11 of 48 sampled boxes visibly displaced from the signal. Quarantined."}
+      red_pedestrian_light:
+                   {target: null, action: exclude_image, basis: verified,
+                    note: "12 boxes, all on augmented images; most (>= 8 of 12) do not cover a signal."}
+      signal-light:
+                   {target: null, action: exclude_image, basis: verified,
+                    note: "2 instances; class name has no defined state semantics."}
+
+  image_level:          # NOT detection: no boxes may be generated from these labels
+    ptl:
+      red:             {target: ped_stop,  basis: documented}
+      green:           {target: ped_go,    basis: documented}
+      countdown_green: {target: ped_go,    countdown: true, basis: documented,
+                        note: "Green with countdown running. PTL README treats it as WAIT for the GO decision."}
+      countdown_blank: {target: null, basis: ambiguous,
+                        note: "Semantics of a blank countdown display (which signal phase) are not defined in the local documentation. Left unmapped."}
+      none:            {target: null, basis: ambiguous,
+                        note: "Could mean 'no pedestrian signal in view' or 'signal not readable'. Left unmapped; not used as a negative."}
+
+crossing_context:
+  version: 1
+  presence:            # image-level crosswalk presence: 1 / 0 / unknown
+    fpv:        {positive: "mask has crosswalk pixels", negative: never, basis: verified,
+                 note: "Only the crosswalk being approached is masked; other visible crosswalks are left as background."}
+    walkscapes: {positive: "zebra (id 10) >= 0.05% of image", negative: "zebra == 0 px and void < 10%",
+                 between: unknown, basis: documented,
+                 note: "Dense semantic labels; zebra = painted pedestrian crossing."}
+    ptl:        {positive: "all images (zebra midline annotated)", negative: never, basis: documented}
+    ceymo:      {positive: "pedestrian_crossing box present", negative: "no pedestrian_crossing box",
+                 basis: assumption, viewpoint: vehicle,
+                 note: "Assumes CeyMo labels every instance of its 11 road-marking classes. Dashcam viewpoint."}
+    tlony:      {positive: never, negative: never, note: "Crosswalks not annotated -> unknown."}
+    roboflow_pedlight: {positive: never, negative: never, note: "Crosswalks not annotated -> unknown."}
+  segmentation:        # binary mask values in prepared PNGs
+    values: {0: background, 1: crosswalk, 255: ignore}
+    fpv:        {1: "mask >= 128", 0: "mask < 128", caveat: "background may contain unlabeled non-target crosswalks"}
+    walkscapes: {1: "id 10 (zebra)", 255: "id 255 (void)", 0: "all other ids"}
+  centerline:
+    ptl: {fields: [x1n, y1n, x2n, y2n, heading_deg], note: "(x2,y2) = near end; normalized by 4032x3024."}
+  detection:
+    classes: {0: crosswalk}
+    ceymo:      {pedestrian_crossing: crosswalk}
+    walkscapes: {derived: "connected components of zebra mask (closing 15px, min area 0.05%)"}
+    fpv:        {derived: "bounding box of each crosswalk component", caveat: "target crosswalk only"}

@@ -1,16 +1,58 @@
+# ---------------------------------------------------------------- Python
 __pycache__/
-*.pyc
+*.py[cod]
 .venv/
+venv/
 .pytest_cache/
-datasets/
-runs/
-models/
+*.egg-info/
+/build/
+/dist/
+
+# ---------------------------------------------------------------- local data + generated artifacts
+# Datasets live OUTSIDE the repo under $PED_ASSIST_DATA_ROOT (see data/README.md).
+# artifacts/ holds local weights, exports, training runs and logs.
+/artifacts/
+# legacy local folders from the pre-refactor layout (keep ignoring them)
+/datasets/
+/runs/
+/logs/
+
+# ---------------------------------------------------------------- model binaries + exports
+# Track metadata and checksums (results/**/weights.yaml), never the binaries.
 *.pt
+*.pth
+*.onnx
+*.tflite
+*.engine
+*.weights
+*.mlmodel
+*.mlpackage/
+*.mlmodelc/
+
+# ---------------------------------------------------------------- demo / evaluation outputs
 *.mp4
 alerts*.csv
 alerts*_summary.json
 ptl_eval.json
 
+# ---------------------------------------------------------------- credentials
 .roboflow_key
-logs/
+.env
+.env.*
+*.key
+
+# ---------------------------------------------------------------- machine-specific / IDE
 bg.ps1
+.vscode/
+.idea/
+.claude/settings.local.json
+Thumbs.db
+.DS_Store
+
+# ---------------------------------------------------------------- Xcode (iOS deployment)
+DerivedData/
+deployment/ios/**/build/
+xcuserdata/
+*.xcuserstate
+*.ipa
+*.dSYM/
