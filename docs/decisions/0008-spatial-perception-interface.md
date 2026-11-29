@@ -1,7 +1,7 @@
 # 0008: Spatial perception interface with the shared runtime
 
-**Status:** Proposed (2026-11-29, Daniel; revised the same day after the v1 prototype). Needs team agreement.
-Nothing in `ped_assist/` has been changed.
+**Status:** Proposed (2026-11-29, Daniel; revised after the v1 prototype, and again after the phase 3 robustness work,
+see "Revision 2" at the end). Needs team agreement. Nothing in `ped_assist/` has been changed.
 
 ## Context
 
@@ -117,3 +117,37 @@ same; only then could a phrase state a distance in metres (separate agreement).
 - Absence of observations is never evidence of a free path; expiry only means the evidence is too old.
 - Known failures (unknown walking direction, long objects, class flips between similar classes, top-down views,
   re-entry after more than a second) are listed in `results/hazards/spatial_v1/README.md` §6.
+
+## Revision 2 (phase 3: robustness and iPhone readiness)
+
+Evidence: `results/hazards/spatial_v2/README.md`; capture requirements: `docs/datasets/IPHONE_SPATIAL_CAPTURE.md`.
+All numbers below are synthetic or from animated still photos unless marked; there is still no real walking video.
+
+1. **Walking direction is a separate input from device orientation.** §1's IMU input becomes:
+   gravity in camera coordinates (gives the horizon, $\mathbf l = K^{-	op}\mathbf g$) and, when available, the
+   visual-inertial camera pose (position and yaw in one world frame). The walking direction is the direction of the
+   camera's horizontal displacement over the last second, held while the user stands still; never the compass
+   heading. `Horizon` gains `heading_sd`, the walking direction's uncertainty, and observations carry relevance ranges
+   over it. Synthetic: with VIO, certain in-path decisions are wrong in ≤ 0.2 % of reported frames while walking
+   straight, scanning or turning; standing still before walking becomes "uncertain" instead of wrong. Without VIO,
+   the gyroscope mean is unreliable in turns and must be reported with its uncertainty.
+2. **Hazard output gains** `status` (observed / persisted / predicted), `path` (in / out / uncertain: the hysteresis
+   decision is kept only when the relevance range agrees), `class_share` (class vote) and a per-frame `expired` list.
+3. **Alert rules (§7) made concrete**, evaluated offline with a reference rule (the alert manager is unchanged):
+   announce once per track, only when `status == "observed"`, the track is confirmed and `path == "in"`, with a 4 s
+   cooldown per class group and side. Synthetic, 15–30 % misses: no announcement from stale observations (naive rule:
+   9–12), fewer announcements for objects truly outside the margin (3 vs 7–8), no in-path object left unannounced,
+   about 0.25 s added delay. `uncertain` hazards are not announced as "ahead"; whether they get a softer phrase is a
+   team decision. Expired hazards are never announced and never treated as gone.
+4. **Footprint:** with the ground region on, upright objects use the contact profile (with a fallback to the box when
+   the mask does not resolve the object). Synthetic long objects: false in-path decisions fall from 25 % to 3 %
+   (static) with no added misses; real WalkScapes photos (static, labelled): no change in false or missed decisions.
+   Class-width priors were rejected: they miss 96 % of barriers and cars that stand across the path.
+5. **Class groups:** association across bollard / cone_barrel (and the COCO car / truck / bus, bicycle / motorcycle)
+   with a confidence-weighted class vote; a person is never grouped with a vehicle or a two-wheeler. Synthetic with
+   30 % flips: identity switches 343 → 23. Real 3A sequences (animated photos): 123 → 80.
+6. **Persistence:** `max_age_s` stays 1 s (0.25–3 s compared): shorter loses continuity and fragments tracks, longer
+   raises the share of stale hazards wrongly in the path (9 % at 1 s, 18 % at 3 s).
+7. **No change** to the minimal shared changes of §4, except that the `Frame` side channel now carries gravity and the
+   optional VIO pose rather than a single heading.
+

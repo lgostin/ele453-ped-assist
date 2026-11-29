@@ -1,0 +1,205 @@
+{
+  "temporal": {
+    "box/street": {
+      "false_in_path": 0.1572,
+      "missed_in_path": 0.0028,
+      "path_in_false": 0.3337,
+      "path_out_missed": 0.0011,
+      "path_uncertain_share": 0.0222,
+      "excess_flips_min": 10.272,
+      "continuity_missed": 1.0,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 0.571,
+          "p95": 0.796
+        },
+        "ground": {
+          "mean": 1.273,
+          "p95": 1.698
+        },
+        "geometry": {
+          "mean": 1.105,
+          "p95": 1.757
+        },
+        "total": {
+          "mean": 2.95,
+          "p95": 4.029
+        }
+      }
+    },
+    "box/across": {
+      "false_in_path": 0.4514,
+      "missed_in_path": 0.0,
+      "path_in_false": 0.3107,
+      "path_out_missed": 0.0,
+      "path_uncertain_share": 0.0139,
+      "excess_flips_min": 8.546,
+      "continuity_missed": 1.0,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 0.455,
+          "p95": 0.714
+        },
+        "ground": {
+          "mean": 1.065,
+          "p95": 1.511
+        },
+        "geometry": {
+          "mean": 0.964,
+          "p95": 1.435
+        },
+        "total": {
+          "mean": 2.484,
+          "p95": 3.39
+        }
+      }
+    },
+    "profile/street": {
+      "false_in_path": 0.0821,
+      "missed_in_path": 0.0028,
+      "path_in_false": 0.2097,
+      "path_out_missed": 0.001,
+      "path_uncertain_share": 0.054,
+      "excess_flips_min": 6.647,
+      "continuity_missed": 1.0,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.002
+        },
+        "tracking": {
+          "mean": 0.457,
+          "p95": 0.727
+        },
+        "ground": {
+          "mean": 1.052,
+          "p95": 1.463
+        },
+        "geometry": {
+          "mean": 1.3,
+          "p95": 1.886
+        },
+        "total": {
+          "mean": 2.811,
+          "p95": 3.969
+        }
+      }
+    },
+    "profile/across": {
+      "false_in_path": 0.0518,
+      "missed_in_path": 0.0,
+      "path_in_false": 0.0487,
+      "path_out_missed": 0.0,
+      "path_uncertain_share": 0.1797,
+      "excess_flips_min": 5.917,
+      "continuity_missed": 1.0,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 0.435,
+          "p95": 0.663
+        },
+        "ground": {
+          "mean": 1.013,
+          "p95": 1.372
+        },
+        "geometry": {
+          "mean": 1.15,
+          "p95": 1.733
+        },
+        "total": {
+          "mean": 2.599,
+          "p95": 3.477
+        }
+      }
+    }
+  },
+  "static_synthetic": {
+    "box/all": {
+      "objects": 290,
+      "false_in_path": 0.2543,
+      "missed_in_path": 0.0,
+      "mean_abs_relevance_err": 0.1666
+    },
+    "box/vehicle_barrier": {
+      "objects": 258,
+      "false_in_path": 0.2543,
+      "missed_in_path": 0.0,
+      "mean_abs_relevance_err": 0.1873
+    },
+    "profile/all": {
+      "objects": 290,
+      "false_in_path": 0.0289,
+      "missed_in_path": 0.0,
+      "mean_abs_relevance_err": 0.0168
+    },
+    "profile/vehicle_barrier": {
+      "objects": 258,
+      "false_in_path": 0.0289,
+      "missed_in_path": 0.0,
+      "mean_abs_relevance_err": 0.0189
+    },
+    "class_width/all": {
+      "objects": 290,
+      "false_in_path": 0.0347,
+      "missed_in_path": 0.7009,
+      "mean_abs_relevance_err": 0.3126
+    },
+    "class_width/vehicle_barrier": {
+      "objects": 258,
+      "false_in_path": 0.0347,
+      "missed_in_path": 0.9647,
+      "mean_abs_relevance_err": 0.3514
+    }
+  },
+  "walkscapes": {
+    "box/all": {
+      "objects": 784,
+      "false_in_path": 0.0044,
+      "missed_in_path": 0.0,
+      "mean_abs_relevance_err": 0.0209
+    },
+    "box/vehicle_barrier": {
+      "objects": 231,
+      "false_in_path": 0.0128,
+      "missed_in_path": 0.0,
+      "mean_abs_relevance_err": 0.0184
+    },
+    "profile/all": {
+      "objects": 784,
+      "false_in_path": 0.0044,
+      "missed_in_path": 0.0,
+      "mean_abs_relevance_err": 0.0231
+    },
+    "profile/vehicle_barrier": {
+      "objects": 231,
+      "false_in_path": 0.0128,
+      "missed_in_path": 0.0,
+      "mean_abs_relevance_err": 0.0199
+    },
+    "class_width/all": {
+      "objects": 784,
+      "false_in_path": 0.0415,
+      "missed_in_path": 0.0386,
+      "mean_abs_relevance_err": 0.0873
+    },
+    "class_width/vehicle_barrier": {
+      "objects": 231,
+      "false_in_path": 0.1218,
+      "missed_in_path": 0.0893,
+      "mean_abs_relevance_err": 0.1541
+    }
+  },
+  "walkscapes_images": 224
+}

@@ -1,15 +1,18 @@
 """Synthetic street scenes with exact ground truth, for the tests and the temporal evaluation (not used at runtime).
 
-World frame (metres): X right, Y down, Z forward along the walking direction; the ground is Y = 0. The user walks
-along X = 0 at speed s, so the camera centre is C = (0, -h_c, s t). It is turned by pitch theta (down positive),
-roll phi and yaw psi: a world point P has camera coordinates P_c = R (P - C) with R = R_z(phi) R_x(theta) R_y(psi),
-and pixel coordinates x = f X_c / Z_c + W / 2, y = f Y_c / Z_c + H / 2.
+World frame (metres): X right, Y down, Z forward; the ground is Y = 0. The user walks along a path with speed s(t)
+and walking direction psi_w(t) (yaw from +Z towards +X); the camera centre C(t) is h_c above the path. The camera's
+own yaw is psi_w + psi_head: the phone may point elsewhere than where the user walks. With R = R_z(phi) R_x(theta)
+R_y(psi_w + psi_head), a world point P has camera coordinates P_c = R (P - C) and pixel coordinates
+x = f X_c / Z_c + W / 2, y = f Y_c / Z_c + H / 2.
 
 Objects are boxes standing on the ground (width along X, depth along Z, height; flat objects have height 0) that
 may move at constant velocity. Truth per object and time: the image box of its projected corners, and the lateral
-footprint and forward distance of its near face from the user, in camera heights, with the corridor rule of
-geometry.place. The simulated detector adds box jitter (Gaussian, a fraction of the box size), misses in bursts
-(a two-state Markov chain) and one-frame false positives.
+footprint and forward distance of its footprint in the user's walking frame, in camera heights, with the corridor
+rule of observation.place. The simulated detector adds box jitter (Gaussian, a fraction of the box size), misses
+in bursts (a two-state Markov chain), class confusions between given classes, and one-frame false positives. The
+simulated phone sensors give gravity in the camera frame, the camera's yaw from an integrated gyroscope (with drift)
+and the camera position from visual-inertial odometry (with noise).
 """
 from __future__ import annotations
 
@@ -46,7 +49,24 @@ class Scene:
     h_c: float = 1.4
     duration: float = 8.0
     fps: float = 30.0
-    extras: dict = field(default_factory=dict)
+    walk: Callable = None                               # t -> (speed m/s, walking direction deg); default straight
+    _path: tuple = field(default=None, repr=False)
+
+    def user(self, t):
+        """Position (x, z) of the user's feet and walking direction (radians) at time t."""
+        if self.walk is None:
+            return 0.0, self.speed * t, 0.0
+        if self._path is None:
+            # Integrate the walking velocity on a fine grid once
+            ts = np.arange(0.0, self.duration + 2.0, 0.005)
+            speed, yaw = np.array([self.walk(u) for u in ts]).T
+            yaw = np.radians(yaw)
+            vx, vz = speed * np.sin(yaw), speed * np.cos(yaw)
+            xs = np.concatenate([[0.0], np.cumsum(0.5 * (vx[1:] + vx[:-1]) * 0.005)])
+            zs = np.concatenate([[0.0], np.cumsum(0.5 * (vz[1:] + vz[:-1]) * 0.005)])
+            self._path = (ts, xs, zs, yaw)
+        ts, xs, zs, yaw = self._path
+        return float(np.interp(t, ts, xs)), float(np.interp(t, ts, zs)), float(np.interp(t, ts, yaw))
 
 
 def rotation(pitch, roll, yaw):
@@ -58,7 +78,9 @@ def rotation(pitch, roll, yaw):
 
 
 def camera(scene: Scene, t):
-    return rotation(*scene.pose(t)), np.array([0.0, -scene.h_c, scene.speed * t])
+    pitch, roll, head = scene.pose(t)
+    x, z, walk = scene.user(t)
+    return rotation(pitch, roll, math.degrees(walk) + head), np.array([x, -scene.h_c, z])
 
 
 def project(points, R, C):
@@ -92,26 +114,62 @@ def truth_box(obj: Obj, scene: Scene, t):
 
 
 def truth_geometry(obj: Obj, scene: Scene, t, cfg: geo.SpatialConfig):
-    """True distance of the near face, lateral footprint (camera heights, from the user's path), gap, relevance."""
-    x, z = obj.x + obj.vx * t, obj.z + obj.vz * t
-    dist = (z - obj.d / 2 - scene.speed * t) / scene.h_c
-    lo, hi = (x - obj.w / 2) / scene.h_c, (x + obj.w / 2) / scene.h_c
+    """True distance and lateral footprint (camera heights) in the user's walking frame, gap and relevance.
+
+    A point at offset (dx, dz) from the user, walking in direction psi, has lateral X = dx cos psi - dz sin psi and
+    forward Z = dx sin psi + dz cos psi. The footprint corners give the lateral interval; the nearest corner ahead
+    gives the distance.
+    """
+    ux, uz, walk = scene.user(t)
+    c = corners(obj, t)
+    dx, dz = c[:, 0] - ux, c[:, 2] - uz
+    lat = (dx * math.cos(walk) - dz * math.sin(walk)) / scene.h_c
+    fwd = (dx * math.sin(walk) + dz * math.cos(walk)) / scene.h_c
+    lo, hi = float(lat.min()), float(lat.max())
     k = cfg.corridor_half_width
     gap = max(0.0, lo - k, -k - hi)
-    return dist, (lo, hi), gap, 1.0 - min(gap / cfg.path_margin, 1.0)
+    return float(fwd.min()), (lo, hi), gap, 1.0 - min(gap / cfg.path_margin, 1.0)
 
 
 def truth_horizon(scene: Scene, t) -> geo.Horizon:
     """Horizon and walking direction from the vanishing points of ground directions."""
     R, _ = camera(scene, t)
-    def vanishing(direction):
-        p = R @ np.asarray(direction, float)
+    cam_yaw = math.radians(scene.pose(t)[2]) + scene.user(t)[2]
+    walk = scene.user(t)[2]
+
+    def vanishing(yaw):
+        p = R @ np.array([math.sin(yaw), 0.0, math.cos(yaw)])
         return FOCAL * p[:2] / p[2] + [W / 2, H / 2]
-    (x1, y1), (x2, y2) = vanishing((-0.3, 0, 1)), vanishing((0.3, 0, 1))
+    (x1, y1), (x2, y2) = vanishing(cam_yaw - 0.3), vanishing(cam_yaw + 0.3)
     roll = math.atan2(y2 - y1, x2 - x1)
     hz = geo.Horizon(y1 + (W / 2 - x1) * math.tan(roll), roll, 1.0, "truth")
-    walk = vanishing((0, 0, 1)) - geo.apex(hz, W, H)
-    return hz._replace(heading=float(walk @ [math.cos(roll), math.sin(roll)]))
+    offset = vanishing(walk) - geo.apex(hz, W, H)
+    return hz._replace(heading=float(offset @ [math.cos(roll), math.sin(roll)]))
+
+
+@dataclass
+class SensorSim:
+    """Phone motion sensors: gravity direction, gyroscope-integrated yaw, visual-inertial position."""
+    gravity_deg: float = 0.5     # gravity direction noise (pitch and roll), deg
+    yaw_noise_deg: float = 0.5   # yaw noise per reading, deg
+    gyro_drift_deg_s: float = 0.05   # integrated-gyroscope yaw drift
+    position_noise_m: float = 0.02   # visual-inertial odometry position noise per reading
+    seed: int = 0
+
+    def __post_init__(self):
+        self.rng = np.random.default_rng(self.seed)
+
+    def read(self, scene: Scene, t):
+        """Gravity in camera coordinates (unit, pointing down), camera yaw (radians, arbitrary but fixed reference)
+        and camera position (x, z) in metres."""
+        pitch, roll, head = scene.pose(t)
+        noise = self.rng.normal(0, self.gravity_deg, 2)
+        R = rotation(pitch + noise[0], roll + noise[1], 0.0)
+        gravity = R @ np.array([0.0, 1.0, 0.0])
+        x, z, walk = scene.user(t)
+        yaw = walk + math.radians(head + self.gyro_drift_deg_s * t + self.rng.normal(0, self.yaw_noise_deg))
+        pos = np.array([x, z]) + self.rng.normal(0, self.position_noise_m, 2)
+        return gravity, yaw, pos
 
 
 @dataclass
@@ -121,6 +179,7 @@ class DetectorSim:
     jitter: float = 0.03        # box corner noise, fraction of the box width / height
     fp_rate: float = 0.05       # one-frame false positives per frame
     seed: int = 0
+    confusion: dict = field(default_factory=dict)   # class -> (other class, probability per detection)
     missed: dict = field(default_factory=dict)
 
     def __post_init__(self):
@@ -140,7 +199,10 @@ class DetectorSim:
             noise = self.rng.normal(0, self.jitter, 4) * [x2 - x1, y2 - y1, x2 - x1, y2 - y1]
             b = np.clip(np.array(box) + noise, 0, [W, H, W, H])
             conf = float(np.clip(self.rng.normal(0.7, 0.1), 0.36, 0.99))
-            dets.append(Detection(classes[oid], conf, tuple(float(v) for v in b), "sim"))
+            cls = classes[oid]
+            if cls in self.confusion and self.rng.random() < self.confusion[cls][1]:
+                cls = self.confusion[cls][0]
+            dets.append(Detection(cls, conf, tuple(float(v) for v in b), "sim"))
             ids.append(oid)
         if self.rng.random() < self.fp_rate:
             cx, cy = self.rng.uniform(0.1 * W, 0.9 * W), self.rng.uniform(0.55 * H, 0.95 * H)

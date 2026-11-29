@@ -42,6 +42,7 @@ class Horizon(NamedTuple):
     source: str = "prior"   # prior | vp | depth | imu
     heading: float = 0.0    # walking direction: its vanishing point's offset along the horizon from the camera's
                             # straight-ahead point (pixels). 0 when the user walks where the camera points
+    heading_sd: float = 0.0  # 1-sigma uncertainty of the walking direction (radians); 0 = taken as exact
 
 
 def focal_px(W, H, cfg: SpatialConfig) -> float:
@@ -87,6 +88,11 @@ def yaw(hz: Horizon, W, H, cfg: SpatialConfig) -> float:
     A ground direction at angle psi has its vanishing point at u = f tan(psi) / cos(theta) along the horizon.
     """
     return math.atan(hz.heading * math.cos(pitch(hz, W, H, cfg)) / focal_px(W, H, cfg))
+
+
+def heading_for(hz: Horizon, psi, W, H, cfg: SpatialConfig) -> float:
+    """Heading offset along the horizon (pixels) of a walking direction at angle psi: the inverse of yaw."""
+    return focal_px(W, H, cfg) * math.tan(psi) / math.cos(pitch(hz, W, H, cfg))
 
 
 def ground_position(x, y, hz: Horizon, W, H, cfg: SpatialConfig):

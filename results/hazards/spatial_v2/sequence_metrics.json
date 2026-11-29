@@ -1,0 +1,1829 @@
+{
+  "poland_000191": {
+    "v1_same_metric": {
+      "continuity_found": 0.9789,
+      "continuity_missed": 0.8571,
+      "in_path_object_frames": 482,
+      "detector_miss_share": 0.0145,
+      "false_in_path": null,
+      "missed_in_path": 0.0,
+      "excess_flips_min": 0.0,
+      "id_switches": 8,
+      "tracks_per_object": 2.6,
+      "detections_per_frame": {
+        "upright": 4.583,
+        "flat": 0.0
+      },
+      "hazards_per_frame": {
+        "upright": 8.317,
+        "flat": 0.0
+      },
+      "duplicates_per_frame": 0.133,
+      "stale_share": 0.5063,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 1.825,
+          "p95": 2.492
+        },
+        "ground": {
+          "mean": 3.986,
+          "p95": 4.93
+        },
+        "geometry": {
+          "mean": 1.928,
+          "p95": 2.545
+        },
+        "total": {
+          "mean": 7.74,
+          "p95": 9.249
+        }
+      }
+    },
+    "v2": {
+      "continuity_found": 0.9789,
+      "continuity_missed": 0.8571,
+      "in_path_object_frames": 482,
+      "detector_miss_share": 0.0145,
+      "false_in_path": null,
+      "missed_in_path": 0.0,
+      "excess_flips_min": 0.0,
+      "id_switches": 8,
+      "tracks_per_object": 2.6,
+      "detections_per_frame": {
+        "upright": 4.583,
+        "flat": 0.0
+      },
+      "hazards_per_frame": {
+        "upright": 8.317,
+        "flat": 0.0
+      },
+      "duplicates_per_frame": 0.133,
+      "stale_share": 0.5063,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 1.503,
+          "p95": 1.947
+        },
+        "ground": {
+          "mean": 3.049,
+          "p95": 3.883
+        },
+        "geometry": {
+          "mean": 2.196,
+          "p95": 2.991
+        },
+        "total": {
+          "mean": 6.75,
+          "p95": 8.165
+        }
+      }
+    },
+    "v2_class_gated": {
+      "continuity_found": 0.9789,
+      "continuity_missed": 0.8571,
+      "in_path_object_frames": 482,
+      "detector_miss_share": 0.0145,
+      "false_in_path": null,
+      "missed_in_path": 0.0,
+      "excess_flips_min": 0.0,
+      "id_switches": 8,
+      "tracks_per_object": 2.6,
+      "detections_per_frame": {
+        "upright": 4.583,
+        "flat": 0.0
+      },
+      "hazards_per_frame": {
+        "upright": 8.317,
+        "flat": 0.0
+      },
+      "duplicates_per_frame": 0.133,
+      "stale_share": 0.5063,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 1.511,
+          "p95": 1.972
+        },
+        "ground": {
+          "mean": 3.092,
+          "p95": 3.899
+        },
+        "geometry": {
+          "mean": 2.235,
+          "p95": 3.191
+        },
+        "total": {
+          "mean": 6.839,
+          "p95": 8.163
+        }
+      }
+    },
+    "v2_box": {
+      "continuity_found": 0.9789,
+      "continuity_missed": 0.8571,
+      "in_path_object_frames": 482,
+      "detector_miss_share": 0.0145,
+      "false_in_path": null,
+      "missed_in_path": 0.0,
+      "excess_flips_min": 0.0,
+      "id_switches": 8,
+      "tracks_per_object": 2.6,
+      "detections_per_frame": {
+        "upright": 4.583,
+        "flat": 0.0
+      },
+      "hazards_per_frame": {
+        "upright": 8.317,
+        "flat": 0.0
+      },
+      "duplicates_per_frame": 0.133,
+      "stale_share": 0.5063,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 1.539,
+          "p95": 2.031
+        },
+        "ground": {
+          "mean": 3.146,
+          "p95": 4.01
+        },
+        "geometry": {
+          "mean": 1.928,
+          "p95": 2.463
+        },
+        "total": {
+          "mean": 6.614,
+          "p95": 7.908
+        }
+      }
+    },
+    "v2_age_0.5": {
+      "continuity_found": 0.96,
+      "continuity_missed": 0.5714,
+      "in_path_object_frames": 482,
+      "detector_miss_share": 0.0145,
+      "false_in_path": null,
+      "missed_in_path": 0.0,
+      "excess_flips_min": 0.0,
+      "id_switches": 11,
+      "tracks_per_object": 3.2,
+      "detections_per_frame": {
+        "upright": 4.583,
+        "flat": 0.0
+      },
+      "hazards_per_frame": {
+        "upright": 6.278,
+        "flat": 0.0
+      },
+      "duplicates_per_frame": 0.061,
+      "stale_share": 0.3619,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 1.541,
+          "p95": 2.097
+        },
+        "ground": {
+          "mean": 3.32,
+          "p95": 4.278
+        },
+        "geometry": {
+          "mean": 1.856,
+          "p95": 2.463
+        },
+        "total": {
+          "mean": 6.717,
+          "p95": 8.212
+        }
+      }
+    },
+    "v2_age_2": {
+      "continuity_found": 0.9789,
+      "continuity_missed": 0.8571,
+      "in_path_object_frames": 482,
+      "detector_miss_share": 0.0145,
+      "false_in_path": null,
+      "missed_in_path": 0.0,
+      "excess_flips_min": 0.0,
+      "id_switches": 8,
+      "tracks_per_object": 2.6,
+      "detections_per_frame": {
+        "upright": 4.583,
+        "flat": 0.0
+      },
+      "hazards_per_frame": {
+        "upright": 10.206,
+        "flat": 0.0
+      },
+      "duplicates_per_frame": 0.244,
+      "stale_share": 0.5934,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 1.533,
+          "p95": 2.093
+        },
+        "ground": {
+          "mean": 3.179,
+          "p95": 4.114
+        },
+        "geometry": {
+          "mean": 2.58,
+          "p95": 3.555
+        },
+        "total": {
+          "mean": 7.292,
+          "p95": 8.989
+        }
+      }
+    },
+    "objects": 5
+  },
+  "poland_000197": {
+    "v1_same_metric": {
+      "continuity_found": 0.9216,
+      "continuity_missed": 1.0,
+      "in_path_object_frames": 256,
+      "detector_miss_share": 0.0039,
+      "false_in_path": 0.0,
+      "missed_in_path": 0.0,
+      "excess_flips_min": 0.0,
+      "id_switches": 9,
+      "tracks_per_object": 1.8333,
+      "detections_per_frame": {
+        "upright": 6.439,
+        "flat": 0.0
+      },
+      "hazards_per_frame": {
+        "upright": 11.406,
+        "flat": 0.0
+      },
+      "duplicates_per_frame": 0.439,
+      "stale_share": 0.4954,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 1.498,
+          "p95": 2.046
+        },
+        "ground": {
+          "mean": 3.007,
+          "p95": 3.906
+        },
+        "geometry": {
+          "mean": 2.542,
+          "p95": 3.489
+        },
+        "total": {
+          "mean": 7.048,
+          "p95": 8.591
+        }
+      }
+    },
+    "v2": {
+      "continuity_found": 0.9216,
+      "continuity_missed": 1.0,
+      "in_path_object_frames": 256,
+      "detector_miss_share": 0.0039,
+      "false_in_path": 0.0,
+      "missed_in_path": 0.0,
+      "excess_flips_min": 0.0,
+      "id_switches": 9,
+      "tracks_per_object": 1.8333,
+      "detections_per_frame": {
+        "upright": 6.439,
+        "flat": 0.0
+      },
+      "hazards_per_frame": {
+        "upright": 11.406,
+        "flat": 0.0
+      },
+      "duplicates_per_frame": 0.439,
+      "stale_share": 0.4954,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 1.456,
+          "p95": 1.872
+        },
+        "ground": {
+          "mean": 2.901,
+          "p95": 3.435
+        },
+        "geometry": {
+          "mean": 2.875,
+          "p95": 3.913
+        },
+        "total": {
+          "mean": 7.232,
+          "p95": 8.623
+        }
+      }
+    },
+    "v2_class_gated": {
+      "continuity_found": 0.9216,
+      "continuity_missed": 1.0,
+      "in_path_object_frames": 256,
+      "detector_miss_share": 0.0039,
+      "false_in_path": 0.0,
+      "missed_in_path": 0.0,
+      "excess_flips_min": 0.0,
+      "id_switches": 9,
+      "tracks_per_object": 1.8333,
+      "detections_per_frame": {
+        "upright": 6.439,
+        "flat": 0.0
+      },
+      "hazards_per_frame": {
+        "upright": 11.406,
+        "flat": 0.0
+      },
+      "duplicates_per_frame": 0.439,
+      "stale_share": 0.4954,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 1.461,
+          "p95": 1.956
+        },
+        "ground": {
+          "mean": 2.904,
+          "p95": 3.639
+        },
+        "geometry": {
+          "mean": 2.963,
+          "p95": 4.195
+        },
+        "total": {
+          "mean": 7.328,
+          "p95": 8.716
+        }
+      }
+    },
+    "v2_box": {
+      "continuity_found": 0.9216,
+      "continuity_missed": 1.0,
+      "in_path_object_frames": 256,
+      "detector_miss_share": 0.0039,
+      "false_in_path": 0.0,
+      "missed_in_path": 0.0,
+      "excess_flips_min": 0.0,
+      "id_switches": 9,
+      "tracks_per_object": 1.8333,
+      "detections_per_frame": {
+        "upright": 6.439,
+        "flat": 0.0
+      },
+      "hazards_per_frame": {
+        "upright": 11.406,
+        "flat": 0.0
+      },
+      "duplicates_per_frame": 0.439,
+      "stale_share": 0.4954,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 1.469,
+          "p95": 1.886
+        },
+        "ground": {
+          "mean": 2.949,
+          "p95": 3.563
+        },
+        "geometry": {
+          "mean": 2.489,
+          "p95": 3.241
+        },
+        "total": {
+          "mean": 6.909,
+          "p95": 8.258
+        }
+      }
+    },
+    "v2_age_0.5": {
+      "continuity_found": 0.9216,
+      "continuity_missed": 1.0,
+      "in_path_object_frames": 256,
+      "detector_miss_share": 0.0039,
+      "false_in_path": 0.0,
+      "missed_in_path": 0.0,
+      "excess_flips_min": 0.0,
+      "id_switches": 14,
+      "tracks_per_object": 3.0,
+      "detections_per_frame": {
+        "upright": 6.439,
+        "flat": 0.0
+      },
+      "hazards_per_frame": {
+        "upright": 8.733,
+        "flat": 0.0
+      },
+      "duplicates_per_frame": 0.317,
+      "stale_share": 0.3543,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 1.444,
+          "p95": 1.867
+        },
+        "ground": {
+          "mean": 2.89,
+          "p95": 3.525
+        },
+        "geometry": {
+          "mean": 2.416,
+          "p95": 3.161
+        },
+        "total": {
+          "mean": 6.751,
+          "p95": 8.024
+        }
+      }
+    },
+    "v2_age_2": {
+      "continuity_found": 0.9216,
+      "continuity_missed": 1.0,
+      "in_path_object_frames": 256,
+      "detector_miss_share": 0.0039,
+      "false_in_path": 0.0,
+      "missed_in_path": 0.0,
+      "excess_flips_min": 0.0,
+      "id_switches": 9,
+      "tracks_per_object": 1.8333,
+      "detections_per_frame": {
+        "upright": 6.439,
+        "flat": 0.0
+      },
+      "hazards_per_frame": {
+        "upright": 13.433,
+        "flat": 0.0
+      },
+      "duplicates_per_frame": 0.439,
+      "stale_share": 0.5649,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 1.503,
+          "p95": 2.004
+        },
+        "ground": {
+          "mean": 2.942,
+          "p95": 3.835
+        },
+        "geometry": {
+          "mean": 3.353,
+          "p95": 4.816
+        },
+        "total": {
+          "mean": 7.799,
+          "p95": 10.101
+        }
+      }
+    },
+    "objects": 6
+  },
+  "poland_1_000136": {
+    "v1_same_metric": {
+      "continuity_found": 0.9881,
+      "continuity_missed": 1.0,
+      "in_path_object_frames": 358,
+      "detector_miss_share": 0.0615,
+      "false_in_path": 0.0,
+      "missed_in_path": 0.0,
+      "excess_flips_min": 0.0,
+      "id_switches": 9,
+      "tracks_per_object": 2.2857,
+      "detections_per_frame": {
+        "upright": 7.639,
+        "flat": 0.0
+      },
+      "hazards_per_frame": {
+        "upright": 11.561,
+        "flat": 0.0
+      },
+      "duplicates_per_frame": 0.056,
+      "stale_share": 0.3849,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 1.44,
+          "p95": 1.972
+        },
+        "ground": {
+          "mean": 2.944,
+          "p95": 3.659
+        },
+        "geometry": {
+          "mean": 2.504,
+          "p95": 3.36
+        },
+        "total": {
+          "mean": 6.889,
+          "p95": 8.478
+        }
+      }
+    },
+    "v2": {
+      "continuity_found": 0.9881,
+      "continuity_missed": 1.0,
+      "in_path_object_frames": 358,
+      "detector_miss_share": 0.0615,
+      "false_in_path": 0.0,
+      "missed_in_path": 0.0,
+      "excess_flips_min": 0.0,
+      "id_switches": 9,
+      "tracks_per_object": 2.2857,
+      "detections_per_frame": {
+        "upright": 7.639,
+        "flat": 0.0
+      },
+      "hazards_per_frame": {
+        "upright": 11.561,
+        "flat": 0.0
+      },
+      "duplicates_per_frame": 0.056,
+      "stale_share": 0.3849,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 1.446,
+          "p95": 1.833
+        },
+        "ground": {
+          "mean": 2.912,
+          "p95": 3.56
+        },
+        "geometry": {
+          "mean": 2.953,
+          "p95": 3.841
+        },
+        "total": {
+          "mean": 7.312,
+          "p95": 8.735
+        }
+      }
+    },
+    "v2_class_gated": {
+      "continuity_found": 0.9881,
+      "continuity_missed": 1.0,
+      "in_path_object_frames": 358,
+      "detector_miss_share": 0.0615,
+      "false_in_path": 0.0,
+      "missed_in_path": 0.0,
+      "excess_flips_min": 0.0,
+      "id_switches": 9,
+      "tracks_per_object": 2.2857,
+      "detections_per_frame": {
+        "upright": 7.639,
+        "flat": 0.0
+      },
+      "hazards_per_frame": {
+        "upright": 11.561,
+        "flat": 0.0
+      },
+      "duplicates_per_frame": 0.056,
+      "stale_share": 0.3849,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 1.474,
+          "p95": 2.114
+        },
+        "ground": {
+          "mean": 3.002,
+          "p95": 4.266
+        },
+        "geometry": {
+          "mean": 3.07,
+          "p95": 4.29
+        },
+        "total": {
+          "mean": 7.547,
+          "p95": 9.817
+        }
+      }
+    },
+    "v2_box": {
+      "continuity_found": 0.9881,
+      "continuity_missed": 1.0,
+      "in_path_object_frames": 358,
+      "detector_miss_share": 0.0615,
+      "false_in_path": 0.0,
+      "missed_in_path": 0.0,
+      "excess_flips_min": 0.0,
+      "id_switches": 9,
+      "tracks_per_object": 2.2857,
+      "detections_per_frame": {
+        "upright": 7.639,
+        "flat": 0.0
+      },
+      "hazards_per_frame": {
+        "upright": 11.561,
+        "flat": 0.0
+      },
+      "duplicates_per_frame": 0.056,
+      "stale_share": 0.3849,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 1.485,
+          "p95": 1.98
+        },
+        "ground": {
+          "mean": 2.99,
+          "p95": 3.879
+        },
+        "geometry": {
+          "mean": 2.578,
+          "p95": 3.618
+        },
+        "total": {
+          "mean": 7.054,
+          "p95": 8.772
+        }
+      }
+    },
+    "v2_age_0.5": {
+      "continuity_found": 0.9881,
+      "continuity_missed": 1.0,
+      "in_path_object_frames": 358,
+      "detector_miss_share": 0.0615,
+      "false_in_path": 0.0,
+      "missed_in_path": 0.0,
+      "excess_flips_min": 0.0,
+      "id_switches": 9,
+      "tracks_per_object": 2.2857,
+      "detections_per_frame": {
+        "upright": 7.639,
+        "flat": 0.0
+      },
+      "hazards_per_frame": {
+        "upright": 9.956,
+        "flat": 0.0
+      },
+      "duplicates_per_frame": 0.05,
+      "stale_share": 0.2924,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 1.534,
+          "p95": 2.175
+        },
+        "ground": {
+          "mean": 3.018,
+          "p95": 4.042
+        },
+        "geometry": {
+          "mean": 2.814,
+          "p95": 4.164
+        },
+        "total": {
+          "mean": 7.366,
+          "p95": 9.868
+        }
+      }
+    },
+    "v2_age_2": {
+      "continuity_found": 0.9881,
+      "continuity_missed": 1.0,
+      "in_path_object_frames": 358,
+      "detector_miss_share": 0.0615,
+      "false_in_path": 0.0,
+      "missed_in_path": 0.0,
+      "excess_flips_min": 0.0,
+      "id_switches": 9,
+      "tracks_per_object": 2.2857,
+      "detections_per_frame": {
+        "upright": 7.639,
+        "flat": 0.0
+      },
+      "hazards_per_frame": {
+        "upright": 13.694,
+        "flat": 0.0
+      },
+      "duplicates_per_frame": 0.056,
+      "stale_share": 0.4807,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 1.495,
+          "p95": 1.978
+        },
+        "ground": {
+          "mean": 2.97,
+          "p95": 3.87
+        },
+        "geometry": {
+          "mean": 3.378,
+          "p95": 4.366
+        },
+        "total": {
+          "mean": 7.843,
+          "p95": 9.443
+        }
+      }
+    },
+    "objects": 7
+  },
+  "poland_2_000072": {
+    "v1_same_metric": {
+      "continuity_found": 0.9868,
+      "continuity_missed": 1.0,
+      "in_path_object_frames": 317,
+      "detector_miss_share": 0.0473,
+      "false_in_path": null,
+      "missed_in_path": 0.0,
+      "excess_flips_min": 0.0,
+      "id_switches": 0,
+      "tracks_per_object": 1.0,
+      "detections_per_frame": {
+        "upright": 4.683,
+        "flat": 0.006
+      },
+      "hazards_per_frame": {
+        "upright": 6.028,
+        "flat": 0.0
+      },
+      "duplicates_per_frame": 0.039,
+      "stale_share": 0.2507,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 1.421,
+          "p95": 2.022
+        },
+        "ground": {
+          "mean": 2.905,
+          "p95": 3.779
+        },
+        "geometry": {
+          "mean": 1.505,
+          "p95": 2.046
+        },
+        "total": {
+          "mean": 5.832,
+          "p95": 7.294
+        }
+      }
+    },
+    "v2": {
+      "continuity_found": 0.9868,
+      "continuity_missed": 1.0,
+      "in_path_object_frames": 317,
+      "detector_miss_share": 0.0473,
+      "false_in_path": null,
+      "missed_in_path": 0.0,
+      "excess_flips_min": 0.0,
+      "id_switches": 0,
+      "tracks_per_object": 1.0,
+      "detections_per_frame": {
+        "upright": 4.683,
+        "flat": 0.006
+      },
+      "hazards_per_frame": {
+        "upright": 6.028,
+        "flat": 0.0
+      },
+      "duplicates_per_frame": 0.039,
+      "stale_share": 0.2507,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 1.452,
+          "p95": 1.953
+        },
+        "ground": {
+          "mean": 2.984,
+          "p95": 3.937
+        },
+        "geometry": {
+          "mean": 1.882,
+          "p95": 2.751
+        },
+        "total": {
+          "mean": 6.319,
+          "p95": 7.89
+        }
+      }
+    },
+    "v2_class_gated": {
+      "continuity_found": 0.9868,
+      "continuity_missed": 1.0,
+      "in_path_object_frames": 317,
+      "detector_miss_share": 0.0473,
+      "false_in_path": null,
+      "missed_in_path": 0.0,
+      "excess_flips_min": 0.0,
+      "id_switches": 0,
+      "tracks_per_object": 1.0,
+      "detections_per_frame": {
+        "upright": 4.683,
+        "flat": 0.006
+      },
+      "hazards_per_frame": {
+        "upright": 6.028,
+        "flat": 0.0
+      },
+      "duplicates_per_frame": 0.039,
+      "stale_share": 0.2507,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 1.401,
+          "p95": 1.891
+        },
+        "ground": {
+          "mean": 2.9,
+          "p95": 3.601
+        },
+        "geometry": {
+          "mean": 1.816,
+          "p95": 2.353
+        },
+        "total": {
+          "mean": 6.117,
+          "p95": 7.583
+        }
+      }
+    },
+    "v2_box": {
+      "continuity_found": 0.9868,
+      "continuity_missed": 1.0,
+      "in_path_object_frames": 317,
+      "detector_miss_share": 0.0473,
+      "false_in_path": null,
+      "missed_in_path": 0.0,
+      "excess_flips_min": 0.0,
+      "id_switches": 0,
+      "tracks_per_object": 1.0,
+      "detections_per_frame": {
+        "upright": 4.683,
+        "flat": 0.006
+      },
+      "hazards_per_frame": {
+        "upright": 6.028,
+        "flat": 0.0
+      },
+      "duplicates_per_frame": 0.039,
+      "stale_share": 0.2507,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 1.436,
+          "p95": 1.936
+        },
+        "ground": {
+          "mean": 2.964,
+          "p95": 3.675
+        },
+        "geometry": {
+          "mean": 1.535,
+          "p95": 2.048
+        },
+        "total": {
+          "mean": 5.936,
+          "p95": 7.7
+        }
+      }
+    },
+    "v2_age_0.5": {
+      "continuity_found": 0.9868,
+      "continuity_missed": 1.0,
+      "in_path_object_frames": 317,
+      "detector_miss_share": 0.0473,
+      "false_in_path": null,
+      "missed_in_path": 0.0,
+      "excess_flips_min": 0.0,
+      "id_switches": 0,
+      "tracks_per_object": 1.0,
+      "detections_per_frame": {
+        "upright": 4.683,
+        "flat": 0.006
+      },
+      "hazards_per_frame": {
+        "upright": 5.522,
+        "flat": 0.0
+      },
+      "duplicates_per_frame": 0.039,
+      "stale_share": 0.1841,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 1.417,
+          "p95": 1.929
+        },
+        "ground": {
+          "mean": 2.896,
+          "p95": 3.765
+        },
+        "geometry": {
+          "mean": 1.756,
+          "p95": 2.353
+        },
+        "total": {
+          "mean": 6.07,
+          "p95": 7.216
+        }
+      }
+    },
+    "v2_age_2": {
+      "continuity_found": 0.9868,
+      "continuity_missed": 1.0,
+      "in_path_object_frames": 317,
+      "detector_miss_share": 0.0473,
+      "false_in_path": null,
+      "missed_in_path": 0.0,
+      "excess_flips_min": 0.0,
+      "id_switches": 0,
+      "tracks_per_object": 1.0,
+      "detections_per_frame": {
+        "upright": 4.683,
+        "flat": 0.006
+      },
+      "hazards_per_frame": {
+        "upright": 6.494,
+        "flat": 0.0
+      },
+      "duplicates_per_frame": 0.111,
+      "stale_share": 0.2994,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 1.433,
+          "p95": 1.904
+        },
+        "ground": {
+          "mean": 2.949,
+          "p95": 3.85
+        },
+        "geometry": {
+          "mean": 1.939,
+          "p95": 2.841
+        },
+        "total": {
+          "mean": 6.323,
+          "p95": 8.019
+        }
+      }
+    },
+    "objects": 4
+  },
+  "poland_2_000073": {
+    "v1_same_metric": {
+      "continuity_found": null,
+      "continuity_missed": null,
+      "in_path_object_frames": 0,
+      "detector_miss_share": 0.0,
+      "false_in_path": 0.0,
+      "missed_in_path": null,
+      "excess_flips_min": 0.0,
+      "id_switches": 43,
+      "tracks_per_object": 2.0,
+      "detections_per_frame": {
+        "upright": 2.811,
+        "flat": 0.033
+      },
+      "hazards_per_frame": {
+        "upright": 5.867,
+        "flat": 0.0
+      },
+      "duplicates_per_frame": 1.756,
+      "stale_share": 0.6383,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 1.359,
+          "p95": 1.777
+        },
+        "ground": {
+          "mean": 2.812,
+          "p95": 3.627
+        },
+        "geometry": {
+          "mean": 1.51,
+          "p95": 2.177
+        },
+        "total": {
+          "mean": 5.682,
+          "p95": 7.108
+        }
+      }
+    },
+    "v2": {
+      "continuity_found": null,
+      "continuity_missed": null,
+      "in_path_object_frames": 0,
+      "detector_miss_share": 0.0,
+      "false_in_path": 0.0,
+      "missed_in_path": null,
+      "excess_flips_min": 0.0,
+      "id_switches": 8,
+      "tracks_per_object": 2.5,
+      "detections_per_frame": {
+        "upright": 2.811,
+        "flat": 0.033
+      },
+      "hazards_per_frame": {
+        "upright": 5.9,
+        "flat": 0.0
+      },
+      "duplicates_per_frame": 0.367,
+      "stale_share": 0.6168,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 1.437,
+          "p95": 1.894
+        },
+        "ground": {
+          "mean": 2.924,
+          "p95": 3.761
+        },
+        "geometry": {
+          "mean": 1.683,
+          "p95": 2.457
+        },
+        "total": {
+          "mean": 6.045,
+          "p95": 7.792
+        }
+      }
+    },
+    "v2_class_gated": {
+      "continuity_found": null,
+      "continuity_missed": null,
+      "in_path_object_frames": 0,
+      "detector_miss_share": 0.0,
+      "false_in_path": 0.0,
+      "missed_in_path": null,
+      "excess_flips_min": 0.0,
+      "id_switches": 43,
+      "tracks_per_object": 2.0,
+      "detections_per_frame": {
+        "upright": 2.811,
+        "flat": 0.033
+      },
+      "hazards_per_frame": {
+        "upright": 5.867,
+        "flat": 0.0
+      },
+      "duplicates_per_frame": 1.756,
+      "stale_share": 0.6383,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 1.366,
+          "p95": 1.732
+        },
+        "ground": {
+          "mean": 2.808,
+          "p95": 3.35
+        },
+        "geometry": {
+          "mean": 1.782,
+          "p95": 2.672
+        },
+        "total": {
+          "mean": 5.957,
+          "p95": 7.315
+        }
+      }
+    },
+    "v2_box": {
+      "continuity_found": null,
+      "continuity_missed": null,
+      "in_path_object_frames": 0,
+      "detector_miss_share": 0.0,
+      "false_in_path": 0.0,
+      "missed_in_path": null,
+      "excess_flips_min": 0.0,
+      "id_switches": 8,
+      "tracks_per_object": 2.5,
+      "detections_per_frame": {
+        "upright": 2.811,
+        "flat": 0.033
+      },
+      "hazards_per_frame": {
+        "upright": 5.9,
+        "flat": 0.0
+      },
+      "duplicates_per_frame": 0.367,
+      "stale_share": 0.6168,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 1.338,
+          "p95": 1.699
+        },
+        "ground": {
+          "mean": 2.763,
+          "p95": 3.389
+        },
+        "geometry": {
+          "mean": 1.381,
+          "p95": 2.208
+        },
+        "total": {
+          "mean": 5.482,
+          "p95": 6.781
+        }
+      }
+    },
+    "v2_age_0.5": {
+      "continuity_found": null,
+      "continuity_missed": null,
+      "in_path_object_frames": 0,
+      "detector_miss_share": 0.0,
+      "false_in_path": 0.0,
+      "missed_in_path": null,
+      "excess_flips_min": 0.0,
+      "id_switches": 10,
+      "tracks_per_object": 3.5,
+      "detections_per_frame": {
+        "upright": 2.811,
+        "flat": 0.033
+      },
+      "hazards_per_frame": {
+        "upright": 4.222,
+        "flat": 0.0
+      },
+      "duplicates_per_frame": 0.283,
+      "stale_share": 0.4921,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 1.355,
+          "p95": 1.72
+        },
+        "ground": {
+          "mean": 2.801,
+          "p95": 3.557
+        },
+        "geometry": {
+          "mean": 1.269,
+          "p95": 1.988
+        },
+        "total": {
+          "mean": 5.426,
+          "p95": 6.759
+        }
+      }
+    },
+    "v2_age_2": {
+      "continuity_found": null,
+      "continuity_missed": null,
+      "in_path_object_frames": 0,
+      "detector_miss_share": 0.0,
+      "false_in_path": 0.0,
+      "missed_in_path": null,
+      "excess_flips_min": 0.0,
+      "id_switches": 18,
+      "tracks_per_object": 1.5,
+      "detections_per_frame": {
+        "upright": 2.811,
+        "flat": 0.033
+      },
+      "hazards_per_frame": {
+        "upright": 6.744,
+        "flat": 0.0
+      },
+      "duplicates_per_frame": 0.517,
+      "stale_share": 0.6524,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 1.377,
+          "p95": 1.742
+        },
+        "ground": {
+          "mean": 2.868,
+          "p95": 3.62
+        },
+        "geometry": {
+          "mean": 1.776,
+          "p95": 2.591
+        },
+        "total": {
+          "mean": 6.021,
+          "p95": 7.441
+        }
+      }
+    },
+    "objects": 2
+  },
+  "poland_3_000011": {
+    "v1_same_metric": {
+      "continuity_found": 0.9869,
+      "continuity_missed": 0.6429,
+      "in_path_object_frames": 320,
+      "detector_miss_share": 0.0437,
+      "false_in_path": 0.0,
+      "missed_in_path": 0.0,
+      "excess_flips_min": 0.0,
+      "id_switches": 4,
+      "tracks_per_object": 1.8,
+      "detections_per_frame": {
+        "upright": 3.639,
+        "flat": 0.0
+      },
+      "hazards_per_frame": {
+        "upright": 4.783,
+        "flat": 0.0
+      },
+      "duplicates_per_frame": 0.156,
+      "stale_share": 0.2602,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 1.496,
+          "p95": 1.948
+        },
+        "ground": {
+          "mean": 3.525,
+          "p95": 4.39
+        },
+        "geometry": {
+          "mean": 1.345,
+          "p95": 1.783
+        },
+        "total": {
+          "mean": 6.367,
+          "p95": 7.62
+        }
+      }
+    },
+    "v2": {
+      "continuity_found": 0.9869,
+      "continuity_missed": 0.6429,
+      "in_path_object_frames": 320,
+      "detector_miss_share": 0.0437,
+      "false_in_path": 0.0,
+      "missed_in_path": 0.0,
+      "excess_flips_min": 0.0,
+      "id_switches": 4,
+      "tracks_per_object": 1.8,
+      "detections_per_frame": {
+        "upright": 3.639,
+        "flat": 0.0
+      },
+      "hazards_per_frame": {
+        "upright": 4.783,
+        "flat": 0.0
+      },
+      "duplicates_per_frame": 0.156,
+      "stale_share": 0.2602,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 1.507,
+          "p95": 2.049
+        },
+        "ground": {
+          "mean": 3.482,
+          "p95": 4.362
+        },
+        "geometry": {
+          "mean": 1.556,
+          "p95": 2.033
+        },
+        "total": {
+          "mean": 6.545,
+          "p95": 8.244
+        }
+      }
+    },
+    "v2_class_gated": {
+      "continuity_found": 0.9869,
+      "continuity_missed": 0.6429,
+      "in_path_object_frames": 320,
+      "detector_miss_share": 0.0437,
+      "false_in_path": 0.0,
+      "missed_in_path": 0.0,
+      "excess_flips_min": 0.0,
+      "id_switches": 4,
+      "tracks_per_object": 1.8,
+      "detections_per_frame": {
+        "upright": 3.639,
+        "flat": 0.0
+      },
+      "hazards_per_frame": {
+        "upright": 4.783,
+        "flat": 0.0
+      },
+      "duplicates_per_frame": 0.156,
+      "stale_share": 0.2602,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 1.5,
+          "p95": 2.001
+        },
+        "ground": {
+          "mean": 3.483,
+          "p95": 4.296
+        },
+        "geometry": {
+          "mean": 1.557,
+          "p95": 1.989
+        },
+        "total": {
+          "mean": 6.541,
+          "p95": 7.661
+        }
+      }
+    },
+    "v2_box": {
+      "continuity_found": 0.9869,
+      "continuity_missed": 0.6429,
+      "in_path_object_frames": 320,
+      "detector_miss_share": 0.0437,
+      "false_in_path": 0.0,
+      "missed_in_path": 0.0,
+      "excess_flips_min": 0.0,
+      "id_switches": 4,
+      "tracks_per_object": 1.8,
+      "detections_per_frame": {
+        "upright": 3.639,
+        "flat": 0.0
+      },
+      "hazards_per_frame": {
+        "upright": 4.783,
+        "flat": 0.0
+      },
+      "duplicates_per_frame": 0.156,
+      "stale_share": 0.2602,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 1.494,
+          "p95": 1.91
+        },
+        "ground": {
+          "mean": 3.446,
+          "p95": 4.091
+        },
+        "geometry": {
+          "mean": 1.341,
+          "p95": 1.698
+        },
+        "total": {
+          "mean": 6.282,
+          "p95": 7.405
+        }
+      }
+    },
+    "v2_age_0.5": {
+      "continuity_found": 0.9869,
+      "continuity_missed": 0.6429,
+      "in_path_object_frames": 320,
+      "detector_miss_share": 0.0437,
+      "false_in_path": 0.0,
+      "missed_in_path": 0.0,
+      "excess_flips_min": 0.0,
+      "id_switches": 4,
+      "tracks_per_object": 1.8,
+      "detections_per_frame": {
+        "upright": 3.639,
+        "flat": 0.0
+      },
+      "hazards_per_frame": {
+        "upright": 4.367,
+        "flat": 0.0
+      },
+      "duplicates_per_frame": 0.089,
+      "stale_share": 0.1921,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 1.505,
+          "p95": 1.994
+        },
+        "ground": {
+          "mean": 3.479,
+          "p95": 4.299
+        },
+        "geometry": {
+          "mean": 1.495,
+          "p95": 1.938
+        },
+        "total": {
+          "mean": 6.48,
+          "p95": 7.985
+        }
+      }
+    },
+    "v2_age_2": {
+      "continuity_found": 0.9869,
+      "continuity_missed": 0.6429,
+      "in_path_object_frames": 320,
+      "detector_miss_share": 0.0437,
+      "false_in_path": 0.0,
+      "missed_in_path": 0.0,
+      "excess_flips_min": 0.0,
+      "id_switches": 4,
+      "tracks_per_object": 1.8,
+      "detections_per_frame": {
+        "upright": 3.639,
+        "flat": 0.0
+      },
+      "hazards_per_frame": {
+        "upright": 5.172,
+        "flat": 0.0
+      },
+      "duplicates_per_frame": 0.272,
+      "stale_share": 0.3158,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 1.497,
+          "p95": 1.956
+        },
+        "ground": {
+          "mean": 3.482,
+          "p95": 4.199
+        },
+        "geometry": {
+          "mean": 1.689,
+          "p95": 2.424
+        },
+        "total": {
+          "mean": 6.669,
+          "p95": 8.013
+        }
+      }
+    },
+    "objects": 5
+  },
+  "poland_3_000143": {
+    "v1_same_metric": {
+      "continuity_found": 0.9823,
+      "continuity_missed": 0.8636,
+      "in_path_object_frames": 586,
+      "detector_miss_share": 0.0375,
+      "false_in_path": 0.0,
+      "missed_in_path": 0.0,
+      "excess_flips_min": 0.0,
+      "id_switches": 50,
+      "tracks_per_object": 2.2,
+      "detections_per_frame": {
+        "upright": 10.072,
+        "flat": 0.1
+      },
+      "hazards_per_frame": {
+        "upright": 15.111,
+        "flat": 0.178
+      },
+      "duplicates_per_frame": 2.761,
+      "stale_share": 0.4368,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 1.487,
+          "p95": 1.971
+        },
+        "ground": {
+          "mean": 2.907,
+          "p95": 3.486
+        },
+        "geometry": {
+          "mean": 3.581,
+          "p95": 4.564
+        },
+        "total": {
+          "mean": 7.976,
+          "p95": 9.549
+        }
+      }
+    },
+    "v2": {
+      "continuity_found": 0.9823,
+      "continuity_missed": 0.8182,
+      "in_path_object_frames": 586,
+      "detector_miss_share": 0.0375,
+      "false_in_path": 0.0,
+      "missed_in_path": 0.0,
+      "excess_flips_min": 1.382,
+      "id_switches": 42,
+      "tracks_per_object": 2.2,
+      "detections_per_frame": {
+        "upright": 10.072,
+        "flat": 0.1
+      },
+      "hazards_per_frame": {
+        "upright": 15.261,
+        "flat": 0.178
+      },
+      "duplicates_per_frame": 2.472,
+      "stale_share": 0.4419,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 1.489,
+          "p95": 1.967
+        },
+        "ground": {
+          "mean": 2.939,
+          "p95": 3.705
+        },
+        "geometry": {
+          "mean": 4.274,
+          "p95": 5.605
+        },
+        "total": {
+          "mean": 8.703,
+          "p95": 10.298
+        }
+      }
+    },
+    "v2_class_gated": {
+      "continuity_found": 0.9823,
+      "continuity_missed": 0.8636,
+      "in_path_object_frames": 586,
+      "detector_miss_share": 0.0375,
+      "false_in_path": 0.0,
+      "missed_in_path": 0.0,
+      "excess_flips_min": 1.381,
+      "id_switches": 50,
+      "tracks_per_object": 2.2,
+      "detections_per_frame": {
+        "upright": 10.072,
+        "flat": 0.1
+      },
+      "hazards_per_frame": {
+        "upright": 15.111,
+        "flat": 0.178
+      },
+      "duplicates_per_frame": 2.761,
+      "stale_share": 0.4368,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 1.468,
+          "p95": 2.021
+        },
+        "ground": {
+          "mean": 2.947,
+          "p95": 3.847
+        },
+        "geometry": {
+          "mean": 4.296,
+          "p95": 5.793
+        },
+        "total": {
+          "mean": 8.711,
+          "p95": 11.048
+        }
+      }
+    },
+    "v2_box": {
+      "continuity_found": 0.9823,
+      "continuity_missed": 0.8182,
+      "in_path_object_frames": 586,
+      "detector_miss_share": 0.0375,
+      "false_in_path": 0.0,
+      "missed_in_path": 0.0,
+      "excess_flips_min": 0.0,
+      "id_switches": 42,
+      "tracks_per_object": 2.2,
+      "detections_per_frame": {
+        "upright": 10.072,
+        "flat": 0.1
+      },
+      "hazards_per_frame": {
+        "upright": 15.261,
+        "flat": 0.178
+      },
+      "duplicates_per_frame": 2.472,
+      "stale_share": 0.4419,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 1.523,
+          "p95": 1.953
+        },
+        "ground": {
+          "mean": 2.913,
+          "p95": 3.773
+        },
+        "geometry": {
+          "mean": 3.596,
+          "p95": 4.72
+        },
+        "total": {
+          "mean": 8.033,
+          "p95": 9.743
+        }
+      }
+    },
+    "v2_age_0.5": {
+      "continuity_found": 0.9716,
+      "continuity_missed": 0.6818,
+      "in_path_object_frames": 586,
+      "detector_miss_share": 0.0375,
+      "false_in_path": 0.0,
+      "missed_in_path": 0.0,
+      "excess_flips_min": 1.404,
+      "id_switches": 36,
+      "tracks_per_object": 3.0,
+      "detections_per_frame": {
+        "upright": 10.072,
+        "flat": 0.1
+      },
+      "hazards_per_frame": {
+        "upright": 12.678,
+        "flat": 0.094
+      },
+      "duplicates_per_frame": 1.644,
+      "stale_share": 0.3375,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 1.498,
+          "p95": 2.055
+        },
+        "ground": {
+          "mean": 3.012,
+          "p95": 3.748
+        },
+        "geometry": {
+          "mean": 3.646,
+          "p95": 4.74
+        },
+        "total": {
+          "mean": 8.157,
+          "p95": 9.871
+        }
+      }
+    },
+    "v2_age_2": {
+      "continuity_found": 0.9823,
+      "continuity_missed": 0.8182,
+      "in_path_object_frames": 586,
+      "detector_miss_share": 0.0375,
+      "false_in_path": 0.0,
+      "missed_in_path": 0.0,
+      "excess_flips_min": 1.382,
+      "id_switches": 42,
+      "tracks_per_object": 2.2,
+      "detections_per_frame": {
+        "upright": 10.072,
+        "flat": 0.1
+      },
+      "hazards_per_frame": {
+        "upright": 17.417,
+        "flat": 0.228
+      },
+      "duplicates_per_frame": 2.933,
+      "stale_share": 0.5076,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 1.512,
+          "p95": 1.927
+        },
+        "ground": {
+          "mean": 2.934,
+          "p95": 3.527
+        },
+        "geometry": {
+          "mean": 4.773,
+          "p95": 6.607
+        },
+        "total": {
+          "mean": 9.22,
+          "p95": 11.852
+        }
+      }
+    },
+    "objects": 10
+  }
+}

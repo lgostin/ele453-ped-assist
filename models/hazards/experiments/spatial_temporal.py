@@ -41,7 +41,8 @@ from models.hazards.spatial.frame import new_state, step  # noqa: E402
 from ped_assist.tracking.iou_tracker import iou  # noqa: E402
 
 BASE = dict(horizon="imu", persistence=True, prediction=True, merge=True, motion_comp=True, miss_rate=0.15, burst=0.6,
-            jitter=0.03, fp_rate=0.05, sources="unified", latency_frames=0, align=True)
+            jitter=0.03, fp_rate=0.05, sources="unified", latency_frames=0, align=True, groups=True, ground=False,
+            footprint="box", max_age_s=1.0, confusion={})
 CONFIGS = {
     "v0": dict(persistence=False, prediction=False, merge=False), "v1": {}, "v1_no_prediction": dict(prediction=False),
     "v1_no_motion_comp": dict(motion_comp=False), "v1_perfect_detector": dict(miss_rate=0.0, jitter=0.0, fp_rate=0.0),
@@ -79,12 +80,15 @@ def deliver(dets, ids, i, fps, opt, queue):
     return out, [o for o, f in zip(ids, flat) if not f or run_3b]
 
 
-def run(scene, seed, opt, cfg, texture):
-    sim = sy.DetectorSim(opt["miss_rate"], opt["burst"], opt["jitter"], opt["fp_rate"], seed)
+def run(scene, seed, opt, cfg, texture, horizon_fn=None, hook=None):
+    """horizon_fn(scene, t) -> Horizon overrides opt["horizon"]; hook(t, result, scene, boxes, c) sees every frame."""
+    sim = sy.DetectorSim(opt["miss_rate"], opt["burst"], opt["jitter"], opt["fp_rate"], seed,
+                         confusion=opt["confusion"])
     rng = np.random.default_rng(seed + 1000)
     mode = "vp_smooth" if opt["horizon"] == "vp_smooth" else "external"
-    state = new_state(sy.W, sy.H, cfg, mode, opt["motion_comp"], ground=False,
-                      persistence=opt["persistence"], prediction=opt["prediction"], merge=opt["merge"])
+    state = new_state(sy.W, sy.H, cfg, mode, opt["motion_comp"], ground=opt["ground"],
+                      persistence=opt["persistence"], prediction=opt["prediction"], merge=opt["merge"],
+                      groups=opt["groups"], footprint=opt["footprint"], max_age_s=opt["max_age_s"])
     first = sy.truth_horizon(scene, 0)._replace(heading=0.0, source="fixed")
     classes = {i: o.cls for i, o in enumerate(scene.objects)}
     c, queue, n = defaultdict(float), [], int(scene.duration * scene.fps)
@@ -95,13 +99,18 @@ def run(scene, seed, opt, cfg, texture):
         dets, ids = sim.detect(boxes, classes)
         dets = [replace(d, model=f"sim:{oid}") for d, oid in zip(dets, ids)]
         delivered, found = deliver(dets, ids, i, scene.fps, opt, queue)
-        if mode == "external":
+        if horizon_fn is not None:
+            state["horizon"] = horizon_fn(scene, t)
+        elif mode == "external":
             state["horizon"] = horizon_for(scene, t, opt["horizon"], rng, first)
         result, ms = step(state, render(scene, t, texture), delivered, t)
+        if hook is not None:
+            hook(t, result, scene, boxes, c)
         latency.append(ms)
         reported = {}
         for it in result["hazards"]:
             oid = int(it["track"].det.model.split(":")[1])
+            seen["_tracks"].setdefault((it["source"], it["track"].id), set()).add(oid)
             if oid < 0:
                 c["ghost_frames"] += 1
             else:
@@ -115,6 +124,16 @@ def run(scene, seed, opt, cfg, texture):
 def score_frame(scene, t, boxes, found, reported, cfg, c, seen, err):
     for oid, obj in enumerate(scene.objects):
         dist, _, gap, _ = sy.truth_geometry(obj, scene, t, cfg)
+        if oid in reported:
+            it = reported[oid]
+            c["class_total"] += 1
+            c["class_correct"] += it["obs"].cls == obj.cls
+            c[f"path_{it['path']}"] += 1
+            c["path_in_false"] += it["path"] == "in" and gap >= cfg.path_margin
+            c["path_out_missed"] += it["path"] == "out" and gap == 0
+            if it["status"] != "observed" and gap >= cfg.path_margin:
+                c["stale_outside"] += 1
+                c["stale_false_in_path"] += it["state"]["in_path"]
         s = seen[oid]
         it = reported.get(oid)
         if oid in boxes:
@@ -126,7 +145,7 @@ def score_frame(scene, t, boxes, found, reported, cfg, c, seen, err):
                 c[f"in_corridor_{key}_reported"] += it is not None
         if it is None:
             continue
-        stale = it["status"] == "stale"
+        stale = it["status"] != "observed"
         s.setdefault("first_report", t)
         s["last_report"] = t
         track = (it["source"], it["track"].id)
@@ -138,6 +157,8 @@ def score_frame(scene, t, boxes, found, reported, cfg, c, seen, err):
         if oid in boxes and stale:
             c["stale_visible"] += 1
             c["stale_drift"] += iou(it["box"], boxes[oid]) < 0.3
+            c[f"visible_{it['status']}"] += 1
+            c[f"drift_{it['status']}"] += iou(it["box"], boxes[oid]) < 0.3
         if gap >= cfg.path_margin:
             c["outside_reported"] += 1
             c["false_in_path"] += in_path
@@ -151,11 +172,15 @@ def score_frame(scene, t, boxes, found, reported, cfg, c, seen, err):
             c["band_total"] += 1
             c["band_agree"] += band(d) == band(dist)
         closing = scene.speed - obj.vz
-        if gap == 0 and closing > 0 and 0 < dist * scene.h_c / closing < 6 and math.isfinite(it["state"]["ttc"]):
+        if scene.walk is None and gap == 0 and closing > 0 and 0 < dist * scene.h_c / closing < 6 and math.isfinite(it["state"]["ttc"]):
             err["ttc"].append(abs(it["state"]["ttc"] / (dist * scene.h_c / closing) - 1))
 
 
 def finish(seen, scene, c):
+    tracks = seen.pop("_tracks", {})
+    c["tracks_total"] += len(tracks)
+    # A track that has followed two different real objects (an absorbed false positive does not count)
+    c["tracks_mixed"] += sum(len({o for o in oids if o >= 0}) > 1 for oids in tracks.values())
     for s in seen.values():
         if "first_report" not in s:
             continue
@@ -185,12 +210,19 @@ def summarise(c, err, latency, fps=30.0):
         "missed_in_path": ratio("missed_in_path", "inside_reported"),
         "excess_flips_min": round((c["flips"] - c["true_flips"]) / max(c["report_frames"] / fps / 60, 1e-9), 3),
         "drift": ratio("stale_drift", "stale_visible"), "tail_s": ratio("tail_s", "tail_n"),
+        "drift_persisted": ratio("drift_persisted", "visible_persisted"),
+        "drift_predicted": ratio("drift_predicted", "visible_predicted"),
         "ghosts_min": round(c["ghost_frames"] / minutes, 2), "id_switches": int(c["id_switches"]),
         "tracks_per_object": ratio("tracks", "objects_reported"),
         "first_report_s": ratio("first_report_s", "first_report_n"),
         "distance_abs_log_err_observed": round(float(np.median(err["observed"])), 4) if err["observed"] else None,
         "distance_abs_log_err_stale": round(float(np.median(err["stale"])), 4) if err["stale"] else None,
         "band_agreement": ratio("band_agree", "band_total"),
+        "class_accuracy": ratio("class_correct", "class_total"),
+        "tracks_mixing_objects": ratio("tracks_mixed", "tracks_total"),
+        "stale_false_in_path": ratio("stale_false_in_path", "stale_outside"),
+        "path_in_share": ratio("path_in", "class_total"), "path_uncertain_share": ratio("path_uncertain", "class_total"),
+        "path_in_false": ratio("path_in_false", "path_in"), "path_out_missed": ratio("path_out_missed", "path_out"),
         "ttc_rel_err_median": round(float(np.median(err["ttc"])), 3) if err["ttc"] else None,
         "latency_ms": {k: {"mean": round(float(v.mean()), 3), "p95": round(float(np.percentile(v, 95)), 3)}
                        for k, v in lat.items()},

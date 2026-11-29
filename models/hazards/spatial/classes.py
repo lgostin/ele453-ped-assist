@@ -7,6 +7,12 @@ environment detector, or the COCO baseline. Three geometric kinds:
   elevated  the box bottom is not on the ground (sign or signal heads): bearing only
 `mobile` classes get a motion prediction while they are missed. `weight` scales the priority (hazards_3a note:
 only tree trunks near the corridor matter).
+
+`group`: classes the detector confuses on the same object and that mean the same thing for walking, so tracks may
+continue across them; the reported class is then a vote over the track's recent detections. Only short posts
+(bollard, cone_barrel: 4 % of real 3A object-frames flip between them) and the COCO car / truck / bus and bicycle /
+motorcycle are grouped. A person is never grouped with a vehicle or a two-wheeler (a cyclist or a person beside a
+car are two objects).
 """
 from __future__ import annotations
 
@@ -18,6 +24,7 @@ class Profile(NamedTuple):
     mobile: bool = False
     weight: float = 1.0
     known: bool = True
+    group: str = ""             # association group; empty = the class itself
 
 
 # configs/datasets/ontology.yaml: hazards_3a (12) + hazards_3b (1) = environment_v1 (13, proposed)
@@ -29,9 +36,11 @@ UNIFIED_CLASSES = CLASSES_3A + CLASSES_3B
 PROFILES = {
     "person": Profile(mobile=True), "two_wheeler": Profile(mobile=True), "vehicle": Profile(mobile=True),
     "dog": Profile(mobile=True), "tree": Profile(weight=0.5), "surface_damage": Profile("flat"),
+    "bollard": Profile(group="post"), "cone_barrel": Profile(group="post"),
     # COCO names used by the baseline Model A and the v0 comparison
-    "car": Profile(mobile=True), "bus": Profile(mobile=True), "truck": Profile(mobile=True),
-    "motorcycle": Profile(mobile=True), "bicycle": Profile(mobile=True),
+    "car": Profile(mobile=True, group="car"), "bus": Profile(mobile=True, group="car"),
+    "truck": Profile(mobile=True, group="car"), "motorcycle": Profile(mobile=True, group="cycle"),
+    "bicycle": Profile(mobile=True, group="cycle"),
     "traffic light": Profile("elevated"), "stop sign": Profile("elevated"), "parking meter": Profile("elevated"),
 }
 
@@ -41,3 +50,7 @@ def profile(cls: str) -> Profile:
     if cls in PROFILES:
         return PROFILES[cls]
     return Profile() if cls in UNIFIED_CLASSES else Profile(known=False)
+
+
+def group(cls: str) -> str:
+    return profile(cls).group or cls

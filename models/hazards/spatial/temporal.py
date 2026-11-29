@@ -101,6 +101,16 @@ def hazard_score(obs, state, cert, cfg, p=TEMPORAL) -> float:
     return profile(obs.cls).weight * state["rel"] * max(proximity, approach) * (0.5 + 0.5 * cert)
 
 
+def path_state(in_path, relevance_range, p=TEMPORAL):
+    """in | out | uncertain. The hysteresis decision is kept only when the relevance range (horizon and walking-
+    direction uncertainty, box vs contact profile) stays on its side: in needs the low end above the leave
+    threshold, out needs the high end below the enter threshold."""
+    lo, hi = relevance_range
+    if in_path:
+        return "in" if lo > p["leave"] else "uncertain"
+    return "out" if hi < p["enter"] else "uncertain"
+
+
 def rank(items):
     """Highest score first; ties broken by source and track id, so the order is deterministic."""
     return sorted(items, key=lambda it: (-round(it["score"], 9), it.get("source", ""), it["obs"].track_id or 0))

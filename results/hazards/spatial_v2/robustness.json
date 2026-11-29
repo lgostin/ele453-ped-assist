@@ -1,0 +1,950 @@
+{
+  "walking": {
+    "truth": {
+      "all": {
+        "continuity_missed": 0.997,
+        "false_in_path": 0.0,
+        "missed_in_path": 0.0107,
+        "excess_flips_min": 2.518,
+        "path_in_false": 0.0,
+        "path_out_missed": 0.0102,
+        "path_uncertain_share": 0.0032,
+        "id_switches": 38,
+        "tracks_per_object": 1.4086,
+        "class_accuracy": 1.0,
+        "tracks_mixing_objects": 0.0,
+        "drift": 0.1139,
+        "drift_persisted": 0.1139,
+        "drift_predicted": null,
+        "stale_false_in_path": 0.0,
+        "tail_s": 0.8828
+      },
+      "by_scene": {
+        "approach": {
+          "continuity_missed": 1.0,
+          "false_in_path": 0.0,
+          "missed_in_path": 0.0,
+          "excess_flips_min": 0.0,
+          "path_in_false": 0.0,
+          "path_out_missed": 0.0,
+          "path_uncertain_share": 0.0,
+          "id_switches": 0,
+          "tracks_per_object": 1.0,
+          "class_accuracy": 1.0,
+          "tracks_mixing_objects": 0.0,
+          "drift": 0.0034,
+          "drift_persisted": 0.0034,
+          "drift_predicted": null,
+          "stale_false_in_path": 0.0,
+          "tail_s": 0.8704
+        },
+        "scan": {
+          "continuity_missed": 0.996,
+          "false_in_path": 0.0,
+          "missed_in_path": 0.0,
+          "excess_flips_min": 0.0,
+          "path_in_false": 0.0,
+          "path_out_missed": 0.0,
+          "path_uncertain_share": 0.0,
+          "id_switches": 8,
+          "tracks_per_object": 1.3333,
+          "class_accuracy": 1.0,
+          "tracks_mixing_objects": 0.0,
+          "drift": 0.0568,
+          "drift_persisted": 0.0568,
+          "drift_predicted": null,
+          "stale_false_in_path": 0.0,
+          "tail_s": 0.8833
+        },
+        "turn": {
+          "continuity_missed": 1.0,
+          "false_in_path": 0.0,
+          "missed_in_path": 0.0,
+          "excess_flips_min": 0.0,
+          "path_in_false": 0.0,
+          "path_out_missed": 0.0,
+          "path_uncertain_share": 0.0153,
+          "id_switches": 0,
+          "tracks_per_object": 1.0,
+          "class_accuracy": 1.0,
+          "tracks_mixing_objects": 0.0,
+          "drift": 0.0143,
+          "drift_persisted": 0.0143,
+          "drift_predicted": null,
+          "stale_false_in_path": 0.0,
+          "tail_s": 0.9611
+        },
+        "stationary_scan": {
+          "continuity_missed": 0.9922,
+          "false_in_path": 0.0,
+          "missed_in_path": 0.0383,
+          "excess_flips_min": 8.036,
+          "path_in_false": 0.0,
+          "path_out_missed": 0.0288,
+          "path_uncertain_share": 0.0022,
+          "id_switches": 30,
+          "tracks_per_object": 2.25,
+          "class_accuracy": 1.0,
+          "tracks_mixing_objects": 0.0,
+          "drift": 0.2627,
+          "drift_persisted": 0.2627,
+          "drift_predicted": null,
+          "stale_false_in_path": 0.0,
+          "tail_s": 0.6833
+        }
+      },
+      "heading_err_deg_median_p95": {
+        "approach": [
+          0.0,
+          0.0
+        ],
+        "scan": [
+          0.0,
+          0.0
+        ],
+        "turn": [
+          0.0,
+          0.0
+        ],
+        "stationary_scan": [
+          0.0,
+          0.0
+        ]
+      },
+      "walking_states": {}
+    },
+    "vio": {
+      "all": {
+        "continuity_missed": 0.997,
+        "false_in_path": 0.0965,
+        "missed_in_path": 0.1445,
+        "excess_flips_min": 18.047,
+        "path_in_false": 0.0019,
+        "path_out_missed": 0.0066,
+        "path_uncertain_share": 0.293,
+        "id_switches": 40,
+        "tracks_per_object": 1.4086,
+        "class_accuracy": 1.0,
+        "tracks_mixing_objects": 0.0,
+        "drift": 0.0683,
+        "drift_persisted": 0.0683,
+        "drift_predicted": null,
+        "stale_false_in_path": 0.0989,
+        "tail_s": 0.8828
+      },
+      "by_scene": {
+        "approach": {
+          "continuity_missed": 1.0,
+          "false_in_path": 0.0,
+          "missed_in_path": 0.0019,
+          "excess_flips_min": 7.309,
+          "path_in_false": 0.0,
+          "path_out_missed": 0.0,
+          "path_uncertain_share": 0.1272,
+          "id_switches": 0,
+          "tracks_per_object": 1.0,
+          "class_accuracy": 1.0,
+          "tracks_mixing_objects": 0.0,
+          "drift": 0.0034,
+          "drift_persisted": 0.0034,
+          "drift_predicted": null,
+          "stale_false_in_path": 0.0,
+          "tail_s": 0.8704
+        },
+        "scan": {
+          "continuity_missed": 0.996,
+          "false_in_path": 0.0068,
+          "missed_in_path": 0.0213,
+          "excess_flips_min": 13.867,
+          "path_in_false": 0.0,
+          "path_out_missed": 0.0,
+          "path_uncertain_share": 0.1239,
+          "id_switches": 8,
+          "tracks_per_object": 1.3333,
+          "class_accuracy": 1.0,
+          "tracks_mixing_objects": 0.0,
+          "drift": 0.0568,
+          "drift_persisted": 0.0568,
+          "drift_predicted": null,
+          "stale_false_in_path": 0.0011,
+          "tail_s": 0.8833
+        },
+        "turn": {
+          "continuity_missed": 1.0,
+          "false_in_path": 0.0283,
+          "missed_in_path": 0.0009,
+          "excess_flips_min": 14.77,
+          "path_in_false": 0.0097,
+          "path_out_missed": 0.0,
+          "path_uncertain_share": 0.2626,
+          "id_switches": 0,
+          "tracks_per_object": 1.0,
+          "class_accuracy": 1.0,
+          "tracks_mixing_objects": 0.0,
+          "drift": 0.0143,
+          "drift_persisted": 0.0143,
+          "drift_predicted": null,
+          "stale_false_in_path": 0.0665,
+          "tail_s": 0.9611
+        },
+        "stationary_scan": {
+          "continuity_missed": 0.9922,
+          "false_in_path": 0.2395,
+          "missed_in_path": 0.4926,
+          "excess_flips_min": 32.143,
+          "path_in_false": 0.0011,
+          "path_out_missed": 0.0269,
+          "path_uncertain_share": 0.5885,
+          "id_switches": 32,
+          "tracks_per_object": 2.25,
+          "class_accuracy": 1.0,
+          "tracks_mixing_objects": 0.0,
+          "drift": 0.1496,
+          "drift_persisted": 0.1496,
+          "drift_predicted": null,
+          "stale_false_in_path": 0.2837,
+          "tail_s": 0.6833
+        }
+      },
+      "heading_err_deg_median_p95": {
+        "approach": [
+          1.37,
+          4.12
+        ],
+        "scan": [
+          1.46,
+          5.18
+        ],
+        "turn": [
+          1.84,
+          8.21
+        ],
+        "stationary_scan": [
+          3.92,
+          24.65
+        ]
+      },
+      "walking_states": {
+        "unknown": 519,
+        "walking": 2361
+      }
+    },
+    "gyro": {
+      "all": {
+        "continuity_missed": 0.997,
+        "false_in_path": 0.1966,
+        "missed_in_path": 0.2835,
+        "excess_flips_min": 11.857,
+        "path_in_false": 0.0646,
+        "path_out_missed": 0.1519,
+        "path_uncertain_share": 0.3991,
+        "id_switches": 38,
+        "tracks_per_object": 1.4086,
+        "class_accuracy": 1.0,
+        "tracks_mixing_objects": 0.0,
+        "drift": 0.0691,
+        "drift_persisted": 0.0691,
+        "drift_predicted": null,
+        "stale_false_in_path": 0.2094,
+        "tail_s": 0.8828
+      },
+      "by_scene": {
+        "approach": {
+          "continuity_missed": 1.0,
+          "false_in_path": 0.0,
+          "missed_in_path": 0.0,
+          "excess_flips_min": 0.0,
+          "path_in_false": 0.0,
+          "path_out_missed": 0.0,
+          "path_uncertain_share": 0.0171,
+          "id_switches": 0,
+          "tracks_per_object": 1.0,
+          "class_accuracy": 1.0,
+          "tracks_mixing_objects": 0.0,
+          "drift": 0.0034,
+          "drift_persisted": 0.0034,
+          "drift_predicted": null,
+          "stale_false_in_path": 0.0,
+          "tail_s": 0.8704
+        },
+        "scan": {
+          "continuity_missed": 0.996,
+          "false_in_path": 0.1235,
+          "missed_in_path": 0.1648,
+          "excess_flips_min": 13.075,
+          "path_in_false": 0.0701,
+          "path_out_missed": 0.1269,
+          "path_uncertain_share": 0.6665,
+          "id_switches": 8,
+          "tracks_per_object": 1.3333,
+          "class_accuracy": 1.0,
+          "tracks_mixing_objects": 0.0,
+          "drift": 0.0568,
+          "drift_persisted": 0.0568,
+          "drift_predicted": null,
+          "stale_false_in_path": 0.0703,
+          "tail_s": 0.8833
+        },
+        "turn": {
+          "continuity_missed": 1.0,
+          "false_in_path": 0.2527,
+          "missed_in_path": 0.3053,
+          "excess_flips_min": -3.211,
+          "path_in_false": 0.0913,
+          "path_out_missed": 0.087,
+          "path_uncertain_share": 0.3393,
+          "id_switches": 0,
+          "tracks_per_object": 1.0,
+          "class_accuracy": 1.0,
+          "tracks_mixing_objects": 0.0,
+          "drift": 0.0143,
+          "drift_persisted": 0.0143,
+          "drift_predicted": null,
+          "stale_false_in_path": 0.6677,
+          "tail_s": 0.9611
+        },
+        "stationary_scan": {
+          "continuity_missed": 0.9922,
+          "false_in_path": 0.3508,
+          "missed_in_path": 0.6811,
+          "excess_flips_min": 28.46,
+          "path_in_false": 0.3008,
+          "path_out_missed": 0.3226,
+          "path_uncertain_share": 0.5193,
+          "id_switches": 30,
+          "tracks_per_object": 2.25,
+          "class_accuracy": 1.0,
+          "tracks_mixing_objects": 0.0,
+          "drift": 0.1516,
+          "drift_persisted": 0.1516,
+          "drift_predicted": null,
+          "stale_false_in_path": 0.3257,
+          "tail_s": 0.6833
+        }
+      },
+      "heading_err_deg_median_p95": {
+        "approach": [
+          0.35,
+          1.17
+        ],
+        "scan": [
+          2.55,
+          13.56
+        ],
+        "turn": [
+          9.88,
+          36.38
+        ],
+        "stationary_scan": [
+          10.24,
+          24.65
+        ]
+      },
+      "walking_states": {
+        "assumed": 2880
+      }
+    },
+    "unknown": {
+      "all": {
+        "continuity_missed": 0.997,
+        "false_in_path": 0.1289,
+        "missed_in_path": 0.2898,
+        "excess_flips_min": 26.231,
+        "path_in_false": 0.0,
+        "path_out_missed": 0.3181,
+        "path_uncertain_share": 0.8731,
+        "id_switches": 38,
+        "tracks_per_object": 1.4086,
+        "class_accuracy": 1.0,
+        "tracks_mixing_objects": 0.0,
+        "drift": 0.1016,
+        "drift_persisted": 0.1016,
+        "drift_predicted": null,
+        "stale_false_in_path": 0.0462,
+        "tail_s": 0.8828
+      },
+      "by_scene": {
+        "approach": {
+          "continuity_missed": 1.0,
+          "false_in_path": 0.0,
+          "missed_in_path": 0.0,
+          "excess_flips_min": 1.624,
+          "path_in_false": 0.0,
+          "path_out_missed": null,
+          "path_uncertain_share": 0.9436,
+          "id_switches": 0,
+          "tracks_per_object": 1.0,
+          "class_accuracy": 1.0,
+          "tracks_mixing_objects": 0.0,
+          "drift": 0.0034,
+          "drift_persisted": 0.0034,
+          "drift_predicted": null,
+          "stale_false_in_path": 0.0,
+          "tail_s": 0.8704
+        },
+        "scan": {
+          "continuity_missed": 0.996,
+          "false_in_path": 0.2831,
+          "missed_in_path": 0.5235,
+          "excess_flips_min": 60.621,
+          "path_in_false": 0.0,
+          "path_out_missed": 0.0,
+          "path_uncertain_share": 0.8761,
+          "id_switches": 8,
+          "tracks_per_object": 1.3333,
+          "class_accuracy": 1.0,
+          "tracks_mixing_objects": 0.0,
+          "drift": 0.0585,
+          "drift_persisted": 0.0585,
+          "drift_predicted": null,
+          "stale_false_in_path": 0.0846,
+          "tail_s": 0.8833
+        },
+        "turn": {
+          "continuity_missed": 1.0,
+          "false_in_path": 0.0319,
+          "missed_in_path": 0.0208,
+          "excess_flips_min": 0.0,
+          "path_in_false": 0.0,
+          "path_out_missed": 0.0,
+          "path_uncertain_share": 0.8305,
+          "id_switches": 0,
+          "tracks_per_object": 1.0,
+          "class_accuracy": 1.0,
+          "tracks_mixing_objects": 0.0,
+          "drift": 0.0143,
+          "drift_persisted": 0.0143,
+          "drift_predicted": null,
+          "stale_false_in_path": 0.0127,
+          "tail_s": 0.9611
+        },
+        "stationary_scan": {
+          "continuity_missed": 0.9922,
+          "false_in_path": 0.1368,
+          "missed_in_path": 0.4951,
+          "excess_flips_min": 31.138,
+          "path_in_false": null,
+          "path_out_missed": 0.4994,
+          "path_uncertain_share": 0.8346,
+          "id_switches": 30,
+          "tracks_per_object": 2.25,
+          "class_accuracy": 1.0,
+          "tracks_mixing_objects": 0.0,
+          "drift": 0.2327,
+          "drift_persisted": 0.2327,
+          "drift_predicted": null,
+          "stale_false_in_path": 0.0475,
+          "tail_s": 0.6833
+        }
+      },
+      "heading_err_deg_median_p95": {
+        "approach": [
+          1.34,
+          2.0
+        ],
+        "scan": [
+          13.69,
+          19.89
+        ],
+        "turn": [
+          0.27,
+          14.41
+        ],
+        "stationary_scan": [
+          2.98,
+          34.63
+        ]
+      },
+      "walking_states": {
+        "unknown": 2880
+      }
+    },
+    "phase2": {
+      "all": {
+        "continuity_missed": 0.997,
+        "false_in_path": 0.1289,
+        "missed_in_path": 0.2898,
+        "excess_flips_min": 26.231,
+        "path_in_false": 0.1127,
+        "path_out_missed": 0.22,
+        "path_uncertain_share": 0.0227,
+        "id_switches": 38,
+        "tracks_per_object": 1.4086,
+        "class_accuracy": 1.0,
+        "tracks_mixing_objects": 0.0,
+        "drift": 0.1016,
+        "drift_persisted": 0.1016,
+        "drift_predicted": null,
+        "stale_false_in_path": 0.0462,
+        "tail_s": 0.8828
+      },
+      "by_scene": {
+        "approach": {
+          "continuity_missed": 1.0,
+          "false_in_path": 0.0,
+          "missed_in_path": 0.0,
+          "excess_flips_min": 1.624,
+          "path_in_false": 0.0,
+          "path_out_missed": 0.0,
+          "path_uncertain_share": 0.0063,
+          "id_switches": 0,
+          "tracks_per_object": 1.0,
+          "class_accuracy": 1.0,
+          "tracks_mixing_objects": 0.0,
+          "drift": 0.0034,
+          "drift_persisted": 0.0034,
+          "drift_predicted": null,
+          "stale_false_in_path": 0.0,
+          "tail_s": 0.8704
+        },
+        "scan": {
+          "continuity_missed": 0.996,
+          "false_in_path": 0.2831,
+          "missed_in_path": 0.5235,
+          "excess_flips_min": 60.621,
+          "path_in_false": 0.2805,
+          "path_out_missed": 0.3858,
+          "path_uncertain_share": 0.0403,
+          "id_switches": 8,
+          "tracks_per_object": 1.3333,
+          "class_accuracy": 1.0,
+          "tracks_mixing_objects": 0.0,
+          "drift": 0.0585,
+          "drift_persisted": 0.0585,
+          "drift_predicted": null,
+          "stale_false_in_path": 0.0846,
+          "tail_s": 0.8833
+        },
+        "turn": {
+          "continuity_missed": 1.0,
+          "false_in_path": 0.0319,
+          "missed_in_path": 0.0208,
+          "excess_flips_min": 0.0,
+          "path_in_false": 0.0199,
+          "path_out_missed": 0.0167,
+          "path_uncertain_share": 0.0232,
+          "id_switches": 0,
+          "tracks_per_object": 1.0,
+          "class_accuracy": 1.0,
+          "tracks_mixing_objects": 0.0,
+          "drift": 0.0143,
+          "drift_persisted": 0.0143,
+          "drift_predicted": null,
+          "stale_false_in_path": 0.0127,
+          "tail_s": 0.9611
+        },
+        "stationary_scan": {
+          "continuity_missed": 0.9922,
+          "false_in_path": 0.1368,
+          "missed_in_path": 0.4951,
+          "excess_flips_min": 31.138,
+          "path_in_false": 0.2054,
+          "path_out_missed": 0.2758,
+          "path_uncertain_share": 0.021,
+          "id_switches": 30,
+          "tracks_per_object": 2.25,
+          "class_accuracy": 1.0,
+          "tracks_mixing_objects": 0.0,
+          "drift": 0.2327,
+          "drift_persisted": 0.2327,
+          "drift_predicted": null,
+          "stale_false_in_path": 0.0475,
+          "tail_s": 0.6833
+        }
+      },
+      "heading_err_deg_median_p95": {
+        "approach": [
+          1.34,
+          2.0
+        ],
+        "scan": [
+          13.69,
+          19.89
+        ],
+        "turn": [
+          0.27,
+          14.41
+        ],
+        "stationary_scan": [
+          2.98,
+          34.63
+        ]
+      },
+      "walking_states": {}
+    }
+  },
+  "classes": {
+    "groups_and_votes": {
+      "all": {
+        "continuity_missed": 0.9605,
+        "false_in_path": 0.001,
+        "missed_in_path": 0.0039,
+        "excess_flips_min": 2.276,
+        "path_in_false": 0.0004,
+        "path_out_missed": 0.0046,
+        "path_uncertain_share": 0.0063,
+        "id_switches": 23,
+        "tracks_per_object": 1.1905,
+        "class_accuracy": 0.9812,
+        "tracks_mixing_objects": 0.1087,
+        "drift": 0.0428,
+        "drift_persisted": 0.0225,
+        "drift_predicted": 0.0692,
+        "stale_false_in_path": 0.0,
+        "tail_s": 0.8756
+      },
+      "by_scene": {
+        "approach": {
+          "continuity_missed": 0.9938,
+          "false_in_path": 0.0,
+          "missed_in_path": 0.0,
+          "excess_flips_min": 2.44,
+          "path_in_false": 0.0,
+          "path_out_missed": 0.0,
+          "path_uncertain_share": 0.0063,
+          "id_switches": 0,
+          "tracks_per_object": 1.0,
+          "class_accuracy": 0.9864,
+          "tracks_mixing_objects": 0.0,
+          "drift": 0.0254,
+          "drift_persisted": 0.0254,
+          "drift_predicted": null,
+          "stale_false_in_path": 0.0,
+          "tail_s": 0.85
+        },
+        "crossing": {
+          "continuity_missed": 0.9138,
+          "false_in_path": 0.0021,
+          "missed_in_path": 0.0086,
+          "excess_flips_min": 2.067,
+          "path_in_false": 0.0011,
+          "path_out_missed": 0.0095,
+          "path_uncertain_share": 0.0063,
+          "id_switches": 23,
+          "tracks_per_object": 1.4444,
+          "class_accuracy": 0.9745,
+          "tracks_mixing_objects": 0.2273,
+          "drift": 0.0602,
+          "drift_persisted": 0.0,
+          "drift_predicted": 0.0692,
+          "stale_false_in_path": 0.0,
+          "tail_s": 0.9139
+        }
+      }
+    },
+    "class_gated": {
+      "all": {
+        "continuity_missed": 0.9605,
+        "false_in_path": 0.001,
+        "missed_in_path": 0.0039,
+        "excess_flips_min": 2.276,
+        "path_in_false": 0.0004,
+        "path_out_missed": 0.0046,
+        "path_uncertain_share": 0.0063,
+        "id_switches": 343,
+        "tracks_per_object": 1.3333,
+        "class_accuracy": 0.9573,
+        "tracks_mixing_objects": 0.0962,
+        "drift": 0.0462,
+        "drift_persisted": 0.0298,
+        "drift_predicted": 0.0692,
+        "stale_false_in_path": 0.0,
+        "tail_s": 0.8756
+      },
+      "by_scene": {
+        "approach": {
+          "continuity_missed": 0.9938,
+          "false_in_path": 0.0,
+          "missed_in_path": 0.0,
+          "excess_flips_min": 2.442,
+          "path_in_false": 0.0,
+          "path_out_missed": 0.0,
+          "path_uncertain_share": 0.0063,
+          "id_switches": 320,
+          "tracks_per_object": 1.25,
+          "class_accuracy": 0.9437,
+          "tracks_mixing_objects": 0.0,
+          "drift": 0.0333,
+          "drift_persisted": 0.0333,
+          "drift_predicted": null,
+          "stale_false_in_path": 0.0,
+          "tail_s": 0.85
+        },
+        "crossing": {
+          "continuity_missed": 0.9138,
+          "false_in_path": 0.0021,
+          "missed_in_path": 0.0086,
+          "excess_flips_min": 2.067,
+          "path_in_false": 0.0011,
+          "path_out_missed": 0.0095,
+          "path_uncertain_share": 0.0063,
+          "id_switches": 23,
+          "tracks_per_object": 1.4444,
+          "class_accuracy": 0.9745,
+          "tracks_mixing_objects": 0.2273,
+          "drift": 0.0602,
+          "drift_persisted": 0.0,
+          "drift_predicted": 0.0692,
+          "stale_false_in_path": 0.0,
+          "tail_s": 0.9139
+        }
+      }
+    }
+  },
+  "persistence": {
+    "misses_0.15_age_0.25": {
+      "continuity_missed": 0.9416,
+      "false_in_path": 0.1032,
+      "missed_in_path": 0.1433,
+      "excess_flips_min": 18.1,
+      "path_in_false": 0.079,
+      "path_out_missed": 0.1339,
+      "path_uncertain_share": 0.0173,
+      "id_switches": 49,
+      "tracks_per_object": 1.4537,
+      "class_accuracy": 1.0,
+      "tracks_mixing_objects": 0.0,
+      "drift": 0.0122,
+      "drift_persisted": 0.0161,
+      "drift_predicted": 0.0017,
+      "stale_false_in_path": 0.0897,
+      "tail_s": 0.2214
+    },
+    "misses_0.15_age_0.5": {
+      "continuity_missed": 0.9676,
+      "false_in_path": 0.1026,
+      "missed_in_path": 0.1386,
+      "excess_flips_min": 17.651,
+      "path_in_false": 0.0818,
+      "path_out_missed": 0.1253,
+      "path_uncertain_share": 0.0172,
+      "id_switches": 28,
+      "tracks_per_object": 1.2593,
+      "class_accuracy": 1.0,
+      "tracks_mixing_objects": 0.0,
+      "drift": 0.0168,
+      "drift_persisted": 0.0193,
+      "drift_predicted": 0.0099,
+      "stale_false_in_path": 0.089,
+      "tail_s": 0.4761
+    },
+    "misses_0.15_age_1.0": {
+      "continuity_missed": 0.9676,
+      "false_in_path": 0.1013,
+      "missed_in_path": 0.1334,
+      "excess_flips_min": 16.479,
+      "path_in_false": 0.0875,
+      "path_out_missed": 0.1127,
+      "path_uncertain_share": 0.016,
+      "id_switches": 20,
+      "tracks_per_object": 1.1852,
+      "class_accuracy": 1.0,
+      "tracks_mixing_objects": 0.0,
+      "drift": 0.0262,
+      "drift_persisted": 0.032,
+      "drift_predicted": 0.0099,
+      "stale_false_in_path": 0.09,
+      "tail_s": 0.8996
+    },
+    "misses_0.15_age_2.0": {
+      "continuity_missed": 0.9676,
+      "false_in_path": 0.1169,
+      "missed_in_path": 0.1277,
+      "excess_flips_min": 16.208,
+      "path_in_false": 0.1129,
+      "path_out_missed": 0.0986,
+      "path_uncertain_share": 0.015,
+      "id_switches": 27,
+      "tracks_per_object": 1.1759,
+      "class_accuracy": 1.0,
+      "tracks_mixing_objects": 0.0,
+      "drift": 0.0695,
+      "drift_persisted": 0.09,
+      "drift_predicted": 0.0099,
+      "stale_false_in_path": 0.1308,
+      "tail_s": 1.6432
+    },
+    "misses_0.15_age_3.0": {
+      "continuity_missed": 0.9676,
+      "false_in_path": 0.1421,
+      "missed_in_path": 0.125,
+      "excess_flips_min": 16.502,
+      "path_in_false": 0.1468,
+      "path_out_missed": 0.0902,
+      "path_uncertain_share": 0.0159,
+      "id_switches": 25,
+      "tracks_per_object": 1.1759,
+      "class_accuracy": 1.0,
+      "tracks_mixing_objects": 0.0,
+      "drift": 0.0819,
+      "drift_persisted": 0.1063,
+      "drift_predicted": 0.0099,
+      "stale_false_in_path": 0.1757,
+      "tail_s": 2.2863
+    },
+    "misses_0.3_age_0.25": {
+      "continuity_missed": 0.913,
+      "false_in_path": 0.1072,
+      "missed_in_path": 0.145,
+      "excess_flips_min": 19.179,
+      "path_in_false": 0.082,
+      "path_out_missed": 0.1374,
+      "path_uncertain_share": 0.0177,
+      "id_switches": 86,
+      "tracks_per_object": 1.7963,
+      "class_accuracy": 1.0,
+      "tracks_mixing_objects": 0.0157,
+      "drift": 0.0037,
+      "drift_persisted": 0.0049,
+      "drift_predicted": 0.0008,
+      "stale_false_in_path": 0.0989,
+      "tail_s": 0.1953
+    },
+    "misses_0.3_age_0.5": {
+      "continuity_missed": 0.9634,
+      "false_in_path": 0.1036,
+      "missed_in_path": 0.1396,
+      "excess_flips_min": 17.446,
+      "path_in_false": 0.0825,
+      "path_out_missed": 0.1278,
+      "path_uncertain_share": 0.0173,
+      "id_switches": 28,
+      "tracks_per_object": 1.2593,
+      "class_accuracy": 1.0,
+      "tracks_mixing_objects": 0.0,
+      "drift": 0.0079,
+      "drift_persisted": 0.0109,
+      "drift_predicted": 0.0,
+      "stale_false_in_path": 0.093,
+      "tail_s": 0.4457
+    },
+    "misses_0.3_age_1.0": {
+      "continuity_missed": 0.9634,
+      "false_in_path": 0.1031,
+      "missed_in_path": 0.1343,
+      "excess_flips_min": 16.647,
+      "path_in_false": 0.089,
+      "path_out_missed": 0.1148,
+      "path_uncertain_share": 0.0163,
+      "id_switches": 19,
+      "tracks_per_object": 1.1759,
+      "class_accuracy": 1.0,
+      "tracks_mixing_objects": 0.0,
+      "drift": 0.0118,
+      "drift_persisted": 0.0162,
+      "drift_predicted": 0.0,
+      "stale_false_in_path": 0.095,
+      "tail_s": 0.8722
+    },
+    "misses_0.3_age_2.0": {
+      "continuity_missed": 0.969,
+      "false_in_path": 0.1178,
+      "missed_in_path": 0.1281,
+      "excess_flips_min": 16.222,
+      "path_in_false": 0.1138,
+      "path_out_missed": 0.1,
+      "path_uncertain_share": 0.0151,
+      "id_switches": 24,
+      "tracks_per_object": 1.1667,
+      "class_accuracy": 1.0,
+      "tracks_mixing_objects": 0.0,
+      "drift": 0.0348,
+      "drift_persisted": 0.0474,
+      "drift_predicted": 0.0,
+      "stale_false_in_path": 0.1253,
+      "tail_s": 1.6278
+    },
+    "misses_0.3_age_3.0": {
+      "continuity_missed": 0.969,
+      "false_in_path": 0.1464,
+      "missed_in_path": 0.1254,
+      "excess_flips_min": 16.569,
+      "path_in_false": 0.1512,
+      "path_out_missed": 0.0914,
+      "path_uncertain_share": 0.0156,
+      "id_switches": 24,
+      "tracks_per_object": 1.1667,
+      "class_accuracy": 1.0,
+      "tracks_mixing_objects": 0.0,
+      "drift": 0.0425,
+      "drift_persisted": 0.0578,
+      "drift_predicted": 0.0,
+      "stale_false_in_path": 0.1705,
+      "tail_s": 2.2684
+    }
+  },
+  "alerts": {
+    "misses_0.15": {
+      "naive": {
+        "announcements_per_min": 38.0,
+        "from_stale": 9,
+        "from_false_positives": 0,
+        "repeats_per_min": 7.5,
+        "truly_outside_margin": 7,
+        "objects_in_path": 45,
+        "objects_never_announced": 0,
+        "mean_delay_s": 0.043,
+        "repeats_by_scene": {
+          "approach": 0,
+          "crossing": 2,
+          "street": 1,
+          "scan": 0,
+          "look_down": 12
+        }
+      },
+      "gated": {
+        "announcements_per_min": 36.0,
+        "from_stale": 0,
+        "from_false_positives": 0,
+        "repeats_per_min": 7.5,
+        "truly_outside_margin": 3,
+        "objects_in_path": 45,
+        "objects_never_announced": 0,
+        "mean_delay_s": 0.289,
+        "repeats_by_scene": {
+          "approach": 0,
+          "crossing": 2,
+          "street": 1,
+          "scan": 0,
+          "look_down": 12
+        }
+      }
+    },
+    "misses_0.3": {
+      "naive": {
+        "announcements_per_min": 39.5,
+        "from_stale": 12,
+        "from_false_positives": 0,
+        "repeats_per_min": 8.5,
+        "truly_outside_margin": 8,
+        "objects_in_path": 45,
+        "objects_never_announced": 0,
+        "mean_delay_s": 0.038,
+        "repeats_by_scene": {
+          "approach": 0,
+          "crossing": 4,
+          "street": 1,
+          "scan": 0,
+          "look_down": 12
+        }
+      },
+      "gated": {
+        "announcements_per_min": 37.0,
+        "from_stale": 0,
+        "from_false_positives": 0,
+        "repeats_per_min": 8.5,
+        "truly_outside_margin": 3,
+        "objects_in_path": 45,
+        "objects_never_announced": 0,
+        "mean_delay_s": 0.272,
+        "repeats_by_scene": {
+          "approach": 0,
+          "crossing": 4,
+          "street": 1,
+          "scan": 0,
+          "look_down": 12
+        }
+      }
+    }
+  }
+}

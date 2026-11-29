@@ -33,11 +33,13 @@ from data.common import data_root  # noqa: E402
 from models.hazards.experiments.spatial_detections import load_frame  # noqa: E402
 from models.hazards.experiments.spatial_eval import to_detections  # noqa: E402
 from models.hazards.experiments.spatial_motion import ZOOM, render, rotation, true_horizon, warp_box  # noqa: E402
-from models.hazards.experiments.spatial_seq_eval import evaluate_sequence, write_video  # noqa: E402
+from models.hazards.experiments.spatial_seq_eval import CONFIGS_V2, evaluate_sequence, write_video  # noqa: E402
 from models.hazards.spatial import geometry as geo  # noqa: E402
 from models.hazards.spatial import observation as obsv  # noqa: E402
 from models.hazards.spatial.horizon import estimate_horizon  # noqa: E402
+from models.hazards.spatial.classes import group  # noqa: E402
 from ped_assist.contracts.types import Detection  # noqa: E402
+from ped_assist.tracking.iou_tracker import iou  # noqa: E402
 
 FPS, SECONDS = 30, 6
 VAL = data_root() / "datasets" / "walkscapes-dataset-data-main" / "dataset" / "imgs" / "val"
@@ -94,8 +96,9 @@ def detect(args, cfg_base):
         print(name, sum(len(f["3a"]) for f in frames), sum(len(f["3b"]) for f in frames))
 
 
-def sequence(path, cfg_base, cfg):
-    """Frames, per-frame detections by source, truth boxes and true horizons of one cached sequence."""
+def sequence(path, cfg_base, cfg, dedupe=False):
+    """Frames, per-frame detections by source, truth boxes and true horizons of one cached sequence. dedupe (phase 3):
+    merge frame-0 truth objects of the same class group that overlap (IoU >= 0.5)."""
     cache = json.loads(path.read_text())
     base = load_frame(VAL / cache["base"])
     H, W = base.shape[:2]
@@ -104,6 +107,13 @@ def sequence(path, cfg_base, cfg):
     dets = [{s: [Detection(c, conf, tuple(b), s) for c, conf, *b in f[s]] for s in f} for f in cache["frames"]]
     ref = estimate_horizon(frames[0], geo.prior_horizon(W, H, cfg), geo.focal_px(W, H, cfg))
     objects = [d for s in ("3a", "3b") for d in dets[0][s] if d.conf >= 0.4]
+    if dedupe:
+        # One physical object, one truth object: frame 0 often has a bollard box and a cone_barrel box on one post
+        kept = []
+        for d in sorted(objects, key=lambda d: -d.conf):
+            if not any(group(k.cls) == group(d.cls) and iou(k.xyxy, d.xyxy) >= 0.5 for k in kept):
+                kept.append(d)
+        objects = kept
     truth = []
     for Hm in hs:
         G = Hm @ np.linalg.inv(hs[0])
@@ -118,6 +128,7 @@ def main():
     ap.add_argument("--weights-3a")
     ap.add_argument("--weights-3b")
     ap.add_argument("--video", default="", help="sequence name to render as the diagnostic video")
+    ap.add_argument("--phase3", action="store_true", help="evaluate the phase 3 configurations (CONFIGS_V2)")
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args()
     cv2.setNumThreads(1)
@@ -130,9 +141,9 @@ def main():
     for path in sorted(args.out.glob("*.json")):
         if path.stem == "sequence_metrics":
             continue
-        seq = sequence(path, cfg_base, cfg)
-        results[path.stem] = evaluate_sequence(seq, cfg, FPS)
-        print(path.stem, json.dumps(results[path.stem]["v1"]))
+        seq = sequence(path, cfg_base, cfg, dedupe=args.phase3)
+        results[path.stem] = evaluate_sequence(seq, cfg, FPS, CONFIGS_V2 if args.phase3 else None)
+        print(path.stem, json.dumps(results[path.stem]["v2" if args.phase3 else "v1"]))
         if path.stem == args.video:
             write_video(seq, cfg, FPS, args.out / f"demo_{path.stem}.mp4")
     (args.out / "sequence_metrics.json").write_text(json.dumps(results, indent=2))

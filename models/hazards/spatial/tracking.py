@@ -51,16 +51,22 @@ def relink(tracker, t, p=TRACKING):
         for old in tracker.tracks.values():
             if old.cls != tr.cls or old.misses == 0 or old.hits < tracker.min_hits:
                 continue
-            (a, b), (c, d) = _centre_size(tr.det.xyxy), _centre_size(old.det.xyxy)
-            dist = math.hypot(a[0] - c[0], a[1] - c[1]) / max(b[2], d[2])
-            scale = max(b[0] / max(d[0], 1e-6), d[0] / max(b[0], 1e-6), b[1] / max(d[1], 1e-6), d[1] / max(b[1], 1e-6))
-            if dist < p["relink_dist"] and scale < p["relink_scale"] and dist < best_d:
+            ok, dist = close(tr.det.xyxy, old.det.xyxy, p)
+            if ok and dist < best_d:
                 best, best_d = old, dist
         if best is not None:
             best.det, best.misses, best.last_t = tr.det, 0, t
             best.hits += 1
             best.conf_hist = (best.conf_hist + [tr.det.conf])[-tracker.conf_window:]
             del tracker.tracks[tr.id]
+
+
+def close(box, other, p=TRACKING):
+    """The re-link test: centres closer than relink_dist x the larger diagonal, size ratio below relink_scale."""
+    (a, b), (c, d) = _centre_size(box), _centre_size(other)
+    dist = math.hypot(a[0] - c[0], a[1] - c[1]) / max(b[2], d[2])
+    scale = max(b[0] / max(d[0], 1e-6), d[0] / max(b[0], 1e-6), b[1] / max(d[1], 1e-6), d[1] / max(b[1], 1e-6))
+    return dist < p["relink_dist"] and scale < p["relink_scale"], dist
 
 
 def _centre_size(box):
@@ -108,11 +114,17 @@ def correct(tracker, t, beta=TRACKING["beta"]):
         m["v"] = (m["v"][0] + beta * rx / dt, m["v"][1] + beta * ry / dt)
 
 
-def expire(tracker, t, p=TRACKING):
+def expire(tracker, t, max_age_s=TRACKING["max_age_s"], p=TRACKING):
+    """Drop tracks whose evidence is older than max_age_s, and tentative tracks after a miss; returns the confirmed
+    tracks that expired (their evidence is too old; that is not evidence that the object has gone)."""
+    expired = []
     for tid, tr in list(tracker.tracks.items()):
         tentative = tr.hits < tracker.min_hits
-        if t - tr.last_t > p["max_age_s"] or (tentative and tr.misses > p["tentative_misses"]):
+        if t - tr.last_t > max_age_s or (tentative and tr.misses > p["tentative_misses"]):
             del tracker.tracks[tid]
+            if not tentative:
+                expired.append(tr)
+    return expired
 
 
 def log_motion(log, t, dx, dy, keep_s=TRACKING["log_s"]):

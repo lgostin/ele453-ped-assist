@@ -60,7 +60,8 @@ def render(scene: sy.Scene, t, texture):
     xs, ys = geo.horizon_to_image([-2 * sy.W, 2 * sy.W], [-3, -3], hz, sy.W, sy.H)
     sky = np.array([[xs[0], ys[0]], [xs[1], ys[1]], [xs[1], -10 * sy.H], [xs[0], -10 * sy.H]], np.int32)
     cv2.fillPoly(img, [sky], (235, 205, 170))
-    order = sorted(scene.objects, key=lambda o: -(o.z + o.vz * t - scene.speed * t))
+    # Far to near: camera depth of each object's centre
+    order = sorted(scene.objects, key=lambda o: -sy.project(sy.corners(o, t).mean(0, keepdims=True), R, C)[1][0])
     for obj in order:
         xy, z = sy.project(sy.corners(obj, t), R, C)
         if (z < 0.3).any() or not np.all(np.isfinite(xy)):

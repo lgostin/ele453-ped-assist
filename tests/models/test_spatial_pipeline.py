@@ -94,7 +94,7 @@ def test_missed_object_stays_reported_as_stale_then_expires():
     hz, d = sy.truth_horizon(sc, 0), det_of(sc.objects[0], sc)
     seen = [(i / 30, [d]) for i in range(10)]
     stale = run(seen + [(10 / 30 + i / 30, []) for i in range(10)], hz)["hazards"]
-    assert len(stale) == 1 and stale[0]["status"] == "stale" and stale[0]["age_s"] == pytest.approx(10 / 30)
+    assert len(stale) == 1 and stale[0]["status"] == "persisted" and stale[0]["age_s"] == pytest.approx(10 / 30)
     gone = run(seen + [(10 / 30 + i / 30, []) for i in range(40)], hz)["hazards"]
     assert gone == []                        # expired after max_age_s: too old, not evidence of a free path
     v0 = run(seen + [(10 / 30, [])], hz, persistence=False, prediction=False, merge=False)["hazards"]
@@ -154,7 +154,7 @@ def test_mobile_objects_are_predicted_through_missed_frames():
     truth = sy.truth_box(obj, sc, 24 / 30)
     predicted = run(frames, hz)["hazards"][0]
     frozen = run(frames, hz, prediction=False)["hazards"][0]
-    assert predicted["status"] == "stale" and iou(predicted["box"], truth) > 0.5 > iou(frozen["box"], truth)
+    assert predicted["status"] == "predicted" and frozen["status"] == "persisted" and iou(predicted["box"], truth) > 0.5 > iou(frozen["box"], truth)
 
 
 def test_distance_is_predicted_at_constant_speed():

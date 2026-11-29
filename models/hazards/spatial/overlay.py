@@ -46,9 +46,9 @@ def _describe(item, full=True):
     flags = [SHORT[obs.contact]]
     lo, hi = obs.relevance_range
     if lo < 0.3 <= 0.6 <= hi:
-        flags.append("r?")             # the horizon uncertainty alone could move it in or out of the path
-    if item.get("status") == "stale":
-        flags.append(f"stale {item['age_s']:.2f}s")
+        flags.append("r?")             # horizon or walking-direction uncertainty could move it in or out of the path
+    if item.get("status", "observed") != "observed":
+        flags.append(f"{item['status']} {item['age_s']:.2f}s")
     return " ".join(x for x in (item.get("rank", ""), ident, obs.cls, d, *flags) if x)
 
 
@@ -94,12 +94,12 @@ def draw(image, hz, cfg, observations=(), ground=None, blobs=(), title="", laten
     for item in observations:
         x1, y1, x2, y2 = (int(v) for v in item["box"])
         colour = _colour(item)
-        if item.get("status") == "stale":
+        if item.get("status", "observed") != "observed":
             _dashed_box(out, item["box"], colour, max(1, int(scale)))
         else:
             cv2.rectangle(out, (x1, y1), (x2, y2), colour, max(2, int(2 * scale)))
         # Contact point: filled when visible, hollow when it is only a bound or a guess
-        visible = item["obs"].contact == "visible" and item.get("status") != "stale"
+        visible = item["obs"].contact == "visible" and item.get("status", "observed") == "observed"
         cv2.circle(out, ((x1 + x2) // 2, y2), int(6 * scale), colour, -1 if visible else max(1, int(2 * scale)))
         # Full labels for ranked or in-path items; the rest only get their id, to keep the view readable
         full = bool(item.get("rank")) or colour == COLOURS["in"] or "source" not in item
