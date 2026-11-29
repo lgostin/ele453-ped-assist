@@ -1,6 +1,7 @@
 # Model 3: environmental perception
 
-**Owner:** Daniel (confirmed). **Status:** 3A runs in the baseline (COCO yolov8n, no training). 3B is not started.
+**Owner:** Daniel (confirmed). **Status:** 3A runs in the baseline and standalone (COCO yolov8n, no training),
+benchmarked at 320–960 px. 3B: first classical-proposal experiment done; no network trained; architecture open.
 
 ## Responsibility
 
@@ -29,7 +30,28 @@ folder into `obstacles/`, `ground/` and `spatial/` only when their implementatio
 
 Tracking, geometry and alerts are **shared runtime**. Agree changes to them with the team (`CONTRIBUTING.md`).
 
-## Planned files
+## Files
 
-`model.py`, `dataset.py`, `train.py`, `evaluate.py`, `export.py` (3B only; 3A needs no training).
+| File | What |
+|---|---|
+| `obstacles/inference.py` | 3A on images: pretrained YOLO through the shared `UltralyticsDetector`; weights, input size, confidence, classes and device are options |
+| `ground/proposals.py` | 3B approach 3, step 1: ground region → Gaussian → Canny → closing → components → filter → NMS → padded crops, in original-image coordinates |
+| `experiments/benchmark.py` | 3A latency per stage, end-to-end and peak GPU memory at several input sizes |
+| `experiments/visualize.py` | figure of every proposal stage, candidate counts, sizes and latency |
+
+```powershell
+python models/hazards/obstacles/inference.py --source <image or folder> --device 0
+python models/hazards/experiments/benchmark.py --source <image folder> --device 0
+python models/hazards/experiments/visualize.py --images <img> [<img> ...]
+python -m pytest -q tests/models
+```
+
+Pretrained weights download to `artifacts/weights/pretrained/` (checksum in
+`results/hazards/obstacles_pretrained_v0/weights.yaml`); bulk outputs go to `artifacts/hazards/`.
+
+Results: `results/hazards/obstacles_pretrained_v0/` (3A benchmark and failure cases),
+`results/hazards/ground_proposals_v0/` (proposal figures and failure modes).
+Incoming data: `docs/datasets/HAZARDS_DATA_PLAN.md`.
+
+Training, evaluation, segmentation, classification and export scripts are added when those stages start.
 Training outputs go to `artifacts/runs/`; results summaries go to `results/hazards/`.
