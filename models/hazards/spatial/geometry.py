@@ -1,17 +1,19 @@
-"""Ground-plane geometry for one frame: horizon, walking corridor, ground contact, proximity, path relevance.
+"""Ground-plane geometry for one frame: horizon, camera pitch and yaw, ground positions, walking corridor.
 
 Model: pinhole camera at height h_c above a flat ground, pitched down by theta, rolled by phi, focal length f
 (pixels). Image coordinates are rotated so u runs along the horizon and v points down, away from it, with the
 origin at the apex (the point of the horizon straight ahead of the camera). A ground point at lateral offset X
-and forward distance Z then lies at
+and forward distance Z (camera's forward frame) then lies at
 
     u = f X / Z_c,   v = f h_c / (Z_c cos theta),   with Z_c = Z cos theta + h_c sin theta
 
 so  X / h_c = (u / v) / cos theta  and  Z / h_c = (f / v - sin theta cos theta) / cos^2 theta.
+When the user walks in a direction at angle psi from the camera's forward direction (Horizon.heading, e.g. from an
+IMU), the walking frame is this frame rotated by psi on the ground.
 
 Everything is expressed in camera heights: the scale h_c itself is unknown from RGB alone, so no metric distance
-is claimed. The corridor |X| <= k h_c is a triangle with its apex on the horizon whose slope k cos theta does
-not depend on f.
+is claimed. Without yaw the corridor |X| <= k h_c is a triangle with its apex on the horizon whose slope
+k cos theta does not depend on f.
 """
 from __future__ import annotations
 
@@ -21,10 +23,6 @@ from typing import NamedTuple, Optional
 
 import cv2
 import numpy as np
-
-# The bottom of these boxes is not on the ground (sign or signal heads on poles)
-ELEVATED_CLASSES = {"traffic light", "stop sign", "parking meter"}
-
 
 @dataclass
 class SpatialConfig:
@@ -44,19 +42,6 @@ class Horizon(NamedTuple):
     source: str = "prior"   # prior | vp | depth | imu
     heading: float = 0.0    # walking direction: its vanishing point's offset along the horizon from the camera's
                             # straight-ahead point (pixels). 0 when the user walks where the camera points
-
-
-@dataclass
-class SpatialObservation:
-    cls: str
-    contact: str             # visible | truncated | occluded | elevated | above_horizon
-    distance: float          # camera heights to the contact point; nan if unknown; an upper bound unless visible
-    lateral: tuple           # (left, right) edges of the footprint, camera heights, negative is left
-    relevance: float         # 1 inside the corridor, falls linearly to 0 across the margin
-    side: str                # left | ahead | right
-    band: str                # near | mid | far | unknown
-    conf: float = 0.0        # detector confidence
-    track_id: Optional[int] = None
 
 
 def focal_px(W, H, cfg: SpatialConfig) -> float:
@@ -96,68 +81,57 @@ def pitch(hz: Horizon, W, H, cfg: SpatialConfig) -> float:
     return math.atan2(float(v_centre), focal_px(W, H, cfg))
 
 
+def yaw(hz: Horizon, W, H, cfg: SpatialConfig) -> float:
+    """Angle psi from the camera's forward direction to the walking direction, on the ground (right positive).
+
+    A ground direction at angle psi has its vanishing point at u = f tan(psi) / cos(theta) along the horizon.
+    """
+    return math.atan(hz.heading * math.cos(pitch(hz, W, H, cfg)) / focal_px(W, H, cfg))
+
+
 def ground_position(x, y, hz: Horizon, W, H, cfg: SpatialConfig):
-    """Lateral offset X and forward distance Z of ground pixels, in camera heights (nan at or above the horizon)."""
-    u, v = image_to_horizon(x, y, hz, W, H)
-    theta, f = pitch(hz, W, H, cfg), focal_px(W, H, cfg)
+    """Lateral offset X and forward distance Z of ground pixels in the walking frame, in camera heights.
+
+    nan at or above the horizon. Computed in the camera's forward frame (apex without heading), then rotated by psi.
+    """
+    u, v = image_to_horizon(x, y, hz._replace(heading=0.0), W, H)
+    theta, f, psi = pitch(hz, W, H, cfg), focal_px(W, H, cfg), yaw(hz, W, H, cfg)
     v = np.where(v > 1e-6, v, np.nan)
     lateral = u / v / math.cos(theta)
     distance = (f / v - math.sin(theta) * math.cos(theta)) / math.cos(theta) ** 2
-    return lateral, distance
+    return (lateral * math.cos(psi) - distance * math.sin(psi),
+            lateral * math.sin(psi) + distance * math.cos(psi))
+
+
+def ground_to_image(X, Z, hz: Horizon, W, H, cfg: SpatialConfig):
+    """Pixels of ground points given in the walking frame (camera heights): the inverse of ground_position."""
+    theta, f, psi = pitch(hz, W, H, cfg), focal_px(W, H, cfg), yaw(hz, W, H, cfg)
+    X, Z = np.asarray(X, float), np.asarray(Z, float)
+    x_cam, z_cam = X * math.cos(psi) + Z * math.sin(psi), -X * math.sin(psi) + Z * math.cos(psi)
+    depth = z_cam * math.cos(theta) + math.sin(theta)       # camera-axis depth Z_c / h_c
+    return horizon_to_image(f * x_cam / depth, f / (depth * math.cos(theta)), hz._replace(heading=0.0), W, H)
 
 
 def corridor_polygon(hz: Horizon, W, H, cfg: SpatialConfig, half_width: Optional[float] = None):
-    """Corridor |X| <= k out to the lookahead distance, clipped to the image, as an (N, 2) float array."""
+    """Corridor |X| <= k, 0 <= Z <= lookahead (walking frame), clipped to the image, as an (N, 2) float array.
+
+    The part behind or level with the camera (depth Z_c / h_c below 0.05) is cut off before projecting.
+    """
     k = cfg.corridor_half_width if half_width is None else half_width
-    theta, f = pitch(hz, W, H, cfg), focal_px(W, H, cfg)
-    v_min = f / (cfg.lookahead * math.cos(theta) ** 2 + math.sin(theta) * math.cos(theta))
-    v_far = 4.0 * (W + H)              # far enough below the image that the clip removes it
-    slope = k * math.cos(theta)
-    u = [-slope * v_min, slope * v_min, slope * v_far, -slope * v_far]
-    xs, ys = horizon_to_image(u, [v_min, v_min, v_far, v_far], hz, W, H)
-    quad = np.float32(np.stack([xs, ys], 1))
+    theta, psi = pitch(hz, W, H, cfg), yaw(hz, W, H, cfg)
+    def depth(p):
+        return (-p[0] * math.sin(psi) + p[1] * math.cos(psi)) * math.cos(theta) + math.sin(theta) - 0.05
+    quad = [np.array(p, float) for p in ((-k, 0.0), (k, 0.0), (k, cfg.lookahead), (-k, cfg.lookahead))]
+    front = []
+    for a, b in zip(quad, quad[1:] + quad[:1]):       # Sutherland-Hodgman clip against one line
+        da, db = depth(a), depth(b)
+        if da >= 0:
+            front.append(a)
+        if da * db < 0:
+            front.append(a + (b - a) * da / (da - db))
+    if len(front) < 3:
+        return np.zeros((0, 2), np.float32)
+    xs, ys = ground_to_image([p[0] for p in front], [p[1] for p in front], hz, W, H, cfg)
     rect = np.float32([[0, 0], [W, 0], [W, H], [0, H]])
-    area, poly = cv2.intersectConvexConvex(quad, rect)
+    area, poly = cv2.intersectConvexConvex(np.float32(np.stack([xs, ys], 1)), rect)
     return poly.reshape(-1, 2) if area > 0 and poly is not None else np.zeros((0, 2), np.float32)
-
-
-def contact_state(det, H, cfg: SpatialConfig, others=()) -> str:
-    x1, _, x2, y2 = det.xyxy
-    if det.cls in ELEVATED_CLASSES:
-        return "elevated"
-    if y2 >= H * (1 - cfg.edge_margin):
-        return "truncated"
-    for o in others:
-        if o is det:
-            continue
-        ox1, oy1, ox2, oy2 = o.xyxy
-        # Another box that covers this box's bottom edge and stands lower may hide its true contact point
-        overlap = max(0.0, min(x2, ox2) - max(x1, ox1))
-        if oy1 < y2 < oy2 and oy2 > y2 + 0.01 * H and overlap >= 0.3 * (x2 - x1):
-            return "occluded"
-    return "visible"
-
-
-def observe(det, hz: Horizon, W, H, cfg: SpatialConfig, others=(), track_id=None) -> SpatialObservation:
-    x1, _, x2, y2 = det.xyxy
-    # Footprint at the bottom edge. This also holds for flat boxes (surface damage): a column's lateral offset
-    # X ~ (x - x_apex) / (y - y_horizon) only grows towards the horizon, so a box edge is nearest the corridor
-    # at its bottom row
-    lat, _ = ground_position([x1, x2], [y2, y2], hz, W, H, cfg)
-    _, dist = ground_position(det.cx, y2, hz, W, H, cfg)
-    dist = float(dist)
-    contact = contact_state(det, H, cfg, others)
-    k = cfg.corridor_half_width
-    if np.isnan(dist):
-        # No ground contact below the horizon: only the bearing is known, so relevance stays undecided
-        contact = "above_horizon" if contact != "elevated" else contact
-        u, _ = image_to_horizon(det.cx, y2, hz, W, H)
-        side = "left" if u < 0 else "right"
-        return SpatialObservation(det.cls, contact, math.nan, (math.nan, math.nan), 0.5, side, "unknown",
-                                  det.conf, track_id)
-    lo, hi = float(np.nanmin(lat)), float(np.nanmax(lat))
-    gap = max(0.0, lo - k, -k - hi)
-    relevance = 1.0 - min(gap / cfg.path_margin, 1.0)
-    side = "ahead" if gap == 0 else ("left" if hi < -k else "right")
-    band = "near" if dist < cfg.near else ("mid" if dist < cfg.mid else "far")
-    return SpatialObservation(det.cls, contact, dist, (lo, hi), relevance, side, band, det.conf, track_id)

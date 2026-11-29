@@ -7,10 +7,12 @@ import numpy as np
 import pytest
 
 from models.hazards.spatial import geometry as geo
+from models.hazards.spatial import observation as obsv
 from models.hazards.spatial.depth_plane import ground_from_depth
 from models.hazards.spatial.ground_region import corridor_blobs, ground_mask
 from models.hazards.spatial.horizon import estimate_horizon, smooth_horizon
-from models.hazards.spatial.temporal import (global_shift, hazard_score, rank, time_to_contact, update_track)
+from models.hazards.spatial.temporal import hazard_score, rank, time_to_contact, update_track
+from models.hazards.spatial.tracking import global_shift
 from ped_assist.contracts.types import Detection, Track
 
 W, H = 640, 480
@@ -83,11 +85,11 @@ def test_observe_inside_outside_and_margin():
     R = rotation(10, 0)
     hz = true_horizon(R)
     k = CFG.corridor_half_width
-    inside = geo.observe(Detection("pole", 0.9, box_on_ground(R, 0.1, 4)), hz, W, H, CFG)
-    outside = geo.observe(Detection("pole", 0.9, box_on_ground(R, 2.0, 4)), hz, W, H, CFG)
+    inside = obsv.observe(Detection("pole", 0.9, box_on_ground(R, 0.1, 4)), hz, W, H, CFG)
+    outside = obsv.observe(Detection("pole", 0.9, box_on_ground(R, 2.0, 4)), hz, W, H, CFG)
     # Edge of the footprint a quarter of the margin beyond the corridor
     gap = CFG.path_margin / 4
-    margin = geo.observe(Detection("pole", 0.9, box_on_ground(R, k + gap + 0.2, 4)), hz, W, H, CFG)
+    margin = obsv.observe(Detection("pole", 0.9, box_on_ground(R, k + gap + 0.2, 4)), hz, W, H, CFG)
     assert (inside.side, inside.relevance, inside.contact) == ("ahead", 1.0, "visible")
     assert (outside.side, outside.relevance) == ("right", 0.0)
     assert margin.side == "right" and margin.relevance == pytest.approx(0.75, abs=1e-3)
@@ -100,8 +102,8 @@ def test_heading_offset_moves_the_corridor_to_the_walking_direction():
     psi = math.radians(15)
     R = rotation(0, 0)
     box = box_on_ground(R, 5 * math.sin(psi), 5 * math.cos(psi))
-    camera = geo.observe(Detection("pole", 0.9, box), true_horizon(R), W, H, CFG)
-    walking = geo.observe(Detection("pole", 0.9, box), true_horizon(R)._replace(heading=F * math.tan(psi)), W, H, CFG)
+    camera = obsv.observe(Detection("pole", 0.9, box), true_horizon(R), W, H, CFG)
+    walking = obsv.observe(Detection("pole", 0.9, box), true_horizon(R)._replace(heading=F * math.tan(psi)), W, H, CFG)
     assert (camera.side, camera.relevance) == ("right", 0.0)
     assert (walking.side, walking.relevance) == ("ahead", 1.0)
 
@@ -109,8 +111,8 @@ def test_heading_offset_moves_the_corridor_to_the_walking_direction():
 def test_near_and_far_objects_get_ordered_distances_and_bands():
     R = rotation(8, 0)
     hz = true_horizon(R)
-    near = geo.observe(Detection("person", 0.9, box_on_ground(R, 0, 2.0)), hz, W, H, CFG)
-    far = geo.observe(Detection("person", 0.9, box_on_ground(R, 0, 8.0)), hz, W, H, CFG)
+    near = obsv.observe(Detection("person", 0.9, box_on_ground(R, 0, 2.0)), hz, W, H, CFG)
+    far = obsv.observe(Detection("person", 0.9, box_on_ground(R, 0, 8.0)), hz, W, H, CFG)
     assert near.distance < far.distance and (near.band, far.band) == ("near", "far")
 
 
@@ -120,11 +122,11 @@ def test_contact_states():
     back = Detection("person", 0.9, (300, 220, 350, 330))
     front = Detection("person", 0.9, (290, 300, 370, 420))
     sign = Detection("stop sign", 0.9, (300, 260, 330, 290))
-    assert geo.observe(truncated, hz, W, H, CFG).contact == "truncated"
-    assert geo.observe(back, hz, W, H, CFG, others=[back, front]).contact == "occluded"
-    assert geo.observe(front, hz, W, H, CFG, others=[back, front]).contact == "visible"
-    assert geo.observe(sign, hz, W, H, CFG).contact == "elevated"
-    high = geo.observe(Detection("pole", 0.9, (100, 20, 120, 60)), hz, W, H, CFG)
+    assert obsv.observe(truncated, hz, W, H, CFG).contact == "truncated"
+    assert obsv.observe(back, hz, W, H, CFG, others=[back, front]).contact == "occluded"
+    assert obsv.observe(front, hz, W, H, CFG, others=[back, front]).contact == "visible"
+    assert obsv.observe(sign, hz, W, H, CFG).contact == "elevated"
+    high = obsv.observe(Detection("pole", 0.9, (100, 20, 120, 60)), hz, W, H, CFG)
     assert high.contact == "above_horizon" and high.band == "unknown" and high.relevance == 0.5
 
 
@@ -196,14 +198,14 @@ def test_hysteresis_keeps_the_path_state_stable():
     track = Track(1, "pole", Detection("pole", 0.9, (0, 0, 1, 1)))
     states = []
     for rel in [1.0, 1.0, 0.4, 0.5, 0.4, 0.5, 0.0, 0.0, 0.0]:
-        obs = geo.SpatialObservation("pole", "visible", 4.0, (0, 0), rel, "ahead", "mid", 0.9)
+        obs = obsv.SpatialObservation("pole", "visible", 4.0, (0, 0), rel, "ahead", "mid", 0.9)
         states.append(update_track(track, obs, 0.0)["in_path"])
     assert states == [True, True, True, True, True, True, False, False, False]
 
 
 def test_ranking_prefers_near_relevant_hazards_and_keeps_uncertain_ones():
     def item(tid, distance, rel, cert):
-        obs = geo.SpatialObservation("pole", "visible", distance, (0, 0), rel, "ahead", "", 0.9, tid)
+        obs = obsv.SpatialObservation("pole", "visible", distance, (0, 0), rel, "ahead", "", 0.9, tid)
         return {"obs": obs, "score": hazard_score(obs, {"rel": rel, "ttc": math.inf}, cert, CFG)}
     near_in, far_in, near_out, uncertain = item(1, 2, 1, 1), item(2, 9, 1, 1), item(3, 2, 0, 1), item(4, 2, 1, 0)
     order = [it["obs"].track_id for it in rank([near_out, far_in, uncertain, near_in])]

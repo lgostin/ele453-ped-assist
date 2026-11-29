@@ -12,7 +12,7 @@ Always-on perception of the user's surroundings, independent of crossing context
 |---|---|---|
 | **3A** general obstacles | YOLOv8n; baseline uses COCO weights, trained 12-class version from GuideCaneOD | baseline Model A runs today; 3A v1 trained |
 | **3B** ground hazards | experimental: YOLOv8n `surface_damage` (IndianFootpath + HRP4K); segmentation is the alternative | **optional**; v1 trained, adopt only if it improves hazard alerts |
-| spatial interpretation | tracking, geometry, walking-corridor estimation, optional depth | baseline in `ped_assist/tracking/` and `ped_assist/geometry/`; prototype v0 in `spatial/` (not integrated, ADR 0008 proposed) |
+| spatial interpretation | tracking, geometry, walking-corridor estimation, optional depth | baseline in `ped_assist/tracking/` and `ped_assist/geometry/`; prototype v1 in `spatial/` (standalone, not integrated, ADR 0008 proposed) |
 
 Model 3 remains **one logical subsystem** even if it ends up using several networks. Split this
 folder into `obstacles/`, `ground/` and `spatial/` only when their implementations justify it.
@@ -48,13 +48,17 @@ Tracking, geometry and alerts are **shared runtime**. Agree changes to them with
 | `experiments/eval_proposals.py` | proposal recall at IoU 0.25 / 0.50 against YOLO labels (HRP4K), proposals per image, latency, failure sheet |
 | `experiments/rod_leakage.py` | checks ROD's cross-split Roboflow source-stem groups with flip / rotation-aware pHash |
 | `experiments/label_completeness.py` | COCO yolov8n as an independent annotator: unlabelled people, vehicles, ... per dataset |
-| `spatial/geometry.py` | horizon coordinates, ground position in camera heights, perspective corridor, contact state, relevance |
+| `spatial/classes.py` | class name -> geometric kind (upright / flat / elevated), mobile, priority weight; 3A, 3B, unified and COCO names |
+| `spatial/geometry.py` | horizon coordinates, pitch and yaw, ground position <-> image in the walking frame, perspective corridor |
+| `spatial/observation.py` | per detection: contact state, distance and footprint in camera heights, relevance, uncertainty ranges, far edge of flat objects |
 | `spatial/horizon.py` | horizon from vanishing points (Canny, Hough, homogeneous line intersections) and its smoothing |
 | `spatial/ground_region.py` | appearance-based ground region (Lab Mahalanobis, morphology, components) and non-ground blobs |
-| `spatial/temporal.py` | per-track smoothing with hysteresis, time to contact, priority score, phase-correlation motion compensation |
+| `spatial/tracking.py` | phase-correlation motion compensation, alpha-beta prediction, re-link, time-based expiry, late-detection alignment |
+| `spatial/temporal.py` | relevance hysteresis, distance prediction, time to contact, certainty with staleness, priority score |
 | `spatial/depth_plane.py` | optional: RANSAC ground plane from a depth map, camera height in metres, horizon $K^{-T}n$ |
-| `spatial/frame.py`, `spatial/overlay.py` | per-frame driver with stage timings; diagnostic overlay |
-| `experiments/spatial_*.py` | CPU detection cache, horizon tuning on WalkScapes train, static evaluation, camera-motion sequences, example figures |
+| `spatial/frame.py`, `spatial/overlay.py` | the standalone pipeline step (per-source trackers, duplicate merge, ranking, timings); diagnostic overlay |
+| `spatial/synthetic.py` | synthetic 3-D street scenes with exact truth and a detector simulator (tests and evaluation only) |
+| `experiments/spatial_*.py` | CPU detection cache, horizon tuning, static evaluation, camera-motion sequences, figures (v0); synthetic scenes and renderer, temporal evaluation, orientation sensitivity, real-detector sequences, demo videos (v1) |
 
 ```powershell
 python data/preparation/prepare_hazards_3a.py --audit-dir <data root>/reports/audit_hazards   # prepared/hazards_3a/
@@ -78,6 +82,7 @@ Results: `results/hazards/obstacles_pretrained_v0/` (3A benchmark and failure ca
 `results/hazards/3a_vs_coco_v1/` (3A vs COCO, 640 vs 960 px, latency, compute and export paths),
 `results/hazards/3b_surface_damage_v1/` (3B data preparation, training and per-source evaluation),
 `results/hazards/spatial_v0/` (spatial perception prototype: algorithms, WalkScapes / IndianFootpath / camera-motion results, latency, limitations).
+`results/hazards/spatial_v1/` (standalone pipeline: persistence, scheduling, uncertainty, temporal and sensitivity evaluation, demo).
 Incoming data: `docs/datasets/HAZARDS_DATA_PLAN.md`.
 
 Evaluation, segmentation, classification and export scripts are added when those stages start.

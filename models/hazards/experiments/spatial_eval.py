@@ -29,6 +29,7 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO_ROOT))
 from models.hazards.experiments.spatial_detections import load_frame  # noqa: E402
 from models.hazards.spatial import geometry as geo  # noqa: E402
+from models.hazards.spatial import observation as obsv  # noqa: E402
 from models.hazards.spatial.ground_region import corridor_blobs, ground_mask  # noqa: E402
 from models.hazards.spatial.horizon import estimate_horizon  # noqa: E402
 from ped_assist.contracts.types import Detection  # noqa: E402
@@ -87,7 +88,7 @@ def run_stages(frame, dets, cfg):
     hz = estimate_horizon(frame, geo.prior_horizon(W, H, cfg), geo.focal_px(W, H, cfg))
     t1 = time.perf_counter()
     corridor = geo.corridor_polygon(hz, W, H, cfg)
-    obs = [geo.observe(d, hz, W, H, cfg, dets) for d in dets]
+    obs = [obsv.observe(d, hz, W, H, cfg, dets) for d in dets]
     t2 = time.perf_counter()
     mask, scale, _ = ground_mask(frame, hz)
     blobs = corridor_blobs(mask, scale, corridor)
@@ -118,7 +119,7 @@ def evaluate_image(path, entry, cfg, min_conf):
         ratios, contacts = [], []
         for d in dets:
             label = DET_TO_LABEL.get(d.cls)
-            if label is None or geo.contact_state(d, H, cfg, dets) != "visible":
+            if label is None or obsv.contact_state(d, H, cfg, dets) != "visible":
                 continue
             bottom = labelled_bottom(gt, d, label)
             if bottom is None:

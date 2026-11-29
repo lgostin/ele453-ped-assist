@@ -31,6 +31,7 @@ from data.common import data_root  # noqa: E402
 from models.hazards.experiments.spatial_detections import load_frame  # noqa: E402
 from models.hazards.experiments.spatial_eval import covered, polygon_mask, to_detections  # noqa: E402
 from models.hazards.spatial import geometry as geo  # noqa: E402
+from models.hazards.spatial import observation as obsv  # noqa: E402
 from models.hazards.spatial.ground_region import corridor_blobs, ground_mask  # noqa: E402
 from models.hazards.spatial.horizon import estimate_horizon  # noqa: E402
 from models.hazards.spatial.overlay import draw  # noqa: E402
@@ -46,7 +47,7 @@ def analyse(path, entry, cfg, min_conf=0.35):
     dets = [d for d in to_detections(entry) if d.conf >= min_conf]
     items = []
     for d in dets:
-        obs = geo.observe(d, hz, W, H, cfg, dets)
+        obs = obsv.observe(d, hz, W, H, cfg, dets)
         # One frame only: certainty without track maturity, smoothed relevance = relevance, no time to contact
         cert = d.conf * CONTACT_FACTOR[obs.contact] * (0.6 + 0.4 * hz.conf)
         items.append({"obs": obs, "box": d.xyxy, "certainty": cert,

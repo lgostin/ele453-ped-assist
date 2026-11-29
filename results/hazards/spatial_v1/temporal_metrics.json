@@ -1,0 +1,3614 @@
+{
+  "v0": {
+    "options": {
+      "horizon": "imu",
+      "persistence": false,
+      "prediction": false,
+      "merge": false,
+      "motion_comp": true,
+      "miss_rate": 0.15,
+      "burst": 0.6,
+      "jitter": 0.03,
+      "fp_rate": 0.05,
+      "sources": "unified",
+      "latency_frames": 0,
+      "align": true
+    },
+    "all": {
+      "continuity_found": 0.9816,
+      "continuity_missed": 0.0,
+      "in_corridor_object_frames": 7008,
+      "false_in_path": 0.102,
+      "missed_in_path": 0.1465,
+      "excess_flips_min": 20.882,
+      "drift": null,
+      "tail_s": 0.0,
+      "ghosts_min": 0.0,
+      "id_switches": 63,
+      "tracks_per_object": 1.5833,
+      "first_report_s": 0.0861,
+      "distance_abs_log_err_observed": 0.0246,
+      "distance_abs_log_err_stale": null,
+      "band_agreement": 0.9591,
+      "ttc_rel_err_median": 0.147,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 0.476,
+          "p95": 0.742
+        },
+        "geometry": {
+          "mean": 0.781,
+          "p95": 1.357
+        },
+        "ground": {
+          "mean": 0.0,
+          "p95": 0.001
+        },
+        "total": {
+          "mean": 1.259,
+          "p95": 1.982
+        }
+      }
+    },
+    "by_scene": {
+      "approach": {
+        "continuity_found": 0.9807,
+        "continuity_missed": 0.0,
+        "in_corridor_object_frames": 1878,
+        "false_in_path": 0.0,
+        "missed_in_path": 0.0,
+        "excess_flips_min": 1.094,
+        "drift": null,
+        "tail_s": 0.0,
+        "ghosts_min": 0.0,
+        "id_switches": 14,
+        "tracks_per_object": 1.5833,
+        "first_report_s": 0.0847,
+        "distance_abs_log_err_observed": 0.0194,
+        "distance_abs_log_err_stale": null,
+        "band_agreement": 0.9617,
+        "ttc_rel_err_median": 0.111,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.562,
+            "p95": 0.793
+          },
+          "geometry": {
+            "mean": 0.925,
+            "p95": 1.544
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "total": {
+            "mean": 1.488,
+            "p95": 2.219
+          }
+        }
+      },
+      "crossing": {
+        "continuity_found": 0.9928,
+        "continuity_missed": 0.0,
+        "in_corridor_object_frames": 1659,
+        "false_in_path": 0.0018,
+        "missed_in_path": 0.0,
+        "excess_flips_min": 0.0,
+        "drift": null,
+        "tail_s": 0.0,
+        "ghosts_min": 0.0,
+        "id_switches": 3,
+        "tracks_per_object": 1.1667,
+        "first_report_s": 0.0852,
+        "distance_abs_log_err_observed": 0.0218,
+        "distance_abs_log_err_stale": null,
+        "band_agreement": 0.9713,
+        "ttc_rel_err_median": 0.114,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.559,
+            "p95": 0.802
+          },
+          "geometry": {
+            "mean": 0.769,
+            "p95": 1.192
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "total": {
+            "mean": 1.328,
+            "p95": 1.882
+          }
+        }
+      },
+      "street": {
+        "continuity_found": 1.0,
+        "continuity_missed": 0.0,
+        "in_corridor_object_frames": 489,
+        "false_in_path": 0.0885,
+        "missed_in_path": 0.0,
+        "excess_flips_min": 5.703,
+        "drift": null,
+        "tail_s": 0.0,
+        "ghosts_min": 0.0,
+        "id_switches": 4,
+        "tracks_per_object": 1.2222,
+        "first_report_s": 0.0815,
+        "distance_abs_log_err_observed": 0.0293,
+        "distance_abs_log_err_stale": null,
+        "band_agreement": 0.977,
+        "ttc_rel_err_median": 0.136,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.429,
+            "p95": 0.715
+          },
+          "geometry": {
+            "mean": 0.717,
+            "p95": 1.116
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "total": {
+            "mean": 1.146,
+            "p95": 1.731
+          }
+        }
+      },
+      "scan": {
+        "continuity_found": 0.9853,
+        "continuity_missed": 0.0,
+        "in_corridor_object_frames": 1881,
+        "false_in_path": 0.4953,
+        "missed_in_path": 0.5508,
+        "excess_flips_min": 87.283,
+        "drift": null,
+        "tail_s": 0.0,
+        "ghosts_min": 0.0,
+        "id_switches": 25,
+        "tracks_per_object": 2.0417,
+        "first_report_s": 0.0875,
+        "distance_abs_log_err_observed": 0.0533,
+        "distance_abs_log_err_stale": null,
+        "band_agreement": 0.9242,
+        "ttc_rel_err_median": 0.294,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.445,
+            "p95": 0.727
+          },
+          "geometry": {
+            "mean": 0.882,
+            "p95": 1.489
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "total": {
+            "mean": 1.328,
+            "p95": 2.166
+          }
+        }
+      },
+      "look_down": {
+        "continuity_found": 0.9516,
+        "continuity_missed": 0.0,
+        "in_corridor_object_frames": 1101,
+        "false_in_path": 0.0,
+        "missed_in_path": 0.0,
+        "excess_flips_min": 0.0,
+        "drift": null,
+        "tail_s": 0.0,
+        "ghosts_min": 0.0,
+        "id_switches": 17,
+        "tracks_per_object": 1.7083,
+        "first_report_s": 0.0903,
+        "distance_abs_log_err_observed": 0.0156,
+        "distance_abs_log_err_stale": null,
+        "band_agreement": 0.969,
+        "ttc_rel_err_median": 0.112,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.386,
+            "p95": 0.641
+          },
+          "geometry": {
+            "mean": 0.615,
+            "p95": 1.29
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "total": {
+            "mean": 1.002,
+            "p95": 1.8
+          }
+        }
+      }
+    }
+  },
+  "v1": {
+    "options": {
+      "horizon": "imu",
+      "persistence": true,
+      "prediction": true,
+      "merge": true,
+      "motion_comp": true,
+      "miss_rate": 0.15,
+      "burst": 0.6,
+      "jitter": 0.03,
+      "fp_rate": 0.05,
+      "sources": "unified",
+      "latency_frames": 0,
+      "align": true
+    },
+    "all": {
+      "continuity_found": 0.9813,
+      "continuity_missed": 0.9676,
+      "in_corridor_object_frames": 7008,
+      "false_in_path": 0.1013,
+      "missed_in_path": 0.1334,
+      "excess_flips_min": 16.479,
+      "drift": 0.0262,
+      "tail_s": 0.8996,
+      "ghosts_min": 0.0,
+      "id_switches": 20,
+      "tracks_per_object": 1.1852,
+      "first_report_s": 0.1009,
+      "distance_abs_log_err_observed": 0.0244,
+      "distance_abs_log_err_stale": 0.0567,
+      "band_agreement": 0.952,
+      "ttc_rel_err_median": 0.168,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 0.416,
+          "p95": 0.648
+        },
+        "geometry": {
+          "mean": 1.01,
+          "p95": 1.63
+        },
+        "ground": {
+          "mean": 0.0,
+          "p95": 0.001
+        },
+        "total": {
+          "mean": 1.428,
+          "p95": 2.161
+        }
+      }
+    },
+    "by_scene": {
+      "approach": {
+        "continuity_found": 0.9923,
+        "continuity_missed": 1.0,
+        "in_corridor_object_frames": 1878,
+        "false_in_path": 0.0,
+        "missed_in_path": 0.0,
+        "excess_flips_min": 0.812,
+        "drift": 0.0034,
+        "tail_s": 0.8704,
+        "ghosts_min": 0.0,
+        "id_switches": 0,
+        "tracks_per_object": 1.0,
+        "first_report_s": 0.0917,
+        "distance_abs_log_err_observed": 0.019,
+        "distance_abs_log_err_stale": 0.0346,
+        "band_agreement": 0.9645,
+        "ttc_rel_err_median": 0.115,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.44,
+            "p95": 0.687
+          },
+          "geometry": {
+            "mean": 1.198,
+            "p95": 1.924
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "total": {
+            "mean": 1.639,
+            "p95": 2.495
+          }
+        }
+      },
+      "crossing": {
+        "continuity_found": 0.962,
+        "continuity_missed": 0.924,
+        "in_corridor_object_frames": 1659,
+        "false_in_path": 0.002,
+        "missed_in_path": 0.0,
+        "excess_flips_min": 1.035,
+        "drift": 0.0172,
+        "tail_s": 0.9306,
+        "ghosts_min": 0.0,
+        "id_switches": 0,
+        "tracks_per_object": 1.0,
+        "first_report_s": 0.1093,
+        "distance_abs_log_err_observed": 0.0218,
+        "distance_abs_log_err_stale": 0.0401,
+        "band_agreement": 0.9626,
+        "ttc_rel_err_median": 0.131,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.427,
+            "p95": 0.667
+          },
+          "geometry": {
+            "mean": 0.928,
+            "p95": 1.265
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "total": {
+            "mean": 1.356,
+            "p95": 1.861
+          }
+        }
+      },
+      "street": {
+        "continuity_found": 1.0,
+        "continuity_missed": 1.0,
+        "in_corridor_object_frames": 489,
+        "false_in_path": 0.1572,
+        "missed_in_path": 0.0028,
+        "excess_flips_min": 10.272,
+        "drift": 0.0,
+        "tail_s": 0.9083,
+        "ghosts_min": 0.0,
+        "id_switches": 0,
+        "tracks_per_object": 1.0,
+        "first_report_s": 0.1185,
+        "distance_abs_log_err_observed": 0.0284,
+        "distance_abs_log_err_stale": 0.0653,
+        "band_agreement": 0.9703,
+        "ttc_rel_err_median": 0.136,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.396,
+            "p95": 0.621
+          },
+          "geometry": {
+            "mean": 0.852,
+            "p95": 1.223
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "total": {
+            "mean": 1.248,
+            "p95": 1.733
+          }
+        }
+      },
+      "scan": {
+        "continuity_found": 0.9926,
+        "continuity_missed": 0.996,
+        "in_corridor_object_frames": 1881,
+        "false_in_path": 0.2848,
+        "missed_in_path": 0.523,
+        "excess_flips_min": 60.225,
+        "drift": 0.0602,
+        "tail_s": 0.8833,
+        "ghosts_min": 0.0,
+        "id_switches": 8,
+        "tracks_per_object": 1.3333,
+        "first_report_s": 0.0931,
+        "distance_abs_log_err_observed": 0.0538,
+        "distance_abs_log_err_stale": 0.1177,
+        "band_agreement": 0.9179,
+        "ttc_rel_err_median": 0.318,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.431,
+            "p95": 0.666
+          },
+          "geometry": {
+            "mean": 1.18,
+            "p95": 1.739
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "total": {
+            "mean": 1.612,
+            "p95": 2.32
+          }
+        }
+      },
+      "look_down": {
+        "continuity_found": 0.9634,
+        "continuity_missed": 0.9181,
+        "in_corridor_object_frames": 1101,
+        "false_in_path": 0.0,
+        "missed_in_path": 0.0,
+        "excess_flips_min": 0.0,
+        "drift": 0.0447,
+        "tail_s": 0.9185,
+        "ghosts_min": 0.0,
+        "id_switches": 12,
+        "tracks_per_object": 1.5,
+        "first_report_s": 0.0986,
+        "distance_abs_log_err_observed": 0.0157,
+        "distance_abs_log_err_stale": 0.0419,
+        "band_agreement": 0.9539,
+        "ttc_rel_err_median": 0.173,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.389,
+            "p95": 0.588
+          },
+          "geometry": {
+            "mean": 0.894,
+            "p95": 1.593
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "total": {
+            "mean": 1.283,
+            "p95": 2.089
+          }
+        }
+      }
+    }
+  },
+  "v1_no_prediction": {
+    "options": {
+      "horizon": "imu",
+      "persistence": true,
+      "prediction": false,
+      "merge": true,
+      "motion_comp": true,
+      "miss_rate": 0.15,
+      "burst": 0.6,
+      "jitter": 0.03,
+      "fp_rate": 0.05,
+      "sources": "unified",
+      "latency_frames": 0,
+      "align": true
+    },
+    "all": {
+      "continuity_found": 0.9813,
+      "continuity_missed": 0.9629,
+      "in_corridor_object_frames": 7008,
+      "false_in_path": 0.0959,
+      "missed_in_path": 0.134,
+      "excess_flips_min": 15.488,
+      "drift": 0.025,
+      "tail_s": 0.8859,
+      "ghosts_min": 0.0,
+      "id_switches": 22,
+      "tracks_per_object": 1.2037,
+      "first_report_s": 0.1009,
+      "distance_abs_log_err_observed": 0.0243,
+      "distance_abs_log_err_stale": 0.0559,
+      "band_agreement": 0.9542,
+      "ttc_rel_err_median": 0.167,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 0.402,
+          "p95": 0.641
+        },
+        "geometry": {
+          "mean": 1.005,
+          "p95": 1.615
+        },
+        "ground": {
+          "mean": 0.0,
+          "p95": 0.001
+        },
+        "total": {
+          "mean": 1.408,
+          "p95": 2.141
+        }
+      }
+    },
+    "by_scene": {
+      "approach": {
+        "continuity_found": 0.9923,
+        "continuity_missed": 1.0,
+        "in_corridor_object_frames": 1878,
+        "false_in_path": 0.0,
+        "missed_in_path": 0.0,
+        "excess_flips_min": 0.812,
+        "drift": 0.0034,
+        "tail_s": 0.8704,
+        "ghosts_min": 0.0,
+        "id_switches": 0,
+        "tracks_per_object": 1.0,
+        "first_report_s": 0.0917,
+        "distance_abs_log_err_observed": 0.019,
+        "distance_abs_log_err_stale": 0.0346,
+        "band_agreement": 0.9645,
+        "ttc_rel_err_median": 0.115,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.428,
+            "p95": 0.679
+          },
+          "geometry": {
+            "mean": 1.179,
+            "p95": 2.003
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "total": {
+            "mean": 1.608,
+            "p95": 2.551
+          }
+        }
+      },
+      "crossing": {
+        "continuity_found": 0.962,
+        "continuity_missed": 0.9049,
+        "in_corridor_object_frames": 1659,
+        "false_in_path": 0.0164,
+        "missed_in_path": 0.0,
+        "excess_flips_min": -1.575,
+        "drift": 0.0108,
+        "tail_s": 0.875,
+        "ghosts_min": 0.0,
+        "id_switches": 0,
+        "tracks_per_object": 1.0,
+        "first_report_s": 0.1093,
+        "distance_abs_log_err_observed": 0.0218,
+        "distance_abs_log_err_stale": 0.0377,
+        "band_agreement": 0.9713,
+        "ttc_rel_err_median": 0.128,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.411,
+            "p95": 0.671
+          },
+          "geometry": {
+            "mean": 0.926,
+            "p95": 1.321
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "total": {
+            "mean": 1.338,
+            "p95": 1.886
+          }
+        }
+      },
+      "street": {
+        "continuity_found": 1.0,
+        "continuity_missed": 1.0,
+        "in_corridor_object_frames": 489,
+        "false_in_path": 0.1278,
+        "missed_in_path": 0.0,
+        "excess_flips_min": 6.691,
+        "drift": 0.0,
+        "tail_s": 0.875,
+        "ghosts_min": 0.0,
+        "id_switches": 2,
+        "tracks_per_object": 1.1111,
+        "first_report_s": 0.1185,
+        "distance_abs_log_err_observed": 0.0283,
+        "distance_abs_log_err_stale": 0.0667,
+        "band_agreement": 0.9742,
+        "ttc_rel_err_median": 0.136,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.414,
+            "p95": 0.652
+          },
+          "geometry": {
+            "mean": 0.877,
+            "p95": 1.35
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "total": {
+            "mean": 1.292,
+            "p95": 1.882
+          }
+        }
+      },
+      "scan": {
+        "continuity_found": 0.9926,
+        "continuity_missed": 0.996,
+        "in_corridor_object_frames": 1881,
+        "false_in_path": 0.2848,
+        "missed_in_path": 0.523,
+        "excess_flips_min": 60.225,
+        "drift": 0.0602,
+        "tail_s": 0.8833,
+        "ghosts_min": 0.0,
+        "id_switches": 8,
+        "tracks_per_object": 1.3333,
+        "first_report_s": 0.0931,
+        "distance_abs_log_err_observed": 0.0538,
+        "distance_abs_log_err_stale": 0.1177,
+        "band_agreement": 0.9179,
+        "ttc_rel_err_median": 0.318,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.401,
+            "p95": 0.615
+          },
+          "geometry": {
+            "mean": 1.175,
+            "p95": 1.809
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "total": {
+            "mean": 1.577,
+            "p95": 2.359
+          }
+        }
+      },
+      "look_down": {
+        "continuity_found": 0.9634,
+        "continuity_missed": 0.9181,
+        "in_corridor_object_frames": 1101,
+        "false_in_path": 0.0,
+        "missed_in_path": 0.0,
+        "excess_flips_min": 0.0,
+        "drift": 0.0447,
+        "tail_s": 0.9185,
+        "ghosts_min": 0.0,
+        "id_switches": 12,
+        "tracks_per_object": 1.5,
+        "first_report_s": 0.0986,
+        "distance_abs_log_err_observed": 0.0157,
+        "distance_abs_log_err_stale": 0.0419,
+        "band_agreement": 0.9539,
+        "ttc_rel_err_median": 0.173,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.357,
+            "p95": 0.555
+          },
+          "geometry": {
+            "mean": 0.866,
+            "p95": 1.531
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "total": {
+            "mean": 1.223,
+            "p95": 1.999
+          }
+        }
+      }
+    }
+  },
+  "v1_no_motion_comp": {
+    "options": {
+      "horizon": "imu",
+      "persistence": true,
+      "prediction": true,
+      "merge": true,
+      "motion_comp": false,
+      "miss_rate": 0.15,
+      "burst": 0.6,
+      "jitter": 0.03,
+      "fp_rate": 0.05,
+      "sources": "unified",
+      "latency_frames": 0,
+      "align": true
+    },
+    "all": {
+      "continuity_found": 0.9595,
+      "continuity_missed": 0.9472,
+      "in_corridor_object_frames": 7008,
+      "false_in_path": 0.1158,
+      "missed_in_path": 0.1208,
+      "excess_flips_min": 13.884,
+      "drift": 0.4942,
+      "tail_s": 0.8962,
+      "ghosts_min": 0.0,
+      "id_switches": 191,
+      "tracks_per_object": 1.8981,
+      "first_report_s": 0.1812,
+      "distance_abs_log_err_observed": 0.0241,
+      "distance_abs_log_err_stale": 0.0661,
+      "band_agreement": 0.9379,
+      "ttc_rel_err_median": 0.171,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 0.043,
+          "p95": 0.079
+        },
+        "geometry": {
+          "mean": 1.02,
+          "p95": 1.781
+        },
+        "ground": {
+          "mean": 0.0,
+          "p95": 0.0
+        },
+        "total": {
+          "mean": 1.064,
+          "p95": 1.85
+        }
+      }
+    },
+    "by_scene": {
+      "approach": {
+        "continuity_found": 0.948,
+        "continuity_missed": 0.9564,
+        "in_corridor_object_frames": 1878,
+        "false_in_path": 0.0,
+        "missed_in_path": 0.001,
+        "excess_flips_min": 3.351,
+        "drift": 0.4626,
+        "tail_s": 0.8704,
+        "ghosts_min": 0.0,
+        "id_switches": 80,
+        "tracks_per_object": 1.625,
+        "first_report_s": 0.2806,
+        "distance_abs_log_err_observed": 0.0198,
+        "distance_abs_log_err_stale": 0.0455,
+        "band_agreement": 0.9483,
+        "ttc_rel_err_median": 0.123,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.049,
+            "p95": 0.089
+          },
+          "geometry": {
+            "mean": 1.25,
+            "p95": 1.98
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "total": {
+            "mean": 1.3,
+            "p95": 2.064
+          }
+        }
+      },
+      "crossing": {
+        "continuity_found": 0.9613,
+        "continuity_missed": 0.9202,
+        "in_corridor_object_frames": 1659,
+        "false_in_path": 0.002,
+        "missed_in_path": 0.0,
+        "excess_flips_min": 0.0,
+        "drift": 0.0805,
+        "tail_s": 0.9306,
+        "ghosts_min": 0.0,
+        "id_switches": 3,
+        "tracks_per_object": 1.0556,
+        "first_report_s": 0.1093,
+        "distance_abs_log_err_observed": 0.0218,
+        "distance_abs_log_err_stale": 0.0415,
+        "band_agreement": 0.9655,
+        "ttc_rel_err_median": 0.136,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.034,
+            "p95": 0.056
+          },
+          "geometry": {
+            "mean": 0.865,
+            "p95": 1.259
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "total": {
+            "mean": 0.9,
+            "p95": 1.317
+          }
+        }
+      },
+      "street": {
+        "continuity_found": 1.0,
+        "continuity_missed": 1.0,
+        "in_corridor_object_frames": 489,
+        "false_in_path": 0.1721,
+        "missed_in_path": 0.0014,
+        "excess_flips_min": 13.056,
+        "drift": 0.5592,
+        "tail_s": 0.8861,
+        "ghosts_min": 0.0,
+        "id_switches": 39,
+        "tracks_per_object": 2.1667,
+        "first_report_s": 0.1,
+        "distance_abs_log_err_observed": 0.0275,
+        "distance_abs_log_err_stale": 0.088,
+        "band_agreement": 0.9427,
+        "ttc_rel_err_median": 0.14,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.04,
+            "p95": 0.066
+          },
+          "geometry": {
+            "mean": 0.875,
+            "p95": 1.293
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "total": {
+            "mean": 0.916,
+            "p95": 1.351
+          }
+        }
+      },
+      "scan": {
+        "continuity_found": 0.973,
+        "continuity_missed": 0.988,
+        "in_corridor_object_frames": 1881,
+        "false_in_path": 0.336,
+        "missed_in_path": 0.4759,
+        "excess_flips_min": 46.31,
+        "drift": 0.7871,
+        "tail_s": 0.8833,
+        "ghosts_min": 0.0,
+        "id_switches": 56,
+        "tracks_per_object": 2.9583,
+        "first_report_s": 0.2306,
+        "distance_abs_log_err_observed": 0.0571,
+        "distance_abs_log_err_stale": 0.0959,
+        "band_agreement": 0.8952,
+        "ttc_rel_err_median": 0.353,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.057,
+            "p95": 0.094
+          },
+          "geometry": {
+            "mean": 1.256,
+            "p95": 2.002
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "total": {
+            "mean": 1.313,
+            "p95": 2.095
+          }
+        }
+      },
+      "look_down": {
+        "continuity_found": 0.9344,
+        "continuity_missed": 0.8889,
+        "in_corridor_object_frames": 1101,
+        "false_in_path": 0.0,
+        "missed_in_path": 0.0,
+        "excess_flips_min": 0.0,
+        "drift": 0.1061,
+        "tail_s": 0.9185,
+        "ghosts_min": 0.0,
+        "id_switches": 13,
+        "tracks_per_object": 1.5417,
+        "first_report_s": 0.1472,
+        "distance_abs_log_err_observed": 0.0157,
+        "distance_abs_log_err_stale": 0.0471,
+        "band_agreement": 0.9473,
+        "ttc_rel_err_median": 0.163,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.036,
+            "p95": 0.065
+          },
+          "geometry": {
+            "mean": 0.856,
+            "p95": 1.436
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "total": {
+            "mean": 0.892,
+            "p95": 1.495
+          }
+        }
+      }
+    }
+  },
+  "v1_perfect_detector": {
+    "options": {
+      "horizon": "imu",
+      "persistence": true,
+      "prediction": true,
+      "merge": true,
+      "motion_comp": true,
+      "miss_rate": 0.0,
+      "burst": 0.6,
+      "jitter": 0.0,
+      "fp_rate": 0.0,
+      "sources": "unified",
+      "latency_frames": 0,
+      "align": true
+    },
+    "all": {
+      "continuity_found": 0.9833,
+      "continuity_missed": null,
+      "in_corridor_object_frames": 7008,
+      "false_in_path": 0.1027,
+      "missed_in_path": 0.1332,
+      "excess_flips_min": 16.196,
+      "drift": 1.0,
+      "tail_s": 0.9077,
+      "ghosts_min": 0.0,
+      "id_switches": 18,
+      "tracks_per_object": 1.1667,
+      "first_report_s": 0.0787,
+      "distance_abs_log_err_observed": 0.0204,
+      "distance_abs_log_err_stale": 0.1435,
+      "band_agreement": 0.9559,
+      "ttc_rel_err_median": 0.129,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 0.411,
+          "p95": 0.649
+        },
+        "geometry": {
+          "mean": 1.017,
+          "p95": 1.632
+        },
+        "ground": {
+          "mean": 0.0,
+          "p95": 0.001
+        },
+        "total": {
+          "mean": 1.43,
+          "p95": 2.185
+        }
+      }
+    },
+    "by_scene": {
+      "approach": {
+        "continuity_found": 0.9936,
+        "continuity_missed": null,
+        "in_corridor_object_frames": 1878,
+        "false_in_path": 0.0,
+        "missed_in_path": 0.0,
+        "excess_flips_min": 1.616,
+        "drift": null,
+        "tail_s": 0.8778,
+        "ghosts_min": 0.0,
+        "id_switches": 0,
+        "tracks_per_object": 1.0,
+        "first_report_s": 0.0667,
+        "distance_abs_log_err_observed": 0.0159,
+        "distance_abs_log_err_stale": 0.0915,
+        "band_agreement": 0.971,
+        "ttc_rel_err_median": 0.079,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.427,
+            "p95": 0.659
+          },
+          "geometry": {
+            "mean": 1.166,
+            "p95": 1.82
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "total": {
+            "mean": 1.594,
+            "p95": 2.417
+          }
+        }
+      },
+      "crossing": {
+        "continuity_found": 0.9638,
+        "continuity_missed": null,
+        "in_corridor_object_frames": 1659,
+        "false_in_path": 0.0034,
+        "missed_in_path": 0.0,
+        "excess_flips_min": 0.0,
+        "drift": null,
+        "tail_s": 0.9333,
+        "ghosts_min": 0.0,
+        "id_switches": 0,
+        "tracks_per_object": 1.0,
+        "first_report_s": 0.0667,
+        "distance_abs_log_err_observed": 0.0152,
+        "distance_abs_log_err_stale": 0.2407,
+        "band_agreement": 0.9732,
+        "ttc_rel_err_median": 0.087,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.399,
+            "p95": 0.63
+          },
+          "geometry": {
+            "mean": 0.928,
+            "p95": 1.389
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "total": {
+            "mean": 1.327,
+            "p95": 1.944
+          }
+        }
+      },
+      "street": {
+        "continuity_found": 1.0,
+        "continuity_missed": null,
+        "in_corridor_object_frames": 489,
+        "false_in_path": 0.1647,
+        "missed_in_path": 0.0,
+        "excess_flips_min": 8.459,
+        "drift": null,
+        "tail_s": 0.9167,
+        "ghosts_min": 0.0,
+        "id_switches": 0,
+        "tracks_per_object": 1.0,
+        "first_report_s": 0.1389,
+        "distance_abs_log_err_observed": 0.0258,
+        "distance_abs_log_err_stale": 0.1425,
+        "band_agreement": 0.9713,
+        "ttc_rel_err_median": 0.096,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.398,
+            "p95": 0.617
+          },
+          "geometry": {
+            "mean": 0.871,
+            "p95": 1.365
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "total": {
+            "mean": 1.271,
+            "p95": 1.897
+          }
+        }
+      },
+      "scan": {
+        "continuity_found": 0.9936,
+        "continuity_missed": null,
+        "in_corridor_object_frames": 1881,
+        "false_in_path": 0.2814,
+        "missed_in_path": 0.5242,
+        "excess_flips_min": 60.276,
+        "drift": 1.0,
+        "tail_s": 0.8889,
+        "ghosts_min": 0.0,
+        "id_switches": 6,
+        "tracks_per_object": 1.25,
+        "first_report_s": 0.0667,
+        "distance_abs_log_err_observed": 0.0539,
+        "distance_abs_log_err_stale": 0.213,
+        "band_agreement": 0.9188,
+        "ttc_rel_err_median": 0.305,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.449,
+            "p95": 0.718
+          },
+          "geometry": {
+            "mean": 1.231,
+            "p95": 2.058
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "total": {
+            "mean": 1.68,
+            "p95": 2.561
+          }
+        }
+      },
+      "look_down": {
+        "continuity_found": 0.97,
+        "continuity_missed": null,
+        "in_corridor_object_frames": 1101,
+        "false_in_path": 0.0,
+        "missed_in_path": 0.0,
+        "excess_flips_min": 0.0,
+        "drift": null,
+        "tail_s": 0.9333,
+        "ghosts_min": 0.0,
+        "id_switches": 12,
+        "tracks_per_object": 1.5,
+        "first_report_s": 0.0667,
+        "distance_abs_log_err_observed": 0.0143,
+        "distance_abs_log_err_stale": 0.0658,
+        "band_agreement": 0.9545,
+        "ttc_rel_err_median": 0.126,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.384,
+            "p95": 0.589
+          },
+          "geometry": {
+            "mean": 0.891,
+            "p95": 1.484
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "total": {
+            "mean": 1.275,
+            "p95": 1.998
+          }
+        }
+      }
+    }
+  },
+  "v0_misses_30": {
+    "options": {
+      "horizon": "imu",
+      "persistence": false,
+      "prediction": false,
+      "merge": false,
+      "motion_comp": true,
+      "miss_rate": 0.3,
+      "burst": 0.6,
+      "jitter": 0.03,
+      "fp_rate": 0.05,
+      "sources": "unified",
+      "latency_frames": 0,
+      "align": true
+    },
+    "all": {
+      "continuity_found": 0.9732,
+      "continuity_missed": 0.0,
+      "in_corridor_object_frames": 7008,
+      "false_in_path": 0.1023,
+      "missed_in_path": 0.1436,
+      "excess_flips_min": 25.562,
+      "drift": null,
+      "tail_s": 0.0,
+      "ghosts_min": 0.0,
+      "id_switches": 91,
+      "tracks_per_object": 1.8426,
+      "first_report_s": 0.1052,
+      "distance_abs_log_err_observed": 0.0256,
+      "distance_abs_log_err_stale": null,
+      "band_agreement": 0.9573,
+      "ttc_rel_err_median": 0.151,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 0.414,
+          "p95": 0.663
+        },
+        "geometry": {
+          "mean": 0.643,
+          "p95": 1.184
+        },
+        "ground": {
+          "mean": 0.0,
+          "p95": 0.001
+        },
+        "total": {
+          "mean": 1.058,
+          "p95": 1.737
+        }
+      }
+    },
+    "by_scene": {
+      "approach": {
+        "continuity_found": 0.9706,
+        "continuity_missed": 0.0,
+        "in_corridor_object_frames": 1878,
+        "false_in_path": 0.0,
+        "missed_in_path": 0.0,
+        "excess_flips_min": 1.37,
+        "drift": null,
+        "tail_s": 0.0,
+        "ghosts_min": 0.0,
+        "id_switches": 22,
+        "tracks_per_object": 1.9167,
+        "first_report_s": 0.1042,
+        "distance_abs_log_err_observed": 0.0194,
+        "distance_abs_log_err_stale": null,
+        "band_agreement": 0.9627,
+        "ttc_rel_err_median": 0.111,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.431,
+            "p95": 0.675
+          },
+          "geometry": {
+            "mean": 0.765,
+            "p95": 1.347
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "total": {
+            "mean": 1.198,
+            "p95": 1.944
+          }
+        }
+      },
+      "crossing": {
+        "continuity_found": 0.9851,
+        "continuity_missed": 0.0,
+        "in_corridor_object_frames": 1659,
+        "false_in_path": 0.0055,
+        "missed_in_path": 0.0,
+        "excess_flips_min": 0.0,
+        "drift": null,
+        "tail_s": 0.0,
+        "ghosts_min": 0.0,
+        "id_switches": 11,
+        "tracks_per_object": 1.6111,
+        "first_report_s": 0.1,
+        "distance_abs_log_err_observed": 0.0213,
+        "distance_abs_log_err_stale": null,
+        "band_agreement": 0.971,
+        "ttc_rel_err_median": 0.152,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.424,
+            "p95": 0.685
+          },
+          "geometry": {
+            "mean": 0.646,
+            "p95": 1.089
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "total": {
+            "mean": 1.072,
+            "p95": 1.646
+          }
+        }
+      },
+      "street": {
+        "continuity_found": 1.0,
+        "continuity_missed": 0.0,
+        "in_corridor_object_frames": 489,
+        "false_in_path": 0.0712,
+        "missed_in_path": 0.0,
+        "excess_flips_min": 4.444,
+        "drift": null,
+        "tail_s": 0.0,
+        "ghosts_min": 0.0,
+        "id_switches": 7,
+        "tracks_per_object": 1.3889,
+        "first_report_s": 0.0796,
+        "distance_abs_log_err_observed": 0.0328,
+        "distance_abs_log_err_stale": null,
+        "band_agreement": 0.9763,
+        "ttc_rel_err_median": 0.121,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.429,
+            "p95": 0.687
+          },
+          "geometry": {
+            "mean": 0.622,
+            "p95": 1.073
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "total": {
+            "mean": 1.052,
+            "p95": 1.704
+          }
+        }
+      },
+      "scan": {
+        "continuity_found": 0.9774,
+        "continuity_missed": 0.0,
+        "in_corridor_object_frames": 1881,
+        "false_in_path": 0.5164,
+        "missed_in_path": 0.5448,
+        "excess_flips_min": 109.332,
+        "drift": null,
+        "tail_s": 0.0,
+        "ghosts_min": 0.0,
+        "id_switches": 30,
+        "tracks_per_object": 2.25,
+        "first_report_s": 0.1028,
+        "distance_abs_log_err_observed": 0.0556,
+        "distance_abs_log_err_stale": null,
+        "band_agreement": 0.9252,
+        "ttc_rel_err_median": 0.258,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.412,
+            "p95": 0.661
+          },
+          "geometry": {
+            "mean": 0.686,
+            "p95": 1.132
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "total": {
+            "mean": 1.099,
+            "p95": 1.648
+          }
+        }
+      },
+      "look_down": {
+        "continuity_found": 0.9399,
+        "continuity_missed": 0.0,
+        "in_corridor_object_frames": 1101,
+        "false_in_path": 0.0,
+        "missed_in_path": 0.0,
+        "excess_flips_min": 0.0,
+        "drift": null,
+        "tail_s": 0.0,
+        "ghosts_min": 0.0,
+        "id_switches": 21,
+        "tracks_per_object": 1.875,
+        "first_report_s": 0.1319,
+        "distance_abs_log_err_observed": 0.0169,
+        "distance_abs_log_err_stale": null,
+        "band_agreement": 0.9554,
+        "ttc_rel_err_median": 0.129,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.374,
+            "p95": 0.601
+          },
+          "geometry": {
+            "mean": 0.497,
+            "p95": 1.098
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "total": {
+            "mean": 0.872,
+            "p95": 1.564
+          }
+        }
+      }
+    }
+  },
+  "v1_misses_30": {
+    "options": {
+      "horizon": "imu",
+      "persistence": true,
+      "prediction": true,
+      "merge": true,
+      "motion_comp": true,
+      "miss_rate": 0.3,
+      "burst": 0.6,
+      "jitter": 0.03,
+      "fp_rate": 0.05,
+      "sources": "unified",
+      "latency_frames": 0,
+      "align": true
+    },
+    "all": {
+      "continuity_found": 0.9802,
+      "continuity_missed": 0.9634,
+      "in_corridor_object_frames": 7008,
+      "false_in_path": 0.1031,
+      "missed_in_path": 0.1343,
+      "excess_flips_min": 16.646,
+      "drift": 0.0118,
+      "tail_s": 0.8722,
+      "ghosts_min": 0.0,
+      "id_switches": 19,
+      "tracks_per_object": 1.1759,
+      "first_report_s": 0.1216,
+      "distance_abs_log_err_observed": 0.0246,
+      "distance_abs_log_err_stale": 0.045,
+      "band_agreement": 0.9467,
+      "ttc_rel_err_median": 0.178,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 0.394,
+          "p95": 0.614
+        },
+        "geometry": {
+          "mean": 0.981,
+          "p95": 1.617
+        },
+        "ground": {
+          "mean": 0.0,
+          "p95": 0.001
+        },
+        "total": {
+          "mean": 1.376,
+          "p95": 2.141
+        }
+      }
+    },
+    "by_scene": {
+      "approach": {
+        "continuity_found": 0.9907,
+        "continuity_missed": 0.9949,
+        "in_corridor_object_frames": 1878,
+        "false_in_path": 0.0,
+        "missed_in_path": 0.0,
+        "excess_flips_min": 1.635,
+        "drift": 0.0131,
+        "tail_s": 0.8519,
+        "ghosts_min": 0.0,
+        "id_switches": 0,
+        "tracks_per_object": 1.0,
+        "first_report_s": 0.1194,
+        "distance_abs_log_err_observed": 0.0188,
+        "distance_abs_log_err_stale": 0.0305,
+        "band_agreement": 0.9604,
+        "ttc_rel_err_median": 0.131,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.442,
+            "p95": 0.678
+          },
+          "geometry": {
+            "mean": 1.168,
+            "p95": 1.956
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "total": {
+            "mean": 1.611,
+            "p95": 2.477
+          }
+        }
+      },
+      "crossing": {
+        "continuity_found": 0.9693,
+        "continuity_missed": 0.9421,
+        "in_corridor_object_frames": 1659,
+        "false_in_path": 0.0021,
+        "missed_in_path": 0.0,
+        "excess_flips_min": 0.0,
+        "drift": 0.0022,
+        "tail_s": 0.9056,
+        "ghosts_min": 0.0,
+        "id_switches": 0,
+        "tracks_per_object": 1.0,
+        "first_report_s": 0.1241,
+        "distance_abs_log_err_observed": 0.0205,
+        "distance_abs_log_err_stale": 0.0346,
+        "band_agreement": 0.9647,
+        "ttc_rel_err_median": 0.158,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.415,
+            "p95": 0.642
+          },
+          "geometry": {
+            "mean": 0.911,
+            "p95": 1.364
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "total": {
+            "mean": 1.327,
+            "p95": 1.922
+          }
+        }
+      },
+      "street": {
+        "continuity_found": 1.0,
+        "continuity_missed": 1.0,
+        "in_corridor_object_frames": 489,
+        "false_in_path": 0.1608,
+        "missed_in_path": 0.0084,
+        "excess_flips_min": 10.931,
+        "drift": 0.0,
+        "tail_s": 0.8722,
+        "ghosts_min": 0.0,
+        "id_switches": 0,
+        "tracks_per_object": 1.0,
+        "first_report_s": 0.1074,
+        "distance_abs_log_err_observed": 0.0316,
+        "distance_abs_log_err_stale": 0.0477,
+        "band_agreement": 0.9651,
+        "ttc_rel_err_median": 0.125,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.38,
+            "p95": 0.562
+          },
+          "geometry": {
+            "mean": 0.836,
+            "p95": 1.241
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "total": {
+            "mean": 1.217,
+            "p95": 1.795
+          }
+        }
+      },
+      "scan": {
+        "continuity_found": 0.991,
+        "continuity_missed": 0.9982,
+        "in_corridor_object_frames": 1881,
+        "false_in_path": 0.2905,
+        "missed_in_path": 0.5213,
+        "excess_flips_min": 60.494,
+        "drift": 0.031,
+        "tail_s": 0.8556,
+        "ghosts_min": 0.0,
+        "id_switches": 7,
+        "tracks_per_object": 1.2917,
+        "first_report_s": 0.1111,
+        "distance_abs_log_err_observed": 0.0548,
+        "distance_abs_log_err_stale": 0.0903,
+        "band_agreement": 0.9095,
+        "ttc_rel_err_median": 0.275,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.396,
+            "p95": 0.589
+          },
+          "geometry": {
+            "mean": 1.156,
+            "p95": 1.89
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "total": {
+            "mean": 1.553,
+            "p95": 2.402
+          }
+        }
+      },
+      "look_down": {
+        "continuity_found": 0.9506,
+        "continuity_missed": 0.8722,
+        "in_corridor_object_frames": 1101,
+        "false_in_path": 0.0,
+        "missed_in_path": 0.0,
+        "excess_flips_min": 0.0,
+        "drift": 0.005,
+        "tail_s": 0.887,
+        "ghosts_min": 0.0,
+        "id_switches": 12,
+        "tracks_per_object": 1.5,
+        "first_report_s": 0.1431,
+        "distance_abs_log_err_observed": 0.0166,
+        "distance_abs_log_err_stale": 0.0343,
+        "band_agreement": 0.9432,
+        "ttc_rel_err_median": 0.178,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.339,
+            "p95": 0.53
+          },
+          "geometry": {
+            "mean": 0.831,
+            "p95": 1.449
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "total": {
+            "mean": 1.171,
+            "p95": 1.91
+          }
+        }
+      }
+    }
+  },
+  "v1_jitter_6": {
+    "options": {
+      "horizon": "imu",
+      "persistence": true,
+      "prediction": true,
+      "merge": true,
+      "motion_comp": true,
+      "miss_rate": 0.15,
+      "burst": 0.6,
+      "jitter": 0.06,
+      "fp_rate": 0.05,
+      "sources": "unified",
+      "latency_frames": 0,
+      "align": true
+    },
+    "all": {
+      "continuity_found": 0.9809,
+      "continuity_missed": 0.9676,
+      "in_corridor_object_frames": 7008,
+      "false_in_path": 0.102,
+      "missed_in_path": 0.1334,
+      "excess_flips_min": 17.053,
+      "drift": 0.036,
+      "tail_s": 0.8949,
+      "ghosts_min": 0.0,
+      "id_switches": 31,
+      "tracks_per_object": 1.25,
+      "first_report_s": 0.0981,
+      "distance_abs_log_err_observed": 0.0298,
+      "distance_abs_log_err_stale": 0.0677,
+      "band_agreement": 0.9454,
+      "ttc_rel_err_median": 0.208,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 0.391,
+          "p95": 0.594
+        },
+        "geometry": {
+          "mean": 0.989,
+          "p95": 1.578
+        },
+        "ground": {
+          "mean": 0.0,
+          "p95": 0.0
+        },
+        "total": {
+          "mean": 1.381,
+          "p95": 2.106
+        }
+      }
+    },
+    "by_scene": {
+      "approach": {
+        "continuity_found": 0.9923,
+        "continuity_missed": 1.0,
+        "in_corridor_object_frames": 1878,
+        "false_in_path": 0.0,
+        "missed_in_path": 0.0,
+        "excess_flips_min": 1.624,
+        "drift": 0.0051,
+        "tail_s": 0.8704,
+        "ghosts_min": 0.0,
+        "id_switches": 0,
+        "tracks_per_object": 1.0,
+        "first_report_s": 0.0917,
+        "distance_abs_log_err_observed": 0.0227,
+        "distance_abs_log_err_stale": 0.0385,
+        "band_agreement": 0.9568,
+        "ttc_rel_err_median": 0.142,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.371,
+            "p95": 0.574
+          },
+          "geometry": {
+            "mean": 1.115,
+            "p95": 1.718
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "total": {
+            "mean": 1.486,
+            "p95": 2.259
+          }
+        }
+      },
+      "crossing": {
+        "continuity_found": 0.9606,
+        "continuity_missed": 0.924,
+        "in_corridor_object_frames": 1659,
+        "false_in_path": 0.0014,
+        "missed_in_path": 0.0012,
+        "excess_flips_min": 0.0,
+        "drift": 0.0608,
+        "tail_s": 0.9,
+        "ghosts_min": 0.0,
+        "id_switches": 5,
+        "tracks_per_object": 1.0556,
+        "first_report_s": 0.1093,
+        "distance_abs_log_err_observed": 0.0291,
+        "distance_abs_log_err_stale": 0.0576,
+        "band_agreement": 0.9492,
+        "ttc_rel_err_median": 0.202,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.374,
+            "p95": 0.567
+          },
+          "geometry": {
+            "mean": 0.898,
+            "p95": 1.372
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "total": {
+            "mean": 1.273,
+            "p95": 1.828
+          }
+        }
+      },
+      "street": {
+        "continuity_found": 1.0,
+        "continuity_missed": 1.0,
+        "in_corridor_object_frames": 489,
+        "false_in_path": 0.1614,
+        "missed_in_path": 0.0042,
+        "excess_flips_min": 13.855,
+        "drift": 0.0,
+        "tail_s": 0.9083,
+        "ghosts_min": 0.0,
+        "id_switches": 7,
+        "tracks_per_object": 1.3889,
+        "first_report_s": 0.1019,
+        "distance_abs_log_err_observed": 0.0359,
+        "distance_abs_log_err_stale": 0.0868,
+        "band_agreement": 0.9677,
+        "ttc_rel_err_median": 0.166,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.394,
+            "p95": 0.621
+          },
+          "geometry": {
+            "mean": 0.852,
+            "p95": 1.225
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "total": {
+            "mean": 1.247,
+            "p95": 1.761
+          }
+        }
+      },
+      "scan": {
+        "continuity_found": 0.9926,
+        "continuity_missed": 0.996,
+        "in_corridor_object_frames": 1881,
+        "false_in_path": 0.2826,
+        "missed_in_path": 0.5216,
+        "excess_flips_min": 60.225,
+        "drift": 0.0607,
+        "tail_s": 0.8833,
+        "ghosts_min": 0.0,
+        "id_switches": 7,
+        "tracks_per_object": 1.2917,
+        "first_report_s": 0.0931,
+        "distance_abs_log_err_observed": 0.0562,
+        "distance_abs_log_err_stale": 0.1205,
+        "band_agreement": 0.9163,
+        "ttc_rel_err_median": 0.327,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.425,
+            "p95": 0.632
+          },
+          "geometry": {
+            "mean": 1.188,
+            "p95": 1.753
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "total": {
+            "mean": 1.613,
+            "p95": 2.265
+          }
+        }
+      },
+      "look_down": {
+        "continuity_found": 0.9634,
+        "continuity_missed": 0.9181,
+        "in_corridor_object_frames": 1101,
+        "false_in_path": 0.0,
+        "missed_in_path": 0.0,
+        "excess_flips_min": 0.0,
+        "drift": 0.0474,
+        "tail_s": 0.9185,
+        "ghosts_min": 0.0,
+        "id_switches": 12,
+        "tracks_per_object": 1.5,
+        "first_report_s": 0.0986,
+        "distance_abs_log_err_observed": 0.0187,
+        "distance_abs_log_err_stale": 0.0506,
+        "band_agreement": 0.9458,
+        "ttc_rel_err_median": 0.212,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.391,
+            "p95": 0.58
+          },
+          "geometry": {
+            "mean": 0.892,
+            "p95": 1.531
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "total": {
+            "mean": 1.285,
+            "p95": 2.108
+          }
+        }
+      }
+    }
+  },
+  "horizon_fixed": {
+    "options": {
+      "horizon": "fixed",
+      "persistence": true,
+      "prediction": true,
+      "merge": true,
+      "motion_comp": true,
+      "miss_rate": 0.15,
+      "burst": 0.6,
+      "jitter": 0.03,
+      "fp_rate": 0.05,
+      "sources": "unified",
+      "latency_frames": 0,
+      "align": true
+    },
+    "all": {
+      "continuity_found": 0.9813,
+      "continuity_missed": 0.9676,
+      "in_corridor_object_frames": 7008,
+      "false_in_path": 0.1095,
+      "missed_in_path": 0.2037,
+      "excess_flips_min": 22.67,
+      "drift": 0.0257,
+      "tail_s": 0.8996,
+      "ghosts_min": 0.0,
+      "id_switches": 20,
+      "tracks_per_object": 1.1852,
+      "first_report_s": 0.1009,
+      "distance_abs_log_err_observed": 0.0695,
+      "distance_abs_log_err_stale": 0.1322,
+      "band_agreement": 0.8549,
+      "ttc_rel_err_median": 0.397,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 0.396,
+          "p95": 0.608
+        },
+        "geometry": {
+          "mean": 0.984,
+          "p95": 1.618
+        },
+        "ground": {
+          "mean": 0.0,
+          "p95": 0.001
+        },
+        "total": {
+          "mean": 1.381,
+          "p95": 2.154
+        }
+      }
+    },
+    "by_scene": {
+      "approach": {
+        "continuity_found": 0.9923,
+        "continuity_missed": 1.0,
+        "in_corridor_object_frames": 1878,
+        "false_in_path": 0.0,
+        "missed_in_path": 0.0,
+        "excess_flips_min": 8.121,
+        "drift": 0.0034,
+        "tail_s": 0.8704,
+        "ghosts_min": 0.0,
+        "id_switches": 0,
+        "tracks_per_object": 1.0,
+        "first_report_s": 0.0917,
+        "distance_abs_log_err_observed": 0.061,
+        "distance_abs_log_err_stale": 0.0997,
+        "band_agreement": 0.8914,
+        "ttc_rel_err_median": 0.379,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.423,
+            "p95": 0.642
+          },
+          "geometry": {
+            "mean": 1.16,
+            "p95": 1.865
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "total": {
+            "mean": 1.584,
+            "p95": 2.397
+          }
+        }
+      },
+      "crossing": {
+        "continuity_found": 0.962,
+        "continuity_missed": 0.924,
+        "in_corridor_object_frames": 1659,
+        "false_in_path": 0.0014,
+        "missed_in_path": 0.0006,
+        "excess_flips_min": 1.035,
+        "drift": 0.0172,
+        "tail_s": 0.9306,
+        "ghosts_min": 0.0,
+        "id_switches": 0,
+        "tracks_per_object": 1.0,
+        "first_report_s": 0.1093,
+        "distance_abs_log_err_observed": 0.0623,
+        "distance_abs_log_err_stale": 0.1114,
+        "band_agreement": 0.8925,
+        "ttc_rel_err_median": 0.443,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.396,
+            "p95": 0.607
+          },
+          "geometry": {
+            "mean": 0.921,
+            "p95": 1.415
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "total": {
+            "mean": 1.317,
+            "p95": 1.954
+          }
+        }
+      },
+      "street": {
+        "continuity_found": 1.0,
+        "continuity_missed": 1.0,
+        "in_corridor_object_frames": 489,
+        "false_in_path": 0.1885,
+        "missed_in_path": 0.0196,
+        "excess_flips_min": 24.773,
+        "drift": 0.0,
+        "tail_s": 0.9083,
+        "ghosts_min": 0.0,
+        "id_switches": 0,
+        "tracks_per_object": 1.0,
+        "first_report_s": 0.1185,
+        "distance_abs_log_err_observed": 0.0827,
+        "distance_abs_log_err_stale": 0.1398,
+        "band_agreement": 0.9166,
+        "ttc_rel_err_median": 0.354,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.374,
+            "p95": 0.56
+          },
+          "geometry": {
+            "mean": 0.829,
+            "p95": 1.196
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "total": {
+            "mean": 1.203,
+            "p95": 1.671
+          }
+        }
+      },
+      "scan": {
+        "continuity_found": 0.9926,
+        "continuity_missed": 0.996,
+        "in_corridor_object_frames": 1881,
+        "false_in_path": 0.2848,
+        "missed_in_path": 0.525,
+        "excess_flips_min": 60.225,
+        "drift": 0.0585,
+        "tail_s": 0.8833,
+        "ghosts_min": 0.0,
+        "id_switches": 8,
+        "tracks_per_object": 1.3333,
+        "first_report_s": 0.0931,
+        "distance_abs_log_err_observed": 0.0537,
+        "distance_abs_log_err_stale": 0.1128,
+        "band_agreement": 0.9192,
+        "ttc_rel_err_median": 0.313,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.419,
+            "p95": 0.632
+          },
+          "geometry": {
+            "mean": 1.208,
+            "p95": 1.966
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "total": {
+            "mean": 1.629,
+            "p95": 2.476
+          }
+        }
+      },
+      "look_down": {
+        "continuity_found": 0.9634,
+        "continuity_missed": 0.9181,
+        "in_corridor_object_frames": 1101,
+        "false_in_path": 0.0,
+        "missed_in_path": 0.3632,
+        "excess_flips_min": 11.948,
+        "drift": 0.0447,
+        "tail_s": 0.9185,
+        "ghosts_min": 0.0,
+        "id_switches": 12,
+        "tracks_per_object": 1.5,
+        "first_report_s": 0.0986,
+        "distance_abs_log_err_observed": 0.3788,
+        "distance_abs_log_err_stale": 0.8478,
+        "band_agreement": 0.5177,
+        "ttc_rel_err_median": 0.858,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.371,
+            "p95": 0.562
+          },
+          "geometry": {
+            "mean": 0.802,
+            "p95": 1.404
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "total": {
+            "mean": 1.173,
+            "p95": 1.93
+          }
+        }
+      }
+    }
+  },
+  "horizon_vp": {
+    "options": {
+      "horizon": "vp_smooth",
+      "persistence": true,
+      "prediction": true,
+      "merge": true,
+      "motion_comp": true,
+      "miss_rate": 0.15,
+      "burst": 0.6,
+      "jitter": 0.03,
+      "fp_rate": 0.05,
+      "sources": "unified",
+      "latency_frames": 0,
+      "align": true
+    },
+    "all": {
+      "continuity_found": 0.9813,
+      "continuity_missed": 0.9676,
+      "in_corridor_object_frames": 7008,
+      "false_in_path": 0.1053,
+      "missed_in_path": 0.1419,
+      "excess_flips_min": 19.908,
+      "drift": 0.0257,
+      "tail_s": 0.8996,
+      "ghosts_min": 0.0,
+      "id_switches": 20,
+      "tracks_per_object": 1.1852,
+      "first_report_s": 0.1009,
+      "distance_abs_log_err_observed": 0.0428,
+      "distance_abs_log_err_stale": 0.0837,
+      "band_agreement": 0.919,
+      "ttc_rel_err_median": 0.257,
+      "latency_ms": {
+        "horizon": {
+          "mean": 2.526,
+          "p95": 3.545
+        },
+        "tracking": {
+          "mean": 0.492,
+          "p95": 0.727
+        },
+        "geometry": {
+          "mean": 1.129,
+          "p95": 1.747
+        },
+        "ground": {
+          "mean": 0.0,
+          "p95": 0.001
+        },
+        "total": {
+          "mean": 4.148,
+          "p95": 5.732
+        }
+      }
+    },
+    "by_scene": {
+      "approach": {
+        "continuity_found": 0.9923,
+        "continuity_missed": 1.0,
+        "in_corridor_object_frames": 1878,
+        "false_in_path": 0.0,
+        "missed_in_path": 0.0,
+        "excess_flips_min": 5.685,
+        "drift": 0.0034,
+        "tail_s": 0.8704,
+        "ghosts_min": 0.0,
+        "id_switches": 0,
+        "tracks_per_object": 1.0,
+        "first_report_s": 0.0917,
+        "distance_abs_log_err_observed": 0.037,
+        "distance_abs_log_err_stale": 0.0737,
+        "band_agreement": 0.9251,
+        "ttc_rel_err_median": 0.229,
+        "latency_ms": {
+          "horizon": {
+            "mean": 2.777,
+            "p95": 3.746
+          },
+          "tracking": {
+            "mean": 0.549,
+            "p95": 0.825
+          },
+          "geometry": {
+            "mean": 1.321,
+            "p95": 1.973
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "total": {
+            "mean": 4.647,
+            "p95": 6.205
+          }
+        }
+      },
+      "crossing": {
+        "continuity_found": 0.962,
+        "continuity_missed": 0.924,
+        "in_corridor_object_frames": 1659,
+        "false_in_path": 0.0007,
+        "missed_in_path": 0.0,
+        "excess_flips_min": 1.035,
+        "drift": 0.0172,
+        "tail_s": 0.9306,
+        "ghosts_min": 0.0,
+        "id_switches": 0,
+        "tracks_per_object": 1.0,
+        "first_report_s": 0.1093,
+        "distance_abs_log_err_observed": 0.042,
+        "distance_abs_log_err_stale": 0.0835,
+        "band_agreement": 0.9123,
+        "ttc_rel_err_median": 0.28,
+        "latency_ms": {
+          "horizon": {
+            "mean": 2.402,
+            "p95": 3.468
+          },
+          "tracking": {
+            "mean": 0.507,
+            "p95": 0.734
+          },
+          "geometry": {
+            "mean": 1.089,
+            "p95": 1.732
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "total": {
+            "mean": 3.998,
+            "p95": 5.719
+          }
+        }
+      },
+      "street": {
+        "continuity_found": 1.0,
+        "continuity_missed": 1.0,
+        "in_corridor_object_frames": 489,
+        "false_in_path": 0.1792,
+        "missed_in_path": 0.091,
+        "excess_flips_min": 24.773,
+        "drift": 0.0,
+        "tail_s": 0.9083,
+        "ghosts_min": 0.0,
+        "id_switches": 0,
+        "tracks_per_object": 1.0,
+        "first_report_s": 0.1185,
+        "distance_abs_log_err_observed": 0.0891,
+        "distance_abs_log_err_stale": 0.1664,
+        "band_agreement": 0.87,
+        "ttc_rel_err_median": 0.222,
+        "latency_ms": {
+          "horizon": {
+            "mean": 2.489,
+            "p95": 3.343
+          },
+          "tracking": {
+            "mean": 0.494,
+            "p95": 0.704
+          },
+          "geometry": {
+            "mean": 0.992,
+            "p95": 1.41
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "total": {
+            "mean": 3.975,
+            "p95": 5.28
+          }
+        }
+      },
+      "scan": {
+        "continuity_found": 0.9926,
+        "continuity_missed": 0.996,
+        "in_corridor_object_frames": 1881,
+        "false_in_path": 0.2769,
+        "missed_in_path": 0.5259,
+        "excess_flips_min": 60.225,
+        "drift": 0.0585,
+        "tail_s": 0.8833,
+        "ghosts_min": 0.0,
+        "id_switches": 8,
+        "tracks_per_object": 1.3333,
+        "first_report_s": 0.0931,
+        "distance_abs_log_err_observed": 0.0488,
+        "distance_abs_log_err_stale": 0.1191,
+        "band_agreement": 0.9323,
+        "ttc_rel_err_median": 0.323,
+        "latency_ms": {
+          "horizon": {
+            "mean": 2.626,
+            "p95": 3.735
+          },
+          "tracking": {
+            "mean": 0.481,
+            "p95": 0.721
+          },
+          "geometry": {
+            "mean": 1.275,
+            "p95": 1.832
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "total": {
+            "mean": 4.383,
+            "p95": 5.918
+          }
+        }
+      },
+      "look_down": {
+        "continuity_found": 0.9634,
+        "continuity_missed": 0.9181,
+        "in_corridor_object_frames": 1101,
+        "false_in_path": 0.0,
+        "missed_in_path": 0.0,
+        "excess_flips_min": 0.0,
+        "drift": 0.0447,
+        "tail_s": 0.9185,
+        "ghosts_min": 0.0,
+        "id_switches": 12,
+        "tracks_per_object": 1.5,
+        "first_report_s": 0.0986,
+        "distance_abs_log_err_observed": 0.0308,
+        "distance_abs_log_err_stale": 0.047,
+        "band_agreement": 0.9423,
+        "ttc_rel_err_median": 0.163,
+        "latency_ms": {
+          "horizon": {
+            "mean": 2.335,
+            "p95": 3.062
+          },
+          "tracking": {
+            "mean": 0.429,
+            "p95": 0.617
+          },
+          "geometry": {
+            "mean": 0.971,
+            "p95": 1.591
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "total": {
+            "mean": 3.735,
+            "p95": 5.003
+          }
+        }
+      }
+    }
+  },
+  "horizon_imu_heading": {
+    "options": {
+      "horizon": "imu_heading",
+      "persistence": true,
+      "prediction": true,
+      "merge": true,
+      "motion_comp": true,
+      "miss_rate": 0.15,
+      "burst": 0.6,
+      "jitter": 0.03,
+      "fp_rate": 0.05,
+      "sources": "unified",
+      "latency_frames": 0,
+      "align": true
+    },
+    "all": {
+      "continuity_found": 0.9813,
+      "continuity_missed": 0.9676,
+      "in_corridor_object_frames": 7008,
+      "false_in_path": 0.0385,
+      "missed_in_path": 0.0,
+      "excess_flips_min": 0.762,
+      "drift": 0.0253,
+      "tail_s": 0.8996,
+      "ghosts_min": 0.0,
+      "id_switches": 20,
+      "tracks_per_object": 1.1852,
+      "first_report_s": 0.1009,
+      "distance_abs_log_err_observed": 0.02,
+      "distance_abs_log_err_stale": 0.0409,
+      "band_agreement": 0.9629,
+      "ttc_rel_err_median": 0.128,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 0.387,
+          "p95": 0.568
+        },
+        "geometry": {
+          "mean": 0.995,
+          "p95": 1.591
+        },
+        "ground": {
+          "mean": 0.0,
+          "p95": 0.0
+        },
+        "total": {
+          "mean": 1.383,
+          "p95": 2.083
+        }
+      }
+    },
+    "by_scene": {
+      "approach": {
+        "continuity_found": 0.9923,
+        "continuity_missed": 1.0,
+        "in_corridor_object_frames": 1878,
+        "false_in_path": 0.0,
+        "missed_in_path": 0.0,
+        "excess_flips_min": 0.0,
+        "drift": 0.0034,
+        "tail_s": 0.8704,
+        "ghosts_min": 0.0,
+        "id_switches": 0,
+        "tracks_per_object": 1.0,
+        "first_report_s": 0.0917,
+        "distance_abs_log_err_observed": 0.0185,
+        "distance_abs_log_err_stale": 0.0279,
+        "band_agreement": 0.9679,
+        "ttc_rel_err_median": 0.113,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.404,
+            "p95": 0.579
+          },
+          "geometry": {
+            "mean": 1.149,
+            "p95": 1.74
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "total": {
+            "mean": 1.554,
+            "p95": 2.289
+          }
+        }
+      },
+      "crossing": {
+        "continuity_found": 0.962,
+        "continuity_missed": 0.924,
+        "in_corridor_object_frames": 1659,
+        "false_in_path": 0.0,
+        "missed_in_path": 0.0,
+        "excess_flips_min": 0.0,
+        "drift": 0.0172,
+        "tail_s": 0.9306,
+        "ghosts_min": 0.0,
+        "id_switches": 0,
+        "tracks_per_object": 1.0,
+        "first_report_s": 0.1093,
+        "distance_abs_log_err_observed": 0.0202,
+        "distance_abs_log_err_stale": 0.0357,
+        "band_agreement": 0.9599,
+        "ttc_rel_err_median": 0.127,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.378,
+            "p95": 0.523
+          },
+          "geometry": {
+            "mean": 0.904,
+            "p95": 1.296
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "total": {
+            "mean": 1.283,
+            "p95": 1.748
+          }
+        }
+      },
+      "street": {
+        "continuity_found": 1.0,
+        "continuity_missed": 1.0,
+        "in_corridor_object_frames": 489,
+        "false_in_path": 0.1448,
+        "missed_in_path": 0.0,
+        "excess_flips_min": 4.834,
+        "drift": 0.0,
+        "tail_s": 0.9083,
+        "ghosts_min": 0.0,
+        "id_switches": 0,
+        "tracks_per_object": 1.0,
+        "first_report_s": 0.1185,
+        "distance_abs_log_err_observed": 0.0268,
+        "distance_abs_log_err_stale": 0.0693,
+        "band_agreement": 0.969,
+        "ttc_rel_err_median": 0.133,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.383,
+            "p95": 0.547
+          },
+          "geometry": {
+            "mean": 0.855,
+            "p95": 1.24
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "total": {
+            "mean": 1.238,
+            "p95": 1.758
+          }
+        }
+      },
+      "scan": {
+        "continuity_found": 0.9926,
+        "continuity_missed": 0.996,
+        "in_corridor_object_frames": 1881,
+        "false_in_path": 0.0,
+        "missed_in_path": 0.0,
+        "excess_flips_min": 0.0,
+        "drift": 0.0568,
+        "tail_s": 0.8833,
+        "ghosts_min": 0.0,
+        "id_switches": 8,
+        "tracks_per_object": 1.3333,
+        "first_report_s": 0.0931,
+        "distance_abs_log_err_observed": 0.0214,
+        "distance_abs_log_err_stale": 0.049,
+        "band_agreement": 0.9633,
+        "ttc_rel_err_median": 0.128,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.407,
+            "p95": 0.618
+          },
+          "geometry": {
+            "mean": 1.176,
+            "p95": 1.845
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "total": {
+            "mean": 1.583,
+            "p95": 2.333
+          }
+        }
+      },
+      "look_down": {
+        "continuity_found": 0.9634,
+        "continuity_missed": 0.9181,
+        "in_corridor_object_frames": 1101,
+        "false_in_path": 0.0,
+        "missed_in_path": 0.0,
+        "excess_flips_min": 0.0,
+        "drift": 0.0447,
+        "tail_s": 0.9185,
+        "ghosts_min": 0.0,
+        "id_switches": 12,
+        "tracks_per_object": 1.5,
+        "first_report_s": 0.0986,
+        "distance_abs_log_err_observed": 0.0157,
+        "distance_abs_log_err_stale": 0.0419,
+        "band_agreement": 0.9539,
+        "ttc_rel_err_median": 0.173,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.363,
+            "p95": 0.524
+          },
+          "geometry": {
+            "mean": 0.893,
+            "p95": 1.593
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "total": {
+            "mean": 1.256,
+            "p95": 2.028
+          }
+        }
+      }
+    }
+  },
+  "separate_3a_3b_every3": {
+    "options": {
+      "horizon": "imu",
+      "persistence": true,
+      "prediction": true,
+      "merge": true,
+      "motion_comp": true,
+      "miss_rate": 0.15,
+      "burst": 0.6,
+      "jitter": 0.03,
+      "fp_rate": 0.05,
+      "sources": "separate",
+      "latency_frames": 0,
+      "align": true
+    },
+    "all": {
+      "continuity_found": 0.9741,
+      "continuity_missed": 0.92,
+      "in_corridor_object_frames": 7008,
+      "false_in_path": 0.1024,
+      "missed_in_path": 0.1355,
+      "excess_flips_min": 16.425,
+      "drift": 0.038,
+      "tail_s": 0.8944,
+      "ghosts_min": 0.0,
+      "id_switches": 19,
+      "tracks_per_object": 1.1759,
+      "first_report_s": 0.1759,
+      "distance_abs_log_err_observed": 0.0257,
+      "distance_abs_log_err_stale": 0.0622,
+      "band_agreement": 0.9508,
+      "ttc_rel_err_median": 0.182,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 0.384,
+          "p95": 0.553
+        },
+        "geometry": {
+          "mean": 0.969,
+          "p95": 1.501
+        },
+        "ground": {
+          "mean": 0.0,
+          "p95": 0.0
+        },
+        "total": {
+          "mean": 1.354,
+          "p95": 1.99
+        }
+      }
+    },
+    "by_scene": {
+      "approach": {
+        "continuity_found": 0.9842,
+        "continuity_missed": 0.9424,
+        "in_corridor_object_frames": 1878,
+        "false_in_path": 0.0,
+        "missed_in_path": 0.0,
+        "excess_flips_min": 0.83,
+        "drift": 0.0273,
+        "tail_s": 0.8648,
+        "ghosts_min": 0.0,
+        "id_switches": 0,
+        "tracks_per_object": 1.0,
+        "first_report_s": 0.2208,
+        "distance_abs_log_err_observed": 0.0204,
+        "distance_abs_log_err_stale": 0.0418,
+        "band_agreement": 0.9609,
+        "ttc_rel_err_median": 0.147,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.402,
+            "p95": 0.564
+          },
+          "geometry": {
+            "mean": 1.117,
+            "p95": 1.682
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "total": {
+            "mean": 1.519,
+            "p95": 2.141
+          }
+        }
+      },
+      "crossing": {
+        "continuity_found": 0.962,
+        "continuity_missed": 0.924,
+        "in_corridor_object_frames": 1659,
+        "false_in_path": 0.002,
+        "missed_in_path": 0.0,
+        "excess_flips_min": 1.035,
+        "drift": 0.0172,
+        "tail_s": 0.9306,
+        "ghosts_min": 0.0,
+        "id_switches": 0,
+        "tracks_per_object": 1.0,
+        "first_report_s": 0.1093,
+        "distance_abs_log_err_observed": 0.0218,
+        "distance_abs_log_err_stale": 0.0401,
+        "band_agreement": 0.9626,
+        "ttc_rel_err_median": 0.131,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.387,
+            "p95": 0.553
+          },
+          "geometry": {
+            "mean": 0.925,
+            "p95": 1.342
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "total": {
+            "mean": 1.313,
+            "p95": 1.859
+          }
+        }
+      },
+      "street": {
+        "continuity_found": 1.0,
+        "continuity_missed": 1.0,
+        "in_corridor_object_frames": 489,
+        "false_in_path": 0.1572,
+        "missed_in_path": 0.0028,
+        "excess_flips_min": 10.272,
+        "drift": 0.0,
+        "tail_s": 0.9083,
+        "ghosts_min": 0.0,
+        "id_switches": 0,
+        "tracks_per_object": 1.0,
+        "first_report_s": 0.1185,
+        "distance_abs_log_err_observed": 0.0284,
+        "distance_abs_log_err_stale": 0.0653,
+        "band_agreement": 0.9703,
+        "ttc_rel_err_median": 0.136,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.375,
+            "p95": 0.558
+          },
+          "geometry": {
+            "mean": 0.841,
+            "p95": 1.219
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "total": {
+            "mean": 1.217,
+            "p95": 1.75
+          }
+        }
+      },
+      "scan": {
+        "continuity_found": 0.9905,
+        "continuity_missed": 0.9805,
+        "in_corridor_object_frames": 1881,
+        "false_in_path": 0.2905,
+        "missed_in_path": 0.52,
+        "excess_flips_min": 59.455,
+        "drift": 0.0859,
+        "tail_s": 0.8778,
+        "ghosts_min": 0.0,
+        "id_switches": 8,
+        "tracks_per_object": 1.3333,
+        "first_report_s": 0.125,
+        "distance_abs_log_err_observed": 0.0545,
+        "distance_abs_log_err_stale": 0.1162,
+        "band_agreement": 0.918,
+        "ttc_rel_err_median": 0.337,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.398,
+            "p95": 0.571
+          },
+          "geometry": {
+            "mean": 1.126,
+            "p95": 1.625
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "total": {
+            "mean": 1.525,
+            "p95": 2.18
+          }
+        }
+      },
+      "look_down": {
+        "continuity_found": 0.9361,
+        "continuity_missed": 0.7708,
+        "in_corridor_object_frames": 1101,
+        "false_in_path": 0.0,
+        "missed_in_path": 0.0,
+        "excess_flips_min": 0.0,
+        "drift": 0.0419,
+        "tail_s": 0.9074,
+        "ghosts_min": 0.0,
+        "id_switches": 11,
+        "tracks_per_object": 1.4583,
+        "first_report_s": 0.275,
+        "distance_abs_log_err_observed": 0.018,
+        "distance_abs_log_err_stale": 0.0498,
+        "band_agreement": 0.9523,
+        "ttc_rel_err_median": 0.187,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.356,
+            "p95": 0.51
+          },
+          "geometry": {
+            "mean": 0.837,
+            "p95": 1.385
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "total": {
+            "mean": 1.193,
+            "p95": 1.822
+          }
+        }
+      }
+    }
+  },
+  "latency_100ms": {
+    "options": {
+      "horizon": "imu",
+      "persistence": true,
+      "prediction": true,
+      "merge": true,
+      "motion_comp": true,
+      "miss_rate": 0.15,
+      "burst": 0.6,
+      "jitter": 0.03,
+      "fp_rate": 0.05,
+      "sources": "unified",
+      "latency_frames": 3,
+      "align": true
+    },
+    "all": {
+      "continuity_found": 0.9814,
+      "continuity_missed": 0.8949,
+      "in_corridor_object_frames": 7008,
+      "false_in_path": 0.1091,
+      "missed_in_path": 0.1333,
+      "excess_flips_min": 17.306,
+      "drift": 0.0736,
+      "tail_s": 0.8996,
+      "ghosts_min": 0.0,
+      "id_switches": 22,
+      "tracks_per_object": 1.2037,
+      "first_report_s": 0.2009,
+      "distance_abs_log_err_observed": 0.0321,
+      "distance_abs_log_err_stale": 0.0689,
+      "band_agreement": 0.944,
+      "ttc_rel_err_median": 0.199,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 0.397,
+          "p95": 0.586
+        },
+        "geometry": {
+          "mean": 0.987,
+          "p95": 1.614
+        },
+        "ground": {
+          "mean": 0.0,
+          "p95": 0.001
+        },
+        "total": {
+          "mean": 1.385,
+          "p95": 2.145
+        }
+      }
+    },
+    "by_scene": {
+      "approach": {
+        "continuity_found": 0.9941,
+        "continuity_missed": 0.9484,
+        "in_corridor_object_frames": 1878,
+        "false_in_path": 0.0,
+        "missed_in_path": 0.0,
+        "excess_flips_min": 0.413,
+        "drift": 0.0568,
+        "tail_s": 0.8704,
+        "ghosts_min": 0.0,
+        "id_switches": 0,
+        "tracks_per_object": 1.0,
+        "first_report_s": 0.1917,
+        "distance_abs_log_err_observed": 0.0241,
+        "distance_abs_log_err_stale": 0.0505,
+        "band_agreement": 0.953,
+        "ttc_rel_err_median": 0.124,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.42,
+            "p95": 0.608
+          },
+          "geometry": {
+            "mean": 1.158,
+            "p95": 1.92
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "total": {
+            "mean": 1.579,
+            "p95": 2.443
+          }
+        }
+      },
+      "crossing": {
+        "continuity_found": 0.9618,
+        "continuity_missed": 0.8926,
+        "in_corridor_object_frames": 1659,
+        "false_in_path": 0.007,
+        "missed_in_path": 0.0,
+        "excess_flips_min": 0.0,
+        "drift": 0.0349,
+        "tail_s": 0.9306,
+        "ghosts_min": 0.0,
+        "id_switches": 0,
+        "tracks_per_object": 1.0,
+        "first_report_s": 0.2093,
+        "distance_abs_log_err_observed": 0.0272,
+        "distance_abs_log_err_stale": 0.0508,
+        "band_agreement": 0.967,
+        "ttc_rel_err_median": 0.172,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.393,
+            "p95": 0.574
+          },
+          "geometry": {
+            "mean": 0.911,
+            "p95": 1.382
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "total": {
+            "mean": 1.306,
+            "p95": 1.936
+          }
+        }
+      },
+      "street": {
+        "continuity_found": 1.0,
+        "continuity_missed": 1.0,
+        "in_corridor_object_frames": 489,
+        "false_in_path": 0.1716,
+        "missed_in_path": 0.0071,
+        "excess_flips_min": 15.385,
+        "drift": 0.0099,
+        "tail_s": 0.9083,
+        "ghosts_min": 0.0,
+        "id_switches": 0,
+        "tracks_per_object": 1.0,
+        "first_report_s": 0.2185,
+        "distance_abs_log_err_observed": 0.0434,
+        "distance_abs_log_err_stale": 0.073,
+        "band_agreement": 0.9691,
+        "ttc_rel_err_median": 0.145,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.391,
+            "p95": 0.566
+          },
+          "geometry": {
+            "mean": 0.853,
+            "p95": 1.348
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "total": {
+            "mean": 1.246,
+            "p95": 1.886
+          }
+        }
+      },
+      "scan": {
+        "continuity_found": 0.9925,
+        "continuity_missed": 0.9324,
+        "in_corridor_object_frames": 1881,
+        "false_in_path": 0.3011,
+        "missed_in_path": 0.5192,
+        "excess_flips_min": 61.511,
+        "drift": 0.1572,
+        "tail_s": 0.8833,
+        "ghosts_min": 0.0,
+        "id_switches": 10,
+        "tracks_per_object": 1.4167,
+        "first_report_s": 0.1931,
+        "distance_abs_log_err_observed": 0.0641,
+        "distance_abs_log_err_stale": 0.1173,
+        "band_agreement": 0.8989,
+        "ttc_rel_err_median": 0.328,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.403,
+            "p95": 0.609
+          },
+          "geometry": {
+            "mean": 1.133,
+            "p95": 1.758
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "total": {
+            "mean": 1.537,
+            "p95": 2.26
+          }
+        }
+      },
+      "look_down": {
+        "continuity_found": 0.9617,
+        "continuity_missed": 0.7243,
+        "in_corridor_object_frames": 1101,
+        "false_in_path": 0.0,
+        "missed_in_path": 0.0,
+        "excess_flips_min": 0.0,
+        "drift": 0.0734,
+        "tail_s": 0.9185,
+        "ghosts_min": 0.0,
+        "id_switches": 12,
+        "tracks_per_object": 1.5,
+        "first_report_s": 0.1986,
+        "distance_abs_log_err_observed": 0.021,
+        "distance_abs_log_err_stale": 0.0538,
+        "band_agreement": 0.9461,
+        "ttc_rel_err_median": 0.259,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.377,
+            "p95": 0.56
+          },
+          "geometry": {
+            "mean": 0.879,
+            "p95": 1.617
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "total": {
+            "mean": 1.257,
+            "p95": 2.056
+          }
+        }
+      }
+    }
+  },
+  "latency_100ms_no_align": {
+    "options": {
+      "horizon": "imu",
+      "persistence": true,
+      "prediction": true,
+      "merge": true,
+      "motion_comp": true,
+      "miss_rate": 0.15,
+      "burst": 0.6,
+      "jitter": 0.03,
+      "fp_rate": 0.05,
+      "sources": "unified",
+      "latency_frames": 3,
+      "align": false
+    },
+    "all": {
+      "continuity_found": 0.9782,
+      "continuity_missed": 0.8806,
+      "in_corridor_object_frames": 7008,
+      "false_in_path": 0.1219,
+      "missed_in_path": 0.1303,
+      "excess_flips_min": 21.61,
+      "drift": 0.5107,
+      "tail_s": 0.9756,
+      "ghosts_min": 0.0,
+      "id_switches": 164,
+      "tracks_per_object": 1.6667,
+      "first_report_s": 0.2333,
+      "distance_abs_log_err_observed": 0.0662,
+      "distance_abs_log_err_stale": 0.115,
+      "band_agreement": 0.8961,
+      "ttc_rel_err_median": 0.35,
+      "latency_ms": {
+        "horizon": {
+          "mean": 0.001,
+          "p95": 0.001
+        },
+        "tracking": {
+          "mean": 0.362,
+          "p95": 0.537
+        },
+        "geometry": {
+          "mean": 1.012,
+          "p95": 1.727
+        },
+        "ground": {
+          "mean": 0.0,
+          "p95": 0.0
+        },
+        "total": {
+          "mean": 1.375,
+          "p95": 2.198
+        }
+      }
+    },
+    "by_scene": {
+      "approach": {
+        "continuity_found": 0.981,
+        "continuity_missed": 0.8997,
+        "in_corridor_object_frames": 1878,
+        "false_in_path": 0.0,
+        "missed_in_path": 0.0,
+        "excess_flips_min": 4.599,
+        "drift": 0.5152,
+        "tail_s": 0.9611,
+        "ghosts_min": 0.0,
+        "id_switches": 77,
+        "tracks_per_object": 1.625,
+        "first_report_s": 0.3375,
+        "distance_abs_log_err_observed": 0.0717,
+        "distance_abs_log_err_stale": 0.1209,
+        "band_agreement": 0.883,
+        "ttc_rel_err_median": 0.428,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.391,
+            "p95": 0.56
+          },
+          "geometry": {
+            "mean": 1.259,
+            "p95": 2.002
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "total": {
+            "mean": 1.651,
+            "p95": 2.476
+          }
+        }
+      },
+      "crossing": {
+        "continuity_found": 0.9618,
+        "continuity_missed": 0.8926,
+        "in_corridor_object_frames": 1659,
+        "false_in_path": 0.0124,
+        "missed_in_path": 0.0,
+        "excess_flips_min": 0.0,
+        "drift": 0.1818,
+        "tail_s": 1.0056,
+        "ghosts_min": 0.0,
+        "id_switches": 8,
+        "tracks_per_object": 1.1111,
+        "first_report_s": 0.2093,
+        "distance_abs_log_err_observed": 0.0683,
+        "distance_abs_log_err_stale": 0.1222,
+        "band_agreement": 0.9068,
+        "ttc_rel_err_median": 0.463,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.326,
+            "p95": 0.454
+          },
+          "geometry": {
+            "mean": 0.869,
+            "p95": 1.228
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "total": {
+            "mean": 1.196,
+            "p95": 1.631
+          }
+        }
+      },
+      "street": {
+        "continuity_found": 1.0,
+        "continuity_missed": 1.0,
+        "in_corridor_object_frames": 489,
+        "false_in_path": 0.2237,
+        "missed_in_path": 0.017,
+        "excess_flips_min": 28.03,
+        "drift": 0.628,
+        "tail_s": 0.9361,
+        "ghosts_min": 0.0,
+        "id_switches": 36,
+        "tracks_per_object": 2.0,
+        "first_report_s": 0.2185,
+        "distance_abs_log_err_observed": 0.0928,
+        "distance_abs_log_err_stale": 0.1583,
+        "band_agreement": 0.8902,
+        "ttc_rel_err_median": 0.414,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.331,
+            "p95": 0.454
+          },
+          "geometry": {
+            "mean": 0.847,
+            "p95": 1.209
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "total": {
+            "mean": 1.178,
+            "p95": 1.602
+          }
+        }
+      },
+      "scan": {
+        "continuity_found": 0.9925,
+        "continuity_missed": 0.9324,
+        "in_corridor_object_frames": 1881,
+        "false_in_path": 0.2894,
+        "missed_in_path": 0.5007,
+        "excess_flips_min": 66.667,
+        "drift": 0.7745,
+        "tail_s": 0.9685,
+        "ghosts_min": 0.0,
+        "id_switches": 31,
+        "tracks_per_object": 2.0417,
+        "first_report_s": 0.1931,
+        "distance_abs_log_err_observed": 0.0502,
+        "distance_abs_log_err_stale": 0.1185,
+        "band_agreement": 0.9012,
+        "ttc_rel_err_median": 0.308,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.394,
+            "p95": 0.58
+          },
+          "geometry": {
+            "mean": 1.196,
+            "p95": 2.031
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.001
+          },
+          "total": {
+            "mean": 1.591,
+            "p95": 2.475
+          }
+        }
+      },
+      "look_down": {
+        "continuity_found": 0.9628,
+        "continuity_missed": 0.7243,
+        "in_corridor_object_frames": 1101,
+        "false_in_path": 0.0,
+        "missed_in_path": 0.0,
+        "excess_flips_min": 0.0,
+        "drift": 0.1821,
+        "tail_s": 1.0037,
+        "ghosts_min": 0.0,
+        "id_switches": 12,
+        "tracks_per_object": 1.5,
+        "first_report_s": 0.1986,
+        "distance_abs_log_err_observed": 0.0582,
+        "distance_abs_log_err_stale": 0.0869,
+        "band_agreement": 0.9001,
+        "ttc_rel_err_median": 0.246,
+        "latency_ms": {
+          "horizon": {
+            "mean": 0.001,
+            "p95": 0.001
+          },
+          "tracking": {
+            "mean": 0.37,
+            "p95": 0.543
+          },
+          "geometry": {
+            "mean": 0.888,
+            "p95": 1.562
+          },
+          "ground": {
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "total": {
+            "mean": 1.259,
+            "p95": 2.029
+          }
+        }
+      }
+    }
+  }
+}

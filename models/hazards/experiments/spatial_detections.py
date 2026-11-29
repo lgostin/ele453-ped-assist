@@ -4,7 +4,7 @@
 Each image is first resized to a long side of 960 px (a runtime-like frame); boxes are stored in those
 coordinates. Images are processed one at a time, so memory stays bounded. Run from the repository root:
 
-  $env:CUDA_VISIBLE_DEVICES = ""
+  $env:CUDA_VISIBLE_DEVICES = "-1"   # an empty string deletes the variable in PowerShell
   python models/hazards/experiments/spatial_detections.py --images <folder or .txt list> --weights <best.pt> --out <json>
 """
 from __future__ import annotations
