@@ -1,0 +1,27 @@
+# Metadata and checksum for the baseline Model B weights (infrastructure detector).
+#
+# The binary itself is NOT tracked on this branch (.gitignore: *.pt, artifacts/).
+# It is preserved in git history at `source.commit` (which is on origin/main) and
+# under the local tag `baseline/two-model-v1`. Restore it with:
+#
+#   python scripts/restore_baseline_weights.py
+#
+name: infra_yolov8n_320
+role: infra                       # baseline Model B; precursor of Model 2 (signals & infrastructure)
+architecture: yolov8n             # COCO-pretrained start point, fine-tuned
+imgsz: 320
+classes: [aps_button, ped_walk, ped_dont_walk, crosswalk]
+file: artifacts/weights/baseline/infra_yolov8n_320/best.pt
+bytes: 6471466
+sha256: 41474004eaee651cdac036b170da9994600f02ccf100e5615c4bc128deda181c
+source:
+  commit: 49256e1b47c42c85166ed462573f653250f850e3
+  path: results/infra_yolov8n_320/best.pt
+  tag: baseline/two-model-v1      # local tag; not pushed
+training:
+  script: models/baseline/train_infra.py
+  args: args.yaml                 # exact ultralytics arguments (paths are from the original laptop/desktop)
+  dataset: <data root>/baseline/merged/data.yaml   # rebuilt by data/preparation/merge_baseline.py
+  dataset_config: configs/datasets/baseline_sources.yaml
+results: README.md                # test-split metrics; curves and plots in this folder
+runtime_config: configs/runtime/desktop.yaml
