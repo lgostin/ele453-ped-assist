@@ -1,8 +1,8 @@
 # Model 3: environmental perception
 
 **Owner:** Daniel (confirmed). **Status:** 3A runs in the baseline and standalone (COCO yolov8n), benchmarked at
-320–960 px; the first trained 3A (12 classes, GuideCaneOD) is `3a_guidecane_v1`. 3B: Canny proposals concluded
-(not adopted); supervised detector recommended (`results/hazards/ground_audit_v1/`), not trained yet.
+320–960 px; the first trained 3A (12 classes, GuideCaneOD) is `3a_guidecane_v1`, compared with COCO in `3a_vs_coco_v1`.
+3B: Canny proposals concluded (not adopted); first supervised detector `3b_surface_damage_v1` (one class), not adopted yet.
 
 ## Responsibility
 
@@ -11,7 +11,7 @@ Always-on perception of the user's surroundings, independent of crossing context
 | Part | What | Status |
 |---|---|---|
 | **3A** general obstacles | YOLOv8n; baseline uses COCO weights, trained 12-class version from GuideCaneOD | baseline Model A runs today; 3A v1 trained |
-| **3B** ground hazards | experimental: detection, segmentation, or classical edge-based region proposals + CNN classification | **optional**; adopt only if experiments show it adds value |
+| **3B** ground hazards | experimental: YOLOv8n `surface_damage` (IndianFootpath + HRP4K); segmentation is the alternative | **optional**; v1 trained, adopt only if it improves hazard alerts |
 | spatial interpretation | tracking, geometry, walking-corridor estimation, optional depth | baseline versions in `ped_assist/tracking/` and `ped_assist/geometry/` |
 
 Model 3 remains **one logical subsystem** even if it ends up using several networks. Split this
@@ -21,7 +21,8 @@ folder into `obstacles/`, `ground/` and `spatial/` only when their implementatio
 |---|---|
 | Agreed | always on; 3A uses a COCO-pretrained YOLO; spatial interpretation uses tracking, geometry and the walking corridor |
 | Decided (2026-11-29) | 3A ontology `hazards_3a` v1 (12 classes, `configs/datasets/ontology.yaml`); first 3A trains on GuideCaneOD only at 640 px; ROD kept for a later supplementary experiment; Canny proposals not used for 3B |
-| Open | whether the trained 3A replaces COCO weights in the runtime; 3B adoption and its ontology; depth sensor use |
+| Decided (2026-11-29) | 3B v1: single-class YOLOv8n `surface_damage`, ontology `hazards_3b` v1; RDD2022 excluded until official labels are recovered |
+| Open | whether the trained 3A replaces COCO weights in the runtime (and the runtime input size); 3B adoption, box vs mask output, rate or merge into 3A; shared external evaluation partition (ADR 0007); depth sensor use |
 
 ## Existing implementation to build on
 
@@ -37,7 +38,10 @@ Tracking, geometry and alerts are **shared runtime**. Agree changes to them with
 | File | What |
 |---|---|
 | `obstacles/inference.py` | 3A on images: pretrained YOLO through the shared `UltralyticsDetector`; weights, input size, confidence, classes and device are options |
-| `obstacles/train_3a.py` | 3A training with the Ultralytics API: COCO yolov8n start, 640 px, 100 epochs, patience 15, batch 32, AMP, RAM cache, seed 42, checkpoint every 5 epochs; `--resume` |
+| `obstacles/train_3a.py` | 3A (and 3B, with `--data`) training with the Ultralytics API: COCO yolov8n start, 640 px, 100 epochs, patience 15, batch 32, AMP, RAM cache, seed 42, checkpoint every 5 epochs; `--resume` |
+| `experiments/compare_coco_3a.py` | frozen COCO yolov8n vs trained 3A on the shared classes (person, vehicle, two_wheeler, dog, fire_hydrant): AP, recall / precision / TP IoU at the runtime threshold |
+| `ground/eval_3b.py` | 3B per source (IndianFootpath, HRP4K): Ultralytics mAP / P / R plus region-level hazard recall, share of detections on damage, false alarms |
+| `ground/eval_sidewalk.py` | 3B external point-hit recall on ProjectSidewalk, per tag, with the image fraction covered as the chance level |
 | `ground/proposals.py` | 3B approach 3, step 1: ground region → Gaussian → Canny → closing → components → filter → NMS → padded crops, in original-image coordinates |
 | `experiments/benchmark.py` | 3A latency per stage, end-to-end and peak GPU memory at several input sizes |
 | `experiments/visualize.py` | figure of every proposal stage, candidate counts, sizes and latency |
@@ -63,7 +67,9 @@ Results: `results/hazards/obstacles_pretrained_v0/` (3A benchmark and failure ca
 `results/hazards/proposals_hrp4k_v1/` (edge-proposal recall on HRP4K: 2 % at IoU 0.25, not worth pursuing),
 `results/hazards/train_3a_smoke/` (3-epoch pipeline check, resume test, memory and epoch time),
 `results/hazards/3a_guidecane_v1/` (prepared 3A set and the first training run, validation only),
-`results/hazards/ground_audit_v1/` (RDD2022 / IndianFootpath / ProjectSidewalk audit and the 3B recommendation).
+`results/hazards/ground_audit_v1/` (RDD2022 / IndianFootpath / ProjectSidewalk audit and the 3B recommendation),
+`results/hazards/3a_vs_coco_v1/` (3A vs COCO, 640 vs 960 px, latency, compute and export paths),
+`results/hazards/3b_surface_damage_v1/` (3B data preparation, training and per-source evaluation).
 Incoming data: `docs/datasets/HAZARDS_DATA_PLAN.md`.
 
 Evaluation, segmentation, classification and export scripts are added when those stages start.

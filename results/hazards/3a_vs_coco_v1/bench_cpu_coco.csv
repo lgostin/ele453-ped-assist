@@ -1,0 +1,4 @@
+imgsz,device,images,preprocess_ms,inference_ms,postprocess_ms,end_to_end_ms_mean,end_to_end_ms_p50,end_to_end_ms_p95,fps_mean,peak_gpu_mb,detections_per_image
+320,cpu,30,0.3,5.01,0.3,5.82,5.71,8.98,171.8,,2.63
+640,cpu,30,0.58,9.66,0.38,10.84,10.38,14.83,92.3,,3.93
+960,cpu,30,1.54,17.74,0.45,19.95,18.81,30.66,50.1,,5.13
