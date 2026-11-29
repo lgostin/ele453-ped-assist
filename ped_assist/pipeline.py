@@ -36,8 +36,9 @@ def load_detectors(cfg):
         if not m.get("enabled", True):
             continue
         w = m["weights"]
-        # bare names like "yolov8n.pt" are auto-downloaded by ultralytics
-        if os.sep in w and not os.path.exists(w):
+        # bare names like "yolov8n.pt" are auto-downloaded by ultralytics.
+        # dirname() accepts "/" and "\" on Windows; os.sep alone missed "a/b.pt" there.
+        if os.path.dirname(w) and not os.path.exists(w):
             print(f"[run] skipping {m['role']} model, weights not found: {w}")
             continue
         dets.append(build_detector(m))
