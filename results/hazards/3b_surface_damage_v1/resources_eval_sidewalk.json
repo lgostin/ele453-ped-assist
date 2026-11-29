@@ -1,0 +1,14 @@
+{
+  "command": "python models/hazards/ground/eval_sidewalk.py --weights artifacts/runs/hazards/3b_surface_damage_v1b/weights/best.pt --out artifacts/runs/hazards/eval_3b",
+  "exit_code": 0,
+  "peaks": {
+    "ram_used_pct": 11.9,
+    "ram_avail_gb": 82.4,
+    "pagefile_pct": 1.8,
+    "pages_per_sec": 36413.00597,
+    "vram_used_mb": 1323,
+    "job_ram_gb": 1.7
+  },
+  "suspended": false,
+  "leftover_children": []
+}

@@ -1,0 +1,9 @@
+# Model 3B v1 weights (trained by us). The binary is not tracked.
+name: yolov8n_hazards_3b_surface_damage_v1
+role: hazard_ground               # Model 3B, 1 class (ontology hazards_3b v1)
+architecture: yolov8n
+file: artifacts/runs/hazards/3b_surface_damage_v1b/weights/best.pt
+bytes: 6492330
+sha256: 56a9d0265ec366652bb0ad8b7ad1b32b00e07391fe6fb62dd92d40bb0899f923
+best_epoch: 42                    # highest val fitness (0.1 mAP50 + 0.9 mAP50-95), IndianFootpath val only
+start_weights_sha256: f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36

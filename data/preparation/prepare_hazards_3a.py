@@ -78,11 +78,11 @@ def export(reg, s, kept, onto, link_mode):
     return used, img_paths, lbl_paths
 
 
-def verify(reg, s, n_classes):
+def verify(reg, s, n_classes, out=OUT):
     """Re-read every prepared label: pairing with its image, class range, normalised coordinates, link."""
     bad, n_boxes = [], 0
     for r in s.to_dict("records"):
-        img, lbl = OUT / r["prepared_image"], OUT / r["prepared_label"]
+        img, lbl = out / r["prepared_image"], out / r["prepared_label"]
         if not (img.exists() and lbl.exists()):
             bad.append((r["uid"], "missing image or label"))
             continue
@@ -101,8 +101,8 @@ def verify(reg, s, n_classes):
                     and 0 <= yc - h / 2 + 1e-6 and yc + h / 2 - 1e-6 <= 1):
                 bad.append((r["uid"], f"box outside [0, 1]: {xc} {yc} {w} {h}"))
     for split in ("train", "val", "test"):
-        imgs = {p.stem for p in (OUT / "yolo_v1" / "images" / split).iterdir()}
-        lbls = {p.stem for p in (OUT / "yolo_v1" / "labels" / split).iterdir()}
+        imgs = {p.stem for p in (out / "yolo_v1" / "images" / split).iterdir()}
+        lbls = {p.stem for p in (out / "yolo_v1" / "labels" / split).iterdir() if p.suffix == ".txt"}
         if imgs != lbls:
             bad.append((split, f"{len(imgs ^ lbls)} unpaired files"))
     return {"images_checked": len(s), "boxes_checked": n_boxes, "problems": len(bad), "examples": bad[:20]}

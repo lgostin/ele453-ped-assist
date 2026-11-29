@@ -1,0 +1,14 @@
+{
+  "command": "python models/hazards/obstacles/train_3a.py --data <data root>/prepared/hazards_3b/yolo_v1/data.yaml --name 3b_surface_damage_v1b --patience 30 --batch 16 --workers 4",
+  "exit_code": 0,
+  "peaks": {
+    "ram_used_pct": 21.2,
+    "ram_avail_gb": 73.8,
+    "pagefile_pct": 2.1,
+    "pages_per_sec": 113679.427051,
+    "vram_used_mb": 3193,
+    "job_ram_gb": 20.5
+  },
+  "suspended": false,
+  "leftover_children": []
+}

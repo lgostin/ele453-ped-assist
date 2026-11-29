@@ -1,0 +1,50 @@
+{
+  "split": "train",
+  "weights": "best.pt",
+  "imgsz": 640,
+  "conf": 0.25,
+  "rows": 7094,
+  "distinct_images": 6792,
+  "point_hit_recall": 0.0402,
+  "mean_image_fraction_covered": 0.0304,
+  "images_with_any_detection": 0.2607,
+  "detections_per_image": 0.338,
+  "point_hit_recall_by_tag": {
+    "brick-cobblestone": {
+      "rows": 356,
+      "recall": 0.0169
+    },
+    "bumpy": {
+      "rows": 1615,
+      "recall": 0.0594
+    },
+    "cracks": {
+      "rows": 2847,
+      "recall": 0.0537
+    },
+    "grass": {
+      "rows": 3112,
+      "recall": 0.0357
+    },
+    "height-difference": {
+      "rows": 1216,
+      "recall": 0.0345
+    },
+    "narrow-sidewalk": {
+      "rows": 531,
+      "recall": 0.0358
+    },
+    "sand-gravel": {
+      "rows": 202,
+      "recall": 0.099
+    },
+    "uneven-slanted": {
+      "rows": 1307,
+      "recall": 0.0375
+    },
+    "very-broken": {
+      "rows": 323,
+      "recall": 0.0898
+    }
+  }
+}

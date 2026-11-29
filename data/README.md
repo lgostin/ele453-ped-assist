@@ -51,7 +51,7 @@ Each developer can use a different path; no tracked file contains it.
 | `download/verify_downloads.py` | re-hash downloads against Hugging Face etags or `sha256sum` lists | Model 3 |
 | `adapters/parsers.py` | one adapter per dataset: enumerate samples, parse native labels (no pixel decode) | IMGVID_Final |
 | `audit/` | `audit_datasets.py` (full decode, validation, duplicates, leakage), `imagescan`, `validate`, `dedup`, `viz`, `make_contact_sheets.py`, `make_figures.py`, `verify_prepared.py`, `cross_dataset_duplicates.py`; `contact_sheet.py` (baseline quick YOLO grid) | IMGVID_Final + baseline `tools/` |
-| `preparation/` | `prepare_traffic_signals.py` (Model 2), `prepare_crossing_context.py` (Model 1), `prepare_hazards_3a.py` / `plan_hazards_3a.py` (Model 3A), `ontology`, `splits` (leak-aware), `export`; `merge_baseline.py` (baseline Model B set) | IMGVID_Final + baseline `data/merge_datasets.py` |
+| `preparation/` | `prepare_traffic_signals.py` (Model 2), `prepare_crossing_context.py` (Model 1), `prepare_hazards_3a.py` / `plan_hazards_3a.py` (Model 3A), `prepare_hazards_3b.py` (Model 3B), `ontology`, `splits` (leak-aware), `export`; `merge_baseline.py` (baseline Model B set) | IMGVID_Final + baseline `data/merge_datasets.py` |
 | `manifests/` | small tracked summaries of the audit and prepared sets | copied from the data root |
 
 Configuration:
@@ -81,6 +81,7 @@ python data/audit/audit_datasets.py --datasets rod guidecane hrp4k --out "$env:P
 python data/audit/make_contact_sheets.py --audit-dir <that folder> --out <data root>/reports/figures/contact_sheets_hazards --crop-datasets rod guidecane hrp4k
 python data/preparation/plan_hazards_3a.py --audit-dir <that folder> --out <folder>   # dry run, writes no prepared data
 python data/preparation/prepare_hazards_3a.py --audit-dir <that folder>                # prepared/hazards_3a/ (GuideCaneOD only)
+python data/preparation/prepare_hazards_3b.py --audit-dir <data root>/reports/audit_ground   # prepared/hazards_3b/ (IndianFootpath + HRP4K)
 
 # 3B ground-hazard candidates; IndianFootpath and ProjectSidewalk are zips, extracted next to the archive first
 python data/download/verify_downloads.py --hf <datasets>/RDD2022 <datasets>/ProjectSidewalk

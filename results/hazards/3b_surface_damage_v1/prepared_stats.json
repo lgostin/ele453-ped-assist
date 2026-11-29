@@ -1,0 +1,56 @@
+{
+  "link_modes_used": {
+    "hardlink": 4406
+  },
+  "verification": {
+    "images_checked": 4406,
+    "boxes_checked": 4761,
+    "problems": 0,
+    "examples": []
+  },
+  "status_by_dataset": {
+    "hrp4k": {
+      "excluded_leak": 28,
+      "excluded_small_damage": 213,
+      "included": 3845
+    },
+    "indian_footpath": {
+      "excluded_leak": 16,
+      "excluded_small_damage": 6,
+      "included": 561
+    }
+  },
+  "images_by_dataset_split": {
+    "hrp4k": {
+      "test": 836,
+      "train": 2158,
+      "val": 851
+    },
+    "indian_footpath": {
+      "test": 86,
+      "train": 394,
+      "val": 81
+    }
+  },
+  "negatives_by_dataset_split": {
+    "hrp4k": {
+      "test": 300,
+      "train": 784,
+      "val": 300
+    }
+  },
+  "boxes_by_dataset_split": {
+    "hrp4k": {
+      "test": 788,
+      "train": 2242,
+      "val": 907
+    },
+    "indian_footpath": {
+      "test": 116,
+      "train": 596,
+      "val": 112
+    }
+  },
+  "hrp4k_boxes_dropped_small": 784,
+  "if_repeat": 3
+}

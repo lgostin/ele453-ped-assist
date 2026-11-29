@@ -168,3 +168,19 @@ hazards_3a:
       Road:            {target: null, action: drop_box, basis: documented, note: "surface class"}
       Pedestrian crosswalk: {target: null, action: drop_box, basis: documented, note: "Model 1"}
       Traffic sign:    {target: null, action: drop_box, basis: documented, note: "close-up sign photos, not obstacles"}
+
+hazards_3b:
+  version: 1
+  # approved 2026-11-29 as the initial supervised 3B baseline: one class, YOLOv8n (results/hazards/ground_audit_v1/)
+  status: approved
+  classes: {0: surface_damage}
+  annotation: {indian_footpath: exhaustive, hrp4k: exhaustive}
+  sources:
+    indian_footpath:
+      damage:  {target: surface_damage, basis: verified,
+                note: "binary mask -> one box per region (prepare_hazards_3b.py: closing 2% of short side, components >= 0.05% of image)"}
+    hrp4k:
+      pothole: {target: surface_damage, basis: verified, note: "road potholes; boxes with long side < 8 px at 640 dropped"}
+  # not used for training
+  evaluation_only: {project_sidewalk: "one point per crop, not exhaustive: point-hit recall only"}
+  excluded: {rdd2022: "the HF export's class 3 is mostly manholes and lane paint; wait for the official XML annotations"}
