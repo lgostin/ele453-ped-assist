@@ -1,6 +1,7 @@
 # Dataset inventory
 
-Two groups of public datasets are in use. No Syracuse data were collected; Lola may record
+Two groups of public datasets are in use (Model 3 datasets are still downloading: see
+[`HAZARDS_DATA_PLAN.md`](HAZARDS_DATA_PLAN.md)). No Syracuse data were collected; Lola may record
 unlabeled phone video for the demo. Code and commands: [`data/README.md`](../../data/README.md).
 
 ## 1. Datasets for the new subsystems (Models 1 and 2)

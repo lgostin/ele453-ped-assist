@@ -52,7 +52,7 @@ These apply to every subsystem and every release:
 | Code | `models/context/` | `models/signals/` | `models/hazards/` |
 | Prepared data | `prepared/crossing_context/` | `prepared/traffic_signals/` (+ baseline pushbutton set) | none yet for 3B |
 | Owner | pending | pending | **Daniel** |
-| Status | data prepared, no model | data prepared, baseline precursor | 3A runs in the baseline |
+| Status | data prepared, no model | data prepared, baseline precursor | 3A runs in the baseline and standalone (benchmarked); 3B first edge-proposal experiment (`results/hazards/`) |
 
 Each subsystem is trained, evaluated and exported independently (ADR 0002). Subsystems talk to each
 other only through the runtime. Model 3 stays one *logical* subsystem even if it uses several networks.
