@@ -48,6 +48,8 @@ Each developer can use a different path; no tracked file contains it.
 |---|---|---|
 | `common.py` | data root, config loading, path helpers | IMGVID_Final `scripts/imgvid/common.py` + data root |
 | `download/download.py` | baseline downloads: Roboflow (`ROBOFLOW_API_KEY`), PTL, Ampel-Pilot | baseline `data/download.py` |
+| `download/download_context_signals.py` | Model 1/2 originals into `<data root>/datasets/`: CeyMo (pinned revision), PTL, TLoNY, WalkScapes, FPV, Roboflow ped-light (`ROBOFLOW_API_KEY`) | new |
+| `audit/compare_manifests.py` | check this machine's audit and prepared summaries against `data/manifests/` | new |
 | `adapters/parsers.py` | one adapter per dataset: enumerate samples, parse native labels (no pixel decode) | IMGVID_Final |
 | `audit/` | `audit_datasets.py` (full decode, validation, duplicates, leakage), `imagescan`, `validate`, `dedup`, `viz`, `make_contact_sheets.py`, `make_figures.py`, `verify_prepared.py`; `contact_sheet.py` (baseline quick YOLO grid) | IMGVID_Final + baseline `tools/` |
 | `preparation/` | `prepare_traffic_signals.py` (Model 2), `prepare_crossing_context.py` (Model 1), `ontology`, `splits` (leak-aware), `export`; `merge_baseline.py` (baseline Model B set) | IMGVID_Final + baseline `data/merge_datasets.py` |
@@ -64,11 +66,13 @@ Configuration:
 New subsystems (Models 1 and 2):
 
 ```powershell
+python data/download/download_context_signals.py    # originals, ~15 GB (Roboflow needs $env:ROBOFLOW_API_KEY)
 python data/audit/audit_datasets.py               # ~1 min first run, seconds when cached
 python data/audit/make_contact_sheets.py
 python data/preparation/prepare_traffic_signals.py   # [--nested-policy keep|outer|inner] [--link-mode hardlink|copy]
 python data/preparation/prepare_crossing_context.py
 python data/audit/verify_prepared.py              # re-reads only the exported files
+python data/audit/compare_manifests.py            # identical to data/manifests/ = same data as the audit
 python data/audit/make_figures.py
 ```
 
