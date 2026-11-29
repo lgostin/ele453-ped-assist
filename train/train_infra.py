@@ -27,14 +27,15 @@ def main():
     ap.add_argument("--batch", type=int, default=32)
     ap.add_argument("--fraction", type=float, default=1.0, help="use part of train set")
     ap.add_argument("--device", default=None)
+    ap.add_argument("--name", default="infra", help="run folder under runs/ (keep infra for the main model)")
     a = ap.parse_args()
 
     model = YOLO(a.model)
     model.train(data=a.data, epochs=a.epochs, imgsz=a.imgsz, batch=a.batch,
-                fraction=a.fraction, device=a.device, project=os.path.abspath("runs"), name="infra",
+                fraction=a.fraction, device=a.device, project=os.path.abspath("runs"), name=a.name,
                 exist_ok=True, patience=15,
                 fliplr=0.0)   # no horizontal flip: left/right direction cues matter
-    best = YOLO("runs/infra/weights/best.pt")
+    best = YOLO(os.path.join("runs", a.name, "weights", "best.pt"))
     metrics = best.val(data=a.data, split="test", imgsz=a.imgsz)
     print("\nTEST mAP50:", round(metrics.box.map50, 4), " mAP50-95:", round(metrics.box.map, 4))
     for i, n in best.names.items():
