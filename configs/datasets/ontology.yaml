@@ -185,12 +185,14 @@ hazards_3b:
   evaluation_only: {project_sidewalk: "one point per crop, not exhaustive: point-hit recall only"}
   excluded: {rdd2022: "the HF export's class 3 is mostly manholes and lane paint; wait for the official XML annotations"}
 
-# Phase 4 unified environmental detector (Model 3A classes + surface_damage). PROPOSED, NOT APPROVED
-# (2026-11-29): data/preparation/prepare_hazards_v2.py builds the v2 views from it for smoke tests only.
-# Evidence: results/hazards/phase4_proposal/README.md.
+# Phase 4 unified environmental detector (Model 3A classes + surface_damage), built by
+# data/preparation/prepare_hazards_v2.py. Approved 2026-11-29 for the Phase 4 campaign: 13 classes (no expansion to
+# the investigation's 18 during the campaign). Evidence: results/hazards/phase4_proposal/README.md.
+# Ordinary cracks (RDD2022 D00 / D10 / D20) are background for the CURRENT surface_damage objective: an ontology
+# decision matching the existing pedestrian-view labels, not evidence that cracks cannot be pedestrian hazards.
 environment_v1:
   version: 1
-  status: proposed
+  status: approved
   classes: {0: person, 1: two_wheeler, 2: vehicle, 3: dog, 4: pole, 5: bollard, 6: cone_barrel,
             7: barrier, 8: stairs, 9: trash_bin, 10: fire_hydrant, 11: tree, 12: surface_damage}
   # classes whose absence in an image of that source means background; every other class is loss-masked

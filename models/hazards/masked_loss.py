@@ -86,6 +86,7 @@ def attach(yolo, masks: dict[str, torch.Tensor]) -> None:
         model = unwrap_model(trainer.model)
         # the criterion lives only on the live model; checkpoints are saved from the EMA copy without it
         model.criterion = MaskedDetectionLoss(model, masks)
+        print(f"masked class loss active from epoch {trainer.start_epoch + 1}", flush=True)
 
     def on_train_epoch_end(trainer):
         # guard: a silently re-created plain criterion would train unknown classes as background
