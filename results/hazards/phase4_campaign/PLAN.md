@@ -137,12 +137,26 @@ end, at 640 (and 960 if E7 runs). Separate = 3A then 3B on the same frame; unifi
 ## 10. Amendments (logged as they happen; none changes a metric, threshold or selection rule)
 
 1. 2026-11-29, before E6 data preparation: GuideCaneOD contains COCO photos. Of the 1,581 downloaded COCO images, 384
-   are pixel-identical (pHash distance 0, or 2 after re-encoding) to GuideCaneOD images: 25 val, 30 test, 329 train.
-   All 384 are left out of `hazards_3a/yolo_v3` (eval links, and the training copies already carry GuideCaneOD's
-   12-class labels): 1,197 COCO images remain. Consequence for every model here (and 3A v1, and the COCO yolov8n
-   comparison): COCO pre-training has seen some GuideCaneOD val / test images (at least 25 / 30; the full extent
-   needs all of COCO train2017 and is not measured).
+   are perceptually identical (pHash distance 0, or 2 after re-encoding) to GuideCaneOD images
+   (`data/manifests/prepared/hazards_v3/coco_guidecane_duplicates.csv`). All 384 are left out of `hazards_3a/yolo_v3`
+   (eval links, and the training copies already carry GuideCaneOD's 12-class labels): 1,197 COCO images remain.
+   Pre-training contamination, kept apart from general COCO overlap (the COCO yolov8n weights were trained on
+   train2017; val2017 was only used to validate them):
+
+   | COCO split of the matched image | GuideCaneOD train | GuideCaneOD val | GuideCaneOD test |
+   |---|---|---|---|
+   | train2017 (**seen in pre-training**) | 328 | **25** | **30** |
+   | val2017 (general overlap, not trained on) | 1 | 0 | 0 |
+
+   Confirmed: 25 GuideCaneOD val and 30 test images were COCO pre-training images, so every COCO-initialised model
+   here, 3A v1 and the frozen COCO yolov8n comparison have seen them (with COCO's labels for the shared classes).
+   These are lower bounds: only the 1,581 downloaded dog / hydrant images were compared (1.3 % of train2017); the
+   rest of COCO was not, and is not downloaded. Effect on comparisons: it applies to every candidate alike (same
+   initialisation), but favours the frozen COCO model in dog / hydrant comparisons on those images.
 2. Latency tooling: `models/hazards/experiments/benchmark.py` (Phase 3's script, extended to several models per frame
    and stage p95) instead of a new `latency.py`. Frames: 200 GuideCaneOD val images at their native resolution
-   (median long side 1,280 px, 95 % ≤ 1,920 px); the 4–6K 3B source photos are not realistic camera frames and would
+   (median long side 1,280 px, up to 5,368 px); the 4–6K 3B source photos are not realistic camera frames and would
    inflate pre-processing.
+3. Execution order (2026-11-29, during E1): E2, E3, E4 run back to back; then the E3 / E4 checkpoint evaluation
+   (section 5), which fixes E5's 3B data and $B^\star$ by rule; then E5, then E6, then E7. E5 is not skipped:
+   its configuration is the only one that depends on evaluated results, so it starts once they exist.
