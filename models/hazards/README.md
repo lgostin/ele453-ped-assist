@@ -40,7 +40,10 @@ Tracking, geometry and alerts are **shared runtime**. Agree changes to them with
 | `obstacles/inference.py` | 3A on images: pretrained YOLO through the shared `UltralyticsDetector`; weights, input size, confidence, classes and device are options |
 | `obstacles/train_3a.py` | 3A (and 3B, with `--data`) training with the Ultralytics API: COCO yolov8n start, 640 px, 100 epochs, patience 15, batch 32, AMP, RAM cache, seed 42, checkpoint every 5 epochs; `--resume` |
 | `experiments/compare_coco_3a.py` | frozen COCO yolov8n vs trained 3A on the shared classes (person, vehicle, two_wheeler, dog, fire_hydrant): AP, recall / precision / TP IoU at the runtime threshold |
-| `ground/eval_3b.py` | 3B per source (IndianFootpath, HRP4K): Ultralytics mAP / P / R plus region-level hazard recall, share of detections on damage, false alarms |
+| `obstacles/train_3a.py --masked --mosaic 0` | Phase 4: per-image class-loss masking for mixed sources (unified 13-class view) |
+| `masked_loss.py` | class-loss masking: exhaustive classes per source + positive-anchor rule; refuses mosaic / MixUp across different masks |
+| `ground/eval_3b.py` | 3B per source (IndianFootpath, HRP4K; `--view v2` adds RDD2022 and verified WalkScapes negatives): Ultralytics mAP / P / R, region recall, area precision, box-size ratio, false alarms |
+| `ground/review_negatives.py` | contact sheets with 3B v1 detections for verifying pedestrian-view negatives by eye |
 | `ground/eval_sidewalk.py` | 3B external point-hit recall on ProjectSidewalk, per tag, with the image fraction covered as the chance level |
 | `ground/proposals.py` | 3B approach 3, step 1: ground region → Gaussian → Canny → closing → components → filter → NMS → padded crops, in original-image coordinates |
 | `experiments/benchmark.py` | 3A latency per stage, end-to-end and peak GPU memory at several input sizes |
@@ -68,6 +71,7 @@ Results: `results/hazards/obstacles_pretrained_v0/` (3A benchmark and failure ca
 `results/hazards/train_3a_smoke/` (3-epoch pipeline check, resume test, memory and epoch time),
 `results/hazards/3a_guidecane_v1/` (prepared 3A set and the first training run, validation only),
 `results/hazards/ground_audit_v1/` (RDD2022 / IndianFootpath / ProjectSidewalk audit and the 3B recommendation),
+`results/hazards/phase4_proposal/` (v2 views, global leak groups, masked training, Phase 4 training proposal),
 `results/hazards/3a_vs_coco_v1/` (3A vs COCO, 640 vs 960 px, latency, compute and export paths),
 `results/hazards/3b_surface_damage_v1/` (3B data preparation, training and per-source evaluation).
 Incoming data: `docs/datasets/HAZARDS_DATA_PLAN.md`.

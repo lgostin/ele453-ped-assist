@@ -184,3 +184,34 @@ hazards_3b:
   # not used for training
   evaluation_only: {project_sidewalk: "one point per crop, not exhaustive: point-hit recall only"}
   excluded: {rdd2022: "the HF export's class 3 is mostly manholes and lane paint; wait for the official XML annotations"}
+
+# Phase 4 unified environmental detector (Model 3A classes + surface_damage). PROPOSED, NOT APPROVED
+# (2026-11-29): data/preparation/prepare_hazards_v2.py builds the v2 views from it for smoke tests only.
+# Evidence: results/hazards/phase4_proposal/README.md.
+environment_v1:
+  version: 1
+  status: proposed
+  classes: {0: person, 1: two_wheeler, 2: vehicle, 3: dog, 4: pole, 5: bollard, 6: cone_barrel,
+            7: barrier, 8: stairs, 9: trash_bin, 10: fire_hydrant, 11: tree, 12: surface_damage}
+  # classes whose absence in an image of that source means background; every other class is loss-masked
+  # (models/hazards/masked_loss.py). A labelled box always trains its own class.
+  exhaustive_classes_by_source:
+    guidecane: [person, two_wheeler, vehicle, dog, pole, bollard, cone_barrel, barrier, stairs, trash_bin, fire_hydrant, tree]
+    indian_footpath: [surface_damage]
+    hrp4k: [surface_damage]
+    rdd2022: [surface_damage]
+    walkscapes: [surface_damage]
+  sources:
+    guidecane: {mapping: hazards_3a, basis: verified}
+    indian_footpath: {mapping: hazards_3b, basis: verified, note: "masks are not fully exhaustive (Phase 3 review)"}
+    hrp4k: {mapping: hazards_3b, basis: verified}
+    rdd2022:
+      D40: {target: surface_damage, basis: verified,
+            note: "official per-country XML (datasets/RDD2022_official_xml), never the HF mirror's class 3; India, Japan, Czech, United_States, China_MotorBike; boxes with long side < 8 px at 640 dropped"}
+      D00: {target: null, action: background, basis: verified, note: "linear crack: 3B v1 hits it at chance level"}
+      D10: {target: null, action: background, basis: verified}
+      D20: {target: null, action: background, basis: verified, note: "alligator crack: 1.6x chance in 3B v1; not damage under the current labels"}
+      D50: {target: null, action: background, basis: verified, note: "flush manhole cover"}
+      other: {target: null, action: background, basis: verified, note: "D43, D44, Repair, D01, D11, Block crack"}
+    walkscapes: {negatives_only: true, basis: verified,
+                 note: "frames checked by eye for visible damage (models/hazards/ground/review_negatives.py); WalkScapes masks alone are not proof"}

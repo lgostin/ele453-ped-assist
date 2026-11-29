@@ -3,6 +3,11 @@
     python models/hazards/obstacles/train_3a.py                              # full run
     python models/hazards/obstacles/train_3a.py --epochs 3 --save-period 1 --name 3a_smoke
     python models/hazards/obstacles/train_3a.py --resume artifacts/runs/hazards/3a_guidecane_v1/weights/last.pt
+    python models/hazards/obstacles/train_3a.py --data <data root>/prepared/environment/yolo_v1/data.yaml --masked --mosaic 0
+    python models/hazards/obstacles/train_3a.py --resume <run>/weights/last.pt --masked     # resume keeps the masks
+
+--masked trains with per-image class-loss masking (models/hazards/masked_loss.py), read from the data.yaml key
+exhaustive_classes_by_source; it requires --mosaic 0 when the sources have different masks.
 
 Data: <data root>/prepared/hazards_3a/yolo_v1/data.yaml (data/preparation/prepare_hazards_3a.py).
 Output: artifacts/runs/hazards/<name>/ (git-ignored): weights/{best,last,epochN}.pt, results.csv, plots,
@@ -50,14 +55,29 @@ def main():
     ap.add_argument("--device", default="0")
     ap.add_argument("--name", default="3a_guidecane_v1")
     ap.add_argument("--resume", type=Path, help="continue an interrupted run from its weights/last.pt")
+    ap.add_argument("--masked", action="store_true", help="class-loss masking for partially annotated sources")
+    ap.add_argument("--mosaic", type=float, default=1.0, help="mosaic probability (Ultralytics default 1.0)")
+    ap.add_argument("--fraction", type=float, default=1.0, help="train on this fraction of the training list (smoke tests)")
     a = ap.parse_args()
 
     from ultralytics import YOLO, __version__  # imported after arg parsing so --help works without it
     import torch
 
+    def with_masks(yolo, data_yaml):
+        # callbacks are not stored in checkpoints, so a resumed masked run must re-attach them
+        import yaml
+        from models.hazards.masked_loss import attach, exhaustive_masks
+        masks = exhaustive_masks(yaml.safe_load(Path(data_yaml).read_text(encoding="utf-8")))
+        attach(yolo, masks)
+        print("masked loss, exhaustive classes per source:", {s: m.int().tolist() for s, m in masks.items()}, flush=True)
+        return yolo
+
     if a.resume:
         # the checkpoint stores every training argument, so nothing else is passed
-        YOLO(str(a.resume)).train(resume=True)
+        model = YOLO(str(a.resume))
+        if a.masked:
+            with_masks(model, model.ckpt["train_args"]["data"])
+        model.train(resume=True)
         return
 
     run_dir = RUNS_DIR / a.name
@@ -69,10 +89,12 @@ def main():
     (run_dir / "run_info.json").write_text(json.dumps(info, indent=2), encoding="utf-8")
 
     model = YOLO(str(a.model))
+    if a.masked:
+        with_masks(model, a.data)
     model.train(data=str(a.data), epochs=a.epochs, patience=a.patience, imgsz=a.imgsz, batch=a.batch,
                 workers=a.workers, cache=False if a.cache == "none" else a.cache, seed=a.seed,
                 save_period=a.save_period, device=a.device, amp=True, project=str(RUNS_DIR), name=a.name,
-                exist_ok=True, plots=True)
+                exist_ok=True, plots=True, mosaic=a.mosaic, fraction=a.fraction)
 
 
 if __name__ == "__main__":

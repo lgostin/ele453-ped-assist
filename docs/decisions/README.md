@@ -19,6 +19,8 @@ for the two-model baseline, including the decisions made then (public data only,
 test-only, the phrase whitelist). Those decisions still apply unless a record here supersedes them.
 [`2026-11-29-model3-phase3-handoff.md`](2026-11-29-model3-phase3-handoff.md): Model 3 phase 3 (3A vs COCO, 3B v1,
 the `cross_dataset_duplicates.py` investigation and the resource safeguards).
+[`2026-11-29-model3-phase4-handoff.md`](2026-11-29-model3-phase4-handoff.md): Model 3 phase 4 proposal (v2 views,
+global leak groups, class-loss masking, training campaign awaiting approval).
 
 Source of truth for the current architecture: the "Current System Architecture" section of the
 team's shared Google Doc, summarized in [`ARCHITECTURE.md`](../../ARCHITECTURE.md). The original

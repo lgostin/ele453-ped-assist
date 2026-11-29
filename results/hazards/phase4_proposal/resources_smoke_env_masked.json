@@ -1,0 +1,14 @@
+{
+  "command": ".venv/Scripts/python.exe models/hazards/obstacles/train_3a.py --data <scratchpad>/smoke_env.data.yaml --masked --mosaic 0 --epochs 2 --batch 16 --workers 4 --cache none --save-period 1 --name env_smoke_masked",
+  "exit_code": 0,
+  "peaks": {
+    "ram_used_pct": 24.4,
+    "ram_avail_gb": 70.7,
+    "pagefile_pct": 1.7,
+    "pages_per_sec": 15799.624079,
+    "vram_used_mb": 3681,
+    "job_ram_gb": 12.4
+  },
+  "suspended": false,
+  "leftover_children": []
+}

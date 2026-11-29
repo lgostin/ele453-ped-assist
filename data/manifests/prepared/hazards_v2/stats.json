@@ -1,0 +1,172 @@
+{
+  "pool_status": {
+    "guidecane/test": {
+      "excluded_eval_link": 0,
+      "included": 2294
+    },
+    "guidecane/train": {
+      "excluded_eval_link": 642,
+      "included": 10042
+    },
+    "guidecane/val": {
+      "excluded_eval_link": 0,
+      "included": 2259
+    },
+    "hrp4k/test": {
+      "excluded_eval_link": 0,
+      "included": 836
+    },
+    "hrp4k/train": {
+      "excluded_eval_link": 0,
+      "included": 2158
+    },
+    "hrp4k/val": {
+      "excluded_eval_link": 0,
+      "included": 851
+    },
+    "indian_footpath/test": {
+      "excluded_eval_link": 0,
+      "included": 86
+    },
+    "indian_footpath/train": {
+      "excluded_eval_link": 0,
+      "included": 394
+    },
+    "indian_footpath/val": {
+      "excluded_eval_link": 0,
+      "included": 81
+    },
+    "rdd2022/test": {
+      "excluded_eval_link": 0,
+      "included": 336
+    },
+    "rdd2022/train": {
+      "excluded_eval_link": 0,
+      "included": 2682
+    },
+    "rdd2022/val": {
+      "excluded_eval_link": 0,
+      "included": 336
+    },
+    "walkscapes/train": {
+      "excluded_eval_link": 0,
+      "included": 209
+    },
+    "walkscapes/val": {
+      "excluded_eval_link": 0,
+      "included": 143
+    }
+  },
+  "hazards_3a/yolo_v2": {
+    "images": 14595,
+    "boxes": 98477,
+    "problems": 0,
+    "examples": []
+  },
+  "hazards_3b/yolo_v2": {
+    "images": 8112,
+    "boxes": 10758,
+    "problems": 0,
+    "examples": []
+  },
+  "environment/yolo_v1": {
+    "images": 22707,
+    "boxes": 109235,
+    "problems": 0,
+    "examples": []
+  },
+  "boxes_by_class_split": {
+    "barrier": {
+      "test": 619,
+      "train": 2912,
+      "val": 622
+    },
+    "bollard": {
+      "test": 936,
+      "train": 3555,
+      "val": 1236
+    },
+    "cone_barrel": {
+      "test": 1845,
+      "train": 4318,
+      "val": 1267
+    },
+    "dog": {
+      "test": 179,
+      "train": 704,
+      "val": 116
+    },
+    "fire_hydrant": {
+      "test": 197,
+      "train": 787,
+      "val": 202
+    },
+    "person": {
+      "test": 3179,
+      "train": 11969,
+      "val": 3132
+    },
+    "pole": {
+      "test": 3169,
+      "train": 11619,
+      "val": 3174
+    },
+    "stairs": {
+      "test": 101,
+      "train": 600,
+      "val": 100
+    },
+    "surface_damage": {
+      "test": 1495,
+      "train": 7617,
+      "val": 1646
+    },
+    "trash_bin": {
+      "test": 422,
+      "train": 1464,
+      "val": 422
+    },
+    "tree": {
+      "test": 2285,
+      "train": 7741,
+      "val": 2210
+    },
+    "two_wheeler": {
+      "test": 1268,
+      "train": 3975,
+      "val": 1395
+    },
+    "vehicle": {
+      "test": 3441,
+      "train": 13806,
+      "val": 3510
+    }
+  },
+  "images_by_dataset_split": {
+    "guidecane": {
+      "test": 2294,
+      "train": 10042,
+      "val": 2259
+    },
+    "hrp4k": {
+      "test": 836,
+      "train": 2158,
+      "val": 851
+    },
+    "indian_footpath": {
+      "test": 86,
+      "train": 394,
+      "val": 81
+    },
+    "rdd2022": {
+      "test": 336,
+      "train": 2682,
+      "val": 336
+    },
+    "walkscapes": {
+      "test": 0,
+      "train": 209,
+      "val": 143
+    }
+  }
+}
