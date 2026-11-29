@@ -12,6 +12,7 @@ record that supersedes the old one. Don't rewrite history.
 | [0004](0004-dynamic-inference-scheduling.md) | Dynamic inference scheduling | Accepted (requirement); implementation open |
 | [0005](0005-optional-ground-hazard-model.md) | Specialized ground-hazard perception (Model 3B) is optional | Accepted (as experimental) |
 | [0006](0006-hardware-independent-interfaces.md) | Hardware-independent model interfaces | Accepted; new contracts open |
+| [0007](0007-models-1-2-v1.md) | First versions of Model 1 (segmentation) and Model 2 (YOLOv8n + APS, loss masking); pinned dataset download | Proposed |
 
 Historical: [`2026-11-28-baseline-handoff.md`](2026-11-28-baseline-handoff.md), the session handoff
 for the two-model baseline, including the decisions made then (public data only, PTL as
