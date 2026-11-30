@@ -27,7 +27,7 @@ class Profile(NamedTuple):
     group: str = ""             # association group; empty = the class itself
 
 
-# configs/datasets/ontology.yaml: hazards_3a (12) + hazards_3b (1) = environment_v1 (13, proposed)
+# configs/datasets/ontology.yaml: hazards_3a (12) + hazards_3b (1) = environment_v1 (13, approved)
 CLASSES_3A = ("person", "two_wheeler", "vehicle", "dog", "pole", "bollard", "cone_barrel", "barrier", "stairs",
               "trash_bin", "fire_hydrant", "tree")
 CLASSES_3B = ("surface_damage",)

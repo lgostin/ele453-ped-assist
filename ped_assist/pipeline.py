@@ -31,7 +31,8 @@ from ped_assist.feedback.debug_overlay import draw
 
 
 def load_detectors(cfg):
-    dets = []
+    """Detectors for the enabled models, and the models skipped because their weights file is missing."""
+    dets, missing = [], []
     for m in cfg.get("models", []):
         if not m.get("enabled", True):
             continue
@@ -39,13 +40,16 @@ def load_detectors(cfg):
         # bare names like "yolov8n.pt" are auto-downloaded by ultralytics.
         # dirname() accepts "/" and "\" on Windows; os.sep alone missed "a/b.pt" there.
         if os.path.dirname(w) and not os.path.exists(w):
-            print(f"[run] skipping {m['role']} model, weights not found: {w}")
+            # skipped, not fatal, but never silent: its detections and alerts are absent from this run
+            print(f"[run] WARNING: skipping {m['role']} model, weights not found: {w}. "
+                  f"This run has no {m['role']} detections or alerts.")
+            missing.append({"role": m["role"], "weights": w})
             continue
         dets.append(build_detector(m))
         print(f"[run] loaded {m['role']} model: {w}")
     if not dets:
         raise SystemExit("no detectors loaded - check the --config file")
-    return dets
+    return dets, missing
 
 
 def main():
@@ -61,7 +65,7 @@ def main():
     args = ap.parse_args()
 
     cfg = yaml.safe_load(open(args.config))
-    detectors = load_detectors(cfg)
+    detectors, missing = load_detectors(cfg)
     tracker = IoUTracker(**cfg.get("tracker", {}))
     alert_cfg = AlertConfig(**{k: v for k, v in cfg.get("alerts", {}).items()})
     alerts = AlertManager(alert_cfg)
@@ -129,8 +133,12 @@ def main():
         "spoken_alerts": len(speaker.spoken),
         "alerts_per_min": round(len(speaker.spoken) / dur_min, 2),
         "repeated_alerts_within_10s": repeats,
+        "models_loaded": [d.name for d in detectors],
+        "models_missing": missing,   # non-empty: this run is incomplete, compare it only with runs missing the same
     }
     print(json.dumps(summary, indent=2))
+    if missing:
+        print(f"[run] WARNING: incomplete run, missing models: {', '.join(m['role'] for m in missing)}")
     with open(os.path.splitext(args.log)[0] + "_summary.json", "w") as f:
         json.dump(summary, f, indent=2)
 

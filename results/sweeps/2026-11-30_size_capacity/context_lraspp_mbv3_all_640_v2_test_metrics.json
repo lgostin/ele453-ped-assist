@@ -1,0 +1,18 @@
+{
+  "best_val_iou": 0.8491820628108803,
+  "test_iou_all": 0.8581358299530246,
+  "test_iou_by_source": {
+    "fpv": 0.9126396174331213,
+    "rf_cw_addinedu_ss": 0.4798516406328507,
+    "rf_cw_janissy": 0.8811745903393424,
+    "rf_cw_tcc": 0.8691396560875054,
+    "walkscapes": 0.7998448103456806
+  },
+  "test_images_by_source": {
+    "fpv": 91,
+    "rf_cw_addinedu_ss": 62,
+    "rf_cw_janissy": 424,
+    "rf_cw_tcc": 373,
+    "walkscapes": 222
+  }
+}

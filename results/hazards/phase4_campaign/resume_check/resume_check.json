@@ -1,0 +1,31 @@
+{
+  "checkpoint_epoch": 2,
+  "optimizer_saved": true,
+  "start_epoch": 3,
+  "optimizer_state_equal": true,
+  "optimizer_lr_equal": true,
+  "ema_weights_equal": true,
+  "ema_updates_equal": true,
+  "best_fitness_equal": true,
+  "criterion_at_start": "MaskedDetectionLoss",
+  "criterion_after_batch": "MaskedDetectionLoss",
+  "mask_applied_in_batch": true,
+  "plain_load": {
+    "best.pt": {
+      "exit_code": 0,
+      "model_class": "DetectionModel",
+      "classes": 13,
+      "repo_module_imported": false,
+      "criterion_in_checkpoint": false,
+      "stderr_tail": ""
+    },
+    "last.pt": {
+      "exit_code": 0,
+      "model_class": "DetectionModel",
+      "classes": 13,
+      "repo_module_imported": false,
+      "criterion_in_checkpoint": false,
+      "stderr_tail": ""
+    }
+  }
+}

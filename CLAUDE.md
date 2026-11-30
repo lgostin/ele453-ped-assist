@@ -31,8 +31,9 @@ Read `ARCHITECTURE.md` (what the system is, and what is agreed vs open) and `CON
 
 ## GPU and memory safeguards
 
-The desktop has one 16 GB GPU and 94 GB of RAM shared with other work. Budgets: GPU memory 10–12 GB
-(at most 13 GB sustained), system RAM below 75 % (at most 85 %, keep 14 GB available).
+Daniel's desktop workstation has one 16 GB GPU and 94 GB of RAM shared with other work. Budgets there: GPU memory
+10–12 GB (at most 13 GB sustained), system RAM below 75 % (at most 85 %, keep 14 GB available). On other machines,
+keep the same rules with budgets scaled to that machine's GPU and RAM.
 
 - **One GPU experiment at a time**, each in its own Python process. Run it through
   `python scripts/resource_monitor.py --log <run>_resources.csv -- python <script> ...`: the monitor refuses to
@@ -41,7 +42,11 @@ The desktop has one 16 GB GPU and 94 GB of RAM shared with other work. Budgets: 
 - **Never pass a whole dataset as a Python list to Ultralytics `predict()`**: it decodes every image into RAM
   first. Predict in bounded batches (`predict_batches` in `models/hazards/ground/eval_3b.py`) or from a folder or
   `.txt` source with `stream=True`. Keep one model on the GPU at a time (`del model; torch.cuda.empty_cache()`).
-- Training starts at batch 16 (8 if needed) with at most 4 workers; drop `cache=ram` if RAM gets tight.
+- **Training defaults are per machine.** On Daniel's desktop workstation only (Ryzen 9 9950X3D, RTX 5080), use the
+  measured defaults in `docs/training-defaults.md`: 6 workers, pinned memory, no image cache, and the batch
+  calibrated per model and input size (yolov8n: 64 at 640, 16 at 960). On any other machine, don't inherit them:
+  calibrate that machine with `scripts/throughput_benchmark.py` (procedure in the same file) or keep the training
+  script's own defaults. Finished runs keep their recorded settings.
 - **After stopping a task, check that its processes have exited.** On Windows the venv launcher starts a child
   `python.exe` that survives when the launcher or shell is stopped (`Get-CimInstance Win32_Process -Filter "Name='python.exe'"`).
 - Bound every traversal of linked data (parent pointers, graphs, transcripts): keep a visited set and a step limit.

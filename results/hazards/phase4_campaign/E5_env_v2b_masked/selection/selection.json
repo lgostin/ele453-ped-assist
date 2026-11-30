@@ -1,0 +1,56 @@
+{
+  "run": "E5_env_v2b_masked",
+  "kind": "unified",
+  "candidates": [
+    "epoch30.pt",
+    "epoch35.pt",
+    "epoch40.pt",
+    "epoch45.pt",
+    "epoch50.pt",
+    "epoch55.pt",
+    "epoch60.pt",
+    "epoch65.pt",
+    "epoch70.pt",
+    "epoch75.pt",
+    "epoch80.pt",
+    "epoch85.pt",
+    "epoch90.pt",
+    "epoch95.pt",
+    "best.pt",
+    "last.pt"
+  ],
+  "selected": null,
+  "best_A": "epoch95.pt",
+  "best_B": "epoch55.pt",
+  "reference_3a": {
+    "A": 0.3414,
+    "AP50_95_person": 0.3752,
+    "AP50_95_two_wheeler": 0.2564,
+    "AP50_95_vehicle": 0.4428,
+    "AP50_95_dog": 0.3098,
+    "AP50_95_pole": 0.2878,
+    "AP50_95_bollard": 0.3879,
+    "AP50_95_cone_barrel": 0.3736,
+    "AP50_95_barrier": 0.3363,
+    "AP50_95_stairs": 0.2594,
+    "AP50_95_trash_bin": 0.3651,
+    "AP50_95_fire_hydrant": 0.4141,
+    "AP50_95_tree": 0.289
+  },
+  "reference_3b": {
+    "region_recall_indian_footpath": 0.6964,
+    "area_precision_indian_footpath": 0.2635,
+    "region_recall_hrp4k": 0.3429,
+    "area_precision_hrp4k": 0.5324,
+    "mAP50_indian_footpath": 0.3014,
+    "mAP50_hrp4k": 0.3152,
+    "IF_high_severity_recall": 0.7407,
+    "IF_predicted_area_share": 0.4044,
+    "f": 0.0,
+    "B": 0.5565
+  },
+  "reference_files": [
+    "artifacts\\runs\\hazards\\E2_3a_v2_nomosaic\\val_3a\\metrics_val.json",
+    "artifacts\\runs\\hazards\\E4_3b_v2b\\selection\\epoch30\\eval_3b\\metrics_val_v2.json"
+  ]
+}

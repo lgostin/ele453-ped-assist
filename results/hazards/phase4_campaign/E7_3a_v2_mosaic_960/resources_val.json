@@ -1,0 +1,14 @@
+{
+  "command": "python models/hazards/obstacles/val_3a.py --weights artifacts/runs/hazards/E7_3a_v2_mosaic_960/weights/best.pt --imgsz 960 --out artifacts/runs/hazards/E7_3a_v2_mosaic_960/val_3a",
+  "exit_code": 0,
+  "peaks": {
+    "ram_used_pct": 25.0,
+    "ram_avail_gb": 70.2,
+    "pagefile_pct": 1.0,
+    "pages_per_sec": 2.000148,
+    "vram_used_mb": 4049,
+    "job_ram_gb": 9.0
+  },
+  "suspended": false,
+  "leftover_children": []
+}

@@ -1,7 +1,8 @@
 # 0008: Spatial perception interface with the shared runtime
 
 **Status:** Proposed (2026-11-29, Daniel; revised after the v1 prototype, and again after the phase 3 robustness work,
-see "Revision 2" at the end). Needs team agreement. Nothing in `ped_assist/` has been changed.
+see "Revision 2", and checked against the frozen Model 3 detectors, see "Compatibility with the frozen Model 3
+selection"). Needs team agreement. Nothing in `ped_assist/` has been changed.
 
 ## Context
 
@@ -151,3 +152,43 @@ All numbers below are synthetic or from animated still photos unless marked; the
 7. **No change** to the minimal shared changes of §4, except that the `Frame` side channel now carries gravity and the
    optional VIO pose rather than a single heading.
 
+## Compatibility with the frozen Model 3 selection (2026-11-30, branch reconciliation)
+
+Checked against `docs/decisions/2026-11-30-model3-deployment-handoff.md` and
+`results/hazards/phase4_final/frozen_manifest.yaml` (3A = E7, YOLOv8n 960 px, conf 0.25, NMS IoU 0.7; 3B = E3
+epoch 70, 640 px, conf 0.25, NMS IoU 0.5). No code was changed and no experiment was re-run.
+
+Compatible without change:
+- **Classes.** `hazards_3a` v1 (12) and `hazards_3b` v1 (`surface_damage`) in `configs/datasets/ontology.yaml` match
+  `models/hazards/spatial/classes.py` name for name; the spatial step reads only class names, never class ids.
+- **Coordinates.** Detections enter as `Detection(cls, conf, xyxy, model)` with `xyxy` in original-frame pixels (the
+  handoff's §3.5 un-letterboxing; Ultralytics `Results.boxes.xyxy` already does it). The geometry depends only on the
+  frame size and `focal_ratio` (focal length / long side of the frame), never on the network input size, so 960 px
+  vs 640 px changes nothing geometric.
+- **Sources and timing.** Per-source keys `"3a"`, `"3b"`; a source that did not run on a frame is `None` (not an
+  empty list); late results as `(detections, t_det)`. This matches the handoff's 3B-every-third-frame recommendation.
+
+To resolve during integration (each changes behaviour that was measured with other settings):
+1. **The spatial results used other detectors.** Every real-detector result in `results/hazards/spatial_v0–v2/` used
+   3A v1 / 3B v1 at 640 px, NMS IoU 0.5 (the Ultralytics 8.4.220 predict default), passed to the pipeline at
+   conf ≥ 0.35. The frozen models run at conf 0.25 and, for 3A, NMS IoU 0.7. Lower confidence adds weak boxes
+   (more tentative tracks, lower `class_share`); NMS 0.7 leaves more overlapping same-class boxes, which the duplicate
+   merge (IoU ≥ 0.5 or 80 % containment, after tracking) absorbs but which were not measured. Re-run the animated
+   sequences and the static WalkScapes evaluation with E7 / E3 before choosing thresholds for alerts.
+2. **The spatial step's own confidence floor.** v0–v2 filtered at 0.35 (the runtime threshold). Whether the spatial
+   step keeps a floor above the detector's 0.25 (for example for announcement only, with the 3-hit confirmation) is
+   an integration decision; the tracker and the class vote can use the 0.25 boxes.
+3. **3B box extent.** E3's boxes are larger than the labels (handoff §7), so a flat object's far edge (box top)
+   overstates its extent; `distance_range` from the near edge is less affected. Report the far edge as uncertain or
+   use only the near edge until measured.
+4. **3A at 960 px** finds more small, thin objects (poles, bollards, cones). Those are the objects whose contact point
+   is least reliable and that flip between bollard and cone_barrel; the `post` group stays necessary.
+5. **`stairs`** is treated as an upright object (box bottom = contact). For stairs going down the box bottom is the
+   top step's edge, which is the right near point, but the extent along the path is not modelled.
+6. **WalkScapes is no longer independent of 3B.** E3 was trained with 627 WalkScapes train photos as verified negatives
+   and selected on 143 WalkScapes val negatives. 143 of the 224 WalkScapes val photos in the spatial static evaluation,
+   and 6 of the 7 base photos of the animated sequences, are among those selection negatives (checked by file name).
+   With E3, 3B false detections on them will be optimistic; use a WalkScapes subset outside `val_walkscapes.txt`, or
+   the iPhone recordings, for the 3B part of a re-evaluation.
+7. **Orientation.** The frame given to the detectors and to the spatial step must be the same (portrait rotated
+   before detection, or boxes mapped back), and `focal_ratio` must come from the recorded intrinsics of that frame.

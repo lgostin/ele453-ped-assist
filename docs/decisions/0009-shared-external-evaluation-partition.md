@@ -1,6 +1,8 @@
-# 0007: Shared leakage-aware external evaluation partition
+# 0009: Shared leakage-aware external evaluation partition
 
-**Status:** Proposed (2026-11-29, Daniel). Needs agreement from the owners of Models 1 and 2.
+**Status:** Proposed (2026-11-29, Daniel). Numbered 0007 until the 2026-11-30 merge of `main`, whose 0007 is
+Models 1 / 2 v1 (0008 is the spatial perception proposal); earlier handoffs that cite "ADR 0007" for the shared
+evaluation partition mean this record. Needs agreement from the owners of Models 1 and 2.
 
 ## Context
 

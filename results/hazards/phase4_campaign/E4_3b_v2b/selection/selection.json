@@ -1,0 +1,14 @@
+{
+  "run": "E4_3b_v2b",
+  "kind": "3b",
+  "candidates": [
+    "epoch30.pt",
+    "epoch40.pt",
+    "epoch50.pt",
+    "epoch60.pt",
+    "epoch70.pt",
+    "best.pt",
+    "last.pt"
+  ],
+  "selected": "epoch30.pt"
+}

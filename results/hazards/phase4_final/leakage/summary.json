@@ -1,0 +1,62 @@
+{
+  "rule": "one global group or one PTL scene edge away from a training image; COCO pHash matches",
+  "test_images": {
+    "guidecane": 2294,
+    "hrp4k": 836,
+    "indian_footpath": 86,
+    "rdd2022": 336
+  },
+  "flagged_by_reason": {
+    "link_3a_v1": {
+      "guidecane": 93,
+      "hrp4k": 0,
+      "indian_footpath": 0,
+      "rdd2022": 0
+    },
+    "link_3a_v2": {
+      "guidecane": 0,
+      "hrp4k": 0,
+      "indian_footpath": 0,
+      "rdd2022": 0
+    },
+    "link_3b_v1": {
+      "guidecane": 0,
+      "hrp4k": 0,
+      "indian_footpath": 0,
+      "rdd2022": 0
+    },
+    "link_3b_v2a": {
+      "guidecane": 0,
+      "hrp4k": 0,
+      "indian_footpath": 0,
+      "rdd2022": 0
+    },
+    "link_3b_v2b": {
+      "guidecane": 0,
+      "hrp4k": 0,
+      "indian_footpath": 0,
+      "rdd2022": 0
+    },
+    "coco_train2017": {
+      "guidecane": 30,
+      "hrp4k": 0,
+      "indian_footpath": 0,
+      "rdd2022": 0
+    },
+    "coco_val2017": {
+      "guidecane": 0,
+      "hrp4k": 0,
+      "indian_footpath": 0,
+      "rdd2022": 0
+    }
+  },
+  "excluded_from_leakage_reduced": {
+    "guidecane": 123
+  },
+  "leakage_reduced_images": {
+    "guidecane": 2171,
+    "hrp4k": 836,
+    "indian_footpath": 86,
+    "rdd2022": 336
+  }
+}

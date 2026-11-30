@@ -1,0 +1,10 @@
+# Checksums of the sweep runs. Binaries are not tracked (.gitignore: *.pt, artifacts/).
+signals:
+  yolov8s_640_masked_v2: {file: artifacts/weights/signals/yolov8s_640_masked_v2/best.pt, imgsz: 640, bytes: 22521450, sha256: 76159fc4b4938eb08c12ed5e7014369316e1b2c4f4ff611ac3edf4c9812e6754}
+  yolov8n_832_masked_v2: {file: artifacts/weights/signals/yolov8n_832_masked_v2/best.pt, imgsz: 832, bytes: 6529450, sha256: a10db015d22aea7373ea14a7ccdc8bb1e200d1cc76a94098463366e08f8d87ea}
+  yolov8s_832_masked_v2: {file: artifacts/weights/signals/yolov8s_832_masked_v2/best.pt, imgsz: 832, bytes: 22539626, sha256: ea0f4352f22c7f7cc76cdb574dedda855a8c04a45af826f95caf1a7b93069b1b}
+context:
+  lraspp_mbv3_all_512_v2: {file: artifacts/weights/context/lraspp_mbv3_all_512_v2/best.pt, size: 512, bytes: 13069874, sha256: d6bf7675b555512b7f08ce606d3aa539a744efa2fff61818e2d32c3a65f5257d}
+  lraspp_mbv3_all_640_v2: {file: artifacts/weights/context/lraspp_mbv3_all_640_v2/best.pt, size: 640, bytes: 13069874, sha256: 062ae0b7d869c995e960f21b1abb55ec833ec086e2feccb8ce9d99f535c5a243}
+data_views: {signals: prepared/signals_aps_v2, context: prepared/crossing_context/seg_v2}
+base_commit: 9037473

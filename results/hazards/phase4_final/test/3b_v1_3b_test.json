@@ -1,0 +1,87 @@
+{
+  "split": "test",
+  "view": "v2",
+  "weights": "best.pt",
+  "imgsz": 640,
+  "by_source": {
+    "hrp4k": {
+      "images": 836,
+      "boxes": 788,
+      "precision": 0.4769,
+      "recall": 0.3299,
+      "mAP50": 0.3276,
+      "mAP50_95": 0.1526,
+      "region": {
+        "conf": 0.25,
+        "regions": 788,
+        "region_recall": 0.3541,
+        "predicted_area_share": 0.0019,
+        "damage_area_share": 0.0043,
+        "area_precision": 0.3757,
+        "found_region_best_iou": 0.7005,
+        "found_region_size_ratio_median": 0.897,
+        "predictions_on_damage_share": 0.6878,
+        "false_alarms_per_damaged_image": 0.229,
+        "undamaged_images": 300,
+        "detections_per_undamaged_image": 0.137,
+        "undamaged_images_with_detection": 0.1267
+      }
+    },
+    "indian_footpath": {
+      "images": 86,
+      "boxes": 116,
+      "precision": 0.5595,
+      "recall": 0.3943,
+      "mAP50": 0.4075,
+      "mAP50_95": 0.1966,
+      "region": {
+        "conf": 0.25,
+        "regions": 116,
+        "region_recall": 0.6638,
+        "predicted_area_share": 0.3489,
+        "damage_area_share": 0.1614,
+        "area_precision": 0.3517,
+        "found_region_best_iou": 0.5892,
+        "found_region_size_ratio_median": 1.145,
+        "predictions_on_damage_share": 0.5088,
+        "false_alarms_per_damaged_image": 0.651,
+        "undamaged_images": 0,
+        "detections_per_undamaged_image": null,
+        "undamaged_images_with_detection": null,
+        "region_recall_by_severity": {
+          "high": 0.8095,
+          "low": 0.4667,
+          "medium": 0.6102
+        },
+        "regions_by_severity": {
+          "high": 42,
+          "low": 15,
+          "medium": 59
+        }
+      }
+    },
+    "rdd2022": {
+      "images": 336,
+      "boxes": 591,
+      "precision": 0.2174,
+      "recall": 0.1134,
+      "mAP50": 0.0623,
+      "mAP50_95": 0.0158,
+      "region": {
+        "conf": 0.25,
+        "regions": 591,
+        "region_recall": 0.2318,
+        "predicted_area_share": 0.0485,
+        "damage_area_share": 0.0283,
+        "area_precision": 0.0744,
+        "found_region_best_iou": 0.4223,
+        "found_region_size_ratio_median": 0.68,
+        "predictions_on_damage_share": 0.5241,
+        "false_alarms_per_damaged_image": 0.411,
+        "undamaged_images": 0,
+        "detections_per_undamaged_image": null,
+        "undamaged_images_with_detection": null
+      }
+    }
+  }
+}

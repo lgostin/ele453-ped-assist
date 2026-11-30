@@ -9,8 +9,8 @@ Edit this table when ownership is confirmed. It is the single place ownership is
 
 | Area | Paths | Owner |
 |---|---|---|
-| Model 1: crossing context | `models/context/`, `results/context/` | **pending team confirmation** |
-| Model 2: signals and infrastructure | `models/signals/`, `results/signals/` | **pending team confirmation** |
+| Model 1: crossing context | `models/context/`, `results/context/` | **Lola** (confirmed) |
+| Model 2: signals and infrastructure | `models/signals/`, `results/signals/` | **Lola** (confirmed) |
 | Model 3: environmental perception (3A, 3B, spatial) | `models/hazards/`, `results/hazards/` | **Daniel** (confirmed) |
 | Deployment: desktop / Coral / iOS | `deployment/`, `configs/runtime/` | **pending team confirmation** |
 | Shared runtime | `ped_assist/` | shared: changes need agreement (§3) |

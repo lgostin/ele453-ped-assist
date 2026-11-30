@@ -3,6 +3,10 @@
 
   python models/hazards/experiments/benchmark.py --source <image folder> --device 0
   python models/hazards/experiments/benchmark.py --source <folder> --device cpu --sizes 320 640 --max-images 20
+  python models/hazards/experiments/benchmark.py --source <folder> --weights 3a.pt 3b.pt --sizes 640   # separate models
+
+With several --weights, every frame goes through all models one after the other (a separate-model pipeline:
+one letterbox, inference and NMS per model); the stage times are summed per frame.
 
 Timing method:
 - Images are decoded into RAM first, so disk reads are not timed.
@@ -39,9 +43,10 @@ def sync(device: str):
         torch.cuda.synchronize()
 
 
-def benchmark_size(model, images, imgsz, conf, device, warmup) -> dict:
+def benchmark_size(models, images, imgsz, conf, device, warmup) -> dict:
     for image in images[:warmup]:
-        model.predict(image, imgsz=imgsz, conf=conf, device=device, verbose=False)
+        for model in models:
+            model.predict(image, imgsz=imgsz, conf=conf, device=device, verbose=False)
     if device != "cpu":
         torch.cuda.reset_peak_memory_stats()
 
@@ -50,15 +55,16 @@ def benchmark_size(model, images, imgsz, conf, device, warmup) -> dict:
     for image in images:
         sync(device)
         start = time.perf_counter()
-        result = model.predict(image, imgsz=imgsz, conf=conf, device=device, verbose=False)[0]
+        results = [model.predict(image, imgsz=imgsz, conf=conf, device=device, verbose=False)[0] for model in models]
         sync(device)
         end_to_end.append(1000 * (time.perf_counter() - start))
         for stage in stages:
-            stages[stage].append(result.speed[stage])
-        detections.append(len(result.boxes))
+            stages[stage].append(sum(r.speed[stage] for r in results))
+        detections.append(sum(len(r.boxes) for r in results))
 
     row = {"imgsz": imgsz, "device": device, "images": len(images)}
     row.update({f"{stage}_ms": round(float(np.mean(v)), 2) for stage, v in stages.items()})
+    row.update({f"{stage}_ms_p95": round(float(np.percentile(v, 95)), 2) for stage, v in stages.items()})
     row["end_to_end_ms_mean"] = round(float(np.mean(end_to_end)), 2)
     row["end_to_end_ms_p50"] = round(float(np.percentile(end_to_end, 50)), 2)
     row["end_to_end_ms_p95"] = round(float(np.percentile(end_to_end, 95)), 2)
@@ -71,7 +77,8 @@ def benchmark_size(model, images, imgsz, conf, device, warmup) -> dict:
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--source", type=Path, required=True, help="folder of images")
-    ap.add_argument("--weights", default=str(REPO_ROOT / "artifacts" / "weights" / "pretrained" / "yolov8n.pt"))
+    ap.add_argument("--weights", nargs="+", default=[str(REPO_ROOT / "artifacts" / "weights" / "pretrained" / "yolov8n.pt")],
+                    help="one model, or several run one after the other on every frame")
     ap.add_argument("--sizes", type=int, nargs="+", default=[320, 416, 640, 960])
     ap.add_argument("--conf", type=float, default=0.25)
     ap.add_argument("--device", default="0", help="cuda index such as 0, or cpu")
@@ -82,11 +89,11 @@ def main():
 
     device = "cpu" if args.device == "cpu" else f"cuda:{args.device}"
     images = load_images(args.source, args.max_images)
-    model = YOLO(args.weights)
+    models = [YOLO(w) for w in args.weights]
     print(f"{len(images)} images of shape {images[0].shape}, {args.weights}, "
           f"{torch.cuda.get_device_name(0) if device != 'cpu' else 'CPU'}")
 
-    rows = [benchmark_size(model, images, s, args.conf, device, args.warmup) for s in args.sizes]
+    rows = [benchmark_size(models, images, s, args.conf, device, args.warmup) for s in args.sizes]
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with open(args.out, "w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]))

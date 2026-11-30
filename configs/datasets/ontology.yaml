@@ -22,7 +22,7 @@ traffic_signals:
   classes:            # detection class ids for the coarse export (YOLO order)
     0: ped_go          # lit go indication: green walking figure (intl) OR white walking figure (US)
     1: ped_stop        # lit stop indication: red standing figure (intl) OR orange hand (US), steady or flashing
-    2: ped_countdown   # numeric countdown display. RESERVED: no source provides countdown boxes
+    2: ped_countdown   # numeric countdown display whose figure lamp is dark (boxes from rf_pedtl 'yellow' only)
     3: ped_unknown     # pedestrian head visible, state not determinable (side/back view, dark, occluded)
     4: veh_red
     5: veh_yellow
@@ -66,6 +66,26 @@ traffic_signals:
       signal-light:
                    {target: null, action: exclude_image, basis: verified,
                     note: "2 instances; class name has no defined state semantics."}
+
+    uci_pedsignals:      # US signals, Roboflow train split is augmented (flip/rotate/shear copies)
+      Walk:        {target: ped_go,   action: keep, style: us_hand_figure, basis: verified,
+                    note: "White walking figure; boxes cover lamp or whole head. One empty/black crop seen in 24."}
+      Don-t Walk:  {target: ped_stop, action: keep, style: us_hand_figure, basis: verified,
+                    note: "Orange/red hand, often whole head; some blurry low-resolution heads."}
+
+    rf_pedtl:            # imagelable-a v16: PTL-style photos (China) + video frames + web images
+      green:           {target: ped_go,   action: keep, style: intl_figure, basis: verified,
+                        note: "Lit green walking figure; box covers the head."}
+      red:             {target: ped_stop, action: keep, style: intl_figure, basis: verified,
+                        note: "Lit red/amber standing figure; a few US hands and blurry heads."}
+      countdown_green: {target: ped_go,   action: keep, style: intl_figure, basis: verified,
+                        note: "Green figure lit WITH countdown digits; box usually spans figure + digits. PTL treats this phase as WAIT for the GO decision; the detector keeps it as ped_go (the lit indication)."}
+      countdown_red:   {target: ped_stop, action: keep, style: mixed_unknown, basis: verified,
+                        note: "Red figure/hand lit with countdown digits (64 train boxes)."}
+      yellow:          {target: ped_countdown, action: keep, basis: verified,
+                        note: "NOT a vehicle amber: lit amber countdown digits with the figure lamp dark (box covers the digit panel). Only source of ped_countdown boxes."}
+      none:            {target: null, action: drop_box, basis: verified,
+                        note: "Dark/unlit heads, a few vehicle heads. Dropping the box keeps the image as a correct negative for go/stop/countdown; veh_* and ped_unknown are masked for this source."}
 
   image_level:          # NOT detection: no boxes may be generated from these labels
     ptl:
@@ -184,3 +204,36 @@ hazards_3b:
   # not used for training
   evaluation_only: {project_sidewalk: "one point per crop, not exhaustive: point-hit recall only"}
   excluded: {rdd2022: "the HF export's class 3 is mostly manholes and lane paint; wait for the official XML annotations"}
+
+# Phase 4 unified environmental detector (Model 3A classes + surface_damage), built by
+# data/preparation/prepare_hazards_v2.py. Approved 2026-11-29 for the Phase 4 campaign: 13 classes (no expansion to
+# the investigation's 18 during the campaign). Evidence: results/hazards/phase4_proposal/README.md.
+# Ordinary cracks (RDD2022 D00 / D10 / D20) are background for the CURRENT surface_damage objective: an ontology
+# decision matching the existing pedestrian-view labels, not evidence that cracks cannot be pedestrian hazards.
+environment_v1:
+  version: 1
+  status: approved
+  classes: {0: person, 1: two_wheeler, 2: vehicle, 3: dog, 4: pole, 5: bollard, 6: cone_barrel,
+            7: barrier, 8: stairs, 9: trash_bin, 10: fire_hydrant, 11: tree, 12: surface_damage}
+  # classes whose absence in an image of that source means background; every other class is loss-masked
+  # (models/hazards/masked_loss.py). A labelled box always trains its own class.
+  exhaustive_classes_by_source:
+    guidecane: [person, two_wheeler, vehicle, dog, pole, bollard, cone_barrel, barrier, stairs, trash_bin, fire_hydrant, tree]
+    indian_footpath: [surface_damage]
+    hrp4k: [surface_damage]
+    rdd2022: [surface_damage]
+    walkscapes: [surface_damage]
+  sources:
+    guidecane: {mapping: hazards_3a, basis: verified}
+    indian_footpath: {mapping: hazards_3b, basis: verified, note: "masks are not fully exhaustive (Phase 3 review)"}
+    hrp4k: {mapping: hazards_3b, basis: verified}
+    rdd2022:
+      D40: {target: surface_damage, basis: verified,
+            note: "official per-country XML (datasets/RDD2022_official_xml), never the HF mirror's class 3; India, Japan, Czech, United_States, China_MotorBike; boxes with long side < 8 px at 640 dropped"}
+      D00: {target: null, action: background, basis: verified, note: "linear crack: 3B v1 hits it at chance level"}
+      D10: {target: null, action: background, basis: verified}
+      D20: {target: null, action: background, basis: verified, note: "alligator crack: 1.6x chance in 3B v1; not damage under the current labels"}
+      D50: {target: null, action: background, basis: verified, note: "flush manhole cover"}
+      other: {target: null, action: background, basis: verified, note: "D43, D44, Repair, D01, D11, Block crack"}
+    walkscapes: {negatives_only: true, basis: verified,
+                 note: "frames checked by eye for visible damage (models/hazards/ground/review_negatives.py); WalkScapes masks alone are not proof"}

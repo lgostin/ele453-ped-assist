@@ -104,7 +104,9 @@ python run.py --source my_walk.mp4 --out debug.mp4      # any video; also: an im
 ```
 
 `run.py` prints each alert as it is spoken, writes `alerts.csv` and `alerts_summary.json` (FPS,
-latency per model, alerts per minute, repeats within 10 s), and with `--out` writes an annotated video.
+latency per model, alerts per minute, repeats within 10 s, loaded and missing models), and with `--out` writes an
+annotated video. A model whose weights file is missing is skipped with a warning and listed under `models_missing`:
+that run has none of its detections or alerts.
 The COCO `yolov8n.pt` downloads automatically on first use. Other entry points:
 
 | Task | Command |
