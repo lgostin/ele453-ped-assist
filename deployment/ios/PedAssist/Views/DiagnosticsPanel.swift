@@ -25,7 +25,13 @@ struct DiagnosticsPanel: View {
                             model.model3Ms, model.now - m3.t))
                 // psi: walking direction relative to where the camera points (negative = left), with its 1-sigma
                 Text(String(format: "Walking %@ · psi %+.0f° ± %.0f° · horizon %@",
-                            m3.walking.state, m3.walking.psiDeg, m3.walking.sdDeg, m3.horizon.source))
+                            model.poseStatus.degraded ? "heading only (pose degraded)" : m3.walking.state,
+                            m3.walking.psiDeg, m3.walking.sdDeg, m3.horizon.source))
+                // Raw ARKit poses are kept as recorded; only the walking estimate uses the corrected position
+                Text(String(format: "Pose %@ · %d jumps rejected · correction %.2f m",
+                            model.poseStatus.degraded ? "DEGRADED (position not used)" : "ok",
+                            model.poseStatus.rejections, model.poseStatus.offsetM))
+                    .foregroundStyle(model.poseStatus.degraded ? .orange : .white)
             }
             Divider()
             ForEach(model.specs) { spec in

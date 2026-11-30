@@ -33,6 +33,9 @@ struct Model3Input {
     var gravity: [Double]?                 // unit, camera axes x right, y down, z forward
     var pose: Pose?
     var imageShift = (0.0, 0.0)            // image motion since the previous frame (pixels)
+    /// Lower bound for the walking-direction sigma (radians); 0 = the Python reference. The live bridge raises it while
+    /// the pose is degraded, so a fallback to the device heading is never presented as a reliable walking direction.
+    var walkingSigmaFloor = 0.0
 }
 
 struct Hazard {
@@ -82,7 +85,8 @@ final class Model3Perception {
         if let k = f.intrinsics { cfg.focalRatio = k[0] / max(W, H) }
         let hz0 = f.gravity.map { Geo.horizonFromGravity($0, W, H, cfg) } ?? Geo.priorHorizon(W, H, cfg)
         let pose = f.pose
-        let (psi, sd, wstate) = walking.update(t: f.t, cameraYaw: pose?.yaw, position: pose?.valid == true ? pose?.position : nil)
+        let (psi, sd0, wstate) = walking.update(t: f.t, cameraYaw: pose?.yaw, position: pose?.valid == true ? pose?.position : nil)
+        let sd = max(sd0, f.walkingSigmaFloor)
         let hz = WalkingEstimator.withWalking(hz0, psi: psi, sd: sd, W, H, cfg)
         SpatialTracking.logMotion(&log, t: f.t, dx: f.imageShift.0, dy: f.imageShift.1)
         let (reported, updated, expired) = track(f, dx: f.imageShift.0, dy: f.imageShift.1)

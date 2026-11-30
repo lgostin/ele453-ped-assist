@@ -31,6 +31,7 @@ Hold the phone upright in portrait at chest height, camera forward, screen towar
 | `!` and a thick border | announcement-eligible: observed now, confirmed, in path, conf ≥ 0.35, not a duplicate |
 | `3.1h` | distance in camera heights (about 4 m at chest height); not metres |
 | panel: `Walking walking · psi −5° ± 2°` | walking direction relative to the camera (negative = left) and its uncertainty |
+| panel: `Pose ok · 0 jumps rejected · correction 0.00 m` | ARKit position jumps rejected so far; orange `DEGRADED (position not used)` for 1 s after one |
 
 What to expect, and what to say:
 1. **Standing still:** walking state `unknown` (σ 45°); the corridor points along the camera and most hazards are
@@ -47,8 +48,11 @@ What to expect, and what to say:
 ## Known limits (say them if asked)
 
 - **ARKit position jumps:** on the first walk, 133 single-frame jumps (127 within 30 s; 6 near crossings) with tracking
-  `normal`. The live app does not yet have the validated rejection layer (Windows Phase 6C.1 `pose_filter.py`), so
-  during such a burst the walking direction and corridor can swing. Hazards and boxes are not affected.
+  `normal`. The app rejects them (Swift port of Phase 6C.1 `pose_filter.py`): the panel's `Pose` line turns orange
+  (`DEGRADED`, jumps rejected, accumulated correction) and for 1 s the walking direction comes from the phone's heading
+  with σ at least 25° (`heading only (pose degraded)`), so most hazards become `uncertain` rather than `in`. At the
+  switch into or out of that fallback the corridor can still move by up to ~54° (12 times on the first walk). Recorded
+  poses are the raw ARKit values. Hazards and boxes are not affected.
 - **Stairs:** RGB alone found the descending stairs of the first walk on 1 of 450 frames; LiDAR geometry (Windows
   work) is the planned answer. Do not demonstrate stair detection.
 - **Distances** are in camera heights; metres need the camera height (LiDAR or a measured value).

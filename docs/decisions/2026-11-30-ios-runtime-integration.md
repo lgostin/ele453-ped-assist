@@ -74,6 +74,13 @@ Source: `7710b4e` on `feat/model3-rgb-baseline` (Windows; not pushed when review
    63°/s and left legitimate motion untouched (90° turn, running at 4 m/s, stop). **To port into `Model3Live` before
    pose positions reach `WalkingEstimator`**, with Python-generated cases as fixtures. Margin caveat from 6C.1: accepted
    speeds reach 5.9 m/s on the walk, close to the 6 m/s threshold.
+   **Done (2026-11-30):** `Perception/PoseFilter.swift`, composed in `Model3Live` as `model3_ios_eval.pose_for` mode
+   "degraded"; 8 Python-generated fixtures replay exactly, and the first walk replays identically to the 6C.1
+   `reference` and `pose_raw` runs on all 25,460 frames (`results/ios/pose_filter_v1`). Raw ARKit poses stay in the
+   recording and diagnostics. **One live-only addition, proposed to the Model 3 owner:** while degraded the walking σ is
+   raised to at least 25° (`walkingSigmaFloor`), because 6C.1 found the heading-only σ too small; on the walk it removed
+   8 of 12 eligibility events on degraded frames and created none. Still open: the corridor can jump up to ~54° when
+   the walking state switches into or out of the heading fallback (12 frames on the walk).
 2. **Rates.** In the 6C.1 replay, 3A 15 Hz / 3B 5 Hz (the accepted rates) match 65 % of the every-frame reference's
    eligibility events and delay first eligibility from 0.48 to 1.27 s (median). Accepted trade-off; the demo runbook
    (`deployment/ios/DEMO.md`) says so.

@@ -5,6 +5,10 @@ import simd
 /// processed. Conversions follow models/hazards/perception/recording.py: ARKit's world turned 180 degrees about x, so
 /// yaw = atan2(forward.x, -forward.z) (increasing to the right) and position (x, -z); the pose is valid only while
 /// tracking is normal, and absent (no gravity either) when tracking is not available.
+/// Positions pass through PoseFilter (Phase 6C.1) first: discontinuities are integrated out, and within 1 s of one the
+/// pose is degraded: its position is not used (walking direction from the device heading, the reference composition)
+/// and, beyond the reference, the walking-direction sigma is raised to at least `degradedSigma`, so the heading
+/// fallback is never presented as reliable. The ARKit pose in the frame (recording, diagnostics) is never changed.
 /// The image motion between processed frames comes from ARKit's camera rotation (the gyroscope route the component
 /// allows for image_shift): the image centre of the previous frame is projected into the current one. Rotation only;
 /// translation is ignored, which is accurate for distant points.
@@ -12,6 +16,15 @@ final class Model3Live {
     private var component: Model3Perception?
     private var previousRotation: simd_double3x3?
     private var lastSize = (0, 0)
+    private var poseFilter = PoseFilter()
+    /// 25 degrees: the reference's sigma for "no direction sensor" (walking.py unknown_sd_deg)
+    static let degradedSigma = 25.0 * .pi / 180
+
+    struct PoseStatus {
+        var degraded = false
+        var rejections = 0
+        var offsetM = 0.0                  // total position correction so far (metres)
+    }
     /// Catalog model id -> Model 3 source ("3a" / "3b"); set once, before frames arrive.
     let sources: [String: String]
 
@@ -22,10 +35,11 @@ final class Model3Live {
     func reset() {
         component = nil
         previousRotation = nil
+        poseFilter = PoseFilter()
     }
 
     /// outputs: the models that ran on this frame (a model that did not run is "skipped", never an empty result).
-    func process(_ frame: CameraFrame, outputs: [String: ModelOutput]) -> Model3Output {
+    func process(_ frame: CameraFrame, outputs: [String: ModelOutput]) -> (Model3Output, PoseStatus) {
         let W = frame.canonicalWidth, H = frame.canonicalHeight
         if component == nil || lastSize != (W, H) {
             component = Model3Perception(width: Double(W), height: Double(H))
@@ -52,17 +66,23 @@ final class Model3Live {
         if available, let prev = previousRotation { shift = Self.imageShift(from: prev, to: rotation, k) }
         previousRotation = available ? rotation : nil
         var pose: Pose?
+        var status = PoseStatus()
         if available {
             let t = frame.cameraTransform
             let forward = -SIMD3(Double(t.columns.2.x), Double(t.columns.2.y), Double(t.columns.2.z))
-            pose = Pose(yaw: atan2(forward.x, -forward.z),
-                        position: (Double(t.columns.3.x), -Double(t.columns.3.z)), valid: frame.tracking == "normal")
+            let raw = (Double(t.columns.3.x), -Double(t.columns.3.z))
+            let (corrected, _) = poseFilter.update(t: frame.timestamp, position: raw)
+            status = PoseStatus(degraded: poseFilter.degraded(t: frame.timestamp), rejections: poseFilter.rejected,
+                                offsetM: hypot(poseFilter.offset.0, poseFilter.offset.1))
+            pose = Pose(yaw: atan2(forward.x, -forward.z), position: corrected,
+                        valid: frame.tracking == "normal" && !status.degraded)
         }
         let input = Model3Input(frameID: Int(frame.id), t: frame.timestamp, results: results, width: Double(W),
                                 height: Double(H), intrinsics: [k.fx, k.fy, k.cx, k.cy],
                                 gravity: available ? [frame.gravity.x, frame.gravity.y, frame.gravity.z] : nil,
-                                pose: pose, imageShift: shift)
-        return component!.process(input)
+                                pose: pose, imageShift: shift,
+                                walkingSigmaFloor: status.degraded ? Self.degradedSigma : 0)
+        return (component!.process(input), status)
     }
 
     /// Image motion of a distant point between two camera rotations: the previous frame's centre ray, in world

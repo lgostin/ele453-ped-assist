@@ -31,6 +31,8 @@ deployment/ios/
   recording_report.py   all sessions: depth / confidence scan, 30 s profile, SHA-256 manifest, inventory; --verify
   recording_clip.py     cut a time range into a new session folder (original untouched)
   replay.py             per-frame replay in canonical conventions (image, K, gravity, pose, depth)
+  make_pose_fixtures.py Python -> Swift fixtures for PoseFilter (from the 6C.1 pose_filter.py)
+  make_walk_replay.py   recorded walk + 6C.1 detection cache -> input for PedAssistTests/WalkReplayTests
   Config/               PedAssist.xcconfig, Info.plist; Signing.local.xcconfig (yours, git-ignored)
   PedAssist.xcodeproj   synchronised folders: files added under PedAssist/ or PedAssistTests/ join the build
   PedAssist/
@@ -175,7 +177,7 @@ evaluation: record on the device, run both checks, and confirm the sync offset i
 
 `Perception/` is the Swift port of `models/hazards/perception/model3.py` (reference `eb61ee0`); all 11 portable
 fixtures replay within tolerance (`TEST_RUNNER_PEDASSIST_MODEL3_FIXTURES=<fixture folder> xcodebuild test ...`).
-`Model3Live` feeds it the live detectors, gravity, pose and camera rotation. Details and the proposed LiDAR / Models
+`Model3Live` feeds it the live detectors, gravity, pose and camera rotation; the pose position first passes `PoseFilter` (port of Phase 6C.1 `pose_filter.py`, `7710b4e`; fixtures in `PedAssistTests/Fixtures/pose_filter`, real-walk check in `results/ios/pose_filter_v1`). Details and the proposed LiDAR / Models
 1-2 interfaces: `docs/decisions/2026-11-30-ios-runtime-integration.md`.
 
 ## Demonstration and on-device benchmark

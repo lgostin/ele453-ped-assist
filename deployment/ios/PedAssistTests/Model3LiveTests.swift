@@ -28,7 +28,7 @@ final class Model3LiveTests: XCTestCase {
         XCTAssertEqual(dy, 0, accuracy: 1e-6)
         let live = Model3Live(sources: ["a": "3a"])
         _ = live.process(frame(id: 1, alpha: 0), outputs: ["a": .detections([])])
-        let out = live.process(frame(id: 2, alpha: 0.01), outputs: [:])
+        let out = live.process(frame(id: 2, alpha: 0.01), outputs: [:]).0
         XCTAssertEqual(out.walking.state, "unknown")          // VIO present but the user has not walked yet
         XCTAssertEqual(out.horizon.source, "imu")
         XCTAssertEqual(out.horizon.y, 960, accuracy: 1)      // upright and level: the horizon through the centre
@@ -41,7 +41,7 @@ final class Model3LiveTests: XCTestCase {
         for i in 0..<36 {
             let z = -Float(i) * 0.05
             last = live.process(frame(id: UInt64(i), alpha: 20 * .pi / 180, position: SIMD3(0, 1.4, z)),
-                                outputs: ["a": .detections([])])
+                                outputs: ["a": .detections([])]).0
         }
         let out = try! XCTUnwrap(last)
         XCTAssertEqual(out.walking.state, "walking")

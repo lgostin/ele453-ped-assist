@@ -44,6 +44,7 @@ final class AppModel {
     var loadTimesMs: [String: Double] = [:]
     var model3: Model3Output?                  // latest spatial / temporal Model 3 result (demo)
     var model3Ms = 0.0                         // its processing time (moving average)
+    var poseStatus = Model3Live.PoseStatus()    // pose rejection (Phase 6C.1) on the live walking estimate
 
     // The recorder is shared by the camera and motion queues (guarded by `lock`); the rest is camera-queue only
     @ObservationIgnored private let lock = NSLock()
@@ -73,10 +74,11 @@ final class AppModel {
         inference.onFrame = { [weak self] frame, outputs in
             guard let self, outputs.keys.contains(where: { self.model3Live.sources[$0] != nil }) else { return }
             let start = CACurrentMediaTime()
-            let out = self.model3Live.process(frame, outputs: outputs)
+            let (out, pose) = self.model3Live.process(frame, outputs: outputs)
             let ms = (CACurrentMediaTime() - start) * 1000
             DispatchQueue.main.async {
                 self.model3 = out
+                self.poseStatus = pose
                 self.model3Ms += 0.1 * (ms - self.model3Ms)
             }
         }
@@ -248,6 +250,8 @@ final class AppModel {
             models["model3"] = ["hazards": m3.hazards.count, "in_path": m3.hazards.filter { $0.path == "in" }.count,
                                 "eligible": m3.hazards.filter(\.eligible).count, "expired": m3.expired.count,
                                 "walking": m3.walking.state, "horizon": m3.horizon.source, "ms": model3Ms,
+                                "pose_degraded": poseStatus.degraded, "pose_rejections": poseStatus.rejections,
+                                "pose_offset_m": poseStatus.offsetM, "walking_sd_deg": m3.walking.sdDeg,
                                 "age_s": now - m3.t, "classes": m3.hazards.map(\.cls)]
         }
         let status: [String: Any] = ["seconds_since_start": now - (demoStarted ?? now), "camera": cameraStatus,
