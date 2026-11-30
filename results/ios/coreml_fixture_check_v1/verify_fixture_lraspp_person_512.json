@@ -1,0 +1,98 @@
+{
+ "id": "fixture_lraspp_person_512",
+ "task": "segment",
+ "status": "TOOLING FIXTURE: torchvision LR-ASPP start weights cut to background / person, not a project model",
+ "images": 2,
+ "image_source": "ultralytics/assets",
+ "tolerance": {
+  "confident_disagreements": 0,
+  "max_dprob": 0.05,
+  "min_mask_iou": 0.99
+ },
+ "summary": {
+  "coreml_cpu": {
+   "min_mask_agreement": 0.9989013671875,
+   "max_dprob": 0.047474801540374756,
+   "max_dlogit": 0.33817291259765625,
+   "confident_disagreements": 0,
+   "min_mask_iou": 0.9914843287995269,
+   "pass": true
+  },
+  "coreml_all": {
+   "min_mask_agreement": 0.9992116292317709,
+   "max_dprob": 0.020273447036743164,
+   "max_dlogit": 0.23776459693908691,
+   "confident_disagreements": 0,
+   "min_mask_iou": 0.993880290587492,
+   "pass": true
+  }
+ },
+ "per_image": [
+  {
+   "image": "bus.jpg",
+   "size": [
+    810,
+    1080
+   ],
+   "coreml_cpu": {
+    "confident_disagreements": 0,
+    "max_dlogit": 0.3069000244140625,
+    "mean_dlogit": 0.03455937281250954,
+    "max_dprob": 0.047474801540374756,
+    "mask_agreement": 0.9989013671875,
+    "mask_iou": 0.9914843287995269,
+    "crosswalk_fraction": [
+     0.1282501220703125,
+     0.1286773681640625
+    ],
+    "original_frame_agreement": 0.9988660265203475
+   },
+   "coreml_all": {
+    "confident_disagreements": 0,
+    "max_dlogit": 0.2075963020324707,
+    "mean_dlogit": 0.03567203879356384,
+    "max_dprob": 0.020273447036743164,
+    "mask_agreement": 0.9992116292317709,
+    "mask_iou": 0.993880290587492,
+    "crosswalk_fraction": [
+     0.1282501220703125,
+     0.12861124674479166
+    ],
+    "original_frame_agreement": 0.999238683127572
+   }
+  },
+  {
+   "image": "zidane.jpg",
+   "size": [
+    1280,
+    720
+   ],
+   "coreml_cpu": {
+    "confident_disagreements": 0,
+    "max_dlogit": 0.33817291259765625,
+    "mean_dlogit": 0.05865608528256416,
+    "max_dprob": 0.03485393524169922,
+    "mask_agreement": 0.9993964301215278,
+    "mask_iou": 0.9986141388975397,
+    "crosswalk_fraction": [
+     0.4351060655381944,
+     0.4353298611111111
+    ],
+    "original_frame_agreement": 0.9994108072916666
+   },
+   "coreml_all": {
+    "confident_disagreements": 0,
+    "max_dlogit": 0.23776459693908691,
+    "mean_dlogit": 0.05749157443642616,
+    "max_dprob": 0.015767939388751984,
+    "mask_agreement": 0.99957275390625,
+    "mask_iou": 0.9990185692921236,
+    "crosswalk_fraction": [
+     0.4351060655381944,
+     0.4351264105902778
+    ],
+    "original_frame_agreement": 0.9995681423611111
+   }
+  }
+ ]
+}

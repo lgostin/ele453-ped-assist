@@ -1,0 +1,65 @@
+{
+  "comment": "Single source for deployment/ios/export_coreml.py, verify_coreml.py and the app. Weights paths are relative to the repository root and git-ignored. Model 3 entries follow results/hazards/phase4_final/frozen_manifest.yaml; Model 1 and 2 entries are proposals pending Lola's final checkpoint selection. Fixtures only test the tooling and are never project models.",
+  "models": [
+    {
+      "id": "model3a_e7_960", "role": "3a", "task": "detect", "status": "frozen, selected",
+      "weights": "artifacts/weights/model3/model3a_e7_960.pt",
+      "sha256": "6c5b443197cfd8c018fdd6978b0c1f3dcec7926ad5dd11721e36da276f374105",
+      "imgsz": 960, "conf": 0.25, "iou": 0.7, "max_det": 300,
+      "classes": ["person", "two_wheeler", "vehicle", "dog", "pole", "bollard", "cone_barrel", "barrier", "stairs", "trash_bin", "fire_hydrant", "tree"]
+    },
+    {
+      "id": "model3a_e1_640", "role": "3a", "task": "detect", "status": "frozen, lower-compute alternative",
+      "weights": "artifacts/weights/model3/model3a_e1_640.pt",
+      "sha256": "7086d41d7a7102636ca2deac75f81230443dd103073aadcf47c30f905246cbb8",
+      "imgsz": 640, "conf": 0.25, "iou": 0.7, "max_det": 300,
+      "classes": ["person", "two_wheeler", "vehicle", "dog", "pole", "bollard", "cone_barrel", "barrier", "stairs", "trash_bin", "fire_hydrant", "tree"]
+    },
+    {
+      "id": "model3b_e3_epoch70", "role": "3b", "task": "detect", "status": "frozen, selected",
+      "weights": "artifacts/weights/model3/model3b_e3_epoch70.pt",
+      "sha256": "f30719b5a664c920f0a47a35f034cc66c6a333b93dd5ac807e23b6017f5bbc32",
+      "imgsz": 640, "conf": 0.25, "iou": 0.5, "max_det": 300,
+      "classes": ["surface_damage"]
+    },
+    {
+      "id": "model3b_e4_epoch30", "role": "3b", "task": "detect", "status": "frozen, alternative",
+      "weights": "artifacts/weights/model3/model3b_e4_epoch30.pt",
+      "sha256": "eda4f16f3f00308ef3ad31d315fd28094579d2dd878271fb0589ac54213bc1db",
+      "imgsz": 640, "conf": 0.25, "iou": 0.5, "max_det": 300,
+      "classes": ["surface_damage"]
+    },
+    {
+      "id": "model2_yolov8s_640", "role": "signals", "task": "detect", "status": "proposed, pending Lola (conf and NMS IoU provisional)",
+      "weights": "artifacts/weights/signals/yolov8s_640_masked_v2/best.pt",
+      "sha256": "76159fc4b4938eb08c12ed5e7014369316e1b2c4f4ff611ac3edf4c9812e6754",
+      "imgsz": 640, "conf": 0.25, "iou": 0.7, "max_det": 300,
+      "classes": ["ped_go", "ped_stop", "ped_countdown", "ped_unknown", "veh_red", "veh_yellow", "veh_green", "veh_unknown", "aps_button"]
+    },
+    {
+      "id": "model1_lraspp_512", "role": "context", "task": "segment", "status": "proposed, pending Lola",
+      "weights": "artifacts/weights/context/lraspp_mbv3_all_512_v2/best.pt",
+      "sha256": "d6bf7675b555512b7f08ce606d3aa539a744efa2fff61818e2d32c3a65f5257d",
+      "imgsz": 512,
+      "classes": ["background", "crosswalk"]
+    },
+    {
+      "id": "fixture_coco_yolov8n_640", "role": "fixture", "task": "detect", "status": "TOOLING FIXTURE: COCO yolov8n, not a project model",
+      "weights": "artifacts/weights/pretrained/yolov8n.pt",
+      "sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+      "imgsz": 640, "conf": 0.25, "iou": 0.7, "max_det": 300,
+      "classes": "from_checkpoint"
+    },
+    {
+      "id": "fixture_lraspp_person_512", "role": "fixture", "task": "segment", "status": "TOOLING FIXTURE: torchvision LR-ASPP start weights cut to background / person, not a project model",
+      "weights": "artifacts/weights/fixtures/lraspp_person_512.pt",
+      "sha256": null,
+      "imgsz": 512,
+      "classes": ["background", "person"]
+    }
+  ],
+  "preprocessing": {
+    "detect": "canonical upright RGB frame; letterbox: gain g = S / max(W, H), resize to (round(gW), round(gH)) bilinear, pad with 114 to S x S, left/top pad = round((S - new) / 2 - 0.1); input RGB / 255 (scale in the Core ML image input)",
+    "segment": "canonical upright RGB frame; letterbox: same gain and sizes, area resize, pad with 0 to S x S, left/top pad = floor((S - new) / 2); input RGB / 255, ImageNet mean/std inside the Core ML graph"
+  }
+}
