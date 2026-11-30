@@ -23,7 +23,8 @@ final class SessionRecorder {
     private var pendingDepthWrites = 0
     private var acceptingMotion = true
     private var counts: [String: UInt64] = [:]
-    private let maxPendingDepthWrites = 20
+    // 20 dropped 0.75 % of depth maps in a 14 min walk (storage stalls); 60 maps hold about 9 MB
+    private let maxPendingDepthWrites = 60
 
     init(folder: URL, info: SessionInfo) throws {
         self.folder = folder

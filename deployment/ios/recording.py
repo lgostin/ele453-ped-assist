@@ -12,7 +12,7 @@ Checks: frame ids and timestamps strictly increase; video_index runs 0..n-1 over
 decoded video (frame count and presentation times); dropped and ARKit-missed frames are counted; motion covers the
 video with no long gaps; depth files exist; ARKit gravity agrees with CoreMotion gravity (an independent check of
 the axis conventions and the shared clock). --sync estimates the offset between image motion (phase correlation)
-and the gyroscope (IPHONE_SPATIAL_CAPTURE.md §3; needs the sharp left-right turns at the start of the session).
+and the gyroscope (IPHONE_SPATIAL_CAPTURE.md §3), over the session and in 60 s windows (drift).
 """
 from __future__ import annotations
 
@@ -57,18 +57,24 @@ def motion_gravity_canonical(motion) -> np.ndarray:
     return g / np.linalg.norm(g, axis=1, keepdims=True)
 
 
-def iter_frames(folder):
-    """(row, canonical BGR image) for every frame written to video.mov, in order."""
+def iter_frames(folder, start=None, end=None, step=1):
+    """(row, canonical BGR image) for the frames written to video.mov, in order, optionally only those with
+    start <= timestamp <= end (seconds of the recording's uptime clock) and every `step`-th one. Frames before
+    `start` are skipped without decoding them into images."""
     import cv2
     session = load(folder)
     written = [r for r in session["frames"] if r["video_index"] >= 0]
     cap = cv2.VideoCapture(str(Path(folder) / "video.mov"))
     try:
-        for row in written:
-            ok, image = cap.read()
+        for k, row in enumerate(written):
+            wanted = (start is None or row["timestamp"] >= start) and k % step == 0
+            if end is not None and row["timestamp"] > end:
+                break
+            ok, image = cap.read() if wanted else (cap.grab(), None)
             if not ok:
                 raise RuntimeError(f"video ends before video_index {row['video_index']}")
-            yield row, cv2.rotate(image, cv2.ROTATE_90_CLOCKWISE)
+            if wanted:
+                yield row, cv2.rotate(image, cv2.ROTATE_90_CLOCKWISE)
     finally:
         cap.release()
 
@@ -88,57 +94,115 @@ def check(session, video=True) -> dict:
            "missed_by_arkit": int(np.sum(np.maximum(np.round(gaps * fps) - 1, 0))) if len(gaps) else 0,
            "duration_s": float(t[-1] - t[0]) if len(t) else 0.0,
            "tracking_not_normal": sum(r["tracking"] != "normal" for r in frames)}
+    if len(t) > 1:
+        sizes = {(r["sensor_width"], r["sensor_height"]) for r in frames}
+        rep["resolution"] = {"sensor_sizes": sorted(f"{w}x{h}" for w, h in sizes),
+                             "canonical": sorted(f"{h}x{w}" for w, h in sizes),
+                             "orientation": "video and depth in sensor (landscape) orientation; canonical = rotate 90 deg clockwise"}
+        rep["frame_rate"] = {"nominal": fps, "measured": float((len(t) - 1) / (t[-1] - t[0])),
+                             "median_interval_ms": float(np.median(gaps) * 1000), "max_interval_ms": float(gaps.max() * 1000)}
+        # Interruptions: any gap longer than 1.5 frame periods
+        long = np.where(gaps > 1.5 / fps)[0]
+        rep["interruptions"] = [{"after_s": float(t[i] - t[0]), "gap_ms": float(gaps[i] * 1000)} for i in long[:50]]
+        states = [r["tracking"] for r in frames]
+        rep["tracking"] = {st: round(states.count(st) / len(states), 5) for st in sorted(set(states))}
+        run = longest = 0
+        for st in states:
+            run = run + 1 if st != "normal" else 0
+            longest = max(longest, run)
+        rep["tracking_longest_not_normal_s"] = longest / fps
+        K = np.array([r["K"] for r in frames])
+        rep["intrinsics"] = {k: {"min": float(K[:, i].min()), "max": float(K[:, i].max()), "std": float(K[:, i].std())}
+                             for i, k in enumerate(("fx", "fy", "cx", "cy"))}
+        w, h = frames[0]["sensor_width"], frames[0]["sensor_height"]
+        rep["intrinsics"]["principal_point_offset_px"] = [float(np.median(K[:, 2]) - w / 2), float(np.median(K[:, 3]) - h / 2)]
+        ex = np.array([r["exposure_s"] for r in frames])
+        rep["exposure_ms"] = {"p05": float(np.percentile(ex, 5) * 1000), "median": float(np.median(ex) * 1000),
+                              "p95": float(np.percentile(ex, 95) * 1000)}
     if len(motion) > 1 and len(t):
         mt = motion["timestamp"]
+        md = np.diff(mt)
         rep["motion"] = {"samples": len(mt), "rate_hz": float((len(mt) - 1) / (mt[-1] - mt[0])),
-                         "max_gap_s": float(np.diff(mt).max()), "covers_video": bool(mt[0] <= t[0] and mt[-1] >= t[-1])}
+                         "p99_gap_ms": float(np.percentile(md, 99) * 1000), "max_gap_s": float(md.max()),
+                         "gaps_over_50ms": int(np.sum(md > 0.05)),
+                         "starts_after_first_frame_ms": float((mt[0] - t[0]) * 1000),
+                         "ends_before_last_frame_ms": float((t[-1] - mt[-1]) * 1000),
+                         "covers_video": bool(mt[0] <= t[0] and mt[-1] >= t[-1])}
         # ARKit gravity vs CoreMotion gravity at the frame times (both canonical): angle between them
         gm = motion_gravity_canonical(motion)
         gi = np.stack([np.interp(t, mt, gm[:, k]) for k in range(3)], axis=1)
         ga = np.stack([r["gravity"] for r in frames])
         cosang = np.sum(ga * gi, axis=1) / np.linalg.norm(gi, axis=1)
         ang = np.degrees(np.arccos(np.clip(cosang, -1, 1)))
-        rep["gravity_arkit_vs_coremotion_deg"] = {"median": float(np.median(ang)), "p95": float(np.percentile(ang, 95))}
+        rep["gravity_arkit_vs_coremotion_deg"] = {"median": float(np.median(ang)), "p95": float(np.percentile(ang, 95)),
+                                                  "p99": float(np.percentile(ang, 99)), "max": float(ang.max())}
     depth_ok = [r for r in frames if r["depth"] == "ok"]
     rep["depth"] = {"ok_rows": len(depth_ok), "files_missing": sum(
         not (session["folder"] / "depth" / f"{r['frame_id']}.png").exists() for r in depth_ok)}
     if video and written:
         import cv2
         cap = cv2.VideoCapture(str(session["folder"] / "video.mov"))
+        size = (int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT)))
         pts = []
         while cap.grab():
             pts.append(cap.get(cv2.CAP_PROP_POS_MSEC) / 1000)
         cap.release()
         tw = np.array([r["timestamp"] for r in written])
-        rep["video"] = {"decoded_frames": len(pts), "matches_rows": len(pts) == len(written)}
+        rep["video"] = {"decoded_frames": len(pts), "matches_rows": len(pts) == len(written), "decoded_size": f"{size[0]}x{size[1]}"}
         if len(pts) == len(written):
             rep["video"]["max_pts_error_ms"] = float(np.abs(np.array(pts) - (tw - tw[0])).max() * 1000)
     return rep
 
 
-def sync_offset(folder, max_lag_s=0.2) -> dict:
-    """Lag that best aligns image motion speed (phase correlation, px/s) with gyroscope speed (rad/s).
-    A positive lag means the image motion happens later than the gyroscope says."""
+def image_motion(folder, width=160):
+    """Image speed between consecutive written frames by phase correlation: (times, pixels per second), with the
+    speed in pixels of a `width`-wide canonical image and the time at the middle of each frame pair."""
     import cv2
     sys.path.insert(0, str(REPO_ROOT))
     from models.hazards.spatial.tracking import global_shift
-    session = load(folder)
     times, speed, prev, prev_t = [], [], None, None
     for row, image in iter_frames(folder):
-        small = cv2.cvtColor(cv2.resize(image, (160, round(160 * image.shape[0] / image.shape[1]))), cv2.COLOR_BGR2GRAY)
+        small = cv2.cvtColor(cv2.resize(image, (width, round(width * image.shape[0] / image.shape[1])),
+                                        interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY)
         if prev is not None:
             dx, dy, _ = global_shift(prev, small)
             times.append((row["timestamp"] + prev_t) / 2)
             speed.append(np.hypot(dx, dy) / (row["timestamp"] - prev_t))
         prev, prev_t = small, row["timestamp"]
-    m = session["motion"]
-    gyro = np.hypot(np.hypot(m["rot_x"], m["rot_y"]), m["rot_z"])
-    times, speed = np.array(times), np.array(speed)
+    return np.array(times), np.array(speed)
+
+
+def best_lag(times, speed, mt, gyro, max_lag_s=0.2):
+    """Lag (s) maximising the correlation of image speed with gyroscope speed, and that correlation.
+    A positive lag means the image motion happens later than the gyroscope says."""
     lags = np.arange(-max_lag_s, max_lag_s + 1e-9, 0.002)
-    corr = [np.corrcoef(speed, np.interp(times - lag, m["timestamp"], gyro))[0, 1] for lag in lags]
+    corr = np.array([np.corrcoef(speed, np.interp(times - lag, mt, gyro))[0, 1] for lag in lags])
     best = int(np.nanargmax(corr))
-    return {"offset_ms": float(lags[best] * 1000), "correlation": float(corr[best]),
-            "within_one_frame": bool(abs(lags[best]) <= 0.034)}
+    return float(lags[best]), float(corr[best])
+
+
+def sync_report(folder, window_s=60.0, min_corr=0.5) -> dict:
+    """Image / gyroscope offset over the whole session and in windows (window_s long, half overlapping), and the
+    drift: the slope of a line through the window offsets whose correlation is at least min_corr."""
+    times, speed = image_motion(folder)
+    m = load(folder)["motion"]
+    gyro = np.hypot(np.hypot(m["rot_x"], m["rot_y"]), m["rot_z"])
+    lag, corr = best_lag(times, speed, m["timestamp"], gyro)
+    rep = {"offset_ms": lag * 1000, "correlation": corr, "within_one_frame": bool(abs(lag) <= 0.034), "windows": []}
+    start = times[0]
+    while start + window_s / 2 < times[-1]:
+        sel = (times >= start) & (times < start + window_s)
+        if sel.sum() > 60:
+            wl, wc = best_lag(times[sel], speed[sel], m["timestamp"], gyro)
+            rep["windows"].append({"start_s": float(start - times[0]), "offset_ms": wl * 1000, "correlation": wc})
+        start += window_s / 2
+    good = [w for w in rep["windows"] if w["correlation"] >= min_corr]
+    if len(good) >= 3:
+        slope = np.polyfit([w["start_s"] for w in good], [w["offset_ms"] for w in good], 1)[0]
+        offs = [w["offset_ms"] for w in good]
+        rep["drift"] = {"windows_used": len(good), "slope_ms_per_min": float(slope * 60),
+                        "offset_range_ms": [float(min(offs)), float(max(offs))]}
+    return rep
 
 
 def main():
@@ -149,7 +213,7 @@ def main():
     a = ap.parse_args()
     rep = check(load(a.folder), video=not a.no_video)
     if a.sync:
-        rep["sync"] = sync_offset(a.folder)
+        rep["sync"] = sync_report(a.folder)
     print(json.dumps(rep, indent=2))
 
 

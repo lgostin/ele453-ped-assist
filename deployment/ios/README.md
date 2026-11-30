@@ -23,7 +23,11 @@ What has been verified, and what has not:
 deployment/ios/
   export_coreml.py      catalog model -> .mlpackage + compiled .mlmodelc (artifacts/exports/coreml/, git-ignored)
   verify_coreml.py      Core ML vs PyTorch on images (detection and segmentation metrics)
-  recording.py          read a recorded session; integrity and sync checks
+  parity.py             letterbox geometry and detection-set comparison used by verify_coreml.py
+  recording.py          read a recorded session; integrity, sync and drift checks
+  recording_report.py   all sessions: depth / confidence scan, 30 s profile, SHA-256 manifest, inventory; --verify
+  recording_clip.py     cut a time range into a new session folder (original untouched)
+  replay.py             per-frame replay in canonical conventions (image, K, gravity, pose, depth)
   Config/               PedAssist.xcconfig, Info.plist; Signing.local.xcconfig (yours, git-ignored)
   PedAssist.xcodeproj   synchronised folders: files added under PedAssist/ or PedAssistTests/ join the build
   PedAssist/
@@ -150,9 +154,15 @@ or `xcrun devicectl device copy from --device <id> --domain-type appDataContaine
 blur faces and plates before they leave the team (`docs/datasets/IPHONE_SPATIAL_CAPTURE.md` §6). Nothing is uploaded.
 
 ```bash
-.venv-coreml/bin/python deployment/ios/recording.py <session>          # integrity report
-.venv-coreml/bin/python deployment/ios/recording.py <session> --sync   # image motion vs gyroscope offset
+.venv-coreml/bin/python deployment/ios/recording.py <session> --sync          # integrity, clock offset and drift
+.venv-coreml/bin/python deployment/ios/recording_report.py artifacts/recordings/iphone --out artifacts/recordings/inventory \
+    --inventory results/ios/recordings_v1/inventory.json                     # every session: depth scan, profile, manifest
+.venv-coreml/bin/python deployment/ios/recording_clip.py <session> --start 120 --end 150 --out artifacts/recordings/clips/<name>
 ```
+
+Reading sessions from Python (the replay interface for the runtime and the spatial step), the file format, the
+transfer checks and the clip tool: [`docs/datasets/IPHONE_RECORDING_FORMAT.md`](../../docs/datasets/IPHONE_RECORDING_FORMAT.md).
+Raw sessions on the Mac are in `artifacts/recordings/iphone/` (read-only after transfer).
 
 Start each session with three sharp left-right turns (the sync check needs them). Before the recorder is used for
 evaluation: record on the device, run both checks, and confirm the sync offset is within one frame (33 ms).
