@@ -160,3 +160,10 @@ end, at 640 (and 960 if E7 runs). Separate = 3A then 3B on the same frame; unifi
 3. Execution order (2026-11-29, during E1): E2, E3, E4 run back to back; then the E3 / E4 checkpoint evaluation
    (section 5), which fixes E5's 3B data and $B^\star$ by rule; then E5, then E6, then E7. E5 is not skipped:
    its configuration is the only one that depends on evaluated results, so it starts once they exist.
+4. Outcome of the E3 / E4 evaluation (2026-11-29, recorded before E5 starts; no rule changed). Selected by max $B$:
+   E3 `epoch70.pt` ($B$ = 0.5524, $f$ = 0.014), E4 `epoch30.pt` ($B$ = 0.5565, $f$ = 0.0). The section 5 rule gives
+   **v2b** ($B_{E4} \ge B_{E3}$ and $f_{E4} \le f_{E3} + 0.02$): E5 trains on `environment/yolo_v1` unchanged, and
+   $B^\star$ = E4 `epoch30.pt`. $A^\star$ = E2 `best.pt` (epoch 88), $A$ = 0.3414 with `val_3a.py`. Two pre-registered
+   absolute floors are already missed by these references themselves ($A^\star$ < 0.355; E4's IF area precision
+   0.264 < 0.307), so a unified candidate must beat its own references there to pass. The E3 / E4 gap in $B$ (0.004)
+   is smaller than the spread between neighbouring checkpoints of one run (about 0.01–0.02).

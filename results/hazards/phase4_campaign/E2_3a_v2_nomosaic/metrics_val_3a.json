@@ -1,0 +1,252 @@
+{
+  "split": "val",
+  "weights": "artifacts/runs/hazards/E2_3a_v2_nomosaic/weights/best.pt",
+  "imgsz": 640,
+  "images": 2259,
+  "images_in_split": 2259,
+  "excluded_by": null,
+  "mAP50": 0.5705,
+  "mAP50_95": 0.3414,
+  "precision": 0.7032,
+  "recall": 0.5233,
+  "per_class": {
+    "person": {
+      "AP50": 0.6314,
+      "AP50_95": 0.3752,
+      "precision": 0.6914,
+      "recall": 0.5897
+    },
+    "two_wheeler": {
+      "AP50": 0.5042,
+      "AP50_95": 0.2564,
+      "precision": 0.6511,
+      "recall": 0.4695
+    },
+    "vehicle": {
+      "AP50": 0.6816,
+      "AP50_95": 0.4428,
+      "precision": 0.7086,
+      "recall": 0.6622
+    },
+    "dog": {
+      "AP50": 0.4582,
+      "AP50_95": 0.3098,
+      "precision": 0.6832,
+      "recall": 0.3621
+    },
+    "pole": {
+      "AP50": 0.5147,
+      "AP50_95": 0.2878,
+      "precision": 0.5107,
+      "recall": 0.638
+    },
+    "bollard": {
+      "AP50": 0.7434,
+      "AP50_95": 0.3879,
+      "precision": 0.8308,
+      "recall": 0.6424
+    },
+    "cone_barrel": {
+      "AP50": 0.6673,
+      "AP50_95": 0.3736,
+      "precision": 0.8137,
+      "recall": 0.5856
+    },
+    "barrier": {
+      "AP50": 0.5659,
+      "AP50_95": 0.3363,
+      "precision": 0.642,
+      "recall": 0.4743
+    },
+    "stairs": {
+      "AP50": 0.4065,
+      "AP50_95": 0.2594,
+      "precision": 0.6756,
+      "recall": 0.37
+    },
+    "trash_bin": {
+      "AP50": 0.5392,
+      "AP50_95": 0.3651,
+      "precision": 0.7951,
+      "recall": 0.4645
+    },
+    "fire_hydrant": {
+      "AP50": 0.5728,
+      "AP50_95": 0.4141,
+      "precision": 0.7621,
+      "recall": 0.5
+    },
+    "tree": {
+      "AP50": 0.5604,
+      "AP50_95": 0.289,
+      "precision": 0.6745,
+      "recall": 0.5213
+    }
+  },
+  "by_size": {
+    "small": {
+      "boxes": 8857,
+      "mAP50": 0.4091,
+      "classes_in_mean": 11,
+      "recall_at_0.25": 0.4784,
+      "per_class": {
+        "person": {
+          "boxes": 1675,
+          "AP50": 0.3827
+        },
+        "two_wheeler": {
+          "boxes": 758,
+          "AP50": 0.3734
+        },
+        "vehicle": {
+          "boxes": 1383,
+          "AP50": 0.5015
+        },
+        "dog": {
+          "boxes": 39,
+          "AP50": 0.2284
+        },
+        "pole": {
+          "boxes": 1470,
+          "AP50": 0.4612
+        },
+        "bollard": {
+          "boxes": 1064,
+          "AP50": 0.6978
+        },
+        "cone_barrel": {
+          "boxes": 986,
+          "AP50": 0.6133
+        },
+        "barrier": {
+          "boxes": 115,
+          "AP50": 0.2344
+        },
+        "stairs": {
+          "boxes": 3,
+          "AP50": 0.003
+        },
+        "trash_bin": {
+          "boxes": 160,
+          "AP50": 0.3828
+        },
+        "fire_hydrant": {
+          "boxes": 70,
+          "AP50": 0.2136
+        },
+        "tree": {
+          "boxes": 1134,
+          "AP50": 0.4109
+        }
+      }
+    },
+    "medium": {
+      "boxes": 6517,
+      "mAP50": 0.6437,
+      "classes_in_mean": 12,
+      "recall_at_0.25": 0.7387,
+      "per_class": {
+        "person": {
+          "boxes": 1092,
+          "AP50": 0.8324
+        },
+        "two_wheeler": {
+          "boxes": 480,
+          "AP50": 0.654
+        },
+        "vehicle": {
+          "boxes": 1440,
+          "AP50": 0.7296
+        },
+        "dog": {
+          "boxes": 35,
+          "AP50": 0.5287
+        },
+        "pole": {
+          "boxes": 1444,
+          "AP50": 0.5766
+        },
+        "bollard": {
+          "boxes": 172,
+          "AP50": 0.9727
+        },
+        "cone_barrel": {
+          "boxes": 251,
+          "AP50": 0.8694
+        },
+        "barrier": {
+          "boxes": 389,
+          "AP50": 0.5455
+        },
+        "stairs": {
+          "boxes": 51,
+          "AP50": 0.2068
+        },
+        "trash_bin": {
+          "boxes": 169,
+          "AP50": 0.5631
+        },
+        "fire_hydrant": {
+          "boxes": 67,
+          "AP50": 0.5515
+        },
+        "tree": {
+          "boxes": 927,
+          "AP50": 0.6942
+        }
+      }
+    },
+    "large": {
+      "boxes": 2012,
+      "mAP50": 0.8091,
+      "classes_in_mean": 11,
+      "recall_at_0.25": 0.8434,
+      "per_class": {
+        "person": {
+          "boxes": 365,
+          "AP50": 0.8998
+        },
+        "two_wheeler": {
+          "boxes": 157,
+          "AP50": 0.696
+        },
+        "vehicle": {
+          "boxes": 687,
+          "AP50": 0.8879
+        },
+        "dog": {
+          "boxes": 42,
+          "AP50": 0.6616
+        },
+        "pole": {
+          "boxes": 260,
+          "AP50": 0.68
+        },
+        "cone_barrel": {
+          "boxes": 30,
+          "AP50": 0.9642
+        },
+        "barrier": {
+          "boxes": 118,
+          "AP50": 0.8804
+        },
+        "stairs": {
+          "boxes": 46,
+          "AP50": 0.6619
+        },
+        "trash_bin": {
+          "boxes": 93,
+          "AP50": 0.7868
+        },
+        "fire_hydrant": {
+          "boxes": 65,
+          "AP50": 0.9168
+        },
+        "tree": {
+          "boxes": 149,
+          "AP50": 0.8647
+        }
+      }
+    }
+  }
+}

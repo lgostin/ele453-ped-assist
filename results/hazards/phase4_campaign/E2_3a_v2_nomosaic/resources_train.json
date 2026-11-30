@@ -1,0 +1,14 @@
+{
+  "command": ".venv/Scripts/python.exe models/hazards/obstacles/train_3a.py --name E2_3a_v2_nomosaic --batch 16 --workers 4 --cache none --data <data root>/prepared/hazards_3a/yolo_v2/data.yaml --patience 15 --mosaic 0 --optimizer MuSGD --lr0 0.01 --momentum 0.9",
+  "exit_code": 0,
+  "peaks": {
+    "ram_used_pct": 30.2,
+    "ram_avail_gb": 65.3,
+    "pagefile_pct": 1.1,
+    "pages_per_sec": 830.234289,
+    "vram_used_mb": 4196,
+    "job_ram_gb": 15.0
+  },
+  "suspended": false,
+  "leftover_children": []
+}
