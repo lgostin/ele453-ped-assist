@@ -1,0 +1,29 @@
+{
+  "branch": "feat/spatial-perception (worktree), on top of 4cd7572 (v0); code as committed with these results",
+  "device": "CPU only (CUDA_VISIBLE_DEVICES=-1, device='cpu'): AMD Ryzen 9 9950X3D; detectors 4 torch threads; spatial pipeline timed with cv2.setNumThreads(1); at most 3 evaluation processes at once",
+  "libraries": {"opencv": "5.1.0", "numpy": "2.4.6", "torch": "2.11.0+cu128", "ultralytics": "8.4.220"},
+  "data": {
+    "synthetic": "models/hazards/experiments/spatial_scenes.py: 5 scenes x 3 seeds x 240 frames (30 fps), rendered at 640 x 360; no dataset",
+    "walkscapes_val_sequences": "7 WalkScapes val photos (official val split; no test split used), each animated for 180 frames by a camera rotation; base rule in spatial_sequences.py; bases: poland_000191, poland_000197, poland_1_000136, poland_2_000072, poland_2_000073, poland_3_000011, poland_3_000143",
+    "base_selection_cache": "artifacts/hazards/spatial/det_3a_walkscapes_val.json (v0 detection cache)"
+  },
+  "weights": {
+    "3a": {"file": "artifacts/runs/hazards/3a_guidecane_v1/weights/best.pt (primary checkout, read only)", "sha256": "a751b7d245a33d5f158c17ce956d186b3ce752863edeafbe6dbf253d38414c39"},
+    "3b": {"file": "artifacts/runs/hazards/3b_surface_damage_v1b/weights/best.pt (primary checkout, read only)", "sha256": "56a9d0265ec366652bb0ad8b7ad1b32b00e07391fe6fb62dd92d40bb0899f923"}
+  },
+  "detector_settings": "rendered frames 540 x 960, imgsz 640, cached at conf 0.25, passed to the pipeline at conf >= 0.35 (runtime threshold)",
+  "commands": [
+    "python models/hazards/experiments/spatial_temporal.py --seeds 3 --out artifacts/hazards/spatial_v1/temporal_metrics.json",
+    "python models/hazards/experiments/spatial_sensitivity.py --out artifacts/hazards/spatial_v1/sensitivity.json",
+    "python models/hazards/experiments/spatial_sequences.py detect --weights-3a <3a best.pt> --weights-3b <3b best.pt> --out artifacts/hazards/spatial_v1/sequences",
+    "python models/hazards/experiments/spatial_sequences.py evaluate --out artifacts/hazards/spatial_v1/sequences --video poland_3_000143",
+    "python models/hazards/experiments/spatial_demo.py --scene crossing|street|scan --out artifacts/hazards/spatial_v1/demo",
+    "python models/hazards/experiments/spatial_eval.py --dets artifacts/hazards/spatial/det_3a_walkscapes_val.json --out artifacts/hazards/spatial_v1/static_3a_regression  (v0 static metrics reproduced exactly: 64 of 64 values)"
+  ],
+  "videos_not_committed": {
+    "artifacts/hazards/spatial_v1/sequences/demo_poland_3_000143.mp4": "real 3A + 3B detections, vanishing-point horizon, ground region; 6 s, 540 x 960",
+    "artifacts/hazards/spatial_v1/demo/demo_synthetic_crossing.mp4": "synthetic, simulated detector with 15 % burst misses; 8 s, 640 x 360",
+    "artifacts/hazards/spatial_v1/demo/demo_synthetic_street.mp4": "parked cars, railing along the curb (long-object limitation)",
+    "artifacts/hazards/spatial_v1/demo/demo_synthetic_scan.mp4": "head scanning +-20 deg with the walking direction known"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "branch": "feat/spatial-perception (worktree), on top of 4ba7af9 (v1); code as committed with these results",
+  "device": "CPU only (CUDA_VISIBLE_DEVICES=-1): AMD Ryzen 9 9950X3D; spatial pipeline timed with cv2.setNumThreads(1); at most 3 evaluation processes at once; no detector was run in phase 3 (cached detections only)",
+  "libraries": {"opencv": "5.1.0", "numpy": "2.4.6", "torch": "2.11.0+cu128", "ultralytics": "8.4.220"},
+  "evidence": {
+    "synthetic": "models/hazards/experiments/spatial_scenes.py: SCENES (5), ROBUST_SCENES (approach, scan, turn, stationary_scan), LONG_SCENES (street, across); 3 seeds; simulated detector and phone sensors (synthetic.py)",
+    "animated_photos": "7 WalkScapes val photos animated by camera rotation; the v1 per-frame Model 3A / 3B detection caches (artifacts/hazards/spatial_v1/sequences/*.json, copied); no new inference",
+    "real_images_static": "224 WalkScapes val photos with labels; v0 cache artifacts/hazards/spatial/det_3a_walkscapes_val.json",
+    "real_video": "none"
+  },
+  "weights_of_cached_detections": {
+    "3a": "sha256 a751b7d245a33d5f158c17ce956d186b3ce752863edeafbe6dbf253d38414c39",
+    "3b": "sha256 56a9d0265ec366652bb0ad8b7ad1b32b00e07391fe6fb62dd92d40bb0899f923"
+  },
+  "commands": [
+    "python models/hazards/experiments/spatial_robustness.py --seeds 3 --out artifacts/hazards/spatial_v2/robustness.json",
+    "python models/hazards/experiments/spatial_long_objects.py --dets artifacts/hazards/spatial/det_3a_walkscapes_val.json --seeds 3 --out artifacts/hazards/spatial_v2/long_objects.json",
+    "python models/hazards/experiments/spatial_sequences.py evaluate --phase3 --out artifacts/hazards/spatial_v2/sequences",
+    "python models/hazards/experiments/spatial_temporal.py --seeds 3 --configs v0,v1 --out artifacts/hazards/spatial_v2/phase2_repro.json  (phase 2 v0 and v1 synthetic metrics reproduced exactly)"
+  ],
+  "parameters_chosen_on": {
+    "contact_profile min_px=6, reach=0.25": "synthetic LONG_SCENES (checked, not chosen, on WalkScapes val)",
+    "walking rate_baseline_s=0.3, never_walked_sd_deg=45": "synthetic ROBUST_SCENES, 1 seed"
+  }
+}

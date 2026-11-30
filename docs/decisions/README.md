@@ -13,7 +13,7 @@ record that supersedes the old one. Don't rewrite history.
 | [0005](0005-optional-ground-hazard-model.md) | Specialized ground-hazard perception (Model 3B) is optional | Accepted (as experimental) |
 | [0006](0006-hardware-independent-interfaces.md) | Hardware-independent model interfaces | Accepted; new contracts open |
 | [0007](0007-models-1-2-v1.md) | First versions of Model 1 (segmentation) and Model 2 (YOLOv8n + APS, loss masking); pinned dataset download | Proposed |
-| 0008 | Spatial perception interface (branch `feat/spatial-perception`, PR #4; not yet merged) | Proposed |
+| [0008](0008-spatial-perception-interface.md) | Spatial perception interface with the shared runtime (Revision 2: gravity / VIO input, hazard status and path state) | Proposed |
 | [0009](0009-shared-external-evaluation-partition.md) | Shared leakage-aware external evaluation partition (numbered 0007 before the merge) | Proposed |
 
 Historical: [`2026-11-28-baseline-handoff.md`](2026-11-28-baseline-handoff.md), the session handoff

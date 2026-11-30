@@ -1,0 +1,29 @@
+{
+  "walkscapes_examples": {
+    "in_vs_out": "poland_1_000136.jpg",
+    "near_vs_far": "poland_000309.jpg",
+    "uncertain": "poland_000224.png",
+    "blob_only": "poland_000228.png",
+    "ground_failure": "poland_000050.png"
+  },
+  "surface_damage": {
+    "images": 81,
+    "vp_found_share": 0.7160493827160493,
+    "detections": 78,
+    "detections_in_path": 0.6538461538461539,
+    "detections_in_margin": 0.20512820512820512,
+    "detections_outside": 0.14102564102564102,
+    "regions_in_margin": {
+      "labelled": 83,
+      "region_recall": 0.6144578313253012
+    },
+    "regions_outside": {
+      "labelled": 36,
+      "region_recall": 0.4166666666666667
+    }
+  },
+  "surface_damage_examples": {
+    "outside_only": "indian_footpath__Final_Indian_Footpath_Damage_Segmentation_Dataset1__Train__3046.jpg",
+    "mixed": "indian_footpath__Final_Indian_Footpath_Damage_Segmentation_Dataset1__Train__5034.jpg"
+  }
+}

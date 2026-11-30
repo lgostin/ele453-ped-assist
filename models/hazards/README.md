@@ -1,8 +1,9 @@
 # Model 3: environmental perception
 
-**Owner:** Daniel (confirmed). **Status:** 3A runs in the baseline and standalone (COCO yolov8n), benchmarked at
-320–960 px; the first trained 3A (12 classes, GuideCaneOD) is `3a_guidecane_v1`, compared with COCO in `3a_vs_coco_v1`.
-3B: Canny proposals concluded (not adopted); first supervised detector `3b_surface_damage_v1` (one class), not adopted yet.
+**Owner:** Daniel (confirmed). **Status:** training and held-out evaluation complete, selection frozen
+(`results/hazards/phase4_final/`, handoff `docs/decisions/2026-11-30-model3-deployment-handoff.md`): 3A = E7 (YOLOv8n,
+960 px, conf 0.25, NMS IoU 0.7), 3B = E3 epoch 70 (640 px, conf 0.25, NMS IoU 0.5). Not yet integrated: the runtime
+still runs COCO yolov8n as Model A. Spatial perception: standalone prototype v2 in `spatial/` (ADR 0008, proposed).
 
 ## Responsibility
 
@@ -10,9 +11,9 @@ Always-on perception of the user's surroundings, independent of crossing context
 
 | Part | What | Status |
 |---|---|---|
-| **3A** general obstacles | YOLOv8n; baseline uses COCO weights, trained 12-class version from GuideCaneOD | baseline Model A runs today; 3A v1 trained |
-| **3B** ground hazards | experimental: YOLOv8n `surface_damage` (IndianFootpath + HRP4K); segmentation is the alternative | **optional**; v1 trained, adopt only if it improves hazard alerts |
-| spatial interpretation | tracking, geometry, walking-corridor estimation, optional depth | baseline versions in `ped_assist/tracking/` and `ped_assist/geometry/` |
+| **3A** general obstacles | YOLOv8n; baseline uses COCO weights, trained 12-class version from GuideCaneOD | baseline Model A (COCO) runs today; E7 selected and frozen, not integrated |
+| **3B** ground hazards | experimental: YOLOv8n `surface_damage` (IndianFootpath + HRP4K); segmentation is the alternative | **optional**; E3 selected and frozen, adopt only if it improves hazard alerts |
+| spatial interpretation | tracking, geometry, walking-corridor estimation, optional depth | baseline in `ped_assist/tracking/` and `ped_assist/geometry/`; prototype v2 in `spatial/` (standalone, not integrated, ADR 0008 proposed) |
 
 Model 3 remains **one logical subsystem** even if it ends up using several networks. Split this
 folder into `obstacles/`, `ground/` and `spatial/` only when their implementations justify it.
@@ -55,6 +56,18 @@ Tracking, geometry and alerts are **shared runtime**. Agree changes to them with
 | `experiments/eval_proposals.py` | proposal recall at IoU 0.25 / 0.50 against YOLO labels (HRP4K), proposals per image, latency, failure sheet |
 | `experiments/rod_leakage.py` | checks ROD's cross-split Roboflow source-stem groups with flip / rotation-aware pHash |
 | `experiments/label_completeness.py` | COCO yolov8n as an independent annotator: unlabelled people, vehicles, ... per dataset |
+| `spatial/classes.py` | class name -> geometric kind (upright / flat / elevated), mobile, priority weight, association group; 3A, 3B, unified and COCO names |
+| `spatial/walking.py` | walking direction vs device orientation (VIO displacement, stationary hold, gyroscope fallback, unknown) and the horizon from gravity |
+| `spatial/geometry.py` | horizon coordinates, pitch and yaw, ground position <-> image in the walking frame, perspective corridor |
+| `spatial/observation.py` | per detection: contact state, distance and footprint (box or ground-contact profile) in camera heights, relevance, ranges over horizon and walking-direction uncertainty, far edge of flat objects |
+| `spatial/horizon.py` | horizon from vanishing points (Canny, Hough, homogeneous line intersections) and its smoothing |
+| `spatial/ground_region.py` | appearance-based ground region (Lab Mahalanobis, morphology, components) and non-ground blobs |
+| `spatial/tracking.py` | phase-correlation motion compensation, alpha-beta prediction, re-link, time-based expiry, late-detection alignment |
+| `spatial/temporal.py` | relevance hysteresis, distance prediction, time to contact, certainty with staleness, priority score |
+| `spatial/depth_plane.py` | optional: RANSAC ground plane from a depth map, camera height in metres, horizon $K^{-T}n$ |
+| `spatial/frame.py`, `spatial/overlay.py` | the standalone pipeline step (per-source trackers, duplicate merge, ranking, timings); diagnostic overlay |
+| `spatial/synthetic.py` | synthetic 3-D street scenes with exact truth and a detector simulator (tests and evaluation only) |
+| `experiments/spatial_*.py` | CPU detection cache, horizon tuning, static evaluation, camera-motion sequences, figures (v0); synthetic scenes and renderer, temporal evaluation, orientation sensitivity, real-detector sequences, demo videos (v1); robustness and long-object evaluations (v2) |
 
 ```powershell
 python data/preparation/prepare_hazards_3a.py --audit-dir <data root>/reports/audit_hazards   # prepared/hazards_3a/
@@ -79,7 +92,11 @@ Results: `results/hazards/obstacles_pretrained_v0/` (3A benchmark and failure ca
 `results/hazards/3a_vs_coco_v1/` (3A vs COCO, 640 vs 960 px, latency, compute and export paths),
 `results/hazards/3b_surface_damage_v1/` (3B data preparation, training and per-source evaluation),
 `results/hazards/phase4_campaign/` (E1–E7: pre-registered campaign, selection, 3A / 3B / unified results, latency),
-`results/hazards/phase4_final/` (frozen selection, test leakage check, held-out test results).
+`results/hazards/phase4_final/` (frozen selection, test leakage check, held-out test results),
+`results/hazards/spatial_v0/` (spatial perception prototype: algorithms, WalkScapes / IndianFootpath / camera-motion results, latency, limitations),
+`results/hazards/spatial_v1/` (standalone pipeline: persistence, scheduling, uncertainty, temporal and sensitivity evaluation, demo),
+`results/hazards/spatial_v2/` (robustness: walking direction, long objects, class flips, persistence, announcement gating; iPhone capture spec in `docs/datasets/IPHONE_SPATIAL_CAPTURE.md`).
+The spatial results used the earlier 3A v1 / 3B v1 detections (640 px), not the frozen selection.
 Incoming data: `docs/datasets/HAZARDS_DATA_PLAN.md`.
 
 Evaluation, segmentation, classification and export scripts are added when those stages start.
