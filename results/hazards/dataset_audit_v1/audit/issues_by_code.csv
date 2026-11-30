@@ -1,0 +1,13 @@
+dataset,severity,code,n
+guidecane,info,cross_class_overlap,37
+guidecane,info,extreme_aspect,648
+guidecane,warning,duplicate_box,31
+guidecane,warning,tiny_box,2
+guidecane+hrp4k,warning,cross_dataset_duplicate,3
+hrp4k,warning,cross_split_duplicate,19
+hrp4k,warning,exif_rotation,1
+rod,info,extreme_aspect,5
+rod,info,polygon_to_box,5138
+rod,warning,cross_split_duplicate,2154
+rod,warning,duplicate_box,14
+rod,warning,tiny_box,3

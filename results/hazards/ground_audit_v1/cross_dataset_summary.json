@@ -1,0 +1,231 @@
+{
+  "n_images": 107230,
+  "datasets": {
+    "rdd2022": 38385,
+    "rod": 24326,
+    "guidecane": 15237,
+    "project_sidewalk": 9092,
+    "ptl": 5059,
+    "hrp4k": 4086,
+    "fpv": 3450,
+    "ceymo": 2887,
+    "roboflow_pedlight": 2471,
+    "walkscapes": 1503,
+    "indian_footpath": 583,
+    "tlony": 151
+  },
+  "report_dist": 10,
+  "n_pairs": 7118,
+  "n_exact": 1079,
+  "pairs_by_dataset_pair_and_dist": {
+    "ceymo+fpv": {
+      "10": 3
+    },
+    "ceymo+guidecane": {
+      "10": 23
+    },
+    "ceymo+hrp4k": {
+      "10": 6
+    },
+    "ceymo+project_sidewalk": {
+      "8": 1,
+      "10": 5
+    },
+    "ceymo+ptl": {
+      "8": 1,
+      "10": 8
+    },
+    "ceymo+rdd2022": {
+      "6": 8,
+      "8": 94,
+      "10": 858
+    },
+    "ceymo+roboflow_pedlight": {
+      "10": 2
+    },
+    "ceymo+rod": {
+      "8": 8,
+      "10": 57
+    },
+    "ceymo+walkscapes": {
+      "8": 1,
+      "10": 12
+    },
+    "fpv+guidecane": {
+      "6": 1,
+      "8": 2,
+      "10": 20
+    },
+    "fpv+hrp4k": {
+      "8": 11,
+      "10": 89
+    },
+    "fpv+project_sidewalk": {
+      "8": 2,
+      "10": 23
+    },
+    "fpv+ptl": {
+      "6": 1,
+      "8": 2,
+      "10": 37
+    },
+    "fpv+rdd2022": {
+      "8": 4,
+      "10": 40
+    },
+    "fpv+roboflow_pedlight": {
+      "10": 1
+    },
+    "fpv+rod": {
+      "10": 9
+    },
+    "fpv+walkscapes": {
+      "8": 1,
+      "10": 5
+    },
+    "guidecane+hrp4k": {
+      "6": 3,
+      "8": 48,
+      "10": 235
+    },
+    "guidecane+project_sidewalk": {
+      "8": 4,
+      "10": 46
+    },
+    "guidecane+ptl": {
+      "0": 1103,
+      "2": 87,
+      "4": 107,
+      "6": 100,
+      "8": 116,
+      "10": 252
+    },
+    "guidecane+rdd2022": {
+      "6": 8,
+      "8": 65,
+      "10": 572
+    },
+    "guidecane+roboflow_pedlight": {
+      "10": 2
+    },
+    "guidecane+rod": {
+      "8": 10,
+      "10": 124
+    },
+    "guidecane+walkscapes": {
+      "8": 3,
+      "10": 26
+    },
+    "hrp4k+indian_footpath": {
+      "10": 5
+    },
+    "hrp4k+project_sidewalk": {
+      "8": 9,
+      "10": 74
+    },
+    "hrp4k+ptl": {
+      "6": 1,
+      "8": 23,
+      "10": 197
+    },
+    "hrp4k+rdd2022": {
+      "6": 4,
+      "8": 52,
+      "10": 432
+    },
+    "hrp4k+roboflow_pedlight": {
+      "10": 3
+    },
+    "hrp4k+rod": {
+      "8": 3,
+      "10": 61
+    },
+    "hrp4k+walkscapes": {
+      "8": 2,
+      "10": 28
+    },
+    "indian_footpath+project_sidewalk": {
+      "8": 1,
+      "10": 2
+    },
+    "indian_footpath+ptl": {
+      "10": 1
+    },
+    "indian_footpath+rdd2022": {
+      "10": 11
+    },
+    "indian_footpath+rod": {
+      "10": 1
+    },
+    "project_sidewalk+ptl": {
+      "8": 3,
+      "10": 45
+    },
+    "project_sidewalk+rdd2022": {
+      "6": 3,
+      "8": 26,
+      "10": 184
+    },
+    "project_sidewalk+roboflow_pedlight": {
+      "10": 1
+    },
+    "project_sidewalk+rod": {
+      "8": 6,
+      "10": 49
+    },
+    "project_sidewalk+walkscapes": {
+      "8": 1,
+      "10": 14
+    },
+    "ptl+rdd2022": {
+      "4": 1,
+      "6": 5,
+      "8": 56,
+      "10": 435
+    },
+    "ptl+rod": {
+      "8": 2,
+      "10": 37
+    },
+    "ptl+walkscapes": {
+      "8": 2,
+      "10": 32
+    },
+    "rdd2022+roboflow_pedlight": {
+      "8": 1,
+      "10": 20
+    },
+    "rdd2022+rod": {
+      "0": 9,
+      "6": 3,
+      "8": 60,
+      "10": 599
+    },
+    "rdd2022+tlony": {
+      "8": 1,
+      "10": 12
+    },
+    "rdd2022+walkscapes": {
+      "8": 32,
+      "10": 247
+    },
+    "roboflow_pedlight+rod": {
+      "2": 1,
+      "4": 4,
+      "6": 2,
+      "8": 2,
+      "10": 41
+    },
+    "rod+tlony": {
+      "0": 1,
+      "10": 3
+    },
+    "rod+walkscapes": {
+      "8": 1,
+      "10": 20
+    },
+    "tlony+walkscapes": {
+      "10": 1
+    }
+  }
+}

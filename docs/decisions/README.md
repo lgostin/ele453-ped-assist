@@ -13,10 +13,27 @@ record that supersedes the old one. Don't rewrite history.
 | [0005](0005-optional-ground-hazard-model.md) | Specialized ground-hazard perception (Model 3B) is optional | Accepted (as experimental) |
 | [0006](0006-hardware-independent-interfaces.md) | Hardware-independent model interfaces | Accepted; new contracts open |
 | [0007](0007-models-1-2-v1.md) | First versions of Model 1 (segmentation) and Model 2 (YOLOv8n + APS, loss masking); pinned dataset download | Proposed |
+| 0008 | Spatial perception interface (branch `feat/spatial-perception`, PR #4; not yet merged) | Proposed |
+| [0009](0009-shared-external-evaluation-partition.md) | Shared leakage-aware external evaluation partition (numbered 0007 before the merge) | Proposed |
 
 Historical: [`2026-11-28-baseline-handoff.md`](2026-11-28-baseline-handoff.md), the session handoff
 for the two-model baseline, including the decisions made then (public data only, PTL as
 test-only, the phrase whitelist). Those decisions still apply unless a record here supersedes them.
+[`2026-11-29-model3-phase3-handoff.md`](2026-11-29-model3-phase3-handoff.md): Model 3 phase 3 (3A vs COCO, 3B v1,
+the `cross_dataset_duplicates.py` investigation and the resource safeguards).
+[`2026-11-29-model3-phase4-handoff.md`](2026-11-29-model3-phase4-handoff.md): Model 3 phase 4 proposal (v2 views,
+global leak groups, class-loss masking, training campaign awaiting approval).
+[`2026-11-29-masked-loss-note-for-model2.md`](2026-11-29-masked-loss-note-for-model2.md): why Model 2's per-source
+class-loss masking fails under mosaic (reproduced by a test) and the corrected Model 3 implementation; for Lola.
+[`2026-11-30-model3-phase4-campaign-handoff.md`](2026-11-30-model3-phase4-campaign-handoff.md): Model 3 phase 4
+training campaign E1–E7, recommended 3A / 3B models, stopped at the model selection checkpoint.
+[`2026-11-30-model3-deployment-handoff.md`](2026-11-30-model3-deployment-handoff.md): frozen Model 3 selection
+(3A E7 / E1, 3B E3 / E4), held-out results, weights, pre- / post-processing, Core ML and spatial compatibility;
+stopped at the runtime integration checkpoint.
+
+**Branch reconciliation (2026-11-30):** `feat/hazards-foundation`'s shared evaluation partition ADR was numbered
+0007, like `main`'s Models 1 / 2 v1 ADR. Main's record keeps 0007; the partition ADR is now 0009. Handoffs written
+before the merge cite it as "ADR 0007".
 
 Source of truth for the current architecture: the "Current System Architecture" section of the
 team's shared Google Doc, summarized in [`ARCHITECTURE.md`](../../ARCHITECTURE.md). The original

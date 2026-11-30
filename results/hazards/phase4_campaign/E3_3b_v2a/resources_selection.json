@@ -1,0 +1,14 @@
+{
+  "command": "python models/hazards/select_checkpoint.py --run artifacts/runs/hazards/E3_3b_v2a --kind 3b --step 10",
+  "exit_code": 0,
+  "peaks": {
+    "ram_used_pct": 21.4,
+    "ram_avail_gb": 73.5,
+    "pagefile_pct": 1.1,
+    "pages_per_sec": 36.840668,
+    "vram_used_mb": 2183,
+    "job_ram_gb": 6.6
+  },
+  "suspended": false,
+  "leftover_children": []
+}

@@ -64,7 +64,7 @@ def scan_image(path: str) -> dict:
 
 
 def scan_mask(args: tuple[str, str]) -> dict:
-    """kind = 'walkscapes' (index mask) or 'binary' (0/255 JPEG mask)."""
+    """kind = 'walkscapes' or 'index' (value histogram) or 'binary' (0/255 JPEG mask)."""
     path, kind = args
     p = Path(path)
     rec = {"path": path, "kind": kind, "readable": False, "error": ""}
@@ -82,7 +82,7 @@ def scan_mask(args: tuple[str, str]) -> dict:
             arr = arr[..., 0]
         hist = np.bincount(arr.ravel(), minlength=256)
         total = int(hist.sum())
-        if kind == "walkscapes":
+        if kind in ("walkscapes", "index"):
             rec["hist"] = ",".join(f"{v}:{int(c)}" for v, c in enumerate(hist) if c)
         else:
             fg = int(hist[128:].sum())

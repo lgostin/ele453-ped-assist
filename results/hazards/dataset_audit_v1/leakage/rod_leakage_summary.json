@@ -1,0 +1,46 @@
+{
+  "rod_images": 24326,
+  "stem_groups": 16283,
+  "stem_groups_multi_copy": 3442,
+  "cross_split_stem_groups": 590,
+  "cross_split_stem_images": 3236,
+  "pixel_confirmed_groups": 357,
+  "pixel_confirmed_images": 2315,
+  "name_only_groups": 233,
+  "confirmed_by_splits": {
+    "train+valid": 192,
+    "test+train+valid": 89,
+    "test+train": 66,
+    "test+valid": 10
+  },
+  "cross_split_pixel_pairs_with_different_stems": 707,
+  "audit_leak_groups_spanning_splits": 817,
+  "eval_split_photos_with_multiple_copies": {
+    "test": 59,
+    "valid": 157
+  },
+  "eval_split_images_in_multi_copy_groups": {
+    "test": 132,
+    "valid": 390
+  },
+  "min_dist_histogram": {
+    "0": 255,
+    "2": 56,
+    "4": 21,
+    "6": 15,
+    "8": 9,
+    "10": 1,
+    "12": 2,
+    "14": 1,
+    "16": 5,
+    "18": 9,
+    "20": 25,
+    "22": 35,
+    "24": 46,
+    "26": 56,
+    "28": 37,
+    "30": 13,
+    "32": 3,
+    "34": 1
+  }
+}

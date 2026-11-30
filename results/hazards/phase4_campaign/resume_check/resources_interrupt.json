@@ -1,0 +1,14 @@
+{
+  "command": ".venv/Scripts/python.exe models/hazards/experiments/resume_check.py --phase interrupt",
+  "exit_code": 3,
+  "peaks": {
+    "ram_used_pct": 29.9,
+    "ram_avail_gb": 65.5,
+    "pagefile_pct": 1.2,
+    "pages_per_sec": 20.811296,
+    "vram_used_mb": 3996,
+    "job_ram_gb": 13.5
+  },
+  "suspended": false,
+  "leftover_children": []
+}

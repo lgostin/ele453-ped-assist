@@ -1,0 +1,380 @@
+{
+  "rdd2022": {
+    "name": "RDD2022 road damage, 4-class CRDDC2022 YOLO export (unofficial HF mirror of the public train release)",
+    "task": "object_detection",
+    "license": "CC BY-SA 4.0",
+    "provenance": "Arya et al., arXiv 2209.08538; six countries, vehicle-mounted phones, dashcams and drones",
+    "n_image_files": 38385,
+    "n_annotated_photos": 38385,
+    "n_unlabeled_photos": 0,
+    "n_unreadable": 0,
+    "label_status": {
+      "ok": 25430,
+      "empty": 12955
+    },
+    "split_counts": {
+      "train": 26869,
+      "valid": 5758,
+      "test": 5758
+    },
+    "formats": {
+      "JPEG": 38385
+    },
+    "exif_rotated": 2,
+    "resolutions_top": {
+      "600x600": 13016,
+      "720x720": 7706,
+      "640x640": 4805,
+      "512x512": 4378,
+      "4040x2035": 4342,
+      "3643x2041": 2896,
+      "3650x2044": 923,
+      "1024x1024": 147
+    },
+    "n_distinct_resolutions": 10,
+    "aspect_ratio_quantiles": {
+      "0.0": 1.0,
+      "0.05": 1.0,
+      "0.5": 1.0,
+      "0.95": 1.985,
+      "1.0": 1.985
+    },
+    "luma_bins": {
+      "normal": 25672,
+      "bright": 9653,
+      "dim": 3046,
+      "dark": 14
+    },
+    "issues_by_code": [
+      {
+        "severity": "info",
+        "code": "cross_class_overlap",
+        "n": 53
+      },
+      {
+        "severity": "info",
+        "code": "extreme_aspect",
+        "n": 235
+      },
+      {
+        "severity": "warning",
+        "code": "cross_split_duplicate",
+        "n": 2836
+      },
+      {
+        "severity": "warning",
+        "code": "duplicate_box",
+        "n": 16
+      },
+      {
+        "severity": "warning",
+        "code": "exif_rotation",
+        "n": 2
+      },
+      {
+        "severity": "warning",
+        "code": "tiny_box",
+        "n": 3
+      }
+    ],
+    "n_boxes": 59167,
+    "boxes_per_image": {
+      "mean": 2.33,
+      "max": 44
+    },
+    "class_counts": {
+      "longitudinal_crack": 26016,
+      "transverse_crack": 11830,
+      "pothole": 10705,
+      "alligator_crack": 10616
+    },
+    "box_px640_short_side_quantiles": {
+      "0.05": 8.8,
+      "0.25": 25.0,
+      "0.5": 51.0,
+      "0.75": 107.7,
+      "0.95": 230.4
+    },
+    "box_native_short_side_quantiles": {
+      "0.05": 16.0,
+      "0.25": 33.0,
+      "0.5": 65.8,
+      "0.75": 130.0,
+      "0.95": 251.0
+    }
+  },
+  "indian_footpath": {
+    "name": "Indian Footpath Damage Segmentation Dataset (Zenodo 15414238)",
+    "task": "semantic_segmentation",
+    "license": "CC BY 4.0",
+    "provenance": "Chakurkar 2025; footpath photos from Indian cities, LabelMe polygons rendered to masks",
+    "n_image_files": 583,
+    "n_annotated_photos": 583,
+    "n_unlabeled_photos": 0,
+    "n_unreadable": 0,
+    "label_status": {
+      "ok": 583
+    },
+    "split_counts": {
+      "train": 411,
+      "test": 87,
+      "val": 85
+    },
+    "formats": {
+      "MPO": 432,
+      "JPEG": 151
+    },
+    "exif_rotated": 9,
+    "resolutions_top": {
+      "6000x4000": 427,
+      "1500x1000": 113,
+      "1800x1200": 34,
+      "4000x6000": 9
+    },
+    "n_distinct_resolutions": 4,
+    "aspect_ratio_quantiles": {
+      "0.0": 0.667,
+      "0.05": 1.5,
+      "0.5": 1.5,
+      "0.95": 1.5,
+      "1.0": 1.5
+    },
+    "luma_bins": {
+      "normal": 367,
+      "bright": 169,
+      "dim": 46,
+      "dark": 1
+    },
+    "issues_by_code": [
+      {
+        "severity": "warning",
+        "code": "cross_split_duplicate",
+        "n": 30
+      },
+      {
+        "severity": "warning",
+        "code": "exif_rotation",
+        "n": 9
+      },
+      {
+        "severity": "warning",
+        "code": "mask_not_binary",
+        "n": 47
+      }
+    ],
+    "severity_counts": {
+      "medium": 262,
+      "high": 191,
+      "low": 130
+    },
+    "mask_value_sets": {
+      "[0, 255]": 536,
+      "[0, 1, 2, 3, 4, 5, 6, 7, 248, 249, 250, 251, 252, 253, 254, 255]": 17,
+      "[0, 1, 2, 3, 4, 5, 6, 7, 8, 248, 249, 250, 251, 252, 253, 254, 255]": 15,
+      "[0, 1, 2, 3, 4, 5, 6, 7, 247, 248, 249, 250, 251, 252, 253, 254, 255]": 5,
+      "[0, 1, 2, 3, 4, 5, 6, 7, 8, 247, 248, 249, 250, 251, 252, 253, 254, 255]": 4,
+      "[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 248, 249, 250, 251, 252, 253, 254, 255]": 3,
+      "[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 247, 248, 249, 250, 251, 252, 253, 254, 255]": 3
+    },
+    "damage_frac_quantiles": {
+      "0.0": 0.0002,
+      "0.25": 0.0285,
+      "0.5": 0.085,
+      "0.75": 0.2178,
+      "1.0": 0.9094
+    }
+  },
+  "project_sidewalk": {
+    "name": "Project Sidewalk validated SurfaceProblem crops (HF mirror, MIT notice)",
+    "task": "point_multilabel",
+    "license": "MIT notice on the mirror; the crops are Google Street View imagery (Google terms apply)",
+    "provenance": "crowd-sourced Project Sidewalk labels (one point per crop) validated by other users",
+    "n_image_files": 9092,
+    "n_annotated_photos": 9092,
+    "n_unlabeled_photos": 0,
+    "n_unreadable": 0,
+    "label_status": {
+      "ok": 9055,
+      "empty": 37
+    },
+    "split_counts": {
+      "train": 7282,
+      "test": 1810
+    },
+    "formats": {
+      "PNG": 9092
+    },
+    "exif_rotated": 0,
+    "resolutions_top": {
+      "1440x960": 9092
+    },
+    "n_distinct_resolutions": 1,
+    "aspect_ratio_quantiles": {
+      "0.0": 1.5,
+      "0.05": 1.5,
+      "0.5": 1.5,
+      "0.95": 1.5,
+      "1.0": 1.5
+    },
+    "luma_bins": {
+      "normal": 7095,
+      "dim": 1067,
+      "bright": 901,
+      "dark": 29
+    },
+    "issues_by_code": [
+      {
+        "severity": "warning",
+        "code": "cross_split_duplicate",
+        "n": 262
+      }
+    ],
+    "tag_counts": {
+      "grass": 4025,
+      "cracks": 3524,
+      "bumpy": 1763,
+      "height-difference": 1694,
+      "uneven-slanted": 1672,
+      "narrow-sidewalk": 611,
+      "brick-cobblestone": 461,
+      "very-broken": 400,
+      "sand-gravel": 252,
+      "utility-panel": 71,
+      "construction": 32,
+      "rail-tram-track": 26,
+      "uncovered-manhole": 9
+    },
+    "tags_per_image": {
+      "0": 37,
+      "1": 4903,
+      "2": 3076,
+      "3": 872,
+      "4": 162,
+      "5": 31,
+      "6": 11
+    },
+    "city_counts": {
+      "oradell": 2333,
+      "chicago": 1545,
+      "seattle": 1396,
+      "columbus": 1316,
+      "spgg": 803,
+      "pittsburgh": 609,
+      "newberg": 480,
+      "cdmx": 426,
+      "amsterdam": 184
+    },
+    "point_xy_median": [
+      0.493,
+      0.442
+    ]
+  },
+  "hrp4k": {
+    "name": "HRP4K road pothole detection (unofficial HF mirror dronefreak/HRP4K of Zenodo V1.00)",
+    "task": "object_detection",
+    "license": "CC BY 4.0",
+    "provenance": "Chen et al., Scientific Data 2026; perspective-view road images; 1,917 train images missing upstream",
+    "n_image_files": 4086,
+    "n_annotated_photos": 4086,
+    "n_unlabeled_photos": 0,
+    "n_unreadable": 0,
+    "label_status": {
+      "ok": 2697,
+      "empty": 1389
+    },
+    "split_counts": {
+      "train": 2286,
+      "valid": 900,
+      "test": 900
+    },
+    "formats": {
+      "JPEG": 4086
+    },
+    "exif_rotated": 1,
+    "resolutions_top": {
+      "3840x2160": 4085,
+      "2160x3840": 1
+    },
+    "n_distinct_resolutions": 2,
+    "aspect_ratio_quantiles": {
+      "0.0": 0.562,
+      "0.05": 1.778,
+      "0.5": 1.778,
+      "0.95": 1.778,
+      "1.0": 1.778
+    },
+    "luma_bins": {
+      "normal": 3468,
+      "dim": 579,
+      "bright": 36,
+      "dark": 3
+    },
+    "issues_by_code": [
+      {
+        "severity": "warning",
+        "code": "cross_split_duplicate",
+        "n": 19
+      },
+      {
+        "severity": "warning",
+        "code": "exif_rotation",
+        "n": 1
+      }
+    ],
+    "n_boxes": 4748,
+    "boxes_per_image": {
+      "mean": 1.76,
+      "max": 28
+    },
+    "class_counts": {
+      "pothole": 4748
+    },
+    "box_px640_short_side_quantiles": {
+      "0.05": 1.6,
+      "0.25": 3.3,
+      "0.5": 6.1,
+      "0.75": 11.4,
+      "0.95": 31.6
+    },
+    "box_native_short_side_quantiles": {
+      "0.05": 9.3,
+      "0.25": 19.6,
+      "0.5": 36.6,
+      "0.75": 68.7,
+      "0.95": 189.8
+    }
+  },
+  "ampel_pilot": {
+    "name": "Ampel-Pilot (repository only)",
+    "included": false,
+    "exclude_reason": "Training photographs are not present (only SQL dump, YOLOv2 weights, 5 preview images).",
+    "sql_rows_images": 3696,
+    "sql_rows_objects": 4311,
+    "image_files_present": 5
+  },
+  "_global": {
+    "group_thresh": 6,
+    "report_thresh": 10,
+    "seq_gap": 2,
+    "seq_dist": 16,
+    "pairs_by_kind": {
+      "exact": 811,
+      "near": 58913,
+      "sequence": 367
+    },
+    "n_photos": 52146,
+    "n_dup_pairs_grouped": 6984,
+    "pair_distance_hist": {
+      "0": 914,
+      "2": 513,
+      "4": 1396,
+      "6": 3794,
+      "8": 12185,
+      "10": 40939,
+      "12": 35,
+      "14": 86,
+      "16": 229
+    },
+    "n_leak_groups_multi_split": 17
+  }
+}

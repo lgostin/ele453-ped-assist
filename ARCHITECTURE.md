@@ -52,7 +52,7 @@ These apply to every subsystem and every release:
 | Code | `models/context/` | `models/signals/` | `models/hazards/` |
 | Prepared data | `prepared/crossing_context/` | `prepared/traffic_signals/` (+ baseline pushbutton set) | none yet for 3B |
 | Owner | **Lola** | **Lola** | **Daniel** |
-| Status | v1 trained: LR-ASPP MobileNetV3 segmentation (`results/context/`, ADR 0007) | v1 trained: YOLOv8n 640, 9 classes incl. `aps_button`, per-source loss masking (`results/signals/`, ADR 0007) | 3A runs in the baseline |
+| Status | v1 trained: LR-ASPP MobileNetV3 segmentation (`results/context/`, ADR 0007) | v1 trained: YOLOv8n 640, 9 classes incl. `aps_button`, per-source loss masking (`results/signals/`, ADR 0007) | 3A (12 classes, 960 px) and 3B (surface damage) trained, selection frozen and evaluated on held-out test partitions (`results/hazards/phase4_final/`); not yet integrated (the baseline still runs COCO yolov8n) |
 
 Each subsystem is trained, evaluated and exported independently (ADR 0002). Subsystems talk to each
 other only through the runtime. Model 3 stays one *logical* subsystem even if it uses several networks.

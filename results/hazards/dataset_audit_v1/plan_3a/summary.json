@@ -1,0 +1,32 @@
+{
+  "status": "proposed",
+  "include_candidates": false,
+  "classes": [
+    "vehicle",
+    "person",
+    "pole",
+    "tree",
+    "two_wheeler",
+    "cone_barrel",
+    "bollard",
+    "trash_bin",
+    "barrier",
+    "stairs",
+    "dog",
+    "fire_hydrant"
+  ],
+  "rod_images_without_target_boxes_left_out": 10315,
+  "split_images_included": {
+    "test": 3106,
+    "train": 21614,
+    "val": 4188
+  },
+  "split_images_excluded_leak": {
+    "train": 340
+  },
+  "train_boxes_max_over_min": 19.4,
+  "train_boxes_by_source": {
+    "guidecane": 77147,
+    "rod": 20686
+  }
+}

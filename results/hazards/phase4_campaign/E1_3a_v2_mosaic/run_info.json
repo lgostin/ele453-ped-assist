@@ -1,0 +1,30 @@
+{
+  "script": "models/hazards/obstacles/train_3a.py",
+  "args": {
+    "data": "<data root>/prepared/hazards_3a/yolo_v2/data.yaml",
+    "model": "<repo>/artifacts/weights/pretrained/yolov8n.pt",
+    "epochs": "100",
+    "patience": "15",
+    "imgsz": "640",
+    "batch": "16",
+    "workers": "4",
+    "cache": "none",
+    "seed": "42",
+    "save_period": "5",
+    "device": "0",
+    "name": "E1_3a_v2_mosaic",
+    "resume": "None",
+    "masked": "False",
+    "mosaic": "1.0",
+    "fraction": "1.0",
+    "optimizer": "MuSGD",
+    "lr0": "0.01",
+    "momentum": "0.9"
+  },
+  "data_yaml_sha256": "726a0b7fa23f646f82449ba20015e4c642d8c2603a80dfc7d4c8d1d692831914",
+  "start_weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+  "ultralytics": "8.4.220",
+  "torch": "2.11.0+cu128",
+  "python": "3.11.9",
+  "gpu": "NVIDIA GeForce RTX 5080"
+}

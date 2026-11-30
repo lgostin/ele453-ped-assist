@@ -1,0 +1,20 @@
+{
+  "images": 107230,
+  "global_groups": 84913,
+  "cross_pairs_joined": 1417,
+  "cross_pairs_not_joined": 5701,
+  "ptl_scene_edges_between_groups": 6384,
+  "groups_spanning_datasets": 879,
+  "images_in_groups_spanning_datasets": 2381,
+  "groups_by_dataset_combination": {
+    "guidecane+ptl": 854,
+    "rdd2022+rod": 11,
+    "hrp4k+rdd2022": 4,
+    "project_sidewalk+rdd2022": 3,
+    "roboflow_pedlight+rod": 2,
+    "guidecane+hrp4k+ptl": 2,
+    "rod+tlony": 1,
+    "guidecane+hrp4k": 1,
+    "fpv+guidecane+ptl": 1
+  }
+}

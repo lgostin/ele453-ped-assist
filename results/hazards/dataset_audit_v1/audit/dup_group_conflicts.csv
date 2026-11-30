@@ -1,0 +1,11 @@
+splits_spanned,n_groups
+"('rod/train', 'rod/valid')",354
+"('rod/test', 'rod/train')",168
+"('rod/test', 'rod/train', 'rod/valid')",89
+"('rod/test', 'rod/valid')",51
+"('hrp4k/train', 'hrp4k/valid')",7
+"('hrp4k/test', 'hrp4k/train')",3
+"('guidecane/train', 'hrp4k/train')",1
+"('guidecane/train', 'hrp4k/valid')",1
+"('guidecane/test', 'hrp4k/valid')",1
+"('hrp4k/test', 'hrp4k/valid')",1

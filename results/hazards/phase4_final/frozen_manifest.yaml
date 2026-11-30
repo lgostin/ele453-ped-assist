@@ -1,0 +1,74 @@
+# Model 3 frozen selection and held-out evaluation protocol.
+# Written 2026-11-30 and committed BEFORE any test partition was opened (PLAN.md amendment 7).
+# Nothing below may change after the test results exist: no threshold tuning, checkpoint reselection or retraining.
+# Serialization-only correction (2026-11-30, after the merge of main): two values that YAML could not parse are
+# now quoted (models.model3a_e7_960.run, baselines.coco_yolov8n.scope). Their text, every checksum, threshold
+# and command are unchanged; the original is commit 996fa09.
+frozen: 2026-11-30
+decision: user's "Phase 4 - Final Model Selection and Held-Out Evaluation" message (2026-11-30)
+software: {ultralytics: 8.4.220, torch: 2.11.0+cu128, python: 3.11.9}
+start_weights: {file: artifacts/weights/pretrained/yolov8n.pt, sha256: f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36}
+
+# Deployment files are copies in artifacts/weights/model3/ (git-ignored). The two 3B epoch checkpoints were
+# stripped of their optimizer state (ultralytics strip_optimizer); every tensor was checked bit-identical to the
+# source checkpoint (float16 EMA weights), so the campaign's val results apply to these files unchanged.
+models:
+  model3a_e7_960:
+    role: Model 3A obstacles, selected
+    run: "E7_3a_v2_mosaic_960 (best.pt, epoch 84: highest val mAP50-95)"
+    source: {file: artifacts/runs/hazards/E7_3a_v2_mosaic_960/weights/best.pt, sha256: 6c5b443197cfd8c018fdd6978b0c1f3dcec7926ad5dd11721e36da276f374105}
+    deploy: {file: artifacts/weights/model3/model3a_e7_960.pt, bytes: 6550826, sha256: 6c5b443197cfd8c018fdd6978b0c1f3dcec7926ad5dd11721e36da276f374105}
+    classes: hazards_3a v1 (12)
+    imgsz: 960
+  model3a_e1_640:
+    role: Model 3A obstacles, lower-compute alternative
+    run: E1_3a_v2_mosaic (best.pt, epoch 85)
+    source: {file: artifacts/runs/hazards/E1_3a_v2_mosaic/weights/best.pt, sha256: 7086d41d7a7102636ca2deac75f81230443dd103073aadcf47c30f905246cbb8}
+    deploy: {file: artifacts/weights/model3/model3a_e1_640.pt, bytes: 6505962, sha256: 7086d41d7a7102636ca2deac75f81230443dd103073aadcf47c30f905246cbb8}
+    classes: hazards_3a v1 (12)
+    imgsz: 640
+  model3b_e3_epoch70:
+    role: Model 3B surface damage, selected (application-driven departure from the composite rule, amendment 7)
+    run: E3_3b_v2a (epoch70.pt; B = 0.5524)
+    source: {file: artifacts/runs/hazards/E3_3b_v2a/weights/epoch70.pt, sha256: ee6bedfb569c7f8057ecc0949fed1317f3a1e5bc6229205ec4835687c1621a07}
+    deploy: {file: artifacts/weights/model3/model3b_e3_epoch70.pt, bytes: 6503072, sha256: f30719b5a664c920f0a47a35f034cc66c6a333b93dd5ac807e23b6017f5bbc32}
+    classes: hazards_3b v1 (1, surface_damage)
+    imgsz: 640
+  model3b_e4_epoch30:
+    role: Model 3B surface damage, alternative (the pre-registered rule's choice, B = 0.5565)
+    run: E4_3b_v2b (epoch30.pt)
+    source: {file: artifacts/runs/hazards/E4_3b_v2b/weights/epoch30.pt, sha256: 3ad31ced17091f5f84a72ba9741e937b1a5750723d97d24f8d08428728696a00}
+    deploy: {file: artifacts/weights/model3/model3b_e4_epoch30.pt, bytes: 6497952, sha256: eda4f16f3f00308ef3ad31d315fd28094579d2dd878271fb0589ac54213bc1db}
+    classes: hazards_3b v1 (1, surface_damage)
+    imgsz: 640
+  not_selected: E5 unified (no candidate passed PLAN section 5), E2, E6
+
+baselines:   # frozen, evaluated under the same conditions
+  3a_v1: {file: artifacts/runs/hazards/3a_guidecane_v1/weights/best.pt, sha256: a751b7d245a33d5f158c17ce956d186b3ce752863edeafbe6dbf253d38414c39, imgsz: 640}
+  3b_v1: {file: artifacts/runs/hazards/3b_surface_damage_v1b/weights/best.pt, sha256: 56a9d0265ec366652bb0ad8b7ad1b32b00e07391fe6fb62dd92d40bb0899f923, imgsz: 640}
+  coco_yolov8n: {file: artifacts/weights/pretrained/yolov8n.pt, sha256: f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36, imgsz: [640, 960], scope: "5 shared classes (person, two_wheeler, vehicle, dog, fire_hydrant)"}
+
+preprocessing:   # Ultralytics 8.4 for every model
+  input: BGR uint8 frame at its native resolution
+  letterbox: long side resized to imgsz (aspect kept, bilinear), padded with value 114 to a multiple of 32 (val batches use rect padding)
+  tensor: BGR -> RGB, HWC -> CHW, float / 255
+  output_boxes: xyxy in original-frame pixels (padding removed, divided by the resize gain, clipped)
+
+thresholds:
+  ap_metrics: {conf: 0.001, nms_iou: 0.7, max_det: 300}           # Ultralytics val
+  model3a_operating: {conf: 0.25, nms_iou: 0.7, max_det: 300, class_aware_nms: true}   # as in every 3A operating-point metric
+  model3b_operating: {conf: 0.25, nms_iou: 0.5, max_det: 300, class_aware_nms: true}   # Ultralytics predict default; as in eval_3b.py region metrics
+  coco_comparison: {op_conf: 0.25, nms_iou: 0.7, nms_after_class_mapping: 0.7}
+  note: the runtime's ultralytics adapter calls predict() without an iou argument (NMS IoU 0.5) and its hazard models use conf 0.35; integration must set these explicitly (team decision)
+
+partitions:   # never used for training, checkpoint selection or thresholds
+  3a_test: GuideCaneOD test, prepared/hazards_3a manifest split test, 2,294 images, 17,641 boxes
+  3b_test: prepared/hazards_3b/yolo_v2 test (v2 view), IndianFootpath 86, HRP4K 836, RDD2022 336 (supplementary road view); no WalkScapes test images were verified, so no verified-negative test set exists
+  leakage_reduced: original minus results/hazards/phase4_final/leakage/exclude_leakage_reduced.csv (models/hazards/experiments/test_leakage.py)
+
+commands:   # each through scripts/resource_monitor.py --suspend, one at a time; outputs under artifacts/runs/hazards/final_test/
+  3a: python models/hazards/obstacles/val_3a.py --weights <file> --split test --imgsz <imgsz> --out artifacts/runs/hazards/final_test/<id>[_reduced] [--exclude results/hazards/phase4_final/leakage/exclude_leakage_reduced.csv]
+  coco: python models/hazards/experiments/compare_coco_3a.py --trained artifacts/weights/model3/model3a_e7_960.pt --split test --sizes 640 960 --op-conf 0.25 --out artifacts/runs/hazards/final_test/coco[_reduced] [--exclude ...]
+  3b: python models/hazards/ground/eval_3b.py --weights <file> --split test --view v2 --imgsz 640 --conf 0.25 --out artifacts/runs/hazards/final_test/<id>
+  uncertainty_3a: python models/hazards/experiments/bootstrap_3a.py --runs E7=... E1=... v1=... --ref v1 --split test --n 1000 --seed 0
+  uncertainty_3b: Wilson 95 % intervals for region recall, high-severity region recall and undamaged images with a detection

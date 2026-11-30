@@ -1,0 +1,14 @@
+{
+  "command": "python models/hazards/experiments/benchmark.py --source artifacts/hazards/latency_frames_guidecane_val200 --device 0 --max-images 200 --warmup 20 --sizes 640 960 --weights artifacts/runs/hazards/E1_3a_v2_mosaic/weights/best.pt --out artifacts/hazards/latency/gpu_3a_E1.csv",
+  "exit_code": 0,
+  "peaks": {
+    "ram_used_pct": 16.1,
+    "ram_avail_gb": 78.5,
+    "pagefile_pct": 1.0,
+    "pages_per_sec": 16.805304,
+    "vram_used_mb": 927,
+    "job_ram_gb": 0.0
+  },
+  "suspended": false,
+  "leftover_children": []
+}

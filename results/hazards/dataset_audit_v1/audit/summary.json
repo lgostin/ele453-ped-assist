@@ -1,0 +1,334 @@
+{
+  "rod": {
+    "name": "ROD-Dataset, Real-Time Obstacle Detection (HF Abtinzandi/Obstacle-Detection-Dataset-YOLO)",
+    "task": "object_detection",
+    "license": "MIT for the release; the 26 integrated Roboflow Universe collections keep their own licences (not listed)",
+    "provenance": "Amirkabir University of Technology; 26 Roboflow Universe collections + own photos (Canada, Iran)",
+    "n_image_files": 24326,
+    "n_annotated_photos": 24326,
+    "n_unlabeled_photos": 0,
+    "n_unreadable": 0,
+    "label_status": {
+      "ok": 24227,
+      "empty": 99
+    },
+    "split_counts": {
+      "train": 19186,
+      "valid": 3511,
+      "test": 1629
+    },
+    "formats": {
+      "JPEG": 24326
+    },
+    "exif_rotated": 0,
+    "resolutions_top": {
+      "640x640": 17634,
+      "416x416": 3421,
+      "512x512": 980,
+      "300x300": 873,
+      "640x480": 645,
+      "434x327": 25,
+      "259x194": 22,
+      "1024x768": 20
+    },
+    "n_distinct_resolutions": 526,
+    "aspect_ratio_quantiles": {
+      "0.0": 0.623,
+      "0.05": 1.0,
+      "0.5": 1.0,
+      "0.95": 1.333,
+      "1.0": 3.0
+    },
+    "luma_bins": {
+      "normal": 16152,
+      "bright": 5495,
+      "dim": 2326,
+      "dark": 353
+    },
+    "issues_by_code": [
+      {
+        "severity": "info",
+        "code": "extreme_aspect",
+        "n": 5
+      },
+      {
+        "severity": "info",
+        "code": "polygon_to_box",
+        "n": 5138
+      },
+      {
+        "severity": "warning",
+        "code": "cross_split_duplicate",
+        "n": 2154
+      },
+      {
+        "severity": "warning",
+        "code": "duplicate_box",
+        "n": 14
+      },
+      {
+        "severity": "warning",
+        "code": "tiny_box",
+        "n": 3
+      }
+    ],
+    "n_boxes": 40195,
+    "boxes_per_image": {
+      "mean": 1.66,
+      "max": 94
+    },
+    "class_counts": {
+      "Person": 8962,
+      "Car": 5578,
+      "Manhole": 2501,
+      "Pedestrian crosswalk": 2493,
+      "Chair": 2344,
+      "Tree": 2075,
+      "Stairs": 1687,
+      "Guard rail": 1585,
+      "Dustbin": 1549,
+      "Bus": 1214,
+      "Building": 1041,
+      "Motorcycle": 1007,
+      "Traffic Cone": 941,
+      "Traffic sign": 907,
+      "Truck": 823,
+      "Bench": 774,
+      "Dog": 728,
+      "Road": 682,
+      "Plant Pot": 631,
+      "Electrical Pole": 618,
+      "Teraffic Barrel": 576,
+      "Electrical Box": 513,
+      "Bike": 467,
+      "Fire hydrant": 255,
+      "Bicycle Rack": 244
+    },
+    "box_px640_short_side_quantiles": {
+      "0.05": 25.0,
+      "0.25": 94.3,
+      "0.5": 233.0,
+      "0.75": 390.0,
+      "0.95": 580.0
+    },
+    "box_native_short_side_quantiles": {
+      "0.05": 23.0,
+      "0.25": 84.4,
+      "0.5": 215.0,
+      "0.75": 342.4,
+      "0.95": 551.0
+    }
+  },
+  "guidecane": {
+    "name": "GuideCaneOD v1.0 (GitHub yolo0731/GuideCaneOD release)",
+    "task": "object_detection",
+    "license": "labels CC BY-NC 4.0; images not covered (WOTR MIT, VIDVIP redistributed with author permission)",
+    "provenance": "filtered, re-annotated subsets of WOTR and VIDVIP; pedestrian viewpoint",
+    "n_image_files": 15237,
+    "n_annotated_photos": 15237,
+    "n_unlabeled_photos": 0,
+    "n_unreadable": 0,
+    "label_status": {
+      "ok": 15087,
+      "empty": 150
+    },
+    "split_counts": {
+      "train": 10684,
+      "test": 2294,
+      "val": 2259
+    },
+    "formats": {
+      "JPEG": 15228,
+      "PNG": 9
+    },
+    "exif_rotated": 0,
+    "resolutions_top": {
+      "1280x720": 3318,
+      "640x480": 1310,
+      "640x360": 1295,
+      "854x480": 1227,
+      "876x657": 1077,
+      "960x540": 1000,
+      "1920x1080": 541,
+      "300x400": 391
+    },
+    "n_distinct_resolutions": 1125,
+    "aspect_ratio_quantiles": {
+      "0.0": 0.323,
+      "0.05": 0.75,
+      "0.5": 1.778,
+      "0.95": 1.779,
+      "1.0": 4.324
+    },
+    "luma_bins": {
+      "normal": 12849,
+      "dim": 1364,
+      "bright": 838,
+      "dark": 186
+    },
+    "issues_by_code": [
+      {
+        "severity": "info",
+        "code": "cross_class_overlap",
+        "n": 37
+      },
+      {
+        "severity": "info",
+        "code": "extreme_aspect",
+        "n": 648
+      },
+      {
+        "severity": "warning",
+        "code": "duplicate_box",
+        "n": 31
+      },
+      {
+        "severity": "warning",
+        "code": "tiny_box",
+        "n": 2
+      }
+    ],
+    "n_boxes": 136723,
+    "boxes_per_image": {
+      "mean": 9.06,
+      "max": 77
+    },
+    "class_counts": {
+      "vehicle": 22987,
+      "pole": 21265,
+      "person": 20978,
+      "tree": 14269,
+      "blind_road": 12321,
+      "roadblock": 8614,
+      "bike_moto": 8184,
+      "short_post": 5727,
+      "crosswalk": 5712,
+      "barrier": 4153,
+      "sign": 2990,
+      "trash_bin": 2836,
+      "red_light": 1902,
+      "green_light": 1623,
+      "hydrant": 1351,
+      "dog": 1010,
+      "stairs": 801
+    },
+    "box_px640_short_side_quantiles": {
+      "0.05": 6.0,
+      "0.25": 12.4,
+      "0.5": 22.0,
+      "0.75": 43.3,
+      "0.95": 154.0
+    },
+    "box_native_short_side_quantiles": {
+      "0.05": 10.0,
+      "0.25": 19.0,
+      "0.5": 35.0,
+      "0.75": 71.3,
+      "0.95": 229.0
+    }
+  },
+  "hrp4k": {
+    "name": "HRP4K road pothole detection (unofficial HF mirror dronefreak/HRP4K of Zenodo V1.00)",
+    "task": "object_detection",
+    "license": "CC BY 4.0",
+    "provenance": "Chen et al., Scientific Data 2026; perspective-view road images; 1,917 train images missing upstream",
+    "n_image_files": 4086,
+    "n_annotated_photos": 4086,
+    "n_unlabeled_photos": 0,
+    "n_unreadable": 0,
+    "label_status": {
+      "ok": 2697,
+      "empty": 1389
+    },
+    "split_counts": {
+      "train": 2286,
+      "valid": 900,
+      "test": 900
+    },
+    "formats": {
+      "JPEG": 4086
+    },
+    "exif_rotated": 1,
+    "resolutions_top": {
+      "3840x2160": 4085,
+      "2160x3840": 1
+    },
+    "n_distinct_resolutions": 2,
+    "aspect_ratio_quantiles": {
+      "0.0": 0.562,
+      "0.05": 1.778,
+      "0.5": 1.778,
+      "0.95": 1.778,
+      "1.0": 1.778
+    },
+    "luma_bins": {
+      "normal": 3468,
+      "dim": 579,
+      "bright": 36,
+      "dark": 3
+    },
+    "issues_by_code": [
+      {
+        "severity": "warning",
+        "code": "cross_split_duplicate",
+        "n": 19
+      },
+      {
+        "severity": "warning",
+        "code": "exif_rotation",
+        "n": 1
+      }
+    ],
+    "n_boxes": 4748,
+    "boxes_per_image": {
+      "mean": 1.76,
+      "max": 28
+    },
+    "class_counts": {
+      "pothole": 4748
+    },
+    "box_px640_short_side_quantiles": {
+      "0.05": 1.6,
+      "0.25": 3.3,
+      "0.5": 6.1,
+      "0.75": 11.4,
+      "0.95": 31.6
+    },
+    "box_native_short_side_quantiles": {
+      "0.05": 9.3,
+      "0.25": 19.6,
+      "0.5": 36.6,
+      "0.75": 68.7,
+      "0.95": 189.8
+    }
+  },
+  "ampel_pilot": {
+    "name": "Ampel-Pilot (repository only)",
+    "included": false,
+    "exclude_reason": "Training photographs are not present (only SQL dump, YOLOv2 weights, 5 preview images).",
+    "sql_rows_images": 3696,
+    "sql_rows_objects": 4311,
+    "image_files_present": 5
+  },
+  "_global": {
+    "group_thresh": 6,
+    "report_thresh": 10,
+    "seq_gap": 2,
+    "seq_dist": 16,
+    "pairs_by_kind": {
+      "exact": 601,
+      "near": 23671
+    },
+    "n_photos": 43649,
+    "n_dup_pairs_grouped": 13401,
+    "pair_distance_hist": {
+      "0": 4304,
+      "2": 2803,
+      "4": 2921,
+      "6": 3373,
+      "8": 4148,
+      "10": 6723
+    },
+    "n_leak_groups_multi_split": 10
+  }
+}

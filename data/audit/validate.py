@@ -126,6 +126,10 @@ def validate_masks(samples: pd.DataFrame, masks: pd.DataFrame) -> tuple[pd.DataF
             void = h.get(255, 0) / max(r.m_pixels, 1)
             if void > 0.3:
                 issues.append(_mi(r, "warning", "high_void_fraction", f"{void:.2f}"))
+        elif r.m_kind == "index":
+            vals = sorted(parse_hist(r.m_hist))
+            if vals not in ([0, 255], [0], [255]):
+                issues.append(_mi(r, "warning", "mask_not_binary", f"values {vals[:8]}"))
         else:
             if r.m_ambiguous_frac > 0.005:
                 issues.append(_mi(r, "warning", "mask_not_binary", f"{r.m_ambiguous_frac:.4f} of pixels in 32..223"))

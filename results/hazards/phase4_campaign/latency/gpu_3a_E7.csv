@@ -1,0 +1,2 @@
+imgsz,device,images,preprocess_ms,inference_ms,postprocess_ms,preprocess_ms_p95,inference_ms_p95,postprocess_ms_p95,end_to_end_ms_mean,end_to_end_ms_p50,end_to_end_ms_p95,fps_mean,peak_gpu_mb,detections_per_image
+960,cuda:0,200,1.21,4.36,0.76,1.66,5.19,0.99,6.51,5.96,7.87,153.6,60.7,7.32

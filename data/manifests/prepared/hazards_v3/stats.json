@@ -1,0 +1,100 @@
+{
+  "verify": {
+    "images": 16547,
+    "boxes": 103129,
+    "problems": 0,
+    "examples": []
+  },
+  "pool_status": {
+    "coco": {
+      "excluded_eval_link": 0,
+      "included": 1197
+    },
+    "guidecane": {
+      "excluded_eval_link": 642,
+      "included": 14595
+    },
+    "rod": {
+      "excluded_eval_link": 0,
+      "included": 755
+    }
+  },
+  "train_images_by_dataset": {
+    "coco": 1197,
+    "guidecane": 10042,
+    "rod": 755
+  },
+  "train_boxes_by_class_dataset": {
+    "barrier": {
+      "coco": 0,
+      "guidecane": 2912,
+      "rod": 0
+    },
+    "bollard": {
+      "coco": 0,
+      "guidecane": 3555,
+      "rod": 0
+    },
+    "cone_barrel": {
+      "coco": 0,
+      "guidecane": 4318,
+      "rod": 197
+    },
+    "dog": {
+      "coco": 1164,
+      "guidecane": 704,
+      "rod": 0
+    },
+    "fire_hydrant": {
+      "coco": 256,
+      "guidecane": 787,
+      "rod": 255
+    },
+    "person": {
+      "coco": 1533,
+      "guidecane": 11969,
+      "rod": 0
+    },
+    "pole": {
+      "coco": 0,
+      "guidecane": 11619,
+      "rod": 0
+    },
+    "stairs": {
+      "coco": 0,
+      "guidecane": 600,
+      "rod": 185
+    },
+    "trash_bin": {
+      "coco": 0,
+      "guidecane": 1464,
+      "rod": 144
+    },
+    "tree": {
+      "coco": 0,
+      "guidecane": 7741,
+      "rod": 0
+    },
+    "two_wheeler": {
+      "coco": 142,
+      "guidecane": 3975,
+      "rod": 0
+    },
+    "vehicle": {
+      "coco": 776,
+      "guidecane": 13806,
+      "rod": 0
+    }
+  },
+  "rod_images_by_cluster": {
+    "single:Dustbin": 144,
+    "single:Fire hydrant": 255,
+    "single:Stairs": 159,
+    "single:Traffic Cone": 197
+  },
+  "coco_dropped_as_audited_duplicates": {
+    "guidecane/test": 30,
+    "guidecane/train": 329,
+    "guidecane/val": 25
+  }
+}

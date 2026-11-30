@@ -29,6 +29,29 @@ Read `ARCHITECTURE.md` (what the system is, and what is agreed vs open) and `CON
 - **Don't make unrelated changes**: no drive-by refactors or reformatting.
 - Don't start training or long GPU jobs unless asked. The desktop GPU is shared with other work.
 
+## GPU and memory safeguards
+
+Daniel's desktop workstation has one 16 GB GPU and 94 GB of RAM shared with other work. Budgets there: GPU memory
+10–12 GB (at most 13 GB sustained), system RAM below 75 % (at most 85 %, keep 14 GB available). On other machines,
+keep the same rules with budgets scaled to that machine's GPU and RAM.
+
+- **One GPU experiment at a time**, each in its own Python process. Run it through
+  `python scripts/resource_monitor.py --log <run>_resources.csv -- python <script> ...`: the monitor refuses to
+  start while another CUDA process exists, logs RAM, GPU memory and paging, and writes the peaks to
+  `<run>_resources.peaks.json`. Copy the peaks into the run's `results/` folder.
+- **Never pass a whole dataset as a Python list to Ultralytics `predict()`**: it decodes every image into RAM
+  first. Predict in bounded batches (`predict_batches` in `models/hazards/ground/eval_3b.py`) or from a folder or
+  `.txt` source with `stream=True`. Keep one model on the GPU at a time (`del model; torch.cuda.empty_cache()`).
+- **Training defaults are per machine.** On Daniel's desktop workstation only (Ryzen 9 9950X3D, RTX 5080), use the
+  measured defaults in `docs/training-defaults.md`: 6 workers, pinned memory, no image cache, and the batch
+  calibrated per model and input size (yolov8n: 64 at 640, 16 at 960). On any other machine, don't inherit them:
+  calibrate that machine with `scripts/throughput_benchmark.py` (procedure in the same file) or keep the training
+  script's own defaults. Finished runs keep their recorded settings.
+- **After stopping a task, check that its processes have exited.** On Windows the venv launcher starts a child
+  `python.exe` that survives when the launcher or shell is stopped (`Get-CimInstance Win32_Process -Filter "Name='python.exe'"`).
+- Bound every traversal of linked data (parent pointers, graphs, transcripts): keep a visited set and a step limit.
+- Stop starting new work and pause the current job if heavy paging returns (`--suspend` does this automatically).
+
 ## Code style
 
 This is a university image and video processing project, not production software. The work that

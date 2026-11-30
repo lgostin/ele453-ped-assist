@@ -1,0 +1,14 @@
+{
+  "command": "python models/hazards/ground/eval_3b.py --weights artifacts/runs/hazards/3b_surface_damage_v1b/weights/best.pt --out artifacts/runs/hazards/eval_3b",
+  "exit_code": 0,
+  "peaks": {
+    "ram_used_pct": 14.5,
+    "ram_avail_gb": 80.0,
+    "pagefile_pct": 1.8,
+    "pages_per_sec": 10251.207005,
+    "vram_used_mb": 1692,
+    "job_ram_gb": 5.0
+  },
+  "suspended": false,
+  "leftover_children": []
+}

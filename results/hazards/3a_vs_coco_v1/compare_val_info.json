@@ -1,0 +1,12 @@
+{
+  "split": "val",
+  "images": 2259,
+  "excluded_by": null,
+  "trained": "best.pt",
+  "op_conf": 0.35,
+  "sizes": [
+    320,
+    640,
+    960
+  ]
+}

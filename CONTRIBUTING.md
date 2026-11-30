@@ -75,6 +75,9 @@ python -m pytest -q
 | Exports (ONNX, TFLite, Edge TPU, Core ML) | `artifacts/exports/` | no |
 | Metrics summaries, small figures, exact training args | `results/<area>/<run name>/` | **yes** |
 
+GPU jobs (training, evaluation, benchmarks) run one at a time through `scripts/resource_monitor.py`, which
+records their peak RAM and GPU memory. Budgets and rules: `CLAUDE.md`, "GPU and memory safeguards".
+
 A result is reproducible when its `results/` folder records the script and commit, the config or
 args, the dataset version (prepared set plus `data/manifests/` snapshot), and the weights checksum.
 See `results/baseline/infra_yolov8n_320/` for the pattern.

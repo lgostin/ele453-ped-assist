@@ -123,3 +123,117 @@ crossing_context:
     ceymo:      {pedestrian_crossing: crosswalk}
     walkscapes: {derived: "connected components of zebra mask (closing 15px, min area 0.05%)"}
     fpv:        {derived: "bounding box of each crosswalk component", caveat: "target crosswalk only"}
+
+# Model 3A obstacle detector. PROPOSED, NOT APPROVED (2026-11-28): only the dry-run planner
+# (data/preparation/plan_hazards_3a.py) reads this section; do not prepare or train from it until the
+# team approves it. Evidence: results/hazards/dataset_audit_v1/README.md and the crop sheets in
+# <data root>/reports/figures/contact_sheets_hazards/.
+hazards_3a:
+  version: 1
+  # approved 2026-11-29 (12 classes, candidates excluded). First baseline trains on GuideCaneOD only
+  status: approved
+  classes: {0: person, 1: two_wheeler, 2: vehicle, 3: dog, 4: pole, 5: bollard, 6: cone_barrel,
+            7: barrier, 8: stairs, 9: trash_bin, 10: fire_hydrant, 11: tree}
+  # ROD-only classes: product / stock photos, no pedestrian-view examples, no pedestrian-view test data
+  candidate_classes: [bench, chair, plant_pot, electrical_box, bicycle_rack]
+  # Which absent classes count as background (see README: label completeness)
+  #   exhaustive    every instance of the source's classes is labelled; absence = background for them
+  #   present_only  the source aggregates collections that each label their own classes: only classes
+  #                 present in an image are known; every other class must be loss-masked in that image
+  annotation: {guidecane: exhaustive, rod: present_only}
+  sources:
+    guidecane:
+      person:      {target: person,      basis: verified}
+      bike_moto:   {target: two_wheeler, basis: documented, note: "paper name 'two-wheeler': bicycles, motorbikes, e-trikes"}
+      vehicle:     {target: vehicle,     basis: documented, note: "paper name 'motor vehicle': cars, vans, buses, trucks in one class"}
+      dog:         {target: dog,         basis: documented}
+      pole:        {target: pole,        basis: verified, note: "all pole types: sign, signal, lamp, utility. 20% of boxes < 8 px wide at 640"}
+      short_post:  {target: bollard,     basis: verified, note: "bollards, chained posts, a few sign stands and U-rails. Median 8 px wide at 640"}
+      roadblock:   {target: cone_barrel, basis: verified,
+                    note: "portable traffic devices: about half cones, most of the rest flexible delineator posts, few barrels and water barriers"}
+      barrier:     {target: barrier,     basis: verified, note: "pedestrian railings and fences at the sidewalk edge"}
+      stairs:      {target: stairs,      basis: verified, note: "whole outdoor flights"}
+      trash_bin:   {target: trash_bin,   basis: documented}
+      hydrant:     {target: fire_hydrant, basis: documented}
+      tree:        {target: tree,        basis: documented, note: "low alert priority; only near trunks in the corridor matter"}
+      blind_road:  {target: null, action: drop_box, basis: documented, note: "tactile paving: guidance surface, not an obstacle"}
+      crosswalk:   {target: null, action: drop_box, basis: documented, note: "Model 1"}
+      red_light:   {target: null, action: drop_box, basis: documented, note: "Model 2"}
+      green_light: {target: null, action: drop_box, basis: documented, note: "Model 2"}
+      sign:        {target: null, action: drop_box, basis: documented, note: "the pole carrying it is labelled"}
+    rod:
+      Person:          {target: person,      basis: verified}
+      Bike:            {target: two_wheeler, basis: verified, note: "bicycles AND motorcycles"}
+      Motorcycle:      {target: two_wheeler, basis: verified}
+      Car:             {target: vehicle,     basis: verified}
+      Truck:           {target: vehicle,     basis: verified}
+      Bus:             {target: vehicle,     basis: verified}
+      Dog:             {target: dog,         basis: verified}
+      Electrical Pole: {target: pole,        basis: verified, note: "utility and lamp poles only; some carry pedestrian pushbuttons"}
+      Traffic Cone:    {target: cone_barrel, basis: verified, note: "large stock photos; other cones in the same image often unlabelled"}
+      Teraffic Barrel: {target: cone_barrel, basis: verified, note: "Ontario construction barrels; a few cones mislabelled as barrels"}
+      Stairs:          {target: stairs,      basis: verified, note: "mostly indoor, often seen from above; some boxes cover only a few steps"}
+      Dustbin:         {target: trash_bin,   basis: verified, note: "mostly indoor plastic wastebaskets from product listings; ablate"}
+      Fire hydrant:    {target: fire_hydrant, basis: documented}
+      Tree:            {target: tree,        basis: documented, note: "whole trees, landscape photos"}
+      Bench:           {target: bench,          candidate: true, basis: documented}
+      Chair:           {target: chair,          candidate: true, basis: documented, note: "mostly indoor office chairs"}
+      Plant Pot:       {target: plant_pot,      candidate: true, basis: documented}
+      Electrical Box:  {target: electrical_box, candidate: true, basis: documented}
+      Bicycle Rack:    {target: bicycle_rack,   candidate: true, basis: documented}
+      Guard rail:      {target: null, action: drop_box, basis: verified,
+                        note: "highway W-beam crash barriers seen from a car, plus mislabelled lane paint and mesh fences: not GuideCaneOD 'barrier'"}
+      Manhole:         {target: null, action: drop_box, basis: verified, note: "closed covers are flush with the ground: not an obstacle (Phase 1). 95% are polygons"}
+      Building:        {target: null, action: drop_box, basis: documented, note: "scene class"}
+      Road:            {target: null, action: drop_box, basis: documented, note: "surface class"}
+      Pedestrian crosswalk: {target: null, action: drop_box, basis: documented, note: "Model 1"}
+      Traffic sign:    {target: null, action: drop_box, basis: documented, note: "close-up sign photos, not obstacles"}
+
+hazards_3b:
+  version: 1
+  # approved 2026-11-29 as the initial supervised 3B baseline: one class, YOLOv8n (results/hazards/ground_audit_v1/)
+  status: approved
+  classes: {0: surface_damage}
+  annotation: {indian_footpath: exhaustive, hrp4k: exhaustive}
+  sources:
+    indian_footpath:
+      damage:  {target: surface_damage, basis: verified,
+                note: "binary mask -> one box per region (prepare_hazards_3b.py: closing 2% of short side, components >= 0.05% of image)"}
+    hrp4k:
+      pothole: {target: surface_damage, basis: verified, note: "road potholes; boxes with long side < 8 px at 640 dropped"}
+  # not used for training
+  evaluation_only: {project_sidewalk: "one point per crop, not exhaustive: point-hit recall only"}
+  excluded: {rdd2022: "the HF export's class 3 is mostly manholes and lane paint; wait for the official XML annotations"}
+
+# Phase 4 unified environmental detector (Model 3A classes + surface_damage), built by
+# data/preparation/prepare_hazards_v2.py. Approved 2026-11-29 for the Phase 4 campaign: 13 classes (no expansion to
+# the investigation's 18 during the campaign). Evidence: results/hazards/phase4_proposal/README.md.
+# Ordinary cracks (RDD2022 D00 / D10 / D20) are background for the CURRENT surface_damage objective: an ontology
+# decision matching the existing pedestrian-view labels, not evidence that cracks cannot be pedestrian hazards.
+environment_v1:
+  version: 1
+  status: approved
+  classes: {0: person, 1: two_wheeler, 2: vehicle, 3: dog, 4: pole, 5: bollard, 6: cone_barrel,
+            7: barrier, 8: stairs, 9: trash_bin, 10: fire_hydrant, 11: tree, 12: surface_damage}
+  # classes whose absence in an image of that source means background; every other class is loss-masked
+  # (models/hazards/masked_loss.py). A labelled box always trains its own class.
+  exhaustive_classes_by_source:
+    guidecane: [person, two_wheeler, vehicle, dog, pole, bollard, cone_barrel, barrier, stairs, trash_bin, fire_hydrant, tree]
+    indian_footpath: [surface_damage]
+    hrp4k: [surface_damage]
+    rdd2022: [surface_damage]
+    walkscapes: [surface_damage]
+  sources:
+    guidecane: {mapping: hazards_3a, basis: verified}
+    indian_footpath: {mapping: hazards_3b, basis: verified, note: "masks are not fully exhaustive (Phase 3 review)"}
+    hrp4k: {mapping: hazards_3b, basis: verified}
+    rdd2022:
+      D40: {target: surface_damage, basis: verified,
+            note: "official per-country XML (datasets/RDD2022_official_xml), never the HF mirror's class 3; India, Japan, Czech, United_States, China_MotorBike; boxes with long side < 8 px at 640 dropped"}
+      D00: {target: null, action: background, basis: verified, note: "linear crack: 3B v1 hits it at chance level"}
+      D10: {target: null, action: background, basis: verified}
+      D20: {target: null, action: background, basis: verified, note: "alligator crack: 1.6x chance in 3B v1; not damage under the current labels"}
+      D50: {target: null, action: background, basis: verified, note: "flush manhole cover"}
+      other: {target: null, action: background, basis: verified, note: "D43, D44, Repair, D01, D11, Block crack"}
+    walkscapes: {negatives_only: true, basis: verified,
+                 note: "frames checked by eye for visible damage (models/hazards/ground/review_negatives.py); WalkScapes masks alone are not proof"}

@@ -1,0 +1,12 @@
+# Pretrained Model 3A weights (not trained by us). The binary is not tracked.
+# models/hazards/obstacles/inference.py and experiments/benchmark.py download it on first use.
+name: yolov8n_coco
+role: hazard                      # Model 3A, general obstacles
+architecture: yolov8n
+file: artifacts/weights/pretrained/yolov8n.pt
+bytes: 6549796
+sha256: f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36
+source:
+  url: https://github.com/ultralytics/assets/releases/download/v8.4.0/yolov8n.pt
+  dataset: COCO 2017 (80 classes)
+training: none                    # used as published

@@ -99,6 +99,19 @@ def dataset_summary(key, cfg, s: pd.DataFrame, o: pd.DataFrame, seg: pd.DataFram
         tot = sum(pix.values())
         d["class_pixel_frac"] = {names.get(k, str(k)): round(v / tot, 5) for k, v in sorted(pix.items())}
         d["class_image_presence"] = {names.get(k, str(k)): v for k, v in sorted(pres.items())}
+    if key == "indian_footpath" and len(seg):
+        hists = [parse_hist(h) for h in seg["m_hist"]]
+        d["severity_counts"] = pd.Series([json.loads(a)["severity"] for a in s["attrs"]]).value_counts().to_dict()
+        d["mask_value_sets"] = pd.Series([str(sorted(h)) for h in hists]).value_counts().head(8).to_dict()
+        # damage = values >= 128; values 1-9 and 247-254 are resampling noise at polygon edges
+        fg = pd.Series([sum(c for v, c in h.items() if v >= 128) / max(sum(h.values()), 1) for h in hists])
+        d["damage_frac_quantiles"] = {str(q): round(float(v), 4) for q, v in fg.quantile([0, .25, .5, .75, 1]).items()}
+    if key == "project_sidewalk":
+        a = pd.DataFrame([json.loads(x) for x in s["attrs"]])
+        d["tag_counts"] = a["tags"].explode().value_counts().to_dict()
+        d["tags_per_image"] = a["tags"].map(len).value_counts().sort_index().to_dict()
+        d["city_counts"] = s["condition"].value_counts().to_dict()
+        d["point_xy_median"] = [round(float(a["x"].median()), 3), round(float(a["y"].median()), 3)]
     if key == "fpv" and len(seg):
         d["condition_counts"] = seg["condition"].value_counts().to_dict()
         d["fg_frac_quantiles"] = {str(q): round(float(v), 3) for q, v in
@@ -142,7 +155,7 @@ def main():
     samples = samples.join(scan[keep], on="image_abs")
     samples["luma_bin"] = pd.cut(samples["mean_luma"], LUMA_BINS, labels=LUMA_NAMES).astype(str)
 
-    kinds = {"walkscapes": "walkscapes", "fpv": "binary"}
+    kinds = {"walkscapes": "walkscapes", "fpv": "binary", "indian_footpath": "index"}
     mask_items = [(m, kinds[d]) for m, d in zip(samples["mask_abs"], samples["dataset"]) if m]
     mscan = scan_masks(mask_items, out / "cache" / "mask_scan.csv", args.workers) if mask_items else pd.DataFrame()
 
@@ -201,8 +214,9 @@ def main():
     if len(objects):
         objects.to_csv(out / "objects.csv", index=False)
     if len(seg):
-        seg[["uid", "dataset", "split_official", "condition", "m_width", "m_height", "m_mode",
-             "m_hist", "m_fg_frac", "m_ambiguous_frac", "m_mask_hash"]].to_csv(out / "masks.csv", index=False)
+        # reindex: index masks (IndianFootpath) have no binary-mask columns, binary masks no histogram
+        seg.reindex(columns=["uid", "dataset", "split_official", "condition", "m_width", "m_height", "m_mode",
+                             "m_hist", "m_fg_frac", "m_ambiguous_frac", "m_mask_hash"]).to_csv(out / "masks.csv", index=False)
     issues.to_csv(out / "issues.csv", index=False)
     pairs.to_csv(out / "dup_pairs.csv", index=False)
     leakage_summary(pairs).to_csv(out / "leakage_summary.csv", index=False)

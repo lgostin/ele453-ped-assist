@@ -1,0 +1,14 @@
+{
+  "command": "python models/hazards/obstacles/val_3a.py --weights artifacts/runs/hazards/3a_guidecane_v1/weights/best.pt --imgsz 960 --out <repo>/artifacts/runs/hazards/val_3a_960",
+  "exit_code": 0,
+  "peaks": {
+    "ram_used_pct": 18.7,
+    "ram_avail_gb": 76.1,
+    "pagefile_pct": 1.8,
+    "pages_per_sec": 137.25776,
+    "vram_used_mb": 2853,
+    "job_ram_gb": 8.6
+  },
+  "suspended": false,
+  "leftover_children": []
+}

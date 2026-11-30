@@ -1,0 +1,105 @@
+{
+  "split": "val",
+  "view": "v2",
+  "weights": "best.pt",
+  "imgsz": 640,
+  "by_source": {
+    "hrp4k": {
+      "images": 851,
+      "boxes": 907,
+      "precision": 0.5341,
+      "recall": 0.3308,
+      "mAP50": 0.3213,
+      "mAP50_95": 0.1399,
+      "region": {
+        "conf": 0.25,
+        "regions": 907,
+        "region_recall": 0.387,
+        "predicted_area_share": 0.0029,
+        "damage_area_share": 0.0031,
+        "area_precision": 0.3673,
+        "found_region_best_iou": 0.6621,
+        "found_region_size_ratio_median": 0.9,
+        "predictions_on_damage_share": 0.7105,
+        "false_alarms_per_damaged_image": 0.256,
+        "undamaged_images": 300,
+        "detections_per_undamaged_image": 0.14,
+        "undamaged_images_with_detection": 0.12
+      }
+    },
+    "indian_footpath": {
+      "images": 81,
+      "boxes": 112,
+      "precision": 0.5209,
+      "recall": 0.3592,
+      "mAP50": 0.3704,
+      "mAP50_95": 0.1718,
+      "region": {
+        "conf": 0.25,
+        "regions": 112,
+        "region_recall": 0.6786,
+        "predicted_area_share": 0.3465,
+        "damage_area_share": 0.1364,
+        "area_precision": 0.3069,
+        "found_region_best_iou": 0.5249,
+        "found_region_size_ratio_median": 1.168,
+        "predictions_on_damage_share": 0.4404,
+        "false_alarms_per_damaged_image": 0.753,
+        "undamaged_images": 0,
+        "detections_per_undamaged_image": null,
+        "undamaged_images_with_detection": null,
+        "region_recall_by_severity": {
+          "high": 0.8148,
+          "low": 0.5,
+          "medium": 0.717
+        }
+      }
+    },
+    "rdd2022": {
+      "images": 336,
+      "boxes": 627,
+      "precision": 0.1525,
+      "recall": 0.1435,
+      "mAP50": 0.0594,
+      "mAP50_95": 0.0157,
+      "region": {
+        "conf": 0.25,
+        "regions": 627,
+        "region_recall": 0.2249,
+        "predicted_area_share": 0.0407,
+        "damage_area_share": 0.0269,
+        "area_precision": 0.0839,
+        "found_region_best_iou": 0.3902,
+        "found_region_size_ratio_median": 0.896,
+        "predictions_on_damage_share": 0.5476,
+        "false_alarms_per_damaged_image": 0.339,
+        "undamaged_images": 0,
+        "detections_per_undamaged_image": null,
+        "undamaged_images_with_detection": null
+      }
+    },
+    "walkscapes": {
+      "images": 143,
+      "boxes": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50_95": 0.0,
+      "region": {
+        "conf": 0.25,
+        "regions": 0,
+        "region_recall": null,
+        "predicted_area_share": null,
+        "damage_area_share": null,
+        "area_precision": 0.0,
+        "found_region_best_iou": null,
+        "found_region_size_ratio_median": null,
+        "predictions_on_damage_share": 0.0,
+        "false_alarms_per_damaged_image": 0.0,
+        "undamaged_images": 143,
+        "detections_per_undamaged_image": 0.259,
+        "undamaged_images_with_detection": 0.2098
+      }
+    }
+  }
+}
