@@ -1,4 +1,5 @@
 import CoreVideo
+import QuartzCore
 import simd
 import XCTest
 @testable import PedAssist
@@ -75,5 +76,56 @@ final class SessionRecorderTests: XCTestCase {
             try FileManager.default.copyItem(at: folder, to: dest)
         }
         try FileManager.default.removeItem(at: folder)
+    }
+
+    /// Floods a recorder with `n` frames as fast as the CPU allows; returns the peak growth of the process footprint,
+    /// the time finish() takes and the final counts.
+    private func flood(depthOn: Bool, n: Int = 600) throws -> (growthMB: Double, afterMB: Double, finishS: Double,
+                                                                counts: [String: UInt64]) {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("backlog_\(UUID().uuidString)")
+        let info = SessionInfo(recorder: "test", deviceModel: "simulator", osVersion: "test", startWallClock: "test",
+                               framesPerSecond: 30, depthEnabled: depthOn, mount: "test", cameraHeightCm: nil, notes: "")
+        let recorder = try SessionRecorder(folder: folder, info: info)
+        let depth = depthMap(), conf = grey(2, width: 256, height: 192, format: kCVPixelFormatType_OneComponent8)
+        let image = grey(100, width: 64, height: 48)
+        let before = DeviceDiagnostics.footprintMB
+        var peak = before
+        for i in 0..<n {
+            recorder.append(frame: CameraFrame(id: UInt64(i + 1), timestamp: 2000 + Double(i) / 30, pixelBuffer: image,
+                                               sensorWidth: 64, sensorHeight: 48,
+                                               sensorIntrinsics: CameraIntrinsics(fx: 50, fy: 50, cx: 32, cy: 24),
+                                               cameraTransform: matrix_identity_float4x4, tracking: "normal",
+                                               gravity: SIMD3(0, 1, 0), exposureDuration: 0.01,
+                                               depth: depthOn ? depth : nil, depthConfidence: depthOn ? conf : nil))
+            if i % 10 == 0 { peak = max(peak, DeviceDiagnostics.footprintMB) }
+        }
+        let start = CACurrentMediaTime()
+        let done = expectation(description: "finished")
+        var final: SessionInfo?
+        recorder.finish(stopUptime: 2100, extraCounts: [:]) { final = $0; done.fulfill() }
+        wait(for: [done], timeout: 60)
+        let finishS = CACurrentMediaTime() - start
+        let after = DeviceDiagnostics.footprintMB - before
+        try FileManager.default.removeItem(at: folder)
+        return (peak - before, after, finishS, try XCTUnwrap(final).counts)
+    }
+
+    /// Memory of the depth path, from floods without and with depth (the video encoder's start-up memory is common
+    /// to both), and a second depth flood: memory that is reused does not grow again, a leak would. Every depth map
+    /// must be written or counted as dropped. Simulator storage keeps up, so the queue does not fill the way the
+    /// phone's storage stalls make it; the recorder logs depth_queue_peak and finish_drain_ms in session.json for that.
+    func testDepthQueueMemoryAndDrain() throws {
+        let video = try flood(depthOn: false)
+        let first = try flood(depthOn: true)
+        let second = try flood(depthOn: true)
+        let c = second.counts
+        print(String(format: "BACKLOG video only +%.1f MB; depth flood 1 +%.1f MB (after finish +%.1f), depth flood 2 +%.1f MB "
+                     + "(after +%.1f); queue peak %llu, written %llu, dropped %llu, finish %.2f s", video.growthMB,
+                     first.growthMB, first.afterMB, second.growthMB, second.afterMB, c["depth_queue_peak"] ?? 0,
+                     c["depth_written"] ?? 0, c["depth_dropped"] ?? 0, second.finishS))
+        XCTAssertEqual((c["depth_written"] ?? 0) + (c["depth_dropped"] ?? 0), 600)
+        XCTAssertLessThanOrEqual(c["depth_queue_peak"] ?? 0, 60)
+        XCTAssertLessThan(second.growthMB, 20)    // no growth per recorded depth map
+        XCTAssertLessThan(second.finishS, 10)
     }
 }

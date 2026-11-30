@@ -1,5 +1,6 @@
 import AVFoundation
 import Foundation
+import QuartzCore
 
 /// Records one session folder: video.mov (sensor frames, HEVC), frames.csv (one row per camera frame, written or
 /// dropped), motion.csv, optional depth/ and confidence/ PNGs, and session.json.
@@ -9,7 +10,9 @@ import Foundation
 final class SessionRecorder {
     let folder: URL
     private var info: SessionInfo
-    private let io = DispatchQueue(label: "recording.io", qos: .utility)
+    // .workItem drains the autorelease pool after every write (ImageIO and FileHandle autorelease buffers; this queue
+    // may never idle during a recording)
+    private let io = DispatchQueue(label: "recording.io", qos: .utility, autoreleaseFrequency: .workItem)
     private let framesFile: FileHandle
     private let motionFile: FileHandle
     private var writer: AVAssetWriter?
@@ -113,6 +116,8 @@ final class SessionRecorder {
         lock.lock()
         let busy = pendingDepthWrites >= maxPendingDepthWrites
         if !busy { pendingDepthWrites += 1 }
+        // Logged in session.json, so a real recording shows how close the queue came to its limit
+        counts["depth_queue_peak"] = max(counts["depth_queue_peak", default: 0], UInt64(pendingDepthWrites))
         lock.unlock()
         if busy {
             count("depth_dropped")
@@ -150,8 +155,11 @@ final class SessionRecorder {
         acceptingMotion = false
         lock.unlock()
         info.stopUptime = stopUptime
+        let finishStart = CACurrentMediaTime()
         let done = {
             self.io.async {
+                // Time from stop to the last pending write: the shutdown delay the user waits for
+                self.count("finish_drain_ms", UInt64((CACurrentMediaTime() - finishStart) * 1000))
                 try? self.framesFile.close()
                 try? self.motionFile.close()
                 self.lock.lock()
