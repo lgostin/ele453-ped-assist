@@ -48,7 +48,9 @@ Tracking, geometry and alerts are **shared runtime**. Agree changes to them with
 | `ground/proposals.py` | 3B approach 3, step 1: ground region → Gaussian → Canny → closing → components → filter → NMS → padded crops, in original-image coordinates |
 | `experiments/benchmark.py` | latency per stage (mean, p95), end-to-end and peak GPU memory at several input sizes; several `--weights` = separate models per frame |
 | `select_checkpoint.py` | Phase 4 checkpoint selection for 3B and unified runs (pre-registered score and minimums) |
-| `obstacles/size_ap.py` | 3A AP50 and recall by object size (COCO-style buckets in input pixels) |
+| `obstacles/size_ap.py` | 3A AP50 and recall by object size (COCO-style buckets in input pixels) ; per class precision / recall at a fixed confidence |
+| `experiments/test_leakage.py` | test images linked to each model's training set (global leak groups, PTL scene edges) or to COCO; writes the leakage-reduced exclusion list |
+| `experiments/bootstrap_3a.py` | paired image-level bootstrap intervals for 3A mAP50 and recall, and for differences between models |
 | `experiments/visualize.py` | figure of every proposal stage, candidate counts, sizes and latency |
 | `experiments/eval_proposals.py` | proposal recall at IoU 0.25 / 0.50 against YOLO labels (HRP4K), proposals per image, latency, failure sheet |
 | `experiments/rod_leakage.py` | checks ROD's cross-split Roboflow source-stem groups with flip / rotation-aware pHash |
@@ -76,7 +78,8 @@ Results: `results/hazards/obstacles_pretrained_v0/` (3A benchmark and failure ca
 `results/hazards/phase4_proposal/` (v2 views, global leak groups, masked training, Phase 4 training proposal),
 `results/hazards/3a_vs_coco_v1/` (3A vs COCO, 640 vs 960 px, latency, compute and export paths),
 `results/hazards/3b_surface_damage_v1/` (3B data preparation, training and per-source evaluation),
-`results/hazards/phase4_campaign/` (E1–E7: pre-registered campaign, selection, 3A / 3B / unified results, latency).
+`results/hazards/phase4_campaign/` (E1–E7: pre-registered campaign, selection, 3A / 3B / unified results, latency),
+`results/hazards/phase4_final/` (frozen selection, test leakage check, held-out test results).
 Incoming data: `docs/datasets/HAZARDS_DATA_PLAN.md`.
 
 Evaluation, segmentation, classification and export scripts are added when those stages start.

@@ -1,0 +1,11 @@
+{
+  "split": "test",
+  "images": 2171,
+  "excluded_by": "exclude_leakage_reduced.csv",
+  "trained": "model3a_e7_960.pt",
+  "op_conf": 0.25,
+  "sizes": [
+    640,
+    960
+  ]
+}

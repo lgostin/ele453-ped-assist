@@ -1,0 +1,123 @@
+{
+ "E1_reduced": {
+  "ram_used_pct": 24.0,
+  "ram_avail_gb": 71.1,
+  "pagefile_pct": 1.0,
+  "pages_per_sec": 49.950704,
+  "vram_used_mb": 2900,
+  "job_ram_gb": 7.1,
+  "exit_code": 0,
+  "suspended": false,
+  "leftover_children": []
+ },
+ "E1": {
+  "ram_used_pct": 24.1,
+  "ram_avail_gb": 71.0,
+  "pagefile_pct": 1.0,
+  "pages_per_sec": 240.141878,
+  "vram_used_mb": 2845,
+  "job_ram_gb": 7.3,
+  "exit_code": 0,
+  "suspended": false,
+  "leftover_children": []
+ },
+ "E3": {
+  "ram_used_pct": 23.5,
+  "ram_avail_gb": 71.6,
+  "pagefile_pct": 1.0,
+  "pages_per_sec": 97715.653083,
+  "vram_used_mb": 2404,
+  "job_ram_gb": 6.6,
+  "exit_code": 0,
+  "suspended": false,
+  "leftover_children": []
+ },
+ "E4": {
+  "ram_used_pct": 23.0,
+  "ram_avail_gb": 72.0,
+  "pagefile_pct": 1.0,
+  "pages_per_sec": 17.840262,
+  "vram_used_mb": 2422,
+  "job_ram_gb": 6.2,
+  "exit_code": 0,
+  "suspended": false,
+  "leftover_children": []
+ },
+ "E7_reduced": {
+  "ram_used_pct": 26.0,
+  "ram_avail_gb": 69.2,
+  "pagefile_pct": 1.0,
+  "pages_per_sec": 485.865729,
+  "vram_used_mb": 5189,
+  "job_ram_gb": 8.7,
+  "exit_code": 0,
+  "suspended": false,
+  "leftover_children": []
+ },
+ "E7": {
+  "ram_used_pct": 26.0,
+  "ram_avail_gb": 69.3,
+  "pagefile_pct": 1.0,
+  "pages_per_sec": 29272.818523,
+  "vram_used_mb": 5551,
+  "job_ram_gb": 8.8,
+  "exit_code": 0,
+  "suspended": false,
+  "leftover_children": []
+ },
+ "coco_reduced": {
+  "ram_used_pct": 19.2,
+  "ram_avail_gb": 75.6,
+  "pagefile_pct": 1.0,
+  "pages_per_sec": 1.999108,
+  "vram_used_mb": 2698,
+  "job_ram_gb": 1.6,
+  "exit_code": 0,
+  "suspended": false,
+  "leftover_children": []
+ },
+ "coco": {
+  "ram_used_pct": 19.1,
+  "ram_avail_gb": 75.7,
+  "pagefile_pct": 1.0,
+  "pages_per_sec": 17.991614,
+  "vram_used_mb": 2736,
+  "job_ram_gb": 1.7,
+  "exit_code": 0,
+  "suspended": false,
+  "leftover_children": []
+ },
+ "v1_3a_reduced": {
+  "ram_used_pct": 23.9,
+  "ram_avail_gb": 71.2,
+  "pagefile_pct": 1.0,
+  "pages_per_sec": 48.792894,
+  "vram_used_mb": 2897,
+  "job_ram_gb": 7.1,
+  "exit_code": 0,
+  "suspended": false,
+  "leftover_children": []
+ },
+ "v1_3a": {
+  "ram_used_pct": 23.9,
+  "ram_avail_gb": 71.2,
+  "pagefile_pct": 1.0,
+  "pages_per_sec": 49.370916,
+  "vram_used_mb": 2896,
+  "job_ram_gb": 7.1,
+  "exit_code": 0,
+  "suspended": false,
+  "leftover_children": []
+ },
+ "v1_3b": {
+  "ram_used_pct": 23.1,
+  "ram_avail_gb": 72.0,
+  "pagefile_pct": 1.0,
+  "pages_per_sec": 2.976681,
+  "vram_used_mb": 2415,
+  "job_ram_gb": 6.4,
+  "exit_code": 0,
+  "suspended": false,
+  "leftover_children": []
+ }
+}
