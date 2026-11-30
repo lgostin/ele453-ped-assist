@@ -1,0 +1,95 @@
+# iPhone recordings v1 (2026-11-30): transfer, integrity and inventory
+
+First real recordings from the PedAssist app (iPhone 16 Pro, iOS 27.0.1, recorder 0.1.0), hand-held at chest height.
+**Development data only.** Raw sessions on the Mac: `artifacts/recordings/iphone/` (git-ignored, read-only); reports
+and SHA-256 manifests: `artifacts/recordings/inventory/`. Generated summary: `inventory.json`
+(`deployment/ios/recording_report.py`). Description, evidence and limitations: `annotations.json`.
+Format and replay interface: [`docs/datasets/IPHONE_RECORDING_FORMAT.md`](../../../docs/datasets/IPHONE_RECORDING_FORMAT.md).
+
+## Transfer
+
+`xcrun devicectl device copy from` (USB) into a staging folder, then checked against the phone's own file list:
+53,316 / 53,316 files, 3,293,036,211 / 3,293,036,211 bytes, every file present with its exact size. The test session
+copied earlier was byte-identical to the new copy. Sessions were then moved (not copied) into place and made
+read-only. The phone still holds every session. A SHA-256 manifest per session is the reference for later copies
+(`recording_report.py <root> --verify <manifest>`). The phone gives sizes, not hashes, so the manifest starts at the Mac copy.
+
+## Sessions
+
+| session | role | duration | frames | size |
+|---|---|---|---|---|
+| 20261130-145415 | recorder test at home | 15.0 s | 451 | 48 MB |
+| 20261130-145500 | accidental start | 0.6 s | 18 | 2 MB |
+| 20261130-151005 | accidental start (tracking initialising) | 1.8 s | 56 | 7 MB |
+| 20261130-151409 | short outdoor recording | 28.4 s | 853 | 105 MB |
+| **20261130-151440** | **walk, parking lot to class** | **848.6 s (14 min 9 s)** | **25,460** | **3,132 MB** |
+
+All five: `status complete`, ARKit format 1920 × 1440 at 30 fps (sensor landscape; canonical portrait 1440 × 1920),
+LiDAR depth enabled.
+
+## Integrity of the walk (20261130-151440)
+
+| check | result |
+|---|---|
+| frames captured / written / dropped | 25,460 / 25,460 / 0; none missed by ARKit; no gaps above 1.5 frame periods |
+| frame rate | 30.000 fps measured; frame interval median 33.334 ms, max 33.342 ms |
+| ids and timestamps | strictly increasing; `video_index` contiguous 0 … 25,459 |
+| video ↔ metadata | 25,460 frames decoded at 1920 × 1440; presentation times within 0.83 ms of `frames.csv` |
+| tracking | `normal` on 100 % of frames |
+| motion | 85,236 samples, 100.43 Hz, no gap above 10 ms; starts 34 ms after the first frame, ends 86 ms after the last |
+| image ↔ gyroscope sync | offset −2 ms (correlation 0.95), within one frame |
+| sync drift | 28 windows of 60 s: offsets −4 … +4 ms, slope 0.28 ms / min (the lag grid is 2 ms): no measurable drift |
+| gravity, ARKit vs CoreMotion | median 1.56°, p95 1.75°, max 1.98° (static test session: 0.46°) |
+| gravity column vs recorded pose | ≤ 0.09° (the phone's and Python's conventions agree) |
+| intrinsics | focal 1324–1369 px (focus breathing, σ 3.1 px); principal point within 3 px of the image centre |
+| exposure | median 4.4 ms; p05 1.2 ms, p95 16.7 ms (the 1/60 s maximum) |
+| depth | 25,270 maps (99.25 %); 190 dropped by the recorder's write queue in 33 short bursts; all readable, all 256 × 192 uint16 |
+| depth confidence (pixels) | high 51.2 %, medium 19.4 %, low 29.4 %; every pixel has a value (ARKit fills gaps) |
+| median depth per frame | p05 2.5 m, median 6.9 m, p95 18.5 m (beyond the LiDAR's ~5 m these are estimates) |
+| anomalies | 133 single-frame camera jumps above 0.2 m (127 between 390 and 420 s) with tracking still `normal` |
+
+The four short sessions also have no dropped or missed frames and exact video ↔ metadata correspondence; 151005
+starts with 0.37 s of `limited:initializing`; the two accidental sessions are too short for sync estimates. Sync:
+145415 +14 ms (correlation 0.97), 151409 −2 ms (0.99).
+
+## Segments supported by evidence (walk)
+
+From the 30 s profile (walking speed from the ARKit position, exposure, depth) and three frames, inspected only to
+confirm pose-based candidates. Details: `annotations.json`.
+
+- **Stairs, descending, 327–339 s** (about 3 m in two parts): rise / run above 0.45; frame at 333 s shows stairs.
+- **Stairs or steep descent, 705–711 s** (about 1.5 m): candidate; the sampled frame shows a kerb, not stairs.
+- **Indoor, about 570–660 s:** exposure at maximum, near surfaces; frame at 600 s shows a corridor.
+- Walking pace 1.1–1.4 m/s in most 30 s bins. 450–480 s is slower (0.67 m/s, perhaps waiting).
+
+The rest of the description (crossings, worn markings, parking lots, pedestrians, vehicles) is the recorder's account
+and is not verified frame by frame.
+
+## Limitations for Phase 6B
+
+1. The ARKit position jumps (390–420 s) would corrupt a displacement-based walking direction; reject steps over
+   about 0.2 m per frame (6 m/s) or use the window's robust direction.
+2. Height changes by 10–17 m over the walk (hills and drift): not usable as absolute truth.
+3. 0.75 % of frames have no depth (`depth = dropped_backlog`); the recorder's queue was raised from 20 to 60 for later
+   recordings.
+4. Not blurred: pedestrians' faces and number plates are visible. Blur before sharing beyond the team.
+5. No ground truth. The walk is development data; held-out evaluation needs new sessions.
+
+## Windows transfer (prepared, **not started**: waits for Daniel's approval)
+
+Destination: `$PED_ASSIST_DATA_ROOT/datasets/iphone_spatial/<session>/` on `desktop-g4cfvl1` (Tailscale peer, online).
+Files are already compressed, so an uncompressed tar per session plus its manifest:
+
+```bash
+tar -cf /tmp/20261130-151440.tar -C artifacts/recordings/iphone 20261130-151440
+tailscale file cp /tmp/20261130-151440.tar artifacts/recordings/inventory/20261130-151440/manifest.sha256 desktop-g4cfvl1:
+```
+
+On Windows (PowerShell), after Taildrop delivers the files (`tailscale file get <folder>` or the Downloads folder):
+
+```powershell
+tar -xf 20261130-151440.tar -C "$env:PED_ASSIST_DATA_ROOT/datasets/iphone_spatial"
+python deployment/ios/recording_report.py "$env:PED_ASSIST_DATA_ROOT/datasets/iphone_spatial" --verify manifest.sha256
+```
+
+The check must report `"ok": true` before the data are used. Then make the session read-only.

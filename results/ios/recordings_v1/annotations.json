@@ -1,0 +1,42 @@
+{
+  "comment": "Hand-written session annotations (2026-11-30). The technical metadata and integrity results are generated in inventory.json by deployment/ios/recording_report.py. Times are seconds from each session's first frame. Nothing here is frame-level ground truth.",
+  "use": "development data only; not an independent held-out test set; split by session and location, never by frame",
+  "privacy": "public spaces with identifiable pedestrians and vehicles; faces and plates are not blurred: blur before sharing beyond the team, never upload to third-party services (IPHONE_SPATIAL_CAPTURE.md section 6)",
+  "sessions": {
+    "20261130-145415": {"role": "recorder test at home (desk, static)", "use": "format check only"},
+    "20261130-145500": {"role": "accidental start, 0.6 s", "use": "none"},
+    "20261130-151005": {"role": "accidental start, 1.8 s, tracking still initialising", "use": "none"},
+    "20261130-151409": {"role": "short outdoor recording before the walk, 28.4 s", "use": "spare development clip"},
+    "20261130-151440": {
+      "role": "main walk, apartment parking lot to class, hand-held at chest, 14 min 9 s",
+      "description_by_recorder": [
+        "parking lot environments", "multiple pedestrian crossings", "crossings without pedestrian traffic signals",
+        "crosswalks with worn or poorly defined markings", "rough asphalt sidewalks", "two sets of stairs",
+        "a brief indoor portion", "numerous pedestrians", "vehicles", "various environmental obstacles",
+        "natural changes in walking direction and camera orientation", "transitions between pedestrian environments"],
+      "evidence_based_segments": [
+        {"start_s": 327, "end_s": 339, "label": "stairs, descending (about 3.0 m in two parts)",
+         "evidence": "ARKit height falls with a rise / run above 0.45; frame at 333 s shows outdoor stairs with a handrail",
+         "confidence": "confirmed at one frame"},
+        {"start_s": 705, "end_s": 711, "label": "stairs or a steep descent (about 1.5 m)",
+         "evidence": "ARKit height falls with a rise / run of 0.45; the frame at 707 s shows a kerb with tactile paving, no stairs visible",
+         "confidence": "candidate, unconfirmed"},
+        {"start_s": 570, "end_s": 660, "label": "indoor (approximate bounds)",
+         "evidence": "exposure at its 16.7 ms maximum, median depth 2.7-4.2 m (outdoors mostly 5-16 m), more high-confidence depth; frame at 600 s shows an indoor corridor",
+         "confidence": "confirmed at one frame; bounds from 30 s bins"},
+        {"start_s": 840, "end_s": 849, "label": "dim, near surfaces at the end (possibly arriving indoors)",
+         "evidence": "exposure 16.7 ms, median depth 2.9 m", "confidence": "not inspected"}
+      ],
+      "known_limitations": [
+        "ARKit position jumps: 133 single-frame steps above 0.2 m (30 above 0.5 m, up to 1.19 m), 127 of them between 390 and 420 s, while tracking reported normal; walking speed and direction must reject them",
+        "ARKit height drifts or follows terrain (+10 m, then -17 m over the walk): do not treat absolute height as truth",
+        "ARKit vs CoreMotion gravity differ by 1.6 deg (median) while walking, 0.5 deg when static",
+        "190 of 25,460 depth maps (0.75 %) dropped by the recorder's write queue in 33 short bursts; video and metadata complete (queue limit raised for later recordings)",
+        "ARKit scene depth is dense (every pixel has a value) but only 51 % of pixels are high confidence; medians beyond the LiDAR's ~5 m range are estimates",
+        "motion.csv starts 34 ms after the first frame (the first frame has no earlier motion sample)",
+        "focal length varies 1324-1369 px with focus; use the per-frame intrinsics",
+        "no ground truth (boxes, distances, crossing states) yet"
+      ]
+    }
+  }
+}
