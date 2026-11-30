@@ -183,7 +183,8 @@ The composite $B$ cannot be computed on test (its $1 - f$ term needs the verifie
 
 ## 6. Files
 
-`frozen_manifest.yaml`; `leakage/` (summary, flagged images and reasons, exclusion list); `test/` (every metric JSON /
+`frozen_manifest.yaml` (serialization-only correction after the freeze: two values quoted so the file parses as
+YAML; text, checksums and settings unchanged, original in commit `996fa09`); `leakage/` (summary, flagged images and reasons, exclusion list); `test/` (every metric JSON /
 CSV, resources.json with each job's RAM, VRAM and paging peaks); `bootstrap_3a_test.json`,
 `bootstrap_3a_test_reduced.json`. Prediction files stay in `artifacts/runs/hazards/final_test/` (git-ignored).
 Resources: 11 jobs, one at a time through `scripts/resource_monitor.py --suspend`, peak VRAM 5.6 GB (whole GPU),
