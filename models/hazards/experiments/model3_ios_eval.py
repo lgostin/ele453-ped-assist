@@ -23,19 +23,31 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO_ROOT))
 from models.hazards.experiments.model3_replay import SCHEDULES, Scheduler  # noqa: E402
 from models.hazards.perception import recording as rec  # noqa: E402
-from models.hazards.perception.interface import detection  # noqa: E402
+from models.hazards.perception.interface import SKIPPED, SourceResult, detection  # noqa: E402
 from models.hazards.perception.model3 import Model3Perception  # noqa: E402
 from models.hazards.perception.pose_filter import PoseFilter  # noqa: E402
 
 # Reference: both models on every frame, Phase 6B defaults (tracking >= 0.25, eligibility >= 0.35, duplicates merged
 # before tracking, 3 matches), pose discontinuities rejected and the pose degraded near them, box footprints
 BASE = {"schedule": "all_frames", "track_conf": 0.25, "announce_conf": 0.35, "pre_merge": True, "pose": "degraded",
-        "min_hits": {}, "images": False}
+        "min_hits": {}, "images": False, "sources": ["3a", "3b"]}
 CONFIGS = {"reference": {}, "reference_profile": {"images": True}, "pose_raw": {"pose": "raw"},
            "pose_filtered": {"pose": "filtered"}, "no_pre_merge": {"pre_merge": False},
            "floor_0.35": {"track_conf": 0.35}, "announce_0.25": {"announce_conf": 0.25},
            **{s: {"schedule": s} for s in ("3b_every3", "rate_15_5", "rate_10_3", "rate_10_3_late", "rate_10_3_late_fail10")},
-           "rate_10_3_late_hits2": {"schedule": "rate_10_3_late", "min_hits": {"3a": 2, "3b": 2}}}
+           "rate_10_3_late_hits2": {"schedule": "rate_10_3_late", "min_hits": {"3a": 2, "3b": 2}},
+           # Phase 6C: LiDAR level-change observations (model3_depth_detect.py) as an independent source "depth"
+           "lidar_only": {"sources": ["depth"]}, "fused": {"sources": ["3a", "3b", "depth"]}}
+
+
+def depth_detections(line):
+    """The depth source on one frame: None (no depth map, or no ground to compare: no evidence, i.e. skipped) or the
+    level-change observations as flat detections. Confidence grows with the edge's width (0.3 m -> 0.45, >= 1.4 m
+    -> 1.0), a heuristic, not a probability."""
+    if line is None or not line.get("depth") or not line.get("ref"):
+        return None
+    return [detection(h["kind"], min(1.0, 0.3 + h["width_m"] / 2), h["box"], "depth")
+            for h in line["hazards"] if h["box"] is not None]
 
 
 def read_cache(path):
@@ -53,7 +65,7 @@ def pose_for(pf, f, mode):
     return yaw, corrected, valid and not (mode == "degraded" and pf.degraded(f["t"]))
 
 
-def run(name, session, ios, cache, out_dir):
+def run(name, session, ios, cache, out_dir, depth_cache=None):
     opt = {**BASE, **CONFIGS[name]}
     ios_recording, ios_replay = ios
     rows = [r for r in ios_recording.load(session)["frames"] if r["video_index"] >= 0]
@@ -64,7 +76,12 @@ def run(name, session, ios, cache, out_dir):
                                                 "min_hits": opt["min_hits"]},
                             ground=opt["images"], footprint="profile" if opt["images"] else "box",
                             pre_merge=opt["pre_merge"])
-    sched, pf = Scheduler(SCHEDULES[opt["schedule"]], seed=0), PoseFilter()
+    schedule = {s: r for s, r in SCHEDULES[opt["schedule"]].items() if s in opt["sources"]}
+    if "depth" in opt["sources"]:
+        schedule["depth"] = {}
+        _, depth_lines = read_cache(depth_cache)
+        assert [l["frame_id"] for l in depth_lines] == [r["frame_id"] for r in rows], "depth cache and session differ"
+    sched, pf = Scheduler(schedule, seed=0), PoseFilter()
     out_dir.mkdir(parents=True, exist_ok=True)
     t_start = time.perf_counter()
     with open(out_dir / f"{name}.jsonl", "w") as out:
@@ -75,7 +92,11 @@ def run(name, session, ios, cache, out_dir):
                  "gravity": row["gravity"], "R_wc": R_wc, "position": position, "tracking": row["tracking"],
                  "image": next(images) if images else None, "width": 1440, "height": 1920}
             dets = {s: [detection(c, conf, box, s) for c, conf, *box in line[s]] for s in ("3a", "3b")}
+            if "depth" in opt["sources"]:
+                dets["depth"] = depth_detections(depth_lines[i])
             results = sched.results(i, f["t"], f["frame_id"], dets)
+            if "depth" in opt["sources"] and dets["depth"] is None:
+                results["depth"] = SourceResult(SKIPPED)
             fi = rec.frame_input(f, results, pose=pose_for(pf, f, opt["pose"]))
             fi.image_shift = tuple(line["shift"])
             o = comp.process(fi)
@@ -99,12 +120,13 @@ def main():
     ap.add_argument("--ios-tools", type=Path, required=True)
     ap.add_argument("--cache", type=Path, required=True)
     ap.add_argument("--config", required=True, help=",".join(CONFIGS))
+    ap.add_argument("--depth-cache", type=Path, help="model3_depth_detect.py output (lidar_only, fused)")
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args()
     cv2.setNumThreads(1)
     ios = rec.ios_tools(args.ios_tools)
     for name in args.config.split(","):
-        run(name, args.session, ios, args.cache, args.out)
+        run(name, args.session, ios, args.cache, args.out, args.depth_cache)
 
 
 if __name__ == "__main__":

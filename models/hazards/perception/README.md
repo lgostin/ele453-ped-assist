@@ -10,7 +10,7 @@ The types in `interface.py` are a local adapter; ADR 0008 (Revision 3) lists wha
 | `detectors.py` | `FrozenDetector`: 3A E7 @960 (conf 0.25, NMS IoU 0.7) or 3B E3 @640 (conf 0.25, NMS IoU 0.5), read from `results/hazards/phase4_final/frozen_manifest.yaml`. The SHA-256 is checked and the class names are compared with the spatial ontology before use. E1 / E4 are available with `alternative=True` |
 | `model3.py` | `Model3Perception.process(FrameInput) -> FrameOutput`: the observation step. It needs no network |
 | `interface.py` | `SourceResult`, `Intrinsics`, `Pose`, `FrameInput`, `Hazard`, `FrameOutput` |
-| `recording.py` | ARKit metadata → `FrameInput` (coordinate conversions; provisional, see "iPhone recordings") |
+| `recording.py`, `pose_filter.py` | iPhone replay frames → `FrameInput`; causal rejection of ARKit position jumps (see "iPhone recordings") |
 | `fixtures.py` | the JSON form of inputs and outputs, and the comparison used by the Swift equivalence fixtures |
 
 Detector execution and observation processing are separate. Cached or recorded detections replay through
@@ -109,6 +109,13 @@ The format and its reader belong to the iPhone work: `docs/datasets/IPHONE_RECOR
 - `pose_filter.PoseFilter` removes ARKit position discontinuities causally before the walking direction uses them.
 
 Used on the first walk in `results/hazards/model3_rgb_v1/`.
+
+## LiDAR source
+
+`models/hazards/spatial/depth_hazards.py` turns one depth map into level-change observations, `elevation_drop` and
+`elevation_rise`. They are passed as the source `"depth"`: a frame without depth, or without a ground reference, is
+`skipped`, never an empty result. They share the class group `level_change` with 3A's `stairs`. Results:
+`results/hazards/model3_depth_v1/`. Fixtures: `tests/fixtures/model3_depth/`.
 
 ## For the Swift port
 
