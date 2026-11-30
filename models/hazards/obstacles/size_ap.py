@@ -63,14 +63,34 @@ def match(gt: dict, preds: dict, imgsz: int) -> tuple:
     return np.array(P).reshape(-1, 4), np.array(G).reshape(-1, 3)
 
 
-def size_metrics(pred_json: Path, images: list[Path], names: dict, imgsz: int, conf: float = 0.25) -> dict:
-    gt = load_ground_truth(images)
+def load_predictions(pred_json: Path) -> dict:
     preds = defaultdict(list)
     for d in json.loads(Path(pred_json).read_text(encoding="utf-8")):
         x, y, w, h = d["bbox"]
         # Ultralytics writes category_id = class index + 1 for non-COCO datasets
         preds[str(d["image_id"])].append([x, y, x + w, y + h, d["score"], d["category_id"] - 1])
-    P, G = match(gt, {k: np.array(v) for k, v in preds.items()}, imgsz)
+    return {k: np.array(v) for k, v in preds.items()}
+
+
+def operating_point(pred_json: Path, images: list[Path], names: dict, conf: float = 0.25) -> dict:
+    """Per class precision and recall of the detections with confidence >= conf (IoU >= 0.5, greedy by confidence).
+    Matching high-confidence predictions first makes this the same as matching only those above conf."""
+    P, G = match(load_ground_truth(images), load_predictions(pred_json), 640)
+    out = {}
+    for c in sorted(set(G[:, 0].astype(int))):
+        p, g = P[(P[:, 1] == c) & (P[:, 0] >= conf)], G[G[:, 0] == c]
+        tp = int((~np.isnan(p[:, 3])).sum())
+        out[names[c]] = {"boxes": int(len(g)), "detections": int(len(p)), "precision": round(tp / max(len(p), 1), 4),
+                         "recall": round(float((g[:, 2] >= conf).mean()), 4)}
+    p = P[P[:, 0] >= conf]
+    out["all"] = {"boxes": int(len(G)), "detections": int(len(p)),
+                  "precision": round(float((~np.isnan(p[:, 3])).sum() / max(len(p), 1)), 4),
+                  "recall": round(float((G[:, 2] >= conf).mean()), 4)}
+    return out
+
+
+def size_metrics(pred_json: Path, images: list[Path], names: dict, imgsz: int, conf: float = 0.25) -> dict:
+    P, G = match(load_ground_truth(images), load_predictions(pred_json), imgsz)
     out = {}
     for b, (lo, hi) in BUCKETS.items():
         g = G[(G[:, 1] >= lo) & (G[:, 1] < hi)]

@@ -131,6 +131,7 @@ def region_metrics(model, rows: pd.DataFrame, imgsz, conf, device, classes=None)
            "undamaged_images_with_detection": round(neg_hit / n_neg, 4) if n_neg else None}
     if (sev != "").any():
         out["region_recall_by_severity"] = {k: round(float(found[sev == k].mean()), 4) for k in sorted(set(sev))}
+        out["regions_by_severity"] = {k: int((sev == k).sum()) for k in sorted(set(sev))}
     return out
 
 

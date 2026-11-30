@@ -6,10 +6,11 @@
 
 --data validates on that data.yaml's `val` list instead (the unified 13-class view lists the same GuideCaneOD val
 images; surface_damage has no box there, so the means cover the 12 obstacle classes). Also reported: AP50 and
-recall by object size in input pixels (size_ap.py).
+recall by object size in input pixels, and per class precision / recall at conf 0.25 (size_ap.py).
 
---exclude takes a CSV with a `guidecane_uid` column and an optional boolean `train_shot_within_2` column (only
-True rows are dropped). Use --split val during development; the test split is for the final evaluation only.
+--exclude takes a CSV with a `guidecane_uid` (or `uid`) column and an optional boolean `train_shot_within_2` column
+(only True rows are dropped), e.g. results/hazards/phase4_final/leakage/exclude_leakage_reduced.csv.
+Use --split val during development; the test split is for the final evaluation only.
 """
 from __future__ import annotations
 
@@ -24,7 +25,7 @@ import yaml
 REPO_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO_ROOT))  # so `import data` works when run by path
 from data.common import PREPARED_DIR  # noqa: E402
-from models.hazards.obstacles.size_ap import size_metrics  # noqa: E402
+from models.hazards.obstacles.size_ap import operating_point, size_metrics  # noqa: E402
 from models.hazards.obstacles.train_3a import portable  # noqa: E402
 
 PREPARED = PREPARED_DIR / "hazards_3a"
@@ -39,7 +40,7 @@ def image_list(split: str, exclude: Path | None, out_dir: Path) -> tuple[Path, i
         x = pd.read_csv(exclude)
         if "train_shot_within_2" in x:
             x = x[x["train_shot_within_2"].astype(bool)]
-        m = m[~m["uid"].isin(x["guidecane_uid"])]
+        m = m[~m["uid"].isin(x["guidecane_uid"] if "guidecane_uid" in x else x["uid"])]
     path = out_dir / f"{split}_images.txt"
     path.write_text("\n".join((PREPARED / p).as_posix() for p in m["prepared_image"]) + "\n", encoding="utf-8")
     return path, n_all, len(m)
@@ -84,6 +85,7 @@ def main():
                          for i, c in enumerate(r.box.ap_class_index)}}
     images = [Path(x) for x in lst.read_text(encoding="utf-8").split()]
     res["by_size"] = size_metrics(a.out / a.split / "predictions.json", images, names, a.imgsz)
+    res["at_conf_0.25"] = operating_point(a.out / a.split / "predictions.json", images, names, 0.25)
     if a.imgsz != 640:  # same objects as a 640 model: buckets defined in 640 input pixels
         res["by_size_at_640"] = size_metrics(a.out / a.split / "predictions.json", images, names, 640)
     tag = f"{a.split}{'_clean' if a.exclude else ''}"

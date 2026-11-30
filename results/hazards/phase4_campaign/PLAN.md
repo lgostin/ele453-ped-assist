@@ -178,3 +178,14 @@ end, at 640 (and 960 if E7 runs). Separate = 3A then 3B on the same frame; unifi
    "small-object AP50" compares E7 with its 640 counterpart on **the same objects**: buckets are defined in 640 input
    pixels for both (`val_3a.py` now also writes `by_size_at_640` when `--imgsz` ≠ 640). Buckets in 960 input pixels
    would move every object up by a factor 2.25 in area and compare different sets; they are reported alongside.
+7. **Final selection: application-driven departure from the section 5 rule** (2026-11-30, user decision, recorded
+   and committed before any test partition was opened). Frozen selection: 3A **E7** `best.pt` at 960 px (by rule),
+   lower-compute 3A alternative **E1** `best.pt` at 640 px, 3B **E3 `epoch70.pt`**, alternative 3B **E4
+   `epoch30.pt`**; unified E5 not selected for deployment. The section 5 rule selects E4 `epoch30` ($B$ = 0.5565
+   vs 0.5524); that outcome (amendment 4) and every result stay as recorded. E3 is chosen instead because, for a
+   pedestrian, IndianFootpath high-severity region recall (E3 0.815 vs E4 0.741 on val) and localisation precision
+   (IF area precision 0.307 vs 0.264) matter more than vehicle-perspective road pothole detection (RDD2022 region
+   recall 0.092 vs 0.477); the $B$ gap is below checkpoint-to-checkpoint noise. This is a judgement on the
+   application, not a result of the composite criterion. Weights, checksums, preprocessing, thresholds, partitions
+   and commands for the held-out evaluation are frozen in `../phase4_final/frozen_manifest.yaml`; leakage-reduced
+   test subsets are defined by `models/hazards/experiments/test_leakage.py` (`../phase4_final/leakage/`).

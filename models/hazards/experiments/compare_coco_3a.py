@@ -41,7 +41,9 @@ def load_split(split: str, exclude: Path | None) -> pd.DataFrame:
     m = m[m["split"] == split]
     if exclude:
         x = pd.read_csv(exclude)
-        m = m[~m["uid"].isin(x.loc[x["train_shot_within_2"].astype(bool), "guidecane_uid"])]
+        if "train_shot_within_2" in x:   # guidecane_ptl_overlap.csv; otherwise a plain list of uids
+            x = x[x["train_shot_within_2"].astype(bool)].rename(columns={"guidecane_uid": "uid"})
+        m = m[~m["uid"].isin(x["uid"])]
     return m.reset_index(drop=True)
 
 

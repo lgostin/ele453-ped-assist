@@ -17,6 +17,10 @@ Decision for you at this checkpoint: E4 `epoch30` trades IndianFootpath **high-s
 without RDD2022) keeps v1's high-severity recall and area precision but finds only 9 % of RDD2022 regions. The rule
 picks E4; the difference in $B$ (0.004) is below the checkpoint-to-checkpoint noise (section 7).
 
+**Final selection (2026-11-30, after this report):** 3B = E3 `epoch70` by an explicit application-driven departure
+from the rule (PLAN amendment 7), E4 `epoch30` kept as the alternative, E1 at 640 kept as the lower-compute 3A
+alternative. Frozen manifest and held-out test results: [`../phase4_final/`](../phase4_final/README.md).
+
 ## 2. Experiments
 
 All runs: yolov8n from COCO weights (`artifacts/weights/pretrained/yolov8n.pt`), seed 42, batch 16, 4 workers, no
