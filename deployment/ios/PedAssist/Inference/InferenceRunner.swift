@@ -6,6 +6,7 @@ import QuartzCore
 /// empty result: a model that did not run produced no observation at all.
 enum ModelState: Equatable {
     case missing
+    case available      // bundled, loaded when switched on
     case loading
     case ready
     case failed(String)
@@ -62,6 +63,8 @@ final class InferenceRunner {
     private let mailbox = FrameMailbox()
     private let lock = NSLock()
     private var enabled: Set<String> = []
+    private var every: [String: Int] = [:]
+    private var lastRunFrame: [String: UInt64] = [:]   // touched only on `queue`
     private var models: [String: FrameModel] = [:]     // touched only on `queue`
     private let context = CIContext(options: [.workingColorSpace: NSNull(), .outputColorSpace: NSNull()])
 
@@ -71,42 +74,46 @@ final class InferenceRunner {
         self.specs = specs
     }
 
-    /// Loads every bundled model in the background and reports each model's state.
-    func loadModels(computeUnits: MLComputeUnits = .all) {
-        queue.async {
-            for spec in self.specs {
-                guard let url = ModelCatalog.compiledModelURL(spec.id) else {
-                    self.onState?(spec.id, .missing)
-                    continue
-                }
-                self.onState?(spec.id, .loading)
-                do {
-                    let config = MLModelConfiguration()
-                    config.computeUnits = computeUnits
-                    let start = CACurrentMediaTime()
-                    let model = try MLModel(contentsOf: url, configuration: config)
-                    self.onLoaded?(spec.id, (CACurrentMediaTime() - start) * 1000)
-                    let info = ModelCatalog.embeddedInfo(model)
-                    if let problem = ModelCatalog.check(info, against: spec) {
-                        self.onState?(spec.id, .failed(problem))
-                        continue
-                    }
-                    self.models[spec.id] = try spec.task == "segment"
-                        ? CrosswalkSegmenter(model: model, context: self.context)
-                        : YOLODetector(model: model, classes: info!.classes, conf: spec.conf ?? 0.25,
-                                       iou: spec.iou ?? 0.7, context: self.context)
-                    self.onState?(spec.id, .ready)
-                } catch {
-                    self.onState?(spec.id, .failed(error.localizedDescription))
-                }
-            }
-        }
+    /// Reports which catalog models are bundled. Models are loaded only when switched on, and unloaded when switched
+    /// off, so launch is fast and memory holds only the models in use.
+    func loadModels() {
+        for spec in specs { onState?(spec.id, ModelCatalog.compiledModelURL(spec.id) == nil ? .missing : .available) }
     }
 
-    func setEnabled(_ id: String, _ on: Bool) {
+    /// Switches a model on (loading it in the background first) or off (unloading it). `every` = n runs it on at most
+    /// every n-th camera frame (30 fps camera: 2 = 15 Hz, 6 = 5 Hz): fixed rates for demonstrations, not a scheduler.
+    /// Neural Engine and CPU: on the iPhone 16 Pro as fast as `.all` for the camera-shaped detectors and faster for the
+    /// square E7, while the GPU stays free for ARKit and Core Image (results/ios/device_benchmark_v1).
+    func setEnabled(_ id: String, _ on: Bool, every: Int = 1, computeUnits: MLComputeUnits = .cpuAndNeuralEngine) {
         lock.lock()
-        if on { enabled.insert(id) } else { enabled.remove(id) }
+        if on { enabled.insert(id); self.every[id] = max(every, 1) } else { enabled.remove(id) }
         lock.unlock()
+        queue.async { on ? self.load(id, computeUnits) : (self.models[id] = nil) }
+    }
+
+    private func load(_ id: String, _ computeUnits: MLComputeUnits) {
+        guard models[id] == nil, let spec = specs.first(where: { $0.id == id }),
+              let url = ModelCatalog.compiledModelURL(id) else { return }
+        onState?(id, .loading)
+        do {
+            let config = MLModelConfiguration()
+            config.computeUnits = computeUnits
+            let start = CACurrentMediaTime()
+            let model = try MLModel(contentsOf: url, configuration: config)
+            onLoaded?(id, (CACurrentMediaTime() - start) * 1000)
+            let info = ModelCatalog.embeddedInfo(model)
+            if let problem = ModelCatalog.check(info, against: spec) {
+                onState?(id, .failed(problem))
+                return
+            }
+            models[id] = try spec.task == "segment"
+                ? CrosswalkSegmenter(model: model, context: context)
+                : YOLODetector(model: model, classes: info!.classes, conf: spec.conf ?? 0.25, iou: spec.iou ?? 0.7,
+                               context: context)
+            onState?(id, .ready)
+        } catch {
+            onState?(id, .failed(error.localizedDescription))
+        }
     }
 
     /// Camera queue: hand over the newest frame and return immediately.
@@ -122,11 +129,15 @@ final class InferenceRunner {
     private func drain() {
         while let frame = mailbox.take() {
             lock.lock()
+            let rates = every
             let ids = specs.map(\.id).filter(enabled.contains)
             lock.unlock()
             let image = frame.canonicalImage()
             for id in ids {
                 guard let model = models[id] else { continue }
+                // Fixed rate: at least `every` frames since this model last ran (newest frame, so no backlog)
+                if let last = lastRunFrame[id], frame.id - last < UInt64(rates[id] ?? 1) { continue }
+                lastRunFrame[id] = frame.id
                 do {
                     let (output, timings) = try model.run(image, width: frame.canonicalWidth, height: frame.canonicalHeight)
                     onResult?(ModelResult(modelID: id, frameID: frame.id, captureTimestamp: frame.timestamp,

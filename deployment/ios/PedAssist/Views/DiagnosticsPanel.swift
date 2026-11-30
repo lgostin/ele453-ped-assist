@@ -14,7 +14,8 @@ struct DiagnosticsPanel: View {
             Text("Depth \(model.depthAvailable ? "yes" : "no") · thermal \(model.thermal)")
             Text(String(format: "Memory %.0f MB used · %.0f MB available", model.footprintMB, model.availableMB))
             HStack {
-                Button("Run benchmark") { model.startBenchmark() }.buttonStyle(.bordered).tint(.white)
+                Button("Demo 3A 15 Hz + 3B 5 Hz") { model.startDemo() }.buttonStyle(.bordered).tint(.white)
+                Button("Benchmark") { model.startBenchmark() }.buttonStyle(.bordered).tint(.white)
                 Text(model.benchmarkStatus).lineLimit(2)
             }
             Divider()
@@ -34,7 +35,7 @@ struct DiagnosticsPanel: View {
             Toggle(isOn: Binding(get: { s.enabled }, set: { model.setModel(spec.id, enabled: $0) })) {
                 Text("\(spec.id) [\(spec.role)]").bold()
             }
-            .disabled(s.state != .ready)
+            .disabled(s.state == .missing || s.state == .loading)
             Text(detail(spec, s)).foregroundStyle(.white.opacity(0.8))
         }
     }
@@ -42,6 +43,7 @@ struct DiagnosticsPanel: View {
     private func detail(_ spec: ModelSpec, _ s: ModelStatus) -> String {
         switch s.state {
         case .missing: return "not bundled: export it with export_coreml.py and rebuild"
+        case .available: return "bundled, off (\(spec.status))"
         case .loading: return "loading"
         case .failed(let why): return "FAILED: \(why)"
         case .ready:

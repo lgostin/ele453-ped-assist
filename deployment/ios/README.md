@@ -25,6 +25,8 @@ deployment/ios/
   verify_coreml.py      Core ML vs PyTorch on images (detection and segmentation metrics)
   parity.py             letterbox geometry and detection-set comparison used by verify_coreml.py
   input_shape_eval.py   labelled accuracy of square vs camera-shaped inputs (AP50, P / R at conf 0.25, bootstrap)
+  parity_nms.py         splits Core ML vs PyTorch differences into network conversion and NMS implementation
+  benchmark_report.py   summarises an on-device benchmark (Documents/Benchmarks/<time>/ copied from the phone)
   recording.py          read a recorded session; integrity, sync and drift checks
   recording_report.py   all sessions: depth / confidence scan, 30 s profile, SHA-256 manifest, inventory; --verify
   recording_clip.py     cut a time range into a new session folder (original untouched)
@@ -167,6 +169,17 @@ Raw sessions on the Mac are in `artifacts/recordings/iphone/` (read-only after t
 
 Start each session with three sharp left-right turns (the sync check needs them). Before the recorder is used for
 evaluation: record on the device, run both checks, and confirm the sync offset is within one frame (33 ms).
+
+## Demonstration and on-device benchmark
+
+- **Demo:** the diagnostics panel's "Demo 3A 15 Hz + 3B 5 Hz" button (or launch argument `-demo`) runs the
+  provisional deployment pair, `model3a_e7_736x960` every 2nd frame and `model3b_e3_480x640` every 6th, on the Neural
+  Engine, with boxes over the preview. Fixed rates for demonstration; the adaptive scheduler is a later milestone.
+  Models load when switched on and unload when switched off.
+- **Benchmark:** the "Benchmark" button or `xcrun devicectl device process launch --device <id> <bundle id> -benchmark 1`
+  (`-benchmark 0.1` = 10 % length) runs `BenchmarkPlan.standard` (~17 min) on the live camera; copy
+  `Documents/Benchmarks/<time>` off the phone and run `benchmark_report.py`. Results: `results/ios/device_benchmark_v1/`.
+  Keep the phone still and preferably unplugged (charging heats it).
 
 ## Tests
 

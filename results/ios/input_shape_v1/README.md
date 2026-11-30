@@ -18,7 +18,7 @@ camera-shaped Core ML input reproduces the evaluated preprocessing; a square inp
 | GuideCaneOD val, 3:4 portrait subset | 341 (1020 × 1360) | 4,586 boxes | accuracy with the camera-shaped export |
 | 3B val, IndianFootpath + HRP4K | 932 (6000 × 4000, 3840 × 2160, …) | 1,019 boxes | accuracy, square vs rectangular |
 | 3B val, WalkScapes verified negatives | 143 (56 are 3:4 portrait) | none | false alarms |
-| iPhone walk 20261130-151440, one frame every 3 s | 283 canonical frames | none | agreement on the deployment domain only |
+| iPhone walk 20261130-151440, one frame every 3 s | 283 canonical frames (0–846 s) | none | agreement on the deployment domain only |
 
 Validation partitions only (never the frozen test partitions). Copies on the Mac under `artifacts/datasets/`
 (git-ignored). Scripts: `deployment/ios/input_shape_eval.py` (labelled), `deployment/ios/verify_coreml.py` (walk).
@@ -60,33 +60,34 @@ walk and the 56 negatives).
 | 3A val all, square (torch / Core ML) | 1,359 / 1,368 of 2,259 | 3,174 / 3,232 of ~19,600 | 0.050 (0.18) |
 | 3A val portrait, square (torch / Core ML) | 257 / 255 of 341 | 711 / 717 of ~4,050 | 0.049 (0.18) |
 | 3A val portrait, **Core ML 736 × 960** | **71 of 341** | **82** of ~4,050 | **0.005 (0.013)** |
-| 3A walk, square (torch) | 107 of 283 | 188 of ~1,280 | 0.048 (0.18) |
-| 3A walk, Core ML 736 × 960 (CPU / ALL) | 17 / 15 of 283 | 19 / 17 | 0.005 (0.013) |
+| 3A walk, square (torch / Core ML CPU) | 143 / 146 of 283 | 245 / 246 of ~1,717 | 0.047 (0.18) |
+| 3A walk, Core ML 736 × 960 (CPU / ALL) | 22 / 23 of 283 | 24 / 25 | 0.005 (0.013) |
 | 3B val, square (torch / Core ML) | 33 / 38 of 932 | 35 / 41 of ~535 | 0.016 / 0.018 |
-| 3B walk, square (torch) | 7 of 283 | 7 of 10 | 0.20 |
-| 3B walk, Core ML 480 × 640 (CPU / ALL) | 1 / 2 of 283 | 1 / 2 of 10 | 0.004 / 0.009 |
+| 3B walk, square (torch) | 11 of 283 | 11 of 16 | 0.21 |
+| 3B walk, Core ML 480 × 640 (CPU / ALL) | 2 / 3 of 283 | 2 / 3 of 16 | 0.006 / 0.010 |
 
 A threshold crossing is a box one variant reports and the other has only below 0.25. A square input reports a
 different set of boxes on most 3A images even though its AP is the same or slightly higher.
 
 ### Conversion (Core ML vs PyTorch with the same input shape, walk frames)
 
-Class agreement 1.0 and no box without a counterpart for all four exports; mean abs Δconf 0.004–0.009, p95 ≤ 0.018,
-matched IoU 0.970–0.986; threshold crossings 1.3–2.3 % of 3A boxes (17–29 of ~1,280) and 0–2 of the 5–10 3B boxes.
+Class agreement 1.0 and no box without a counterpart for all four exports; mean abs Δconf 0.004–0.010, p95 ≤ 0.022,
+matched IoU 0.976–0.988; threshold crossings 1.4–2.0 % of 3A boxes (24–35 of ~1,717) and 0–3 of the 7–17 3B boxes.
 
-Against the pre-set limits (fixed on the fixtures; not changed after these results) only **E3 480 × 640 on CPU**
-passes. E7 fails max abs Δconf ≤ 0.02 on both shapes and both compute units (0.35–0.74); E3 640 × 640 fails mean
-IoU ≥ 0.98 (0.970–0.976, from only 5 boxes); E3 480 × 640 on ALL fails max abs Δconf (0.026). The worst E7 case
-(736 × 960, frame f23784) is an NMS tie: two overlapping vehicle boxes (IoU 0.72) at 0.365 and 0.368; PyTorch keeps
-one, Core ML the other, so each one's best-IoU counterpart is the other's suppressed twin. Both report the vehicle at
-the same confidence. The counterpart rule, not the conversion, fails on near-duplicate boxes; the limits stay as set.
+Against the pre-set limits (fixed on the fixtures; not changed after these results) **E3 passes on CPU at both shapes**;
+every export fails on ALL compute units (E3 480 × 640 max Δconf 0.060, E3 640 × 640 one threshold crossing), and E7
+fails max abs Δconf ≤ 0.02 on both shapes (0.36–0.74). Where these failures come from (float16 network vs NMS) and what
+they change downstream: `results/ios/parity_nms_v1/README.md`.
+
+*Correction:* a first version of this section counted only 200 of the 283 walk frames (`verify_coreml.py`'s
+`--max-images` default); every walk figure above is now from all 283 frames.
 
 ## Recommendation (provisional; for the team)
 
 Use the **camera-shaped exports (3A 736 × 960, 3B 480 × 640)** as the deployment candidate:
 1. They reproduce the preprocessing every Model 3 result was obtained with, including the spatial-perception results
-   and the Python runtime, so on-device detections agree with the Python reference on 94 % of walk frames (3A) instead
-   of about 62 %; a square input changes which boxes are reported on most frames.
+   and the Python runtime, so on-device detections agree with the Python reference on 92 % of walk frames (3A) instead
+   of about 49 %; a square input changes which boxes are reported on most frames.
 2. Labelled accuracy gives no reason to prefer square on the full 3A val (+0.002, CI includes 0) or on 3B (+0.001).
    On the 3:4 portrait 3A subset square scores +0.012 AP50 (CI +0.002 to +0.021) with near-identical precision and
    recall at the operating point; this is one subset of one dataset and does not outweigh 1.

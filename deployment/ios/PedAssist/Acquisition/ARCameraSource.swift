@@ -16,6 +16,7 @@ final class ARCameraSource: NSObject, ARSessionDelegate {
     private var lastTimestamp: TimeInterval?
     private(set) var videoFormat: ARConfiguration.VideoFormat?
     private(set) var depthEnabled = false
+    private var depthWanted = true
 
     static var isSupported: Bool { ARWorldTrackingConfiguration.isSupported }
 
@@ -55,6 +56,13 @@ final class ARCameraSource: NSObject, ARSessionDelegate {
         session.pause()
     }
 
+    /// Turns LiDAR scene depth on or off without resetting tracking (benchmarks compare both).
+    func setDepth(_ on: Bool) {
+        depthWanted = on
+        guard Self.isSupported else { return }
+        session.run(makeConfiguration())
+    }
+
     private func makeConfiguration() -> ARWorldTrackingConfiguration {
         let config = ARWorldTrackingConfiguration()
         // 30 fps, 4:3 and at most 1920 x 1440: the recording specification, and no lens-switching 4K formats
@@ -66,7 +74,7 @@ final class ARCameraSource: NSObject, ARSessionDelegate {
             config.videoFormat = best
         }
         config.isAutoFocusEnabled = true   // intrinsics are recorded per frame, so focus changes are accounted for
-        if ARWorldTrackingConfiguration.supportsFrameSemantics(.sceneDepth) {
+        if depthWanted && ARWorldTrackingConfiguration.supportsFrameSemantics(.sceneDepth) {
             config.frameSemantics.insert(.sceneDepth)
         }
         queue.async {

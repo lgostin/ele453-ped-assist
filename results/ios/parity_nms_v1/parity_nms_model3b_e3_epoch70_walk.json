@@ -1,0 +1,64 @@
+{
+ "id": "model3b_e3_epoch70",
+ "images": 283,
+ "image_source": "20261130-151440_every3s",
+ "compute_units": "cpu",
+ "raw_head": {
+  "best_class_score_absdiff": {
+   "mean": 0.0011145909820948173,
+   "p99": 0.007928889691829678,
+   "max": 0.009996861219406128,
+   "anchors": 763
+  },
+  "box_absdiff_px": {
+   "mean": 0.20548944887907608,
+   "p99": 0.8181939697265637,
+   "max": 1.1392822265625
+  }
+ },
+ "T_vs_C_conversion": {
+  "boxes_a": 7,
+  "boxes_b": 7,
+  "matched": 7,
+  "class_agreement": 1.0,
+  "mean_iou": 0.9802331975643875,
+  "p05_iou": 0.9319467309107433,
+  "min_iou": 0.9319467309107433,
+  "mean_dconf": 0.004401006868907383,
+  "p95_dconf": 0.00892910361289978,
+  "max_dconf": 0.00892910361289978,
+  "threshold_crossings": 0,
+  "no_counterpart": 0,
+  "images_with_different_reports": 0
+ },
+ "C_vs_A_nms_implementation": {
+  "boxes_a": 7,
+  "boxes_b": 7,
+  "matched": 7,
+  "class_agreement": 1.0,
+  "mean_iou": 0.9999999999996871,
+  "p05_iou": 0.9999999999985872,
+  "min_iou": 0.9999999999985872,
+  "mean_dconf": 0.0,
+  "p95_dconf": 0.0,
+  "max_dconf": 0.0,
+  "threshold_crossings": 0,
+  "no_counterpart": 0,
+  "images_with_different_reports": 0
+ },
+ "T_vs_A_total": {
+  "boxes_a": 7,
+  "boxes_b": 7,
+  "matched": 7,
+  "class_agreement": 1.0,
+  "mean_iou": 0.9802331975643875,
+  "p05_iou": 0.9319467309107433,
+  "min_iou": 0.9319467309107433,
+  "mean_dconf": 0.004401006868907383,
+  "p95_dconf": 0.00892910361289978,
+  "max_dconf": 0.00892910361289978,
+  "threshold_crossings": 0,
+  "no_counterpart": 0,
+  "images_with_different_reports": 0
+ }
+}

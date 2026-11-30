@@ -6,7 +6,7 @@
     640,
     640
   ],
-  "images": 200,
+  "images": 283,
   "image_source": "artifacts/recordings/derived/20261130-151440_every3s",
   "tolerance": {
     "class_agreement": 1.0,
@@ -15,61 +15,61 @@
   },
   "summary": {
     "same_vs_rect": {
-      "boxes_a": 10,
-      "boxes_b": 5,
-      "matched": 4,
+      "boxes_a": 16,
+      "boxes_b": 7,
+      "matched": 6,
       "class_agreement": 1.0,
-      "mean_iou": 0.9264529297199918,
-      "p05_iou": 0.829129043625093,
+      "mean_iou": 0.9306753021175116,
+      "p05_iou": 0.8140804017767426,
       "min_iou": 0.7541188147150124,
-      "mean_dconf": 0.1970828354358673,
-      "p95_dconf": 0.6402418017387389,
+      "mean_dconf": 0.20499155184497003,
+      "p95_dconf": 0.5964408874511719,
       "max_dconf": 0.7298303842544556,
-      "threshold_crossings": 7,
+      "threshold_crossings": 11,
       "no_counterpart": 0,
-      "images_with_different_reports": 7
+      "images_with_different_reports": 11
     },
     "coreml_cpu_vs_same": {
-      "boxes_a": 5,
-      "boxes_b": 5,
-      "matched": 5,
+      "boxes_a": 7,
+      "boxes_b": 7,
+      "matched": 7,
       "class_agreement": 1.0,
-      "mean_iou": 0.9758433585250483,
+      "mean_iou": 0.9802328050417491,
       "p05_iou": 0.9319467309107433,
       "min_iou": 0.9319467309107433,
-      "mean_dconf": 0.005134105682373047,
+      "mean_dconf": 0.004400862114770072,
       "p95_dconf": 0.00892898440361023,
       "max_dconf": 0.00892898440361023,
       "threshold_crossings": 0,
       "no_counterpart": 0,
       "images_with_different_reports": 0,
-      "pass": false
+      "pass": true
     },
     "coreml_cpu_vs_rect": {
-      "boxes_a": 10,
-      "boxes_b": 5,
-      "matched": 4,
+      "boxes_a": 16,
+      "boxes_b": 7,
+      "matched": 6,
       "class_agreement": 1.0,
-      "mean_iou": 0.9143040999848916,
-      "p05_iou": 0.8314540726646688,
+      "mean_iou": 0.9227224924671333,
+      "p05_iou": 0.83917405327824,
       "min_iou": 0.7546346265415335,
-      "mean_dconf": 0.19603485067685444,
-      "p95_dconf": 0.6396970689296722,
+      "mean_dconf": 0.20413020253181458,
+      "p95_dconf": 0.5950009286403656,
       "max_dconf": 0.7316761016845703,
-      "threshold_crossings": 7,
+      "threshold_crossings": 11,
       "no_counterpart": 0,
-      "images_with_different_reports": 7
+      "images_with_different_reports": 11
     },
     "coreml_all_vs_same": {
-      "boxes_a": 5,
-      "boxes_b": 4,
-      "matched": 4,
+      "boxes_a": 7,
+      "boxes_b": 6,
+      "matched": 6,
       "class_agreement": 1.0,
-      "mean_iou": 0.9700129612183949,
+      "mean_iou": 0.9769227934520698,
       "p05_iou": 0.935634786791099,
       "min_iou": 0.935634786791099,
-      "mean_dconf": 0.007143066989050971,
-      "p95_dconf": 0.01183255910873413,
+      "mean_dconf": 0.005246996879577637,
+      "p95_dconf": 0.011359310150146481,
       "max_dconf": 0.012779057025909424,
       "threshold_crossings": 1,
       "no_counterpart": 0,
@@ -77,19 +77,19 @@
       "pass": false
     },
     "coreml_all_vs_rect": {
-      "boxes_a": 10,
-      "boxes_b": 4,
-      "matched": 4,
+      "boxes_a": 16,
+      "boxes_b": 6,
+      "matched": 6,
       "class_agreement": 1.0,
-      "mean_iou": 0.9226231099582972,
-      "p05_iou": 0.8148985854093546,
+      "mean_iou": 0.9258977882397036,
+      "p05_iou": 0.7870748741620578,
       "min_iou": 0.7530210443218235,
-      "mean_dconf": 0.19705527807985032,
-      "p95_dconf": 0.6450890213251114,
+      "mean_dconf": 0.2054509777914394,
+      "p95_dconf": 0.5959897309541702,
       "max_dconf": 0.7313709259033203,
-      "threshold_crossings": 6,
+      "threshold_crossings": 10,
       "no_counterpart": 0,
-      "images_with_different_reports": 6
+      "images_with_different_reports": 10
     }
   },
   "per_image": [
@@ -12748,6 +12748,5320 @@
     },
     {
       "image": "artifacts/recordings/derived/20261130-151440_every3s/f27924.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f28014.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f28104.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f28194.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f28284.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f28374.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f28464.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f28554.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f28644.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f28734.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f28824.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f28914.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f29004.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f29094.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f29184.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f29274.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f29364.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f29454.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f29544.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f29634.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f29724.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f29814.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f29904.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f29994.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f30084.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f30174.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f30264.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 1,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [
+          0.9499523683364058
+        ],
+        "dconf": [
+          0.24598854780197144
+        ],
+        "crossings_a_only": [
+          [
+            0.3244549632072449,
+            0.07846642285585403
+          ]
+        ],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 1,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [
+          0.956898925255301
+        ],
+        "dconf": [
+          0.24761170148849487
+        ],
+        "crossings_a_only": [
+          [
+            0.3244549632072449,
+            0.07684326171875
+          ]
+        ],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 1,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [
+          0.9399967286702106
+        ],
+        "dconf": [
+          0.24925965070724487
+        ],
+        "crossings_a_only": [
+          [
+            0.3244549632072449,
+            0.0751953125
+          ]
+        ],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f30354.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f30444.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f30534.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f30624.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f30714.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f30804.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f30894.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f30984.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f31074.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f31164.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f31254.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f31344.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f31434.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f31524.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f31614.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f31704.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 1,
+        "n_b": 1,
+        "class_changes": 0,
+        "matched": 1,
+        "ious": [
+          0.9461094807929962,
+          0.9461094807929962
+        ],
+        "dconf": [
+          0.03884834051132202,
+          0.03884834051132202
+        ],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 1,
+        "n_b": 1,
+        "class_changes": 0,
+        "matched": 1,
+        "ious": [
+          0.984747049414109,
+          0.984747049414109
+        ],
+        "dconf": [
+          0.00375482439994812,
+          0.00375482439994812
+        ],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 1,
+        "n_b": 1,
+        "class_changes": 0,
+        "matched": 1,
+        "ious": [
+          0.9318319950734876,
+          0.9318319950734876
+        ],
+        "dconf": [
+          0.0350935161113739,
+          0.0350935161113739
+        ],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 1,
+        "n_b": 1,
+        "class_changes": 0,
+        "matched": 1,
+        "ious": [
+          0.9875731795272408,
+          0.9875731795272408
+        ],
+        "dconf": [
+          0.0005809962749481201,
+          0.0005809962749481201
+        ],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 1,
+        "n_b": 1,
+        "class_changes": 0,
+        "matched": 1,
+        "ious": [
+          0.9367313184403445,
+          0.9367313184403445
+        ],
+        "dconf": [
+          0.0382673442363739,
+          0.0382673442363739
+        ],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f31794.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 1,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [
+          0.9689593412142613
+        ],
+        "dconf": [
+          0.5477886199951172
+        ],
+        "crossings_a_only": [
+          [
+            0.5673178434371948,
+            0.019529197365045547
+          ]
+        ],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 1,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [
+          0.9674718698527351
+        ],
+        "dconf": [
+          0.5475119352340698
+        ],
+        "crossings_a_only": [
+          [
+            0.5673178434371948,
+            0.019805908203125
+          ]
+        ],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 1,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [
+          0.9674780006149564
+        ],
+        "dconf": [
+          0.5458334684371948
+        ],
+        "crossings_a_only": [
+          [
+            0.5673178434371948,
+            0.021484375
+          ]
+        ],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f31884.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f31974.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 1,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [
+          0.9243745686442502
+        ],
+        "dconf": [
+          0.44511640071868896
+        ],
+        "crossings_a_only": [
+          [
+            0.44952112436294556,
+            0.004404729697853327
+          ]
+        ],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 1,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [
+          0.923136602711334
+        ],
+        "dconf": [
+          0.4446917176246643
+        ],
+        "crossings_a_only": [
+          [
+            0.44952112436294556,
+            0.00482940673828125
+          ]
+        ],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 1,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [
+          0.9290101719386124
+        ],
+        "dconf": [
+          0.44561487436294556
+        ],
+        "crossings_a_only": [
+          [
+            0.44952112436294556,
+            0.00390625
+          ]
+        ],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f32064.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f32154.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f32244.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f32334.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f32424.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f32514.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f32604.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f32694.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f32784.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 1,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [
+          0.8088364147978744
+        ],
+        "dconf": [
+          0.27915269136428833
+        ],
+        "crossings_a_only": [
+          [
+            0.29492491483688354,
+            0.01577223837375641
+          ]
+        ],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 1,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [
+          0.8363737600389637
+        ],
+        "dconf": [
+          0.27888792753219604
+        ],
+        "crossings_a_only": [
+          [
+            0.29492491483688354,
+            0.0160369873046875
+          ]
+        ],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 1,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [
+          0.7838568537821891
+        ],
+        "dconf": [
+          0.27832335233688354
+        ],
+        "crossings_a_only": [
+          [
+            0.29492491483688354,
+            0.0166015625
+          ]
+        ],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f32874.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f32964.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f33054.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f33144.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f33234.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f33324.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 1,
+        "n_b": 1,
+        "class_changes": 0,
+        "matched": 1,
+        "ious": [
+          0.9821981741620519,
+          0.9821981741620519
+        ],
+        "dconf": [
+          0.08141010999679565,
+          0.08141010999679565
+        ],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 1,
+        "n_b": 1,
+        "class_changes": 0,
+        "matched": 1,
+        "ious": [
+          0.9976657932528946,
+          0.9976657932528946
+        ],
+        "dconf": [
+          0.0013806819915771484,
+          0.0013806819915771484
+        ],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 1,
+        "n_b": 1,
+        "class_changes": 0,
+        "matched": 1,
+        "ious": [
+          0.9802553394826933,
+          0.9802553394826933
+        ],
+        "dconf": [
+          0.0827907919883728,
+          0.0827907919883728
+        ],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 1,
+        "n_b": 1,
+        "class_changes": 0,
+        "matched": 1,
+        "ious": [
+          0.9973666524284366,
+          0.9973666524284366
+        ],
+        "dconf": [
+          0.0013806819915771484,
+          0.0013806819915771484
+        ],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 1,
+        "n_b": 1,
+        "class_changes": 0,
+        "matched": 1,
+        "ious": [
+          0.979611704985331,
+          0.979611704985331
+        ],
+        "dconf": [
+          0.0827907919883728,
+          0.0827907919883728
+        ],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f33414.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f33504.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f33594.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f33684.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f33774.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f33864.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f33954.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f34044.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f34134.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f34224.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f34314.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f34404.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f34494.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f34584.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f34674.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f34764.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f34854.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f34944.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f35034.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f9654.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f9744.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f9834.jpg",
+      "size": [
+        1440,
+        1920
+      ],
+      "same_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_cpu_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_same": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      },
+      "coreml_all_vs_rect": {
+        "n_a": 0,
+        "n_b": 0,
+        "class_changes": 0,
+        "matched": 0,
+        "ious": [],
+        "dconf": [],
+        "crossings_a_only": [],
+        "crossings_b_only": [],
+        "no_counterpart": 0
+      }
+    },
+    {
+      "image": "artifacts/recordings/derived/20261130-151440_every3s/f9924.jpg",
       "size": [
         1440,
         1920

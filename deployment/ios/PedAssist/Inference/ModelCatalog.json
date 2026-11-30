@@ -44,6 +44,20 @@
       "classes": ["surface_damage"]
     },
     {
+      "id": "model3a_e1_480x640", "role": "3a", "task": "detect", "status": "deployment experiment: E1 with a camera-shaped input (3:4 portrait frames); frozen weights and thresholds",
+      "weights": "artifacts/weights/model3/model3a_e1_640.pt",
+      "sha256": "7086d41d7a7102636ca2deac75f81230443dd103073aadcf47c30f905246cbb8",
+      "imgsz": 640, "input_wh": [480, 640], "conf": 0.25, "iou": 0.7, "max_det": 300,
+      "classes": ["person", "two_wheeler", "vehicle", "dog", "pole", "bollard", "cone_barrel", "barrier", "stairs", "trash_bin", "fire_hydrant", "tree"]
+    },
+    {
+      "id": "model3b_e4_480x640", "role": "3b", "task": "detect", "status": "deployment experiment: E4 epoch30 with a camera-shaped input (3:4 portrait frames); frozen weights and thresholds",
+      "weights": "artifacts/weights/model3/model3b_e4_epoch30.pt",
+      "sha256": "eda4f16f3f00308ef3ad31d315fd28094579d2dd878271fb0589ac54213bc1db",
+      "imgsz": 640, "input_wh": [480, 640], "conf": 0.25, "iou": 0.5, "max_det": 300,
+      "classes": ["surface_damage"]
+    },
+    {
       "id": "model2_yolov8s_640", "role": "signals", "task": "detect", "status": "proposed, pending Lola (conf and NMS IoU provisional)",
       "weights": "artifacts/weights/signals/yolov8s_640_masked_v2/best.pt",
       "sha256": "76159fc4b4938eb08c12ed5e7014369316e1b2c4f4ff611ac3edf4c9812e6754",

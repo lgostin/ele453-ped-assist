@@ -48,9 +48,12 @@ final class AppModel {
     @ObservationIgnored private var missedAtRecordingStart: UInt64 = 0
     @ObservationIgnored private var fpsWindow: (frames: UInt64, time: TimeInterval)?
     @ObservationIgnored private var timer: Timer?
-    @ObservationIgnored private var benchmark: Benchmark?
-    // Launch arguments "-benchmark [seconds]" start a benchmark once the camera and the models are ready
+    // Launch argument "-benchmark [scale]" runs BenchmarkPlan.standard once the camera runs (scale < 1 shortens it);
+    // the diagnostics runner then loads no models, so memory and load times are the benchmark's own
+    @ObservationIgnored private var benchmark: Benchmark?          // guarded by `lock` (camera queue reads it)
     @ObservationIgnored private var autoBenchmark = ProcessInfo.processInfo.arguments.contains("-benchmark")
+    @ObservationIgnored private var depthOn = true
+    @ObservationIgnored private var autoDemo = ProcessInfo.processInfo.arguments.contains("-demo")
 
     var specs: [ModelSpec] { inference.specs }
 
@@ -66,6 +69,7 @@ final class AppModel {
             DispatchQueue.main.async { self.store(result, mask: mask) }
         }
         inference.loadModels()
+        UIDevice.current.isBatteryMonitoringEnabled = true
         timer = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { [weak self] _ in self?.refresh() }
     }
 
@@ -79,7 +83,10 @@ final class AppModel {
     private func handle(_ frame: CameraFrame) {
         preview.update(frame.pixelBuffer)
         activeRecorder()?.append(frame: frame)
-        inference.submit(frame)
+        lock.lock()
+        let bench = benchmark
+        lock.unlock()
+        if let bench { bench.submit(frame) } else { inference.submit(frame) }
         guard frame.id % 15 == 0 else { return }
         var fps = 0.0
         if let w = fpsWindow, frame.timestamp > w.time { fps = Double(frame.id - w.frames) / (frame.timestamp - w.time) }
@@ -111,7 +118,6 @@ final class AppModel {
         s.lastFinished = result.finishedTimestamp
         s.runs += 1
         statuses[result.modelID] = s
-        benchmark?.record(result)
         results[result.modelID] = result
         maskImages[result.modelID] = mask
     }
@@ -126,47 +132,88 @@ final class AppModel {
     }
 
     func startBenchmark() {
-        let ready = Set(statuses.filter { $0.value.state == .ready }.map(\.key))
-        let segments = Benchmark.defaultSegments(ready: ready)
-        guard !segments.isEmpty, !isRecording else {
-            benchmarkStatus = "Benchmark needs the square and camera-shaped Model 3 exports, and no recording"
+        guard benchmark == nil, !isRecording else { return }
+        let args = ProcessInfo.processInfo.arguments
+        let scale = args.firstIndex(of: "-benchmark").flatMap { args.indices.contains($0 + 1) ? Double(args[$0 + 1]) : nil } ?? 1
+        let available = Set(specs.map(\.id).filter { ModelCatalog.compiledModelURL($0) != nil })
+        let plan = BenchmarkPlan.standard(available: available, scale: scale)
+        guard !plan.isEmpty else {
+            benchmarkStatus = "Benchmark needs the Model 3 exports in the app"
             return
         }
-        let args = ProcessInfo.processInfo.arguments
-        let seconds = args.firstIndex(of: "-benchmark").flatMap { args.indices.contains($0 + 1) ? Double(args[$0 + 1]) : nil }
-        benchmark = Benchmark(segments: segments, duration: seconds ?? 20)
+        for spec in specs { setModel(spec.id, enabled: false) }
+        UIApplication.shared.isIdleTimerDisabled = true
+        lock.lock()
+        benchmark = Benchmark(plan: plan)
+        lock.unlock()
     }
 
     private func stepBenchmark() {
-        if autoBenchmark, framesReceived > 90, !statuses.values.contains(where: { $0.state == .loading }) {
+        if autoDemo, framesReceived > 30 {
+            autoDemo = false
+            startDemo()
+        }
+        if autoBenchmark, framesReceived > 90 {
             autoBenchmark = false
             startBenchmark()
         }
-        guard let b = benchmark else { return }
-        if let models = b.advance(now: now) {
-            for spec in specs { setModel(spec.id, enabled: models.contains(spec.id)) }
+        lock.lock()
+        let bench = benchmark
+        lock.unlock()
+        guard let b = bench else { return }
+        let device = UIDevice.current
+        let sample = [thermal, String(format: "%.1f", footprintMB), String(format: "%.1f", availableMB),
+                      String(format: "%.2f", cameraFPS), String(framesReceived), String(framesMissedByARKit),
+                      String(format: "%.3f", device.batteryLevel), device.batteryState == .charging || device.batteryState == .full ? "1" : "0"]
+        if let seg = b.tick(now: now, sample: sample) {
+            if seg.depth != depthOn {
+                depthOn = seg.depth
+                camera.setDepth(seg.depth)
+            }
+            if seg.record && !isRecording {
+                startRecording(mount: "benchmark (static)", cameraHeightCm: nil, notes: "benchmark segment \(b.index)")
+            } else if !seg.record && isRecording {
+                stopRecording()
+            }
         }
-        b.sample(now: now, cameraFPS: cameraFPS, skipped: inferenceSkipped)
-        if let seg = b.current {
-            benchmarkStatus = "Benchmark \(b.index + 1)/\(b.segments.count): \(seg.label) - keep the phone still and pointed at a scene"
+        if let seg = b.current, !b.isFinished {
+            benchmarkStatus = "Benchmark \(b.index + 1)/\(b.plan.count): \(seg.label) [\(seg.computeUnits)]. Keep the phone still."
         } else if b.isFinished {
+            lock.lock()
             benchmark = nil
+            lock.unlock()
+            if isRecording { stopRecording() }
+            if !depthOn { depthOn = true; camera.setDepth(true) }
+            UIApplication.shared.isIdleTimerDisabled = false
+            let info: [String: Any] = ["device_model": DeviceDiagnostics.modelIdentifier, "os_version": device.systemVersion,
+                                       "camera_video_format": videoFormat,
+                                       "app_version": Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") ?? "?",
+                                       "note": "live ARKit camera; inference serialised on the newest frame"]
             do {
-                try b.write(loadTimesMs: loadTimesMs, videoFormat: videoFormat)
-                benchmarkStatus = "Benchmark saved: Benchmarks/\(b.folder.lastPathComponent)"
+                try b.write(info: info)
+                benchmarkStatus = "Benchmark saved: Benchmarks/\(b.folder.lastPathComponent)" + (b.aborted.map { " (stopped: \($0))" } ?? "")
             } catch {
                 benchmarkStatus = "Benchmark not saved: \(error.localizedDescription)"
             }
         }
     }
 
-    func setModel(_ id: String, enabled: Bool) {
+    /// Demonstration preset: the provisional deployment pair at fixed rates (3A 15 Hz, 3B 5 Hz on the 30 fps camera),
+    /// everything else off. Fixed rates only; the adaptive scheduler is a later, team-agreed milestone.
+    static let demo = [("model3a_e7_736x960", 2), ("model3b_e3_480x640", 6)]
+
+    func startDemo() {
+        for spec in specs { setModel(spec.id, enabled: false) }
+        for (id, every) in Self.demo where statuses[id]?.state != .missing { setModel(id, enabled: true, every: every) }
+    }
+
+    func setModel(_ id: String, enabled: Bool, every: Int = 1) {
         statuses[id]?.enabled = enabled
         statuses[id]?.runs = 0
         statuses[id]?.lastFinished = nil
         results[id] = nil
         maskImages[id] = nil
-        inference.setEnabled(id, enabled)
+        inference.setEnabled(id, enabled, every: every)
     }
 
     func setActive(_ active: Bool) {

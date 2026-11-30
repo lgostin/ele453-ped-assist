@@ -1,0 +1,84 @@
+{
+ "id": "model3a_e7_960",
+ "images": 341,
+ "image_source": "val_portrait_3x4.txt",
+ "compute_units": "cpu",
+ "raw_head": {
+  "best_class_score_absdiff": {
+   "mean": 0.0028638179107669036,
+   "p99": 0.017787384092807744,
+   "max": 0.2785182595252991,
+   "anchors": 89628
+  },
+  "box_absdiff_px": {
+   "mean": 0.1487274555058857,
+   "p99": 0.7521046447753912,
+   "max": 14.778778076171875
+  }
+ },
+ "T_vs_C_conversion": {
+  "boxes_a": 4030,
+  "boxes_b": 4035,
+  "matched": 3992,
+  "class_agreement": 0.999749498997996,
+  "mean_iou": 0.9809340982144156,
+  "p05_iou": 0.9449843700809458,
+  "min_iou": 0.6615892358272313,
+  "mean_dconf": 0.005323739365546953,
+  "p95_dconf": 0.012103796005249023,
+  "max_dconf": 0.5626720190048218,
+  "threshold_crossings": 71,
+  "no_counterpart": 0,
+  "images_with_different_reports": 65
+ },
+ "C_vs_A_nms_implementation": {
+  "boxes_a": 4035,
+  "boxes_b": 4056,
+  "matched": 4035,
+  "class_agreement": 1.0,
+  "mean_iou": 0.9992269706879686,
+  "p05_iou": 0.9999999999982851,
+  "min_iou": 0.7004062562375144,
+  "mean_dconf": 0.0005731117060888449,
+  "p95_dconf": 0.0,
+  "max_dconf": 0.5638046264648438,
+  "threshold_crossings": 11,
+  "no_counterpart": 0,
+  "images_with_different_reports": 11
+ },
+ "T_vs_A_total": {
+  "boxes_a": 4030,
+  "boxes_b": 4056,
+  "matched": 3999,
+  "class_agreement": 0.9997499374843711,
+  "mean_iou": 0.9807467660161733,
+  "p05_iou": 0.9435103597950916,
+  "min_iou": 0.6615892358272313,
+  "mean_dconf": 0.005331779898112285,
+  "p95_dconf": 0.012175172567367554,
+  "max_dconf": 0.41281139850616455,
+  "threshold_crossings": 76,
+  "no_counterpart": 0,
+  "images_with_different_reports": 67
+ },
+ "labelled": {
+  "T": {
+   "mAP50": 0.6448,
+   "precision": 0.7025,
+   "recall": 0.6173,
+   "detections": 4030
+  },
+  "C": {
+   "mAP50": 0.6451,
+   "precision": 0.7037,
+   "recall": 0.6195,
+   "detections": 4037
+  },
+  "A": {
+   "mAP50": 0.6439,
+   "precision": 0.7004,
+   "recall": 0.6195,
+   "detections": 4056
+  }
+ }
+}
