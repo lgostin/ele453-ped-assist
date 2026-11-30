@@ -1,14 +1,19 @@
-# Training defaults for the desktop workstation
+# Training defaults for Daniel's desktop workstation
 
 Measured on 2026-11-30 (Ryzen 9 9950X3D, 96 GB RAM, RTX 5080 16 GB, Windows 11, Ultralytics 8.4.220); evidence in
 [`results/workstation/throughput_v1/`](../results/workstation/throughput_v1/README.md). These are defaults for
-**new** training runs. Finished runs keep the settings recorded in their `results/` folders and are not retrained.
+**new** training runs **on this one machine**. Finished runs keep the settings recorded in their `results/` folders
+and are not retrained.
+
+**Other machines do not inherit these settings.** Worker count, batch size and memory use depend on the CPU, GPU,
+RAM and operating system (each Windows worker alone cost ≈ 2.5 GB here). Contributors on other hardware calibrate
+their own machine with the procedure below, or keep their training scripts' own defaults.
 
 The safeguards in `CLAUDE.md` still apply unchanged: one GPU job at a time through `scripts/resource_monitor.py`,
-GPU memory 10–12 GB (at most 13 GB sustained), RAM below 75 % (at most 85 %), no sustained paging, and a check for
+this machine's budgets of GPU memory 10–12 GB (at most 13 GB sustained), RAM below 75 % (at most 85 %), no sustained paging, and a check for
 leftover `python.exe` processes after every job.
 
-## Workstation-wide (any model on this machine)
+## Machine-wide on this workstation (any model)
 
 | setting | default | evidence |
 |---|---|---|
@@ -31,11 +36,14 @@ Example (640 px): `python scripts/resource_monitor.py --suspend --log <run>_reso
 models/hazards/obstacles/train_3a.py --data <data.yaml> --name <run> --batch 64 --workers 6 --cache none`.
 `train_3a.py`'s own defaults (batch 32, 8 workers, RAM cache) are kept because they reproduce 3A v1.
 
-## Calibration for a new model or input size (≈ 10 minutes)
+## Calibration for a new machine, model or input size (≈ 10 minutes)
+
+On a new machine, run step 1 first with `--workers 4 8` as well, since worker cost differs between systems.
 
 1. With the workstation defaults fixed, sweep the batch size:
    `python scripts/throughput_benchmark.py --data <data.yaml> --model <weights> --imgsz <size> --workers 6 --batch 16 32 64`.
-   Each configuration runs under the resource monitor; VRAM is capped at 12,000 MB, and the sweep stops at the first
+   Each configuration runs under the resource monitor; VRAM is capped at 12,000 MB (`--max-vram-mb`; on another GPU,
+   about 75 % of its memory), and the sweep stops at the first
    configuration that runs out of memory (Ultralytics would otherwise halve the batch silently).
 2. Choose the smallest batch within 5 % of the best images/s whose whole-GPU peak stays at or below 11 GB, leaving
    room for the desktop's other programs.
