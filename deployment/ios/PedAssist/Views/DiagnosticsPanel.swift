@@ -18,6 +18,12 @@ struct DiagnosticsPanel: View {
                 Button("Benchmark") { model.startBenchmark() }.buttonStyle(.bordered).tint(.white)
                 Text(model.benchmarkStatus).lineLimit(2)
             }
+            if let m3 = model.model3 {
+                let eligible = m3.hazards.filter(\.eligible).count
+                Text(String(format: "Model 3: %d hazards (%d in path, %d eligible), %d expired · walking %@ · horizon %@ · %.1f ms · age %.2f s",
+                            m3.hazards.count, m3.hazards.filter { $0.path == "in" }.count, eligible, m3.expired.count,
+                            m3.walking.state, m3.horizon.source, model.model3Ms, model.now - m3.t))
+            }
             Divider()
             ForEach(model.specs) { spec in
                 row(spec, model.statuses[spec.id] ?? ModelStatus())

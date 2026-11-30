@@ -58,6 +58,8 @@ final class InferenceRunner {
     var onState: ((String, ModelState) -> Void)?
     var onResult: ((ModelResult) -> Void)?
     var onLoaded: ((String, Double) -> Void)?   // model id, load (and compile-cache) time in ms
+    /// After each processed frame (inference queue): the models that ran on it and their outputs.
+    var onFrame: ((CameraFrame, [String: ModelOutput]) -> Void)?
 
     private let queue = DispatchQueue(label: "inference", qos: .userInitiated)
     private let mailbox = FrameMailbox()
@@ -116,6 +118,9 @@ final class InferenceRunner {
         }
     }
 
+    /// Runs `body` on the inference queue (for state that lives there, e.g. resetting Model 3's tracks).
+    func onQueue(_ body: @escaping () -> Void) { queue.async(execute: body) }
+
     /// Camera queue: hand over the newest frame and return immediately.
     func submit(_ frame: CameraFrame) {
         lock.lock()
@@ -133,6 +138,7 @@ final class InferenceRunner {
             let ids = specs.map(\.id).filter(enabled.contains)
             lock.unlock()
             let image = frame.canonicalImage()
+            var ran: [String: ModelOutput] = [:]
             for id in ids {
                 guard let model = models[id] else { continue }
                 // Fixed rate: at least `every` frames since this model last ran (newest frame, so no backlog)
@@ -140,6 +146,7 @@ final class InferenceRunner {
                 lastRunFrame[id] = frame.id
                 do {
                     let (output, timings) = try model.run(image, width: frame.canonicalWidth, height: frame.canonicalHeight)
+                    ran[id] = output
                     onResult?(ModelResult(modelID: id, frameID: frame.id, captureTimestamp: frame.timestamp,
                                           finishedTimestamp: CACurrentMediaTime(), frameWidth: frame.canonicalWidth,
                                           frameHeight: frame.canonicalHeight, timings: timings, output: output))
@@ -148,6 +155,7 @@ final class InferenceRunner {
                     onState?(id, .failed("inference: \(error.localizedDescription)"))
                 }
             }
+            if !ran.isEmpty { onFrame?(frame, ran) }
         }
     }
 }

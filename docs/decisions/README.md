@@ -32,6 +32,8 @@ training campaign E1–E7, recommended 3A / 3B models, stopped at the model sele
 stopped at the runtime integration checkpoint.
 [`2026-11-30-ios-foundation-handoff.md`](2026-11-30-ios-foundation-handoff.md): iPhone deployment foundation (ARKit
 acquisition, recorder, Core ML tooling, diagnostics app); weights still to transfer, device not yet run.
+[`2026-11-30-ios-runtime-integration.md`](2026-11-30-ios-runtime-integration.md): Model 3 component ported to Swift
+(11 fixtures replay); proposed LiDAR geometric-hazard interface and Models 1 / 2 integration needs.
 
 **Branch reconciliation (2026-11-30):** `feat/hazards-foundation`'s shared evaluation partition ADR was numbered
 0007, like `main`'s Models 1 / 2 v1 ADR. Main's record keeps 0007; the partition ADR is now 0009. Handoffs written

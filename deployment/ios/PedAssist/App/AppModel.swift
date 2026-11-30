@@ -20,6 +20,7 @@ final class AppModel {
     @ObservationIgnored let motion = MotionSource()
     @ObservationIgnored let inference = InferenceRunner(specs: ModelCatalog.bundled())
     @ObservationIgnored let preview = PreviewFrameSlot()
+    @ObservationIgnored let model3Live: Model3Live         // used on the inference queue only
 
     var cameraStatus = ARCameraSource.isSupported ? "Starting camera" : "ARKit unavailable (simulator?)"
     var tracking = "-"
@@ -41,6 +42,8 @@ final class AppModel {
     var videoFormat = "-"
     var benchmarkStatus = ""
     var loadTimesMs: [String: Double] = [:]
+    var model3: Model3Output?                  // latest spatial / temporal Model 3 result (demo)
+    var model3Ms = 0.0                         // its processing time (moving average)
 
     // The recorder is shared by the camera and motion queues (guarded by `lock`); the rest is camera-queue only
     @ObservationIgnored private let lock = NSLock()
@@ -58,12 +61,25 @@ final class AppModel {
     var specs: [ModelSpec] { inference.specs }
 
     init() {
+        model3Live = Model3Live(sources: Dictionary(uniqueKeysWithValues: ModelCatalog.bundled()
+            .filter { $0.role == "3a" || $0.role == "3b" }.map { ($0.id, $0.role) }))
         for spec in specs { statuses[spec.id] = ModelStatus() }
         camera.onStatus = { message in DispatchQueue.main.async { self.cameraStatus = message } }
         camera.onFrame = { [weak self] frame in self?.handle(frame) }
         motion.onSample = { [weak self] sample in self?.activeRecorder()?.append(motion: sample) }
         inference.onState = { id, state in DispatchQueue.main.async { self.statuses[id]?.state = state } }
         inference.onLoaded = { id, ms in DispatchQueue.main.async { self.loadTimesMs[id] = ms } }
+        // Model 3 spatial / temporal step on every frame where 3A or 3B ran (inference queue)
+        inference.onFrame = { [weak self] frame, outputs in
+            guard let self, outputs.keys.contains(where: { self.model3Live.sources[$0] != nil }) else { return }
+            let start = CACurrentMediaTime()
+            let out = self.model3Live.process(frame, outputs: outputs)
+            let ms = (CACurrentMediaTime() - start) * 1000
+            DispatchQueue.main.async {
+                self.model3 = out
+                self.model3Ms += 0.1 * (ms - self.model3Ms)
+            }
+        }
         inference.onResult = { result in
             let mask = Self.maskImage(result)
             DispatchQueue.main.async { self.store(result, mask: mask) }
@@ -129,6 +145,7 @@ final class AppModel {
         availableMB = DeviceDiagnostics.availableMB
         inferenceSkipped = inference.skippedFrames
         stepBenchmark()
+        if demoStarted != nil { writeDemoStatus() }
     }
 
     func startBenchmark() {
@@ -202,9 +219,45 @@ final class AppModel {
     /// everything else off. Fixed rates only; the adaptive scheduler is a later, team-agreed milestone.
     static let demo = [("model3a_e7_736x960", 2), ("model3b_e3_480x640", 6)]
 
+    @ObservationIgnored private var demoStarted: TimeInterval?
+
     func startDemo() {
+        demoStarted = now
         for spec in specs { setModel(spec.id, enabled: false) }
+        // Model 3's tracks start fresh with the demo pair
+        inference.onQueue { [model3Live] in model3Live.reset() }
         for (id, every) in Self.demo where statuses[id]?.state != .missing { setModel(id, enabled: true, every: every) }
+    }
+
+    /// Documents/Diagnostics/demo_status.json every refresh while the demo runs, so a connected Mac can check the live
+    /// demonstration without looking at the screen (xcrun devicectl device copy from ...).
+    private func writeDemoStatus() {
+        var models: [String: Any] = [:]
+        for (id, _) in Self.demo {
+            guard let st = statuses[id] else { continue }
+            var m: [String: Any] = ["state": "\(st.state)", "enabled": st.enabled, "results": st.runs,
+                                    "rate_hz": st.rateHz, "infer_ms": st.timings.inferenceMs]
+            if let r = results[id], case .detections(let d) = r.output {
+                m["boxes_latest"] = d.count
+                m["latest_classes"] = d.map(\.cls)
+                m["age_s"] = now - r.captureTimestamp
+            }
+            models[id] = m
+        }
+        if let m3 = model3 {
+            models["model3"] = ["hazards": m3.hazards.count, "in_path": m3.hazards.filter { $0.path == "in" }.count,
+                                "eligible": m3.hazards.filter(\.eligible).count, "expired": m3.expired.count,
+                                "walking": m3.walking.state, "horizon": m3.horizon.source, "ms": model3Ms,
+                                "age_s": now - m3.t, "classes": m3.hazards.map(\.cls)]
+        }
+        let status: [String: Any] = ["seconds_since_start": now - (demoStarted ?? now), "camera": cameraStatus,
+                                     "camera_fps": cameraFPS, "tracking": tracking, "thermal": thermal,
+                                     "footprint_mb": footprintMB, "models": models]
+        let dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("Diagnostics")
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        if let data = try? JSONSerialization.data(withJSONObject: status, options: [.prettyPrinted, .sortedKeys]) {
+            try? data.write(to: dir.appendingPathComponent("demo_status.json"))
+        }
     }
 
     func setModel(_ id: String, enabled: Bool, every: Int = 1) {

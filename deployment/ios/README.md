@@ -38,7 +38,8 @@ deployment/ios/
     Acquisition/        ARCameraSource, CameraFrame, MotionSource, FrameGeometry (coordinate conventions)
     Recording/          SessionRecorder, RecordingFormat (CSV / session.json), DepthPNG, RecordingLibrary
     Inference/          ModelCatalog.json + .swift, Letterbox, YOLODetector, CrosswalkSegmenter, InferenceRunner
-    Diagnostics/        thermal state, memory
+    Diagnostics/        thermal state, memory, on-device benchmark
+    Perception/         Model 3 spatial / temporal component (Swift port, fixture-validated) and its live bridge
     Views/              preview, overlay, diagnostics panel, recordings list
   PedAssistTests/       geometry, letterbox / decoding, recording format, recorder end to end, Core ML parity
 ```
@@ -169,6 +170,13 @@ Raw sessions on the Mac are in `artifacts/recordings/iphone/` (read-only after t
 
 Start each session with three sharp left-right turns (the sync check needs them). Before the recorder is used for
 evaluation: record on the device, run both checks, and confirm the sync offset is within one frame (33 ms).
+
+## Model 3 spatial / temporal component
+
+`Perception/` is the Swift port of `models/hazards/perception/model3.py` (reference `eb61ee0`); all 11 portable
+fixtures replay within tolerance (`TEST_RUNNER_PEDASSIST_MODEL3_FIXTURES=<fixture folder> xcodebuild test ...`).
+`Model3Live` feeds it the live detectors, gravity, pose and camera rotation. Details and the proposed LiDAR / Models
+1-2 interfaces: `docs/decisions/2026-11-30-ios-runtime-integration.md`.
 
 ## Demonstration and on-device benchmark
 
