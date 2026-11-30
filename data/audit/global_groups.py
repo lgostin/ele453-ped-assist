@@ -1,4 +1,4 @@
-"""Global leak groups across every audited dataset (ADR 0007, step 1).
+"""Global leak groups across every audited dataset (ADR 0009, step 1).
 
     python data/audit/global_groups.py --audit-dirs <data root>/reports/audit <data root>/reports/audit_hazards \
         <data root>/reports/audit_ground --pairs <data root>/reports/audit_cross/cross_dataset_pairs.csv \

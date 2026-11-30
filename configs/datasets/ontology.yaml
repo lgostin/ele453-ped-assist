@@ -22,7 +22,7 @@ traffic_signals:
   classes:            # detection class ids for the coarse export (YOLO order)
     0: ped_go          # lit go indication: green walking figure (intl) OR white walking figure (US)
     1: ped_stop        # lit stop indication: red standing figure (intl) OR orange hand (US), steady or flashing
-    2: ped_countdown   # numeric countdown display. RESERVED: no source provides countdown boxes
+    2: ped_countdown   # numeric countdown display whose figure lamp is dark (boxes from rf_pedtl 'yellow' only)
     3: ped_unknown     # pedestrian head visible, state not determinable (side/back view, dark, occluded)
     4: veh_red
     5: veh_yellow
@@ -66,6 +66,26 @@ traffic_signals:
       signal-light:
                    {target: null, action: exclude_image, basis: verified,
                     note: "2 instances; class name has no defined state semantics."}
+
+    uci_pedsignals:      # US signals, Roboflow train split is augmented (flip/rotate/shear copies)
+      Walk:        {target: ped_go,   action: keep, style: us_hand_figure, basis: verified,
+                    note: "White walking figure; boxes cover lamp or whole head. One empty/black crop seen in 24."}
+      Don-t Walk:  {target: ped_stop, action: keep, style: us_hand_figure, basis: verified,
+                    note: "Orange/red hand, often whole head; some blurry low-resolution heads."}
+
+    rf_pedtl:            # imagelable-a v16: PTL-style photos (China) + video frames + web images
+      green:           {target: ped_go,   action: keep, style: intl_figure, basis: verified,
+                        note: "Lit green walking figure; box covers the head."}
+      red:             {target: ped_stop, action: keep, style: intl_figure, basis: verified,
+                        note: "Lit red/amber standing figure; a few US hands and blurry heads."}
+      countdown_green: {target: ped_go,   action: keep, style: intl_figure, basis: verified,
+                        note: "Green figure lit WITH countdown digits; box usually spans figure + digits. PTL treats this phase as WAIT for the GO decision; the detector keeps it as ped_go (the lit indication)."}
+      countdown_red:   {target: ped_stop, action: keep, style: mixed_unknown, basis: verified,
+                        note: "Red figure/hand lit with countdown digits (64 train boxes)."}
+      yellow:          {target: ped_countdown, action: keep, basis: verified,
+                        note: "NOT a vehicle amber: lit amber countdown digits with the figure lamp dark (box covers the digit panel). Only source of ped_countdown boxes."}
+      none:            {target: null, action: drop_box, basis: verified,
+                        note: "Dark/unlit heads, a few vehicle heads. Dropping the box keeps the image as a correct negative for go/stop/countdown; veh_* and ped_unknown are masked for this source."}
 
   image_level:          # NOT detection: no boxes may be generated from these labels
     ptl:

@@ -1,37 +1,65 @@
 # Model 2: signals and infrastructure
 
-**Owner:** pending team confirmation (see `CONTRIBUTING.md`). **Status:** not started. Data prepared; baseline precursor exists.
+**Owner:** Lola Gostin. **Status:** v1 trained (YOLOv8n, 640 px, per-source class-loss masking);
+results in [`results/signals/yolov8n_640_masked/`](../../results/signals/yolov8n_640_masked/).
 
 ## Responsibility
 
-- Pedestrian WALK / DON'T WALK recognition.
-- APS / pedestrian pushbutton localization.
-- Optional: vehicle traffic-signal recognition.
+- Pedestrian WALK / DON'T WALK recognition (`ped_go`, `ped_stop`; `ped_go` means the signal *displays* go,
+  never that crossing is safe).
+- APS / pedestrian pushbutton localization (`aps_button`).
+- Optional: vehicle traffic-signal recognition (`veh_*`).
 
-Runs at a context-dependent frequency (more often near a crossing), with periodic fallback
-monitoring when no crossing context is present.
+Runs at a context-dependent frequency (more often near a crossing), with periodic fallback monitoring.
 
-| | |
+## v1 approach
+
+One YOLOv8n detector (COCO-pretrained) with 9 classes: Daniel's 8-class signal ontology
+(`configs/datasets/ontology.yaml`) plus `aps_button` (class 8). Input 640 px, because signal lamps are small.
+
+**Per-source class-loss masking** (`masked.py`). Each source labels only some classes:
+
+| Source | Labels |
 |---|---|
-| Agreed | separate subsystem; context-dependent frequency with periodic fallback |
-| Initial approach | YOLOv8n |
-| Open | input resolution; single- vs two-stage; box granularity (`--nested-policy`); whether to drop `ped_countdown` from v1; whether pushbuttons share the network with signals or need their own data/model |
+| TLoNY (New York) | ped_go, ped_stop, ped_unknown, veh_red, veh_yellow, veh_green, veh_unknown |
+| Roboflow pedestrian traffic light v1 | ped_go, ped_stop |
+| Baseline pushbutton crops (US street assets) | aps_button |
 
-## Starting points
+Without masking, a vehicle light that is visible but unlabelled in a Roboflow photo, or a signal in a
+pushbutton photo, would be trained as background. The classification loss of image $b$, class $c$ is
+multiplied by $M_{b,c} = 1$ if that image's source labels class $c$, else $0$, so unlabelled classes are
+ignored for that image. `ped_countdown` has no boxes in any source, so it is masked everywhere and
+never trained; ignore it at inference.
 
-- **Baseline precursor:** baseline Model B (`models/baseline/`) already detects `aps_button`,
-  `ped_walk`, `ped_dont_walk` (test AP50 0.598 / 0.927 / 0.844). Use it as the comparison point.
-- **Prepared data:** `$PED_ASSIST_DATA_ROOT/prepared/traffic_signals/yolo_v1/data.yaml`, an 8-class
-  ontology (`configs/datasets/ontology.yaml`, `traffic_signals`). This set contains **no pushbutton
-  data**; the pushbutton source is the baseline's Roboflow set (`configs/datasets/baseline_sources.yaml`).
-- **Evaluation:** PTL is image-level only, so use it for signal-state evaluation, never for boxes.
-  `evaluation/benchmarks/ptl_signal_eval.py` reports accuracy, reject rate and the dangerous error
-  (WALK predicted when the truth is DON'T WALK).
+## Data
 
-Read `docs/datasets/DATASET_REPORT.md` §7.1, §8.2 and §9 before training. Partial labels across
-sources need per-source class-loss masking (`annotated_classes_by_source` in the prepared `data.yaml`).
+`$PED_ASSIST_DATA_ROOT/prepared/signals_aps_v1/` (built by `build_dataset.py`): images hard-linked from
+`prepared/traffic_signals/yolo_v1` and the baseline merged set, labels rewritten (pushbutton 0 → 8).
 
-## Planned files
+| Split | Roboflow | TLoNY | Pushbutton |
+|---|---|---|---|
+| train | 853 | 127 | 1,748 |
+| val | 127 | 23 | 288 |
+| test | 119 | 0 | 101 |
 
-`model.py`, `dataset.py`, `train.py`, `evaluate.py`, `export.py`. Add each one when it is
-implemented. Training outputs go to `artifacts/runs/`; results summaries go to `results/signals/`.
+## Files
+
+| File | What |
+|---|---|
+| `build_dataset.py` | build the 9-class view and per-source lists |
+| `masked.py` | masked loss, model and trainer; converts saved weights back to a plain `DetectionModel` |
+| `train.py` | train (150 epochs, patience 30, `fliplr=0`) |
+| `evaluate.py` | per-source box metrics (only classes that source labels) + PTL image-level go/stop with unsafe-GO rate |
+
+```powershell
+$env:PED_ASSIST_DATA_ROOT = "C:/ele453project/d"
+python models/signals/build_dataset.py
+python models/signals/train.py
+python models/signals/evaluate.py --weights artifacts/runs/signals/yolov8n_640_masked/weights/best.pt
+```
+
+## Open
+
+- Two-stage design (head detector + high-resolution state classifier) for tiny TLoNY signals (`DATASET_REPORT.md` §10).
+- Countdown labels; more US pedestrian signals; PTL signal boxes (§9).
+- Whether pushbuttons stay in this network or get their own (ARCHITECTURE.md §10).

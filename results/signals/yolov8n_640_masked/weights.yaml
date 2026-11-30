@@ -1,0 +1,19 @@
+# Metadata and checksum for Model 2 v1 weights. The binary is not tracked (.gitignore: *.pt, artifacts/).
+name: yolov8n_640_masked
+role: signals                     # Model 2: signals and infrastructure (incl. APS pushbutton)
+architecture: yolov8n             # COCO-pretrained, fine-tuned; saved as a plain ultralytics DetectionModel
+imgsz: 640
+classes: [ped_go, ped_stop, ped_countdown, ped_unknown, veh_red, veh_yellow, veh_green, veh_unknown, aps_button]
+untrained_classes: [ped_countdown]   # no labels in any source; ignore at inference
+file: artifacts/weights/signals/yolov8n_640_masked/best.pt
+bytes: 6514026
+sha256: fa256db55c554a7b0ddd1f636169fc2d9b25ed1c74af0b35744a9f32a0aee0b4
+training:
+  script: models/signals/train.py  (masking: models/signals/masked.py)
+  args: args.yaml
+  best_epoch: 45
+  dataset: <data root>/prepared/signals_aps_v1/data.yaml   # models/signals/build_dataset.py
+  dataset_manifest: data/manifests/prepared/traffic_signals/stats.json   # reproduced exactly
+  aps_source: baseline merged set (data/preparation/merge_baseline.py), ped_push_button__* only
+  base_commit: 01ec6b092506799eadb02e0f6336b7ccaf29396a
+results: README.md

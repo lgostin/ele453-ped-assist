@@ -11,7 +11,7 @@ Pool (13 classes: hazards_3a ids 0-11, surface_damage 12):
   walkscapes       new: frames verified by eye to show no surface damage (reports/review_3b_negatives/review.csv)
 v1 evaluation splits are kept unchanged, so v1 and v2 models are compared on the same images.
 
-Leakage (ADR 0007 option B): a training image is excluded when its global group (data/audit/global_groups.py), or
+Leakage (ADR 0009 option B): a training image is excluded when its global group (data/audit/global_groups.py), or
 a PTL shot within 2 frames of it, contains any evaluation image: an official val/test image of a Model 1/2 dataset
 (PTL, CeyMo, WalkScapes, Roboflow lights, TLoNY) or a val/test image of this pool.
 

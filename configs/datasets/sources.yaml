@@ -89,6 +89,51 @@ datasets:
     provenance: Chabros et al., Applied Sciences 2026; 10 Polish cities; smartphone
     include: true
 
+  uci_pedsignals:
+    name: UCI Senior Project "Pedestrian Signals" v10 (Roboflow)
+    dir: rf_uci_pedsignals_v10
+    adapter: yolo_det
+    task: object_detection
+    images: "{split}/images"
+    labels: "{split}/labels"
+    splits: [train, valid, test]
+    class_names: ["Don-t Walk", "Walk"]            # filled from the export's data.yaml after download
+    official_test: test
+    resplittable: [train, valid]
+    license: CC BY 4.0 (Roboflow Universe)
+    provenance: US walk figure / orange hand; many photos of a screen (fisheye); train split augmented by Roboflow (flip/rotate/shear)
+    include: true
+
+  rf_pedtl:
+    name: Roboflow "pedestrian traffic lights" v16 (imagelable-a)
+    dir: rf_pedtl_imagelable_v16
+    adapter: yolo_det
+    task: object_detection
+    images: "{split}/images"
+    labels: "{split}/labels"
+    splits: [train, valid, test]
+    class_names: [countdown_green, countdown_red, green, none, red, yellow]            # filled from the export's data.yaml after download
+    official_test: test
+    resplittable: [train, valid]
+    license: CC BY 4.0 (Roboflow Universe)
+    provenance: unknown; classes match PTL naming (red/green/countdown_green/none) -> check overlap with PTL
+    include: true
+
+  rf_combined:
+    name: Roboflow "Combined Proj" v2 (computervision-k6ypi)
+    dir: rf_combined_proj_v2
+    adapter: yolo_det
+    task: object_detection
+    images: "{split}/images"
+    labels: "{split}/labels"
+    splits: [train, valid, test]
+    class_names: ["0 cross walk", "1 curb ramp", "2 pedestrian sign", "3 stop sign", "4 textured paving", "5 traffic light post", "6 button", "7 signal"]            # filled from the export's data.yaml after download
+    official_test: test
+    resplittable: [train, valid]
+    license: CC BY 4.0 (Roboflow Universe)
+    provenance: street assets incl. button, signal, cross walk, curb ramp, textured paving; likely US (unverified)
+    include: true
+
   # Model 3 sources. include: false keeps them out of the default (Models 1 and 2) audit; audit them with
   #   python data/audit/audit_datasets.py --datasets rod guidecane hrp4k --out <data root>/reports/audit_hazards
   rod:

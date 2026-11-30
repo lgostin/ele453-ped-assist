@@ -22,7 +22,7 @@ folder into `obstacles/`, `ground/` and `spatial/` only when their implementatio
 | Agreed | always on; 3A uses a COCO-pretrained YOLO; spatial interpretation uses tracking, geometry and the walking corridor |
 | Decided (2026-11-29) | 3A ontology `hazards_3a` v1 (12 classes, `configs/datasets/ontology.yaml`); first 3A trains on GuideCaneOD only at 640 px; ROD kept for a later supplementary experiment; Canny proposals not used for 3B |
 | Decided (2026-11-29) | 3B v1: single-class YOLOv8n `surface_damage`, ontology `hazards_3b` v1; RDD2022 excluded until official labels are recovered |
-| Open | whether the trained 3A replaces COCO weights in the runtime (and the runtime input size); 3B adoption, box vs mask output, rate or merge into 3A; shared external evaluation partition (ADR 0007); depth sensor use |
+| Open | whether the trained 3A replaces COCO weights in the runtime (and the runtime input size); 3B adoption, box vs mask output, rate or merge into 3A; shared external evaluation partition (ADR 0009); depth sensor use |
 
 ## Existing implementation to build on
 
