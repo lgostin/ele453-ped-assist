@@ -1,0 +1,31 @@
+{
+ "new_images": 4057,
+ "groups": 2622,
+ "excluded_eval_overlap": {},
+ "written_by_source_split_label": {
+  "rf_cw_addinedu_inst/train/neg": 1,
+  "rf_cw_addinedu_inst/train/pos": 399,
+  "rf_cw_addinedu_ss/test/neg": 2,
+  "rf_cw_addinedu_ss/test/pos": 60,
+  "rf_cw_addinedu_ss/train/neg": 6,
+  "rf_cw_addinedu_ss/train/pos": 418,
+  "rf_cw_addinedu_ss/val/pos": 122,
+  "rf_cw_janissy/test/neg": 295,
+  "rf_cw_janissy/test/pos": 129,
+  "rf_cw_janissy/train/neg": 332,
+  "rf_cw_janissy/train/pos": 766,
+  "rf_cw_janissy/val/neg": 213,
+  "rf_cw_janissy/val/pos": 214,
+  "rf_cw_tcc/test/pos": 373,
+  "rf_cw_tcc/train/pos": 397,
+  "rf_cw_tcc/val/pos": 330
+ },
+ "list_sizes": {
+  "test_all": 1172,
+  "test_strict": 1019,
+  "train_all": 6491,
+  "train_strict": 2549,
+  "val_all": 1192,
+  "val_strict": 979
+ }
+}

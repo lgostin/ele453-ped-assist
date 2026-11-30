@@ -54,7 +54,8 @@ def build_cache(list_file: Path, size: int) -> dict:
     """Decode and letterbox every image in a list once; return paths of the .npy caches."""
     files = [ln.strip() for ln in Path(list_file).read_text(encoding="utf-8").splitlines() if ln.strip()]
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    stem = f"{Path(list_file).stem}_{size}"
+    view = Path(list_file).parents[1].name          # seg_v1, seg_v2, ...
+    stem = f"{Path(list_file).stem}_{size}" if view == "seg_v1" else f"{view}_{Path(list_file).stem}_{size}"
     img_npy, mask_npy = CACHE_DIR / f"{stem}_img.npy", CACHE_DIR / f"{stem}_mask.npy"
     if not (img_npy.exists() and mask_npy.exists()) or np.load(mask_npy, mmap_mode="r").shape[0] != len(files):
         print(f"[cache] {list_file.name}: {len(files)} images -> {size}x{size}", flush=True)

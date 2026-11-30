@@ -93,12 +93,13 @@ def main():
     ap.add_argument("--lr", type=float, default=5e-4)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--name", default=None)
+    ap.add_argument("--seg", default="seg_v1", help="view under prepared/crossing_context (seg_v1, seg_v2)")
     a = ap.parse_args()
     name = a.name or f"lraspp_mbv3_{a.tier}_{a.size}"
     out = REPO_ROOT / "artifacts" / "runs" / "context" / name
     out.mkdir(parents=True, exist_ok=True)
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    seg = PREPARED_DIR / "crossing_context" / "seg_v1"
+    seg = PREPARED_DIR / "crossing_context" / a.seg
 
     caches = {s: build_cache(seg / "lists" / f"{s}_{a.tier}.txt", a.size) for s in ("train", "val", "test")}
     train_dl = DataLoader(CachedSeg(caches["train"], True), batch_size=a.batch, shuffle=True,
@@ -131,7 +132,8 @@ def main():
         print(f"epoch {ep:3d}  loss {hist[-1]['train_loss']:.4f}  val crosswalk IoU {val_iou:.4f}", flush=True)
         if val_iou > best:
             best = val_iou
-            torch.save({"model": model.state_dict(), "size": a.size, "tier": a.tier, "epoch": ep}, out / "best.pt")
+            torch.save({"model": model.state_dict(), "size": a.size, "tier": a.tier, "epoch": ep, "seg": a.seg},
+                       out / "best.pt")
     with open(out / "history.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(hist[0]))
         w.writeheader()
