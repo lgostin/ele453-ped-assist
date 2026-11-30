@@ -1,0 +1,113 @@
+{
+  "input_size": 512,
+  "presence": {
+    "thresh_0.002": {
+      "ceymo": {
+        "positives": 123,
+        "recall": 0.5366,
+        "negatives": 363,
+        "specificity": 0.9559
+      },
+      "fpv": {
+        "positives": 91,
+        "recall": 1.0,
+        "negatives": 0,
+        "specificity": null
+      },
+      "ptl": {
+        "positives": 511,
+        "recall": 0.9922,
+        "negatives": 0,
+        "specificity": null
+      },
+      "walkscapes": {
+        "positives": 60,
+        "recall": 0.7333,
+        "negatives": 159,
+        "specificity": 0.9623
+      }
+    },
+    "thresh_0.005": {
+      "ceymo": {
+        "positives": 123,
+        "recall": 0.5041,
+        "negatives": 363,
+        "specificity": 0.978
+      },
+      "fpv": {
+        "positives": 91,
+        "recall": 1.0,
+        "negatives": 0,
+        "specificity": null
+      },
+      "ptl": {
+        "positives": 511,
+        "recall": 0.9922,
+        "negatives": 0,
+        "specificity": null
+      },
+      "walkscapes": {
+        "positives": 60,
+        "recall": 0.6667,
+        "negatives": 159,
+        "specificity": 0.9748
+      }
+    },
+    "thresh_0.01": {
+      "ceymo": {
+        "positives": 123,
+        "recall": 0.4472,
+        "negatives": 363,
+        "specificity": 0.989
+      },
+      "fpv": {
+        "positives": 91,
+        "recall": 1.0,
+        "negatives": 0,
+        "specificity": null
+      },
+      "ptl": {
+        "positives": 511,
+        "recall": 0.9902,
+        "negatives": 0,
+        "specificity": null
+      },
+      "walkscapes": {
+        "positives": 60,
+        "recall": 0.6333,
+        "negatives": 159,
+        "specificity": 0.9748
+      }
+    },
+    "thresh_0.02": {
+      "ceymo": {
+        "positives": 123,
+        "recall": 0.2764,
+        "negatives": 363,
+        "specificity": 0.9945
+      },
+      "fpv": {
+        "positives": 91,
+        "recall": 1.0,
+        "negatives": 0,
+        "specificity": null
+      },
+      "ptl": {
+        "positives": 511,
+        "recall": 0.9883,
+        "negatives": 0,
+        "specificity": null
+      },
+      "walkscapes": {
+        "positives": 60,
+        "recall": 0.55,
+        "negatives": 159,
+        "specificity": 0.9748
+      }
+    }
+  },
+  "latency_ms_batch1": {
+    "gpu": 4.38,
+    "cpu": 27.73
+  }
+}
