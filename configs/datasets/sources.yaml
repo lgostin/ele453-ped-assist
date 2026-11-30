@@ -134,6 +134,73 @@ datasets:
     provenance: street assets incl. button, signal, cross walk, curb ramp, textured paving; likely US (unverified)
     include: true
 
+  # ---- crosswalk segmentation sources for Model 1 v2. Read directly by models/context/build_seg_v2.py (not by the
+  #      audit adapters, hence include: false). Used: janissy, tcc, addinedu_inst, addinedu_ss. Rejected after
+  #      overlay-sheet checks: fx95c (inconsistent stripe/partial masks), zero (mask size != image size).
+  #      sidewalk_semantic is gated on Hugging Face (not downloaded).
+  rf_cw_fx95c:
+    name: 'Roboflow "crosswalk_segmentation v1 (crosswalk-fx95c)"'
+    dir: rf_cw_fx95c_v1
+    adapter: none          # yolov8 export; adapter added after inspection
+    task: segmentation
+    license: CC BY 4.0 (Roboflow Universe)
+    provenance: universe.roboflow.com/crosswalk-fx95c/crosswalk_segmentation v1; viewpoint and country unverified
+    include: false
+
+  rf_cw_janissy:
+    name: 'Roboflow "Segmentation 3 v2 (janissy): Crossing, Footpath"'
+    dir: rf_cw_janissy_v2
+    adapter: none          # yolov8 export; adapter added after inspection
+    task: segmentation
+    license: CC BY 4.0 (Roboflow Universe)
+    provenance: universe.roboflow.com/janissy/segmentation-3-pqrfl v2; viewpoint and country unverified
+    include: false
+
+  rf_cw_tcc:
+    name: 'Roboflow "crosswalk seg v1 (tcc-xn3st)"'
+    dir: rf_cw_tcc_v1
+    adapter: none          # yolov8 export; adapter added after inspection
+    task: segmentation
+    license: CC BY 4.0 (Roboflow Universe)
+    provenance: universe.roboflow.com/tcc-xn3st/crosswalk-seg v1; viewpoint and country unverified
+    include: false
+
+  rf_cw_addinedu_inst:
+    name: 'Roboflow "crosswalk_project v7 (addinedu): crosswalk stripes + crosswalkAll"'
+    dir: rf_cw_addinedu_inst_v7
+    adapter: none          # yolov8 export; adapter added after inspection
+    task: segmentation
+    license: CC BY 4.0 (Roboflow Universe)
+    provenance: universe.roboflow.com/addinedu-oj0v3/crosswalk_project v7; viewpoint and country unverified
+    include: false
+
+  rf_cw_addinedu_ss:
+    name: 'Roboflow "SS_crosswalk1 v1 (addinedu), semantic"'
+    dir: rf_cw_addinedu_ss_v1
+    adapter: none          # png-mask-semantic export; adapter added after inspection
+    task: segmentation
+    license: CC BY 4.0 (Roboflow Universe)
+    provenance: universe.roboflow.com/addinedu-oj0v3/ss_crosswalk1 v1; viewpoint and country unverified
+    include: false
+
+  rf_cw_zero:
+    name: 'Roboflow "Unet_crosswalk_Detection v1 (zero-kpiaq), semantic"'
+    dir: rf_cw_zero_v1
+    adapter: none          # png-mask-semantic export; adapter added after inspection
+    task: segmentation
+    license: CC BY 4.0 (Roboflow Universe)
+    provenance: universe.roboflow.com/zero-kpiaq/unet_crosswalk_detection v1; viewpoint and country unverified
+    include: false
+
+  sidewalk_semantic:
+    name: segments/sidewalk-semantic (Hugging Face; sidewalk-level dense labels, Belgium 2021)
+    dir: hf_sidewalk_semantic
+    adapter: none          # parquet; class 3 = flat-crosswalk
+    task: semantic_segmentation
+    license: CC BY-NC 4.0 (non-commercial)
+    provenance: Segments.ai; Belgium, summer 2021
+    include: false
+
   # Model 3 sources. include: false keeps them out of the default (Models 1 and 2) audit; audit them with
   #   python data/audit/audit_datasets.py --datasets rod guidecane hrp4k --out <data root>/reports/audit_hazards
   rod:

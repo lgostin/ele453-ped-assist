@@ -1,0 +1,22 @@
+{
+  "weights": "artifacts\\runs\\context\\lraspp_mbv3_all_640_v2\\best.pt",
+  "seg": "seg_v2",
+  "split": "test",
+  "tier": "all",
+  "size": 640,
+  "iou_all": 0.8581359853848997,
+  "iou_by_source": {
+    "fpv": 0.9126396174331213,
+    "rf_cw_addinedu_ss": 0.4798551473833897,
+    "rf_cw_janissy": 0.8811745903393424,
+    "rf_cw_tcc": 0.8691396560875054,
+    "walkscapes": 0.7998448103456806
+  },
+  "images_by_source": {
+    "fpv": 91,
+    "rf_cw_addinedu_ss": 62,
+    "rf_cw_janissy": 424,
+    "rf_cw_tcc": 373,
+    "walkscapes": 222
+  }
+}
