@@ -174,3 +174,7 @@ end, at 640 (and 960 if E7 runs). Separate = 3A then 3B on the same frame; unifi
    reference ($B / B^\star$ 0.99–1.01, all 3B gates passed by `epoch65`–`epoch85`). **E6 misses its section 8
    criterion**: dog AP50 0.528 (needs 0.701) and fire_hydrant AP50 0.578 (needs 0.625); its $A$ = 0.3435. So by
    section 7, **E7 = E1's configuration (highest $A$, 0.3665) at 960 px**, batch 16, abort reference E1 at epoch 30.
+6. Size buckets for the 960 comparison (2026-11-29, written during E7 epoch 1, before any E7 result). Section 7's
+   "small-object AP50" compares E7 with its 640 counterpart on **the same objects**: buckets are defined in 640 input
+   pixels for both (`val_3a.py` now also writes `by_size_at_640` when `--imgsz` ≠ 640). Buckets in 960 input pixels
+   would move every object up by a factor 2.25 in area and compare different sets; they are reported alongside.

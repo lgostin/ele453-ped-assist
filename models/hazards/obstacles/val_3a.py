@@ -84,6 +84,8 @@ def main():
                          for i, c in enumerate(r.box.ap_class_index)}}
     images = [Path(x) for x in lst.read_text(encoding="utf-8").split()]
     res["by_size"] = size_metrics(a.out / a.split / "predictions.json", images, names, a.imgsz)
+    if a.imgsz != 640:  # same objects as a 640 model: buckets defined in 640 input pixels
+        res["by_size_at_640"] = size_metrics(a.out / a.split / "predictions.json", images, names, 640)
     tag = f"{a.split}{'_clean' if a.exclude else ''}"
     (a.out / f"metrics_{tag}.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
     print(json.dumps(res, indent=2))
