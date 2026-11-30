@@ -51,6 +51,14 @@ def coreml_detect(mlmodel, input_bgr, m, nc, conf):
     return {"xyxy": xyxy, "cls": scores.argmax(1), "conf": scores.max(1)}
 
 
+def rel(path: Path) -> str:
+    """Repository-relative path when the image is inside the repository, else its name (no machine paths in results)."""
+    try:
+        return path.resolve().relative_to(REPO_ROOT).as_posix()
+    except ValueError:
+        return path.name
+
+
 def as_list(d):
     return [[*map(float, b), int(c), float(p)] for b, c, p in zip(d["xyxy"], d["cls"], d["conf"])]
 
@@ -73,7 +81,7 @@ def verify_detect(m, images, mlmodels):
             if name != "torch_rect":
                 d["xyxy"] = unletterbox(d["xyxy"], gain, pad, w, h)
         pair = lambda a, b: compare(runs[a, "op"], runs[b, "op"], runs[a, "low"], runs[b, "low"], m["conf"])
-        row = {"image": str(path), "size": [w, h], "same_vs_rect": pair("torch_rect", "torch_same"),
+        row = {"image": rel(path), "image_path": str(path), "size": [w, h], "same_vs_rect": pair("torch_rect", "torch_same"),
                # Reference for the app's own pipeline (PedAssistTests/CoreMLParityTests.swift)
                "torch_square": as_list(runs["torch_same", "op"])}
         for unit in mlmodels:
@@ -97,7 +105,7 @@ def verify_segment(m, images, mlmodels):
             / torch.tensor(IMAGENET_STD).view(1, 3, 1, 1)
         with torch.no_grad():
             ref = net(x)["out"][0].numpy()
-        row = {"image": str(path), "size": [w, h], "prob_png": str(EXPORT_DIR / f"verify_{m['id']}_{path.stem}_prob.png")}
+        row = {"image": rel(path), "image_path": str(path), "size": [w, h], "prob_png": str(EXPORT_DIR / f"verify_{m['id']}_{path.stem}_prob.png")}
         # Reference crosswalk probability x 255 at the letterbox's resized resolution, for the app's own pipeline
         p_ref = 1 / (1 + np.exp(ref[0] - ref[1]))                 # softmax over 2 classes
         cv2.imwrite(row["prob_png"], np.round(p_ref[top:top + nh, left:left + nw] * 255).astype(np.uint8))
@@ -170,6 +178,12 @@ def main():
               "summary": summary, "per_image": rows}
     out = Path(a.out) if a.out else EXPORT_DIR
     out.mkdir(parents=True, exist_ok=True)
+    if out.resolve().is_relative_to(REPO_ROOT / "results"):
+        # Tracked results: no absolute paths and no per-box reference lists (those are for the local parity test)
+        for r in rows:
+            r.pop("image_path", None)
+            r.pop("torch_square", None)
+            r.pop("prob_png", None)
     (out / f"verify_{a.id}.json").write_text(json.dumps(report, indent=2))
     print(json.dumps(summary, indent=2))
 

@@ -1,0 +1,87 @@
+{
+ "weights_id": "model3b_e3_epoch70",
+ "images": 932,
+ "image_source": "val_positive_sources_local.txt",
+ "conf": 0.25,
+ "nms_iou": 0.5,
+ "variants": {
+  "torch_rect": {
+   "mAP50": 0.3269,
+   "per_class_AP50": {
+    "surface_damage": 0.3269
+   },
+   "boxes": 1019,
+   "precision_at_0.25": 0.5849,
+   "recall_at_0.25": 0.3042,
+   "detections_at_0.25": 530
+  },
+  "torch_square": {
+   "mAP50": 0.3278,
+   "per_class_AP50": {
+    "surface_damage": 0.3278
+   },
+   "boxes": 1019,
+   "precision_at_0.25": 0.59,
+   "recall_at_0.25": 0.3121,
+   "detections_at_0.25": 539,
+   "agreement_with_torch_rect": {
+    "boxes_a": 530,
+    "boxes_b": 539,
+    "matched": 517,
+    "class_agreement": 1.0,
+    "mean_iou": 0.9828160578409946,
+    "p05_iou": 0.938147762920389,
+    "min_iou": 0.6093030020804902,
+    "mean_dconf": 0.01631282042530592,
+    "p95_dconf": 0.06907448172569275,
+    "max_dconf": 0.4190281629562378,
+    "threshold_crossings": 35,
+    "no_counterpart": 1,
+    "images_with_different_reports": 33
+   }
+  },
+  "coreml:model3b_e3_epoch70": {
+   "mAP50": 0.3276,
+   "per_class_AP50": {
+    "surface_damage": 0.3276
+   },
+   "boxes": 1019,
+   "precision_at_0.25": 0.5824,
+   "recall_at_0.25": 0.3121,
+   "detections_at_0.25": 546,
+   "agreement_with_torch_rect": {
+    "boxes_a": 530,
+    "boxes_b": 546,
+    "matched": 518,
+    "class_agreement": 1.0,
+    "mean_iou": 0.9568160148169434,
+    "p05_iou": 0.9012997908370066,
+    "min_iou": 0.5740494520057141,
+    "mean_dconf": 0.017657235527902732,
+    "p95_dconf": 0.07054071873426437,
+    "max_dconf": 0.41773760318756104,
+    "threshold_crossings": 41,
+    "no_counterpart": 0,
+    "images_with_different_reports": 38
+   }
+  }
+ },
+ "paired_bootstrap_mAP50": {
+  "torch_square minus torch_rect": {
+   "diff": 0.001,
+   "ci95": [
+    -0.0053,
+    0.0079
+   ],
+   "resamples": 1000
+  },
+  "coreml:model3b_e3_epoch70 minus torch_rect": {
+   "diff": 0.0008,
+   "ci95": [
+    -0.0071,
+    0.0095
+   ],
+   "resamples": 1000
+  }
+ }
+}

@@ -27,7 +27,7 @@ final class CoreMLParityTests: XCTestCase {
     }
 
     private func image(_ row: [String: Any]) throws -> (CIImage, Int, Int) {
-        let path = try XCTUnwrap(row["image"] as? String)
+        let path = try XCTUnwrap(row["image_path"] as? String)
         let size = try XCTUnwrap(row["size"] as? [Int])
         return (try XCTUnwrap(CIImage(contentsOf: URL(fileURLWithPath: path))), size[0], size[1])
     }
@@ -73,7 +73,7 @@ final class CoreMLParityTests: XCTestCase {
             let confident = zip(ref, m.mask).filter { abs(Double($0.0) - 127.5) > 12.75 }
             let agree = confident.filter { ($0.0 > 127) == ($0.1 == 1) }.count
             let agreement = Double(agree) / Double(max(confident.count, 1))
-            print("PARITY segment \((row["image"] as? String ?? "").split(separator: "/").last ?? ""): "
+            print("PARITY segment \(row["image"] as? String ?? ""): "
                   + "confident pixels \(confident.count) of \(ref.count), agreement \(agreement), app fraction \(m.crosswalkFraction)")
             XCTAssertGreaterThan(confident.count, ref.count / 2)
             XCTAssertGreaterThanOrEqual(agreement, 0.99)

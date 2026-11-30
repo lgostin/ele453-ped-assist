@@ -24,6 +24,7 @@ deployment/ios/
   export_coreml.py      catalog model -> .mlpackage + compiled .mlmodelc (artifacts/exports/coreml/, git-ignored)
   verify_coreml.py      Core ML vs PyTorch on images (detection and segmentation metrics)
   parity.py             letterbox geometry and detection-set comparison used by verify_coreml.py
+  input_shape_eval.py   labelled accuracy of square vs camera-shaped inputs (AP50, P / R at conf 0.25, bootstrap)
   recording.py          read a recorded session; integrity, sync and drift checks
   recording_report.py   all sessions: depth / confidence scan, 30 s profile, SHA-256 manifest, inventory; --verify
   recording_clip.py     cut a time range into a new session folder (original untouched)
@@ -102,10 +103,10 @@ and left / top padding $p_x = \lfloor (S - \mathrm{round}(gW))/2 \rfloor$, $p_y$
 $\mathrm{round}(d/2 - 0.1)$ for integer $d$): $x = (x' - p_x)/g_x$, $y = (y' - p_y)/g_y$, clipped to the frame.
 
 Differences from the evaluated Ultralytics pipeline, to settle with the real checkpoints:
-1. **Square vs rectangular letterbox.** All metrics used Ultralytics' rectangular padding (to a multiple of 32). On the
-   fixture, the square input changed confidences by up to 0.17 (`results/ios/coreml_fixture_check_v1/README.md`). A
-   rectangular export (portrait 3:4: 736 × 960 at 960, 480 × 640 at 640) would reproduce it and save 23–25 % compute;
-   `Letterbox` already supports it, `export_coreml.py` would need a height / width input size. Team decision.
+1. **Square vs camera-shaped input:** evaluated on labelled validation data and the iPhone walk with the frozen E7 / E3
+   (`results/ios/input_shape_v1/`): equal accuracy within noise, but only the camera-shaped exports (`model3a_e7_736x960`,
+   `model3b_e3_480x640`) reproduce the evaluated preprocessing box for box. Provisional recommendation: camera-shaped,
+   pending the on-device latency benchmark and a team decision. `input_shape_eval.py` reruns the labelled part.
 2. Apple's NMS has no `max_det` (300 in Ultralytics); at conf 0.25 that limit is not reached in practice.
 3. Resampling: Core Image bilinear / Lanczos instead of OpenCV; measured effect on the fixture is small (above).
 
