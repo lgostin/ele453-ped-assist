@@ -3,7 +3,8 @@
 **Owner:** Daniel (confirmed). **Status:** training and held-out evaluation complete, selection frozen
 (`results/hazards/phase4_final/`, handoff `docs/decisions/2026-11-30-model3-deployment-handoff.md`): 3A = E7 (YOLOv8n,
 960 px, conf 0.25, NMS IoU 0.7), 3B = E3 epoch 70 (640 px, conf 0.25, NMS IoU 0.5). Not yet integrated: the runtime
-still runs COCO yolov8n as Model A. Spatial perception: standalone prototype v2 in `spatial/` (ADR 0008, proposed).
+still runs COCO yolov8n as Model A. Spatial perception: v2 in `spatial/`; frozen detectors + spatial perception as
+one standalone component in `perception/` (phase 6B, `results/hazards/model3_v1/`; ADR 0008 Revision 3, proposed).
 
 ## Responsibility
 
@@ -67,6 +68,10 @@ Tracking, geometry and alerts are **shared runtime**. Agree changes to them with
 | `spatial/depth_plane.py` | optional: RANSAC ground plane from a depth map, camera height in metres, horizon $K^{-T}n$ |
 | `spatial/frame.py`, `spatial/overlay.py` | the standalone pipeline step (per-source trackers, duplicate merge, ranking, timings); diagnostic overlay |
 | `spatial/synthetic.py` | synthetic 3-D street scenes with exact truth and a detector simulator (tests and evaluation only) |
+| `perception/detectors.py` | the frozen 3A / 3B detectors from the manifest (SHA-256 and class names checked; E1 / E4 as alternatives) |
+| `perception/model3.py`, `perception/interface.py` | the Model 3 component: `FrameInput` (per-source run states, sensors) -> tracked hazards with status, path state, eligibility; its interface in `perception/README.md` |
+| `perception/recording.py`, `perception/fixtures.py` | ARKit metadata -> `FrameInput`; JSON form of the Swift equivalence fixtures (`tests/fixtures/model3/`) |
+| `experiments/model3_*.py` | detection caches of the frozen models, replay under detector schedules, animated-still / synthetic / static evaluation, benchmark, fixtures, checkpoint verification |
 | `experiments/spatial_*.py` | CPU detection cache, horizon tuning, static evaluation, camera-motion sequences, figures (v0); synthetic scenes and renderer, temporal evaluation, orientation sensitivity, real-detector sequences, demo videos (v1); robustness and long-object evaluations (v2) |
 
 ```powershell
@@ -95,8 +100,9 @@ Results: `results/hazards/obstacles_pretrained_v0/` (3A benchmark and failure ca
 `results/hazards/phase4_final/` (frozen selection, test leakage check, held-out test results),
 `results/hazards/spatial_v0/` (spatial perception prototype: algorithms, WalkScapes / IndianFootpath / camera-motion results, latency, limitations),
 `results/hazards/spatial_v1/` (standalone pipeline: persistence, scheduling, uncertainty, temporal and sensitivity evaluation, demo),
-`results/hazards/spatial_v2/` (robustness: walking direction, long objects, class flips, persistence, announcement gating; iPhone capture spec in `docs/datasets/IPHONE_SPATIAL_CAPTURE.md`).
-The spatial results used the earlier 3A v1 / 3B v1 detections (640 px), not the frozen selection.
+`results/hazards/spatial_v2/` (robustness: walking direction, long objects, class flips, persistence, announcement gating; iPhone capture spec in `docs/datasets/IPHONE_SPATIAL_CAPTURE.md`),
+`results/hazards/model3_v1/` (the component with the frozen E7 / E3: re-evaluation, confidence and duplicates, schedules, benchmark).
+spatial_v0–v2 used the earlier 3A v1 / 3B v1 detections (640 px); model3_v1 uses the frozen selection.
 Incoming data: `docs/datasets/HAZARDS_DATA_PLAN.md`.
 
 Evaluation, segmentation, classification and export scripts are added when those stages start.
