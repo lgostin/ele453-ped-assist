@@ -167,3 +167,10 @@ end, at 640 (and 960 if E7 runs). Separate = 3A then 3B on the same frame; unifi
    absolute floors are already missed by these references themselves ($A^\star$ < 0.355; E4's IF area precision
    0.264 < 0.307), so a unified candidate must beat its own references there to pass. The E3 / E4 gap in $B$ (0.004)
    is smaller than the spread between neighbouring checkpoints of one run (about 0.01–0.02).
+5. Outcome of E5 / E6 and the E7 choice (2026-11-29, recorded before E7 starts; no rule changed). **E5: no candidate
+   passes section 5** (`selected: null`). Every candidate fails "3A overall" (best $A$ = 0.3296 at `epoch95.pt`, below
+   both $A^\star - 0.01$ = 0.3314 and 0.355) and "3A other classes" (fire_hydrant AP50-95 0.042–0.048 below E2;
+   dog 0.031–0.050 below); the primary classes pass from `epoch55.pt` on, and the 3B side matches the dedicated E4
+   reference ($B / B^\star$ 0.99–1.01, all 3B gates passed by `epoch65`–`epoch85`). **E6 misses its section 8
+   criterion**: dog AP50 0.528 (needs 0.701) and fire_hydrant AP50 0.578 (needs 0.625); its $A$ = 0.3435. So by
+   section 7, **E7 = E1's configuration (highest $A$, 0.3665) at 960 px**, batch 16, abort reference E1 at epoch 30.

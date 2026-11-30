@@ -1,0 +1,17 @@
+{
+  "command": "python models/hazards/select_checkpoint.py --run artifacts/runs/hazards/E5_env_v2b_masked --kind unified --step 5 --ref-3a artifacts/runs/hazards/E2_3a_v2_nomosaic/val_3a/metrics_val.json --ref-3b artifacts/runs/hazards/E4_3b_v2b/selection/epoch30/eval_3b/metrics_val_v2.json",
+  "exit_code": 0,
+  "peaks": {
+    "ram_used_pct": 22.7,
+    "ram_avail_gb": 72.3,
+    "pagefile_pct": 1.0,
+    "pages_per_sec": 1676.475728,
+    "vram_used_mb": 2593,
+    "job_ram_gb": 7.3
+  },
+  "suspended": false,
+  "leftover_children": [
+    16880,
+    34380
+  ]
+}

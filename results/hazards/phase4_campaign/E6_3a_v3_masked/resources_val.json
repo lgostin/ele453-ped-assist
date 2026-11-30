@@ -1,0 +1,14 @@
+{
+  "command": "python models/hazards/obstacles/val_3a.py --weights artifacts/runs/hazards/E6_3a_v3_masked/weights/best.pt --out artifacts/runs/hazards/E6_3a_v3_masked/val_3a",
+  "exit_code": 0,
+  "peaks": {
+    "ram_used_pct": 22.6,
+    "ram_avail_gb": 72.4,
+    "pagefile_pct": 1.0,
+    "pages_per_sec": 1583.882914,
+    "vram_used_mb": 2528,
+    "job_ram_gb": 7.1
+  },
+  "suspended": false,
+  "leftover_children": []
+}
