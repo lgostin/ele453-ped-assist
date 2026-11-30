@@ -1,0 +1,58 @@
+import SwiftUI
+
+/// Developer panel: camera and device health, and per-model state, latency, rate and observation age.
+/// Every model's state is spelled out (missing, failed, off, no result yet) so an absent result is never read as
+/// "nothing there".
+struct DiagnosticsPanel: View {
+    let model: AppModel
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(String(format: "Camera %.1f fps · frames %llu · ARKit gaps %llu · inference skipped %llu",
+                        model.cameraFPS, model.framesReceived, model.framesMissedByARKit, model.inferenceSkipped))
+            Text("Tracking \(model.tracking) · depth \(model.depthAvailable ? "yes" : "no") · thermal \(model.thermal)")
+            Text(String(format: "Memory %.0f MB used · %.0f MB available", model.footprintMB, model.availableMB))
+            Divider()
+            ForEach(model.specs) { spec in
+                row(spec, model.statuses[spec.id] ?? ModelStatus())
+            }
+        }
+        .font(.caption.monospacedDigit())
+        .padding(10)
+        .background(.black.opacity(0.7), in: RoundedRectangle(cornerRadius: 10))
+        .foregroundStyle(.white)
+    }
+
+    @ViewBuilder
+    private func row(_ spec: ModelSpec, _ s: ModelStatus) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Toggle(isOn: Binding(get: { s.enabled }, set: { model.setModel(spec.id, enabled: $0) })) {
+                Text("\(spec.id) [\(spec.role)]").bold()
+            }
+            .disabled(s.state != .ready)
+            Text(detail(spec, s)).foregroundStyle(.white.opacity(0.8))
+        }
+    }
+
+    private func detail(_ spec: ModelSpec, _ s: ModelStatus) -> String {
+        switch s.state {
+        case .missing: return "not bundled: export it with export_coreml.py and rebuild"
+        case .loading: return "loading"
+        case .failed(let why): return "FAILED: \(why)"
+        case .ready:
+            guard s.enabled else { return "ready, off (\(spec.status))" }
+            guard let r = model.results[spec.id] else { return "on, no result yet" }
+            let t = s.timings
+            var text = String(format: "pre %.1f · infer %.1f · post %.1f ms · %.1f Hz · age %.2f s",
+                              t.preprocessMs, t.inferenceMs, t.postprocessMs, s.rateHz, model.now - r.captureTimestamp)
+            switch r.output {
+            case .detections(let d):
+                text += " · \(d.count) boxes ≥ conf \(spec.conf ?? 0)"
+                if let top = d.max(by: { $0.conf < $1.conf }) { text += String(format: " · max %.2f", top.conf) }
+            case .segmentation(let m):
+                text += String(format: " · crosswalk %.1f%% of frame · mean p %.2f", 100 * m.crosswalkFraction, m.meanProbability)
+            }
+            return text
+        }
+    }
+}

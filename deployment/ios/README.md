@@ -1,0 +1,173 @@
+# iPhone deployment (Core ML + native Swift app)
+
+**Owner:** Daniel. **Status (2026-11-30): foundation.** One ARKit camera stream with synchronised metadata, a session
+recorder, Core ML conversion and verification tooling, single-model inference adapters and a developer diagnostics
+screen. Not built yet (later milestones, after team agreement): the scheduler, shared observation contracts, Model 1 / 2
+temporal logic, the Model 3 spatial port, alert arbitration and speech. The app gives a pedestrian no guidance; its
+screen says so.
+
+What has been verified, and what has not:
+
+| | status |
+|---|---|
+| Conversion + parity tooling | works on two **fixtures** (`results/ios/coreml_fixture_check_v1/`); no project checkpoint was on this Mac |
+| App build | simulator (iOS 26.2) and device (iOS SDK 27, arm64, unsigned) build without warnings |
+| Unit tests | 23 Swift tests pass on the simulator, plus `tests/deployment/` (pytest) |
+| App pipeline vs PyTorch | matches on the fixtures (simulator, CPU): see the results README |
+| Recorder | a synthetic 60-frame session written by `SessionRecorder` passes `recording.py`: every frame written, video frame *k* ↔ row `video_index` *k* checked by content, presentation times within 1 µs |
+| On a real iPhone | **not run**: the paired iPhone 16 Pro has Developer Mode off. Camera, ARKit, depth, real recording, sync check and on-device latency are untested |
+
+## Layout
+
+```text
+deployment/ios/
+  export_coreml.py      catalog model -> .mlpackage + compiled .mlmodelc (artifacts/exports/coreml/, git-ignored)
+  verify_coreml.py      Core ML vs PyTorch on images (detection and segmentation metrics)
+  recording.py          read a recorded session; integrity and sync checks
+  Config/               PedAssist.xcconfig, Info.plist; Signing.local.xcconfig (yours, git-ignored)
+  PedAssist.xcodeproj   synchronised folders: files added under PedAssist/ or PedAssistTests/ join the build
+  PedAssist/
+    App/                app entry, AppModel (wires camera -> preview, recorder, inference)
+    Acquisition/        ARCameraSource, CameraFrame, MotionSource, FrameGeometry (coordinate conventions)
+    Recording/          SessionRecorder, RecordingFormat (CSV / session.json), DepthPNG, RecordingLibrary
+    Inference/          ModelCatalog.json + .swift, Letterbox, YOLODetector, CrosswalkSegmenter, InferenceRunner
+    Diagnostics/        thermal state, memory
+    Views/              preview, overlay, diagnostics panel, recordings list
+  PedAssistTests/       geometry, letterbox / decoding, recording format, recorder end to end, Core ML parity
+```
+
+## Setup (macOS)
+
+Tested with macOS 27.0 on an M3 Max, Xcode 27.0 (iOS SDK 27.0), simulators iOS 18.0 / 26.2.
+
+```bash
+~/.pyenv/versions/3.12.11/bin/python -m venv .venv-coreml
+.venv-coreml/bin/python -m pip install "torch==2.11.0" torchvision "ultralytics==8.4.220" "coremltools>=9.0" "numpy<=2.3.5" pandas pytest
+```
+
+Signing: create `deployment/ios/Config/Signing.local.xcconfig` (git-ignored) with your team, for example
+`DEVELOPMENT_TEAM = ABCDE12345`, and with a free personal team also a unique `PRODUCT_BUNDLE_IDENTIFIER`.
+On the iPhone, enable Settings > Privacy & Security > Developer Mode (restart), then run the `PedAssist` scheme
+from Xcode. The app needs ARKit world tracking (any recent iPhone); LiDAR only adds depth.
+
+## Model artifacts
+
+`PedAssist/Inference/ModelCatalog.json` is the single list of models for the scripts and the app: weights path,
+SHA-256, input size, class order and thresholds. Weights and exports never go in git. Files to copy from the Windows
+workstations into the same paths under the repository root on the Mac (none of them was present on 2026-11-30):
+
+| catalog id | file | sha256 | from |
+|---|---|---|---|
+| `model3a_e7_960` (3A, selected) | `artifacts/weights/model3/model3a_e7_960.pt` | `6c5b4431…` | Daniel |
+| `model3a_e1_640` (3A, alternative) | `artifacts/weights/model3/model3a_e1_640.pt` | `7086d41d…` | Daniel |
+| `model3b_e3_epoch70` (3B, selected) | `artifacts/weights/model3/model3b_e3_epoch70.pt` | `f30719b5…` | Daniel |
+| `model3b_e4_epoch30` (3B, alternative) | `artifacts/weights/model3/model3b_e4_epoch30.pt` | `eda4f16f…` | Daniel |
+| `model2_yolov8s_640` (proposed) | `artifacts/weights/signals/yolov8s_640_masked_v2/best.pt` | `76159fc4…` | Lola |
+| `model1_lraspp_512` (proposed) | `artifacts/weights/context/lraspp_mbv3_all_512_v2/best.pt` | `d6bf7675…` | Lola |
+
+Full checksums: the catalog, `results/hazards/phase4_final/frozen_manifest.yaml`, `results/sweeps/2026-11-30_size_capacity/weights.yaml`.
+Also wanted from Lola: her preliminary Core ML exports and conversion scripts for Models 1 and 2 (to reconcile with
+these, not to duplicate them), and her final checkpoint choice, conf and NMS IoU for Model 2. For parity on real data:
+the 200 Model 3 latency frames (`results/hazards/phase4_campaign/latency/frames.txt`, GuideCaneOD val) and a few
+hundred Model 1 / 2 validation images.
+
+```bash
+.venv-coreml/bin/python deployment/ios/export_coreml.py --list                     # inventory with checksums
+.venv-coreml/bin/python deployment/ios/export_coreml.py model3a_e7_960 model3b_e3_epoch70
+.venv-coreml/bin/python deployment/ios/verify_coreml.py model3a_e7_960 --images <folder or list> --out results/ios/<run>/
+```
+
+A wrong checksum or class order stops the export. Each model carries its catalog entry, source checksum and tool
+versions in its metadata (`ped_assist`); the app refuses a model whose metadata disagrees with the catalog. The Xcode
+build copies every `artifacts/exports/coreml/compiled/*.mlmodelc` into the app; a model that is absent shows as
+"not bundled", never as an empty result.
+
+## Conversion contract per model
+
+| | Model 3A / 3B, Model 2 (YOLOv8) | Model 1 (LR-ASPP MobileNetV3) |
+|---|---|---|
+| Input | `image`, RGB, $S \times S$, values $/255$ (Core ML image input; BGRA buffers are converted by Core ML) | `image`, RGB, $S \times S$, $/255$; ImageNet mean / std applied inside the model |
+| Letterbox | gain $g = \min(S/W, S/H)$, size $(\mathrm{round}(gW), \mathrm{round}(gH))$, bilinear, centred, grey 114 | same geometry, antialiased resize (training: INTER_AREA), black padding (ignored in training) |
+| Output | `confidence` $N \times 80$ (class scores zero-padded to 80: use the first $C$), `coordinates` $N \times 4$ = $(c_x, c_y, w, h)/S$ | `logits` $1 \times 2 \times S \times S$ |
+| Post-processing | Apple NMS inside the model, per class; `confidenceThreshold`, `iouThreshold` passed from the catalog; class = arg max | crosswalk where $\ell_1 > \ell_0$, probability $p = 1/(1 + e^{\ell_0 - \ell_1})$, padding excluded |
+| Thresholds | 3A conf 0.25, IoU 0.7; 3B conf 0.25, IoU 0.5 (frozen); Model 2 0.25 / 0.7 **provisional** | presence threshold: Lola's decision (the app reports the fraction only) |
+| Precision | float16 compute (ML program default), no quantization; compute units: all (CPU, GPU, Neural Engine) | same |
+
+Mapping back to the frame, with $W, H$ the canonical frame size, $g_x = \mathrm{round}(gW)/W$, $g_y = \mathrm{round}(gH)/H$
+and left / top padding $p_x = \lfloor (S - \mathrm{round}(gW))/2 \rfloor$, $p_y$ likewise (the same as Ultralytics'
+$\mathrm{round}(d/2 - 0.1)$ for integer $d$): $x = (x' - p_x)/g_x$, $y = (y' - p_y)/g_y$, clipped to the frame.
+
+Differences from the evaluated Ultralytics pipeline, to settle with the real checkpoints:
+1. **Square vs rectangular letterbox.** All metrics used Ultralytics' rectangular padding (to a multiple of 32). On the
+   fixture, the square input changed confidences by up to 0.17 (`results/ios/coreml_fixture_check_v1/README.md`). A
+   rectangular export (portrait 3:4: 736 × 960 at 960, 480 × 640 at 640) would reproduce it and save 23–25 % compute;
+   `Letterbox` already supports it, `export_coreml.py` would need a height / width input size. Team decision.
+2. Apple's NMS has no `max_det` (300 in Ultralytics); at conf 0.25 that limit is not reached in practice.
+3. Resampling: Core Image bilinear / Lanczos instead of OpenCV; measured effect on the fixture is small (above).
+
+## Coordinates
+
+- **Sensor image:** `ARFrame.capturedImage`, landscape (1920 × 1440), origin top-left, $x$ right, $y$ down.
+- **Canonical image:** the sensor image rotated 90° clockwise, upright when the phone is held in portrait (the UI is
+  locked to portrait). Every detector input, box, mask and overlay uses canonical pixels.
+  Sensor point $(x_s, y_s)$ → canonical $(H_s - y_s,\ x_s)$, with $H_s$ the sensor height.
+- **Intrinsics:** $f_x' = f_y$, $f_y' = f_x$, $c_x' = H_s - c_y$, $c_y' = c_x$ (from `ARCamera.intrinsics`, per frame).
+- **Camera axes:** OpenCV ($x$ right, $y$ down, $z$ forward). Sensor → canonical: $(X, Y, Z) \mapsto (-Y, X, Z)$.
+  ARKit's camera axes are $x$ right, $y$ up, $z$ backwards (flip $y$ and $z$ to get OpenCV).
+- **Gravity** (unit vector, canonical camera axes), two independent sources:
+  ARKit: $\mathbf g = R^\top (0, -1, 0)^\top$ in ARKit camera axes, with $R$ the rotation of `ARCamera.transform`
+  (camera to world, world $y$ up), then the axis changes above. CoreMotion (device axes $x$ right, $y$ to the top,
+  $z$ out of the screen): $(g_x, g_y, g_z) \mapsto (g_x, -g_y, -g_z)$. Upright portrait gives $(0, 1, 0)$; pitching the
+  camera down by $\theta$ gives $(0, \cos\theta, \sin\theta)$. Unit-tested both ways; `recording.py` compares them per frame.
+- Device orientation is not the walking direction: the app records the pose; the walking direction is derived later
+  from the displacement of the camera position (ADR 0008, Revision 2).
+
+## Threads and frame ownership
+
+ARKit delivers frames on the camera queue. `AppModel.handle` gives each frame to three consumers and returns:
+the preview slot (newest buffer only), the recorder (appends to the encoder; files are written on its own queue)
+and the inference mailbox (one waiting frame; a newer frame replaces it and counts as *skipped*). One inference worker
+runs the enabled models one after another on the newest frame. The camera loop never waits for inference, storage or
+the UI. Buffers held from ARKit's pool: one for the preview, at most two for inference (waiting and running), plus
+the encoder's frames in flight. Every result carries its frame id and capture time, so its
+age is shown and stale boxes are drawn grey with their age.
+
+## Recording
+
+Record button → `Documents/Recordings/<yyyyMMdd-HHmmss>/`:
+
+| file | content |
+|---|---|
+| `video.mov` | HEVC, sensor frames (landscape, not rotated), presentation time = ARKit timestamp; 2 s fragments survive a crash |
+| `frames.csv` | one row per ARKit frame: `frame_id`, `timestamp` (s, uptime), `video_index` (−1 = not written), `status` (written / dropped reason), sensor size, `fx fy cx cy`, `T00..T33` (ARKit camera-to-world, row-major), `tracking`, `gravity_x/y/z` (canonical), `exposure_s`, `depth` |
+| `motion.csv` | CoreMotion at 100 Hz, same clock: gravity, attitude quaternion, rotation rate, user acceleration (device axes) |
+| `depth/<frame_id>.png`, `confidence/<frame_id>.png` | LiDAR only: uint16 mm (0 = invalid), confidence 0 / 1 / 2, sensor orientation |
+| `session.json` | device, OS, resolution, fps, conventions, mount, camera height, notes, counts, final status |
+
+Export: Finder (Mac: iPhone > Files > PedAssist), the Apple Devices app (Windows), the in-app Share button (zip, e.g. AirDrop),
+or `xcrun devicectl device copy from --device <id> --domain-type appDataContainer --domain-identifier <bundle id>
+--source Documents/Recordings --destination <folder>`. Copy sessions to `$PED_ASSIST_DATA_ROOT/datasets/iphone_spatial/`;
+blur faces and plates before they leave the team (`docs/datasets/IPHONE_SPATIAL_CAPTURE.md` §6). Nothing is uploaded.
+
+```bash
+.venv-coreml/bin/python deployment/ios/recording.py <session>          # integrity report
+.venv-coreml/bin/python deployment/ios/recording.py <session> --sync   # image motion vs gyroscope offset
+```
+
+Start each session with three sharp left-right turns (the sync check needs them). Before the recorder is used for
+evaluation: record on the device, run both checks, and confirm the sync offset is within one frame (33 ms).
+
+## Tests
+
+```bash
+cd deployment/ios
+xcodebuild test -project PedAssist.xcodeproj -scheme PedAssist -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
+# with Core ML parity and the recorder's session copied out for recording.py:
+TEST_RUNNER_PEDASSIST_EXPORTS=$PWD/../../artifacts/exports/coreml TEST_RUNNER_PEDASSIST_RECORDING_OUT=/tmp/rec xcodebuild test ...
+```
+
+The parity tests skip unless the exports and `verify_*.json` exist. Simulator and Mac timings say nothing about the
+iPhone; latency, throughput and thermal behaviour must be measured on the device.
+
+Repository-wide changes for this folder: `.gitignore` ignores `Config/Signing.local.xcconfig` and `.venv-coreml/`;
+`tests/deployment/` tests the recording reader's conventions.
