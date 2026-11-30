@@ -9,6 +9,8 @@
 macOS only. The catalog (deployment/ios/PedAssist/Inference/ModelCatalog.json) fixes each model's weights file,
 SHA-256, input size, class order and thresholds; a checksum or class-order mismatch stops the export.
 Writes to artifacts/exports/coreml/ (git-ignored): <id>.mlpackage, compiled/<id>.mlmodelc, <id>.export.json.
+A catalog entry with input_wh [W, H] is exported at that fixed, non-square input (camera-shaped deployment variants
+of the same weights and thresholds); otherwise the input is S x S.
 
 Detection (YOLOv8): Ultralytics' own Core ML export with Apple's NMS appended (nms=True): input `image` (RGB, S x S,
 scaled by 1/255), optional inputs `confidenceThreshold` and `iouThreshold`, outputs `confidence` (N x 80: the class
@@ -33,6 +35,11 @@ CATALOG = REPO_ROOT / "deployment" / "ios" / "PedAssist" / "Inference" / "ModelC
 EXPORT_DIR = REPO_ROOT / "artifacts" / "exports" / "coreml"
 IMAGENET_MEAN = (0.485, 0.456, 0.406)
 IMAGENET_STD = (0.229, 0.224, 0.225)
+
+
+def input_wh(m: dict) -> tuple[int, int]:
+    """Core ML input width and height: the catalog's input_wh (camera-shaped variants) or S x S."""
+    return tuple(m.get("input_wh") or (m["imgsz"], m["imgsz"]))
 
 
 def load_catalog() -> dict:
@@ -132,7 +139,8 @@ def export_detect(m: dict, weights: Path, out: Path):
     names = [model.names[i] for i in range(len(model.names))]
     if m["classes"] != "from_checkpoint" and names != m["classes"]:
         raise SystemExit(f"{m['id']}: checkpoint classes {names} differ from the catalog {m['classes']}")
-    path = model.export(format="coreml", imgsz=m["imgsz"], nms=True, conf=m["conf"], iou=m["iou"])
+    w, h = input_wh(m)
+    path = model.export(format="coreml", imgsz=[h, w], nms=True, conf=m["conf"], iou=m["iou"])
     # Ultralytics writes next to the weights; move it aside (the model reads the package lazily until saved)
     tmp = out.with_suffix(".tmp.mlpackage")
     shutil.rmtree(tmp, ignore_errors=True)
@@ -155,7 +163,7 @@ def export_one(m: dict) -> dict:
     out = EXPORT_DIR / f"{m['id']}.mlpackage"
     mlmodel, names = (export_detect if m["task"] == "detect" else export_segment)(m, weights, out)
     # Self-describing model: the app checks this against its catalog before using the model
-    info = {"id": m["id"], "task": m["task"], "imgsz": m["imgsz"], "classes": names,
+    info = {"id": m["id"], "task": m["task"], "imgsz": m["imgsz"], "input_wh": list(input_wh(m)), "classes": names,
             "conf": m.get("conf"), "iou": m.get("iou"), "source_sha256": digest, "source_file": m["weights"],
             "versions": {"python": platform.python_version(), "torch": torch.__version__,
                          "ultralytics": ultralytics.__version__, "coremltools": ct.__version__}}
