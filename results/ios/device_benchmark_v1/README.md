@@ -101,3 +101,11 @@ after the CPU-only segments (the phone was also charging), back to fair for the 
 
 Not measured: Models 1 and 2 (no artifacts yet), the Neural Engine without charging, an outdoor walking scene (more
 boxes; NMS cost is still negligible at ≤ 0.03 ms post-processing plus NMS inside `infer`), long runs above 5 min.
+
+## Live demonstration check (integrated build, 2026-11-30)
+
+`-demo` launch with the Swift Model 3 component, read from `Documents/Diagnostics/demo_status.json` after 43 s
+(phone static indoors): camera 30.0 fps, tracking normal, thermal fair, 514 MB; 3A E7 736 × 960 at 15.03 Hz
+(632 results, inference 17 ms, a person detected), 3B E3 480 × 640 at 5.00 Hz (211 results, none detected); Model 3:
+one hazard (person, tracked), horizon from the IMU, walking state unknown (standing), not in the path so not eligible,
+0.1 ms per frame, result age 0.14 s. Not yet checked: a walking demonstration outdoors.
