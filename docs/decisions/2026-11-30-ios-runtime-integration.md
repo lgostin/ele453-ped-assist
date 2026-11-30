@@ -62,3 +62,21 @@ rate-limited runner and diagnostic toggles. Needed before integration:
 2. their spatial / temporal Python references and portable fixtures (as `tests/fixtures/model3`) for a Swift port;
 3. inference rates (scheduler: team decision) and an on-device benchmark of the two exports (not measured yet:
    YOLOv8s has ~3.5x the compute of v8n, so expect roughly 2-3x E3's 8 ms; LR-ASPP 512 unknown).
+
+## 4. Review of Windows Phase 6C.1 for the live app (2026-11-30)
+
+Source: `7710b4e` on `feat/model3-rgb-baseline` (Windows; not pushed when reviewed), `results/hazards/model3_rgb_v1/`.
+
+1. **Pose rejection is needed live.** ARKit reported 133 position jumps > 6 m/s with tracking `normal` (127 in
+   390–420 s, oscillating; 6 near crossings); orientation was unaffected (largest rotation at a jump 3.6°), so gravity,
+   horizon and yaw stay valid. `perception/pose_filter.py` (causal; 6 m/s; excess step into an offset; pose degraded
+   for 1 s, walking direction then falls back to the camera-yaw rule) reduced heading jitter in the window from 602 to
+   63°/s and left legitimate motion untouched (90° turn, running at 4 m/s, stop). **To port into `Model3Live` before
+   pose positions reach `WalkingEstimator`**, with Python-generated cases as fixtures. Margin caveat from 6C.1: accepted
+   speeds reach 5.9 m/s on the walk, close to the 6 m/s threshold.
+2. **Rates.** In the 6C.1 replay, 3A 15 Hz / 3B 5 Hz (the accepted rates) match 65 % of the every-frame reference's
+   eligibility events and delay first eligibility from 0.48 to 1.27 s (median). Accepted trade-off; the demo runbook
+   (`deployment/ios/DEMO.md`) says so.
+3. **Already consistent with the port:** no eligibility from stale observations in any configuration; pre-merge
+   essential on real data (on in Swift); box footprints change decisions little (97 % of events matched).
+4. **Stairs:** E7 fired on 1 of 450 frames of the identified descending stairs; not an RGB demonstration capability.

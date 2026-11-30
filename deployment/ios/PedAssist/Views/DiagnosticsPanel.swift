@@ -20,9 +20,12 @@ struct DiagnosticsPanel: View {
             }
             if let m3 = model.model3 {
                 let eligible = m3.hazards.filter(\.eligible).count
-                Text(String(format: "Model 3: %d hazards (%d in path, %d eligible), %d expired · walking %@ · horizon %@ · %.1f ms · age %.2f s",
+                Text(String(format: "Model 3: %d hazards (%d in path, %d eligible), %d expired · %.1f ms · age %.2f s",
                             m3.hazards.count, m3.hazards.filter { $0.path == "in" }.count, eligible, m3.expired.count,
-                            m3.walking.state, m3.horizon.source, model.model3Ms, model.now - m3.t))
+                            model.model3Ms, model.now - m3.t))
+                // psi: walking direction relative to where the camera points (negative = left), with its 1-sigma
+                Text(String(format: "Walking %@ · psi %+.0f° ± %.0f° · horizon %@",
+                            m3.walking.state, m3.walking.psiDeg, m3.walking.sdDeg, m3.horizon.source))
             }
             Divider()
             ForEach(model.specs) { spec in

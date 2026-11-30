@@ -1,0 +1,63 @@
+# Outdoor walking demonstration (runbook)
+
+**What it shows:** the frozen Model 3 detectors running on the iPhone (3A E7 736 × 960 at 15 Hz, 3B E3 480 × 640 at
+5 Hz, Neural Engine + CPU) and the Swift Model 3 component: tracking, walking direction, the walking corridor and
+announcement eligibility. **It is a developer demonstration, not guidance.** Nothing is spoken, a missing box is never
+evidence of a free path, and a WALK signal or an empty corridor is never a reason to cross. A second person watches
+traffic; cross only as you normally would.
+
+Stable build: tag `ios-demo-2026-11-30` (`03a3803`); signed copy in `artifacts/builds/ios-demo-2026-11-30/`
+(git-ignored; Personal Team profile valid until 7 December 2026). Reinstall:
+`xcrun devicectl device install app --device <id> artifacts/builds/ios-demo-2026-11-30/PedAssist.app`.
+
+## Before
+
+- Phone charged, unplugged (charging heats it). Close other apps. Settings > Display: brightness high for outdoors.
+- Start the demo: open PedAssist and tap **Demo 3A 15 Hz + 3B 5 Hz** in the panel (or launch with `-demo` from the Mac).
+  Wait until both models show `on` with a rate (about 2 s to load).
+- To keep evidence, also press **Record** (sessions export as in `docs/datasets/IPHONE_RECORDING_FORMAT.md`); start
+  with three sharp left-right turns for the clock check. Recording and the demo run together (benchmark: 15 / 5 Hz
+  held, nothing dropped).
+
+## During
+
+Hold the phone upright in portrait at chest height, camera forward, screen towards you.
+
+| on screen | meaning |
+|---|---|
+| light band from the bottom | walking corridor (0.45 camera heights each side, 10 ahead) |
+| red / orange / grey box | hazard in / uncertain / out of the corridor |
+| dashed box with `persisted` / `predicted` and an age | not seen on the latest frame; kept at most 1 s, never announced |
+| `!` and a thick border | announcement-eligible: observed now, confirmed, in path, conf ≥ 0.35, not a duplicate |
+| `3.1h` | distance in camera heights (about 4 m at chest height); not metres |
+| panel: `Walking walking · psi −5° ± 2°` | walking direction relative to the camera (negative = left) and its uncertainty |
+
+What to expect, and what to say:
+1. **Standing still:** walking state `unknown` (σ 45°); the corridor points along the camera and most hazards are
+   `uncertain`. Walk at a normal pace for about a second: state `walking`, σ a few degrees, the corridor follows the
+   direction of travel, not the phone.
+2. **Scanning the phone left and right while walking straight:** the corridor stays on the walking direction (the
+   Phase 6B design point): psi changes while the corridor keeps pointing down the path.
+3. **Turning a corner:** psi follows within about a second.
+4. **Obstacles ahead** (poles, bins, people, parked cars): tracks keep their identity through brief misses
+   (`persisted`); eligibility appears about 1 s after an object first shows (15 / 5 Hz rates, Phase 6C.1 replay:
+   median first eligibility 1.27 s).
+5. **Stopping:** state `stationary`, the last direction held, σ growing slowly.
+
+## Known limits (say them if asked)
+
+- **ARKit position jumps:** on the first walk, 133 single-frame jumps (127 within 30 s; 6 near crossings) with tracking
+  `normal`. The live app does not yet have the validated rejection layer (Windows Phase 6C.1 `pose_filter.py`), so
+  during such a burst the walking direction and corridor can swing. Hazards and boxes are not affected.
+- **Stairs:** RGB alone found the descending stairs of the first walk on 1 of 450 frames; LiDAR geometry (Windows
+  work) is the planned answer. Do not demonstrate stair detection.
+- **Distances** are in camera heights; metres need the camera height (LiDAR or a measured value).
+- **Surface damage** (3B) is rare on ordinary sidewalks (6 % of outdoor frames had any 3B detection).
+- Detector and conversion limits: `results/ios/` (input shape, parity, device benchmark).
+
+## After
+
+- Stop recording; export the session. `Documents/Diagnostics/demo_status.json` holds the last status (rates, hazards,
+  thermal state), readable from the Mac with `xcrun devicectl device copy from ...`.
+- A recorded demo walk can be replayed through the Python reference (`deployment/ios/replay.py`, Phase 6C tooling) for
+  comparison with what the phone showed.
