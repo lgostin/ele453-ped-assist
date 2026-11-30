@@ -1,0 +1,14 @@
+{
+  "command": "python models/hazards/experiments/benchmark.py --source artifacts/hazards/latency_frames_guidecane_val200 --device cpu --max-images 50 --warmup 20 --sizes 640 --weights artifacts/runs/hazards/E5_env_v2b_masked/weights/epoch95.pt --out artifacts/hazards/latency/cpu_unified_E5.csv",
+  "exit_code": 0,
+  "peaks": {
+    "ram_used_pct": 16.1,
+    "ram_avail_gb": 78.5,
+    "pagefile_pct": 1.0,
+    "pages_per_sec": 0.991284,
+    "vram_used_mb": 929,
+    "job_ram_gb": 0.0
+  },
+  "suspended": false,
+  "leftover_children": []
+}

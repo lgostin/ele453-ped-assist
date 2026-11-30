@@ -23,6 +23,8 @@ the `cross_dataset_duplicates.py` investigation and the resource safeguards).
 global leak groups, class-loss masking, training campaign awaiting approval).
 [`2026-11-29-masked-loss-note-for-model2.md`](2026-11-29-masked-loss-note-for-model2.md): why Model 2's per-source
 class-loss masking fails under mosaic (reproduced by a test) and the corrected Model 3 implementation; for Lola.
+[`2026-11-30-model3-phase4-campaign-handoff.md`](2026-11-30-model3-phase4-campaign-handoff.md): Model 3 phase 4
+training campaign E1–E7, recommended 3A / 3B models, stopped at the model selection checkpoint.
 
 **Branch reconciliation:** this branch's `0007-shared-external-evaluation-partition.md` and `models-1-2/v1`'s
 `0007-models-1-2-v1.md` share the number 0007; renumber one at merge.
