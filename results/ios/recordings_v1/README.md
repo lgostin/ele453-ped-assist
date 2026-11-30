@@ -75,21 +75,22 @@ and is not verified frame by frame.
 4. Not blurred: pedestrians' faces and number plates are visible. Blur before sharing beyond the team.
 5. No ground truth. The walk is development data; held-out evaluation needs new sessions.
 
-## Windows transfer (prepared, **not started**: waits for Daniel's approval)
+## Windows transfer (done 2026-11-30, approved by Daniel)
 
-Destination: `$PED_ASSIST_DATA_ROOT/datasets/iphone_spatial/<session>/` on `desktop-g4cfvl1` (Tailscale peer, online).
-Files are already compressed, so an uncompressed tar per session plus its manifest:
+The walk (20261130-151440) is on the Windows workstation at
+`$PED_ASSIST_DATA_ROOT/datasets/iphone_spatial/20261130-151440/` (data root `G:/Projects/IMGVID_Final` there), with
+`20261130-151440.manifest.sha256` beside it. The Mac and iPhone copies are unchanged.
 
-```bash
-tar -cf /tmp/20261130-151440.tar -C artifacts/recordings/iphone 20261130-151440
-tailscale file cp /tmp/20261130-151440.tar artifacts/recordings/inventory/20261130-151440/manifest.sha256 desktop-g4cfvl1:
-```
+1. Mac: uncompressed tar of the read-only session (the media are already compressed).
+2. `scp` over Tailscale to the workstation's OpenSSH server (3,274,647,552 bytes, both sizes equal), then `tar -xf`
+   on Windows and the tar deleted.
+3. macOS `tar` adds an AppleDouble `._<name>` file per file to carry extended attributes (quarantine, provenance):
+   50,547 of them, about 230 bytes each, none in the manifest. They were deleted (by name and size < 4 KB). Next
+   time use `COPYFILE_DISABLE=1 tar --no-xattrs -cf ...` on the Mac.
+4. Verified on Windows with PowerShell `Get-FileHash` (no repository code): **50,544 / 50,544 manifest entries,
+   0 hash mismatches, 0 missing, 0 unlisted files, 3,132,302,063 bytes**, the same total as the Mac. All files then
+   marked read-only.
 
-On Windows (PowerShell), after Taildrop delivers the files (`tailscale file get <folder>` or the Downloads folder):
-
-```powershell
-tar -xf 20261130-151440.tar -C "$env:PED_ASSIST_DATA_ROOT/datasets/iphone_spatial"
-python deployment/ios/recording_report.py "$env:PED_ASSIST_DATA_ROOT/datasets/iphone_spatial" --verify manifest.sha256
-```
-
-The check must report `"ok": true` before the data are used. Then make the session read-only.
+Re-check any later copy with
+`python deployment/ios/recording_report.py <folder holding the session> --verify <session>.manifest.sha256`, or the
+same `Get-FileHash` loop. Mac raw sessions were re-verified after the transfer: every session matches its manifest.
