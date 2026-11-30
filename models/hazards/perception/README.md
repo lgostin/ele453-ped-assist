@@ -102,13 +102,13 @@ On frames where its model did not run, an observed hazard keeps the status `obse
 
 ## iPhone recordings
 
-`recording.frame_input(record, results, image, depth)` converts one frame's ARKit metadata:
-- `ARCamera.transform` and `trackingState` give gravity in camera coordinates, the camera yaw and the horizontal position. Limited tracking gives `valid=False`, and the position is then not used.
-- The intrinsics are rotated with the image.
+The format and its reader belong to the iPhone work: `docs/datasets/IPHONE_RECORDING_FORMAT.md` and
+`deployment/ios/replay.py` on `feat/ios-deployment`.
+- `recording.ios_tools(path)` imports that reader from a checkout of it.
+- `recording.frame_input(f, results, pose)` turns one replay frame into a `FrameInput`: canonical image, per-frame intrinsics, gravity, yaw and horizontal position from `R_wc`, and validity from the tracking state. Depth is used only with `use_depth=True`.
+- `pose_filter.PoseFilter` removes ARKit position discontinuities causally before the walking direction uses them.
 
-The record keys follow `docs/datasets/IPHONE_SPATIAL_CAPTURE.md` §1. The loader for the recorder's files is not
-written here. It belongs with the recording format that the iPhone work defines, and it should only produce these records.
-The conversions are tested with synthetic poses (`tests/models/test_model3_component.py`), not with a real recording.
+Used on the first walk in `results/hazards/model3_rgb_v1/`.
 
 ## For the Swift port
 

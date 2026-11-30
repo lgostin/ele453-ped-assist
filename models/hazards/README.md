@@ -71,6 +71,10 @@ Tracking, geometry and alerts are **shared runtime**. Agree changes to them with
 | `perception/detectors.py` | the frozen 3A / 3B detectors from the manifest (SHA-256 and class names checked; E1 / E4 as alternatives) |
 | `perception/model3.py`, `perception/interface.py` | the Model 3 component: `FrameInput` (per-source run states, sensors) -> tracked hazards with status, path state, eligibility; its interface in `perception/README.md` |
 | `perception/recording.py`, `perception/fixtures.py` | ARKit metadata -> `FrameInput`; JSON form of the Swift equivalence fixtures (`tests/fixtures/model3/`) |
+| `perception/pose_filter.py` | causal rejection of ARKit position discontinuities before the walking direction uses them |
+| `experiments/model3_recording_check.py`, `model3_walking_check.py`, `model3_pose_check.py` | iPhone session checks: manifest, conventions, pose discontinuities, walking direction against ARKit's trajectory, rejection side effects |
+| `experiments/model3_ios_detect.py`, `model3_ios_eval.py`, `model3_ios_metrics.py` | frozen detectors over a whole session (cached), replay of 13 configurations, consistency / eligibility / latency summaries |
+| `experiments/model3_segments.py`, `model3_annotation.py` | manually identified scene segments and development cases; the fixed annotation subset, its private export and CVAT import |
 | `experiments/model3_*.py` | detection caches of the frozen models, replay under detector schedules, animated-still / synthetic / static evaluation, benchmark, fixtures, checkpoint verification |
 | `experiments/spatial_*.py` | CPU detection cache, horizon tuning, static evaluation, camera-motion sequences, figures (v0); synthetic scenes and renderer, temporal evaluation, orientation sensitivity, real-detector sequences, demo videos (v1); robustness and long-object evaluations (v2) |
 
@@ -101,7 +105,8 @@ Results: `results/hazards/obstacles_pretrained_v0/` (3A benchmark and failure ca
 `results/hazards/spatial_v0/` (spatial perception prototype: algorithms, WalkScapes / IndianFootpath / camera-motion results, latency, limitations),
 `results/hazards/spatial_v1/` (standalone pipeline: persistence, scheduling, uncertainty, temporal and sensitivity evaluation, demo),
 `results/hazards/spatial_v2/` (robustness: walking direction, long objects, class flips, persistence, announcement gating; iPhone capture spec in `docs/datasets/IPHONE_SPATIAL_CAPTURE.md`),
-`results/hazards/model3_v1/` (the component with the frozen E7 / E3: re-evaluation, confidence and duplicates, schedules, benchmark).
+`results/hazards/model3_v1/` (the component with the frozen E7 / E3: re-evaluation, confidence and duplicates, schedules, benchmark),
+`results/hazards/model3_rgb_v1/` (Phase 6C.1: the RGB baseline on the first real iPhone walk, no depth, no labels yet).
 spatial_v0–v2 used the earlier 3A v1 / 3B v1 detections (640 px); model3_v1 uses the frozen selection.
 Incoming data: `docs/datasets/HAZARDS_DATA_PLAN.md`.
 

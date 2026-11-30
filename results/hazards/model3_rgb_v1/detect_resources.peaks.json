@@ -1,0 +1,14 @@
+{
+  "command": "python models/hazards/experiments/model3_ios_detect.py --session <data root>/datasets/iphone_spatial/20261130-151440 --ios-tools <feat/ios-deployment>/deployment/ios --weights-dir <artifacts/weights/model3> --out artifacts/hazards/model3_rgb_v1/dets_20261130-151440.jsonl",
+  "exit_code": 0,
+  "peaks": {
+    "ram_used_pct": 23.1,
+    "ram_avail_gb": 71.9,
+    "pagefile_pct": 0.9,
+    "pages_per_sec": 18.866285,
+    "vram_used_mb": 1363,
+    "job_ram_gb": 1.8
+  },
+  "suspended": false,
+  "leftover_children": []
+}
