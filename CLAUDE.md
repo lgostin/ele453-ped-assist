@@ -41,7 +41,9 @@ The desktop has one 16 GB GPU and 94 GB of RAM shared with other work. Budgets: 
 - **Never pass a whole dataset as a Python list to Ultralytics `predict()`**: it decodes every image into RAM
   first. Predict in bounded batches (`predict_batches` in `models/hazards/ground/eval_3b.py`) or from a folder or
   `.txt` source with `stream=True`. Keep one model on the GPU at a time (`del model; torch.cuda.empty_cache()`).
-- Training starts at batch 16 (8 if needed) with at most 4 workers; drop `cache=ram` if RAM gets tight.
+- Training uses the measured defaults in `docs/training-defaults.md`: 6 workers, pinned memory, no image cache, and
+  the batch calibrated per model and input size (yolov8n: 64 at 640, 16 at 960). Calibrate new models with
+  `scripts/throughput_benchmark.py`; finished runs keep their recorded settings.
 - **After stopping a task, check that its processes have exited.** On Windows the venv launcher starts a child
   `python.exe` that survives when the launcher or shell is stopped (`Get-CimInstance Win32_Process -Filter "Name='python.exe'"`).
 - Bound every traversal of linked data (parent pointers, graphs, transcripts): keep a visited set and a step limit.
