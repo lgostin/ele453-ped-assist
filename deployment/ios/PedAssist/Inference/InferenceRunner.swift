@@ -56,6 +56,7 @@ final class InferenceRunner {
     let specs: [ModelSpec]
     var onState: ((String, ModelState) -> Void)?
     var onResult: ((ModelResult) -> Void)?
+    var onLoaded: ((String, Double) -> Void)?   // model id, load (and compile-cache) time in ms
 
     private let queue = DispatchQueue(label: "inference", qos: .userInitiated)
     private let mailbox = FrameMailbox()
@@ -82,7 +83,9 @@ final class InferenceRunner {
                 do {
                     let config = MLModelConfiguration()
                     config.computeUnits = computeUnits
+                    let start = CACurrentMediaTime()
                     let model = try MLModel(contentsOf: url, configuration: config)
+                    self.onLoaded?(spec.id, (CACurrentMediaTime() - start) * 1000)
                     let info = ModelCatalog.embeddedInfo(model)
                     if let problem = ModelCatalog.check(info, against: spec) {
                         self.onState?(spec.id, .failed(problem))

@@ -10,8 +10,13 @@ struct DiagnosticsPanel: View {
         VStack(alignment: .leading, spacing: 6) {
             Text(String(format: "Camera %.1f fps · frames %llu · ARKit gaps %llu · inference skipped %llu",
                         model.cameraFPS, model.framesReceived, model.framesMissedByARKit, model.inferenceSkipped))
-            Text("Tracking \(model.tracking) · depth \(model.depthAvailable ? "yes" : "no") · thermal \(model.thermal)")
+            Text("Format \(model.videoFormat) · canonical \(Int(model.frameSize.width))x\(Int(model.frameSize.height)) · tracking \(model.tracking)")
+            Text("Depth \(model.depthAvailable ? "yes" : "no") · thermal \(model.thermal)")
             Text(String(format: "Memory %.0f MB used · %.0f MB available", model.footprintMB, model.availableMB))
+            HStack {
+                Button("Run benchmark") { model.startBenchmark() }.buttonStyle(.bordered).tint(.white)
+                Text(model.benchmarkStatus).lineLimit(2)
+            }
             Divider()
             ForEach(model.specs) { spec in
                 row(spec, model.statuses[spec.id] ?? ModelStatus())
@@ -42,9 +47,10 @@ struct DiagnosticsPanel: View {
         case .ready:
             guard s.enabled else { return "ready, off (\(spec.status))" }
             guard let r = model.results[spec.id] else { return "on, no result yet" }
+            let load = model.loadTimesMs[spec.id].map { String(format: " · load %.0f ms", $0) } ?? ""
             let t = s.timings
             var text = String(format: "pre %.1f · infer %.1f · post %.1f ms · %.1f Hz · age %.2f s",
-                              t.preprocessMs, t.inferenceMs, t.postprocessMs, s.rateHz, model.now - r.captureTimestamp)
+                              t.preprocessMs, t.inferenceMs, t.postprocessMs, s.rateHz, model.now - r.captureTimestamp) + load
             switch r.output {
             case .detections(let d):
                 text += " · \(d.count) boxes ≥ conf \(spec.conf ?? 0)"

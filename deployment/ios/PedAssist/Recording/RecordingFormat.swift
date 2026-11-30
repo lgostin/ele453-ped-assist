@@ -52,6 +52,8 @@ struct SessionInfo: Codable {
     var sensorWidth: Int?
     var sensorHeight: Int?
     var framesPerSecond: Int?
+    var videoFormat: String?            // the ARKit format in use, e.g. 1920x1440@30
+    var availableVideoFormats: [String] = []
     var depthEnabled: Bool
     var videoCodec = "hevc"
     var conventions = [

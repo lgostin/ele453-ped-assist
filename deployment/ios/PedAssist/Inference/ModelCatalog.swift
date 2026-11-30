@@ -9,11 +9,12 @@ struct ModelSpec: Decodable, Identifiable {
     let status: String
     let sha256: String?
     let imgsz: Int
+    let inputWH: [Int]?      // camera-shaped variants: fixed Core ML input [width, height]; nil = imgsz x imgsz
     let conf: Double?
     let iou: Double?
     let classes: [String]?   // nil when the catalog says "from_checkpoint" (fixtures)
 
-    enum CodingKeys: String, CodingKey { case id, role, task, status, sha256, imgsz, conf, iou, classes }
+    enum CodingKeys: String, CodingKey { case id, role, task, status, sha256, imgsz, conf, iou, classes, inputWH = "input_wh" }
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -23,6 +24,7 @@ struct ModelSpec: Decodable, Identifiable {
         status = try c.decode(String.self, forKey: .status)
         sha256 = try c.decodeIfPresent(String.self, forKey: .sha256)
         imgsz = try c.decode(Int.self, forKey: .imgsz)
+        inputWH = try c.decodeIfPresent([Int].self, forKey: .inputWH)
         conf = try c.decodeIfPresent(Double.self, forKey: .conf)
         iou = try c.decodeIfPresent(Double.self, forKey: .iou)
         classes = try? c.decode([String].self, forKey: .classes)
@@ -34,6 +36,7 @@ struct EmbeddedModelInfo: Decodable {
     let id: String
     let task: String
     let imgsz: Int
+    let input_wh: [Int]?
     let classes: [String]
     let source_sha256: String
 }
@@ -65,6 +68,8 @@ enum ModelCatalog {
         guard let info else { return "no ped_assist metadata (not exported by export_coreml.py)" }
         if info.id != spec.id { return "model id \(info.id) is not \(spec.id)" }
         if info.task != spec.task || info.imgsz != spec.imgsz { return "task or input size differs from the catalog" }
+        let expected = spec.inputWH ?? [spec.imgsz, spec.imgsz]
+        if let wh = info.input_wh, wh != expected { return "input shape \(wh) differs from the catalog \(expected)" }
         if let classes = spec.classes, classes != info.classes { return "class order differs from the catalog" }
         if let sha = spec.sha256, sha != info.source_sha256 { return "source checksum differs from the catalog" }
         return nil

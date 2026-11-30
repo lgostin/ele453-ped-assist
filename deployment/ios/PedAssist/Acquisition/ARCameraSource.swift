@@ -19,6 +19,15 @@ final class ARCameraSource: NSObject, ARSessionDelegate {
 
     static var isSupported: Bool { ARWorldTrackingConfiguration.isSupported }
 
+    /// "1920x1440@30" style descriptions of the rear camera formats ARKit offers on this device.
+    static var availableFormats: [String] {
+        ARWorldTrackingConfiguration.supportedVideoFormats.filter { $0.captureDevicePosition == .back }.map(describe)
+    }
+
+    static func describe(_ f: ARConfiguration.VideoFormat) -> String {
+        "\(Int(f.imageResolution.width))x\(Int(f.imageResolution.height))@\(f.framesPerSecond)"
+    }
+
     override init() {
         super.init()
         session.delegate = self

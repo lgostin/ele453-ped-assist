@@ -38,6 +38,9 @@ final class AppModel {
     var footprintMB = 0.0
     var availableMB = 0.0
     var now = CACurrentMediaTime()
+    var videoFormat = "-"
+    var benchmarkStatus = ""
+    var loadTimesMs: [String: Double] = [:]
 
     // The recorder is shared by the camera and motion queues (guarded by `lock`); the rest is camera-queue only
     @ObservationIgnored private let lock = NSLock()
@@ -45,6 +48,9 @@ final class AppModel {
     @ObservationIgnored private var missedAtRecordingStart: UInt64 = 0
     @ObservationIgnored private var fpsWindow: (frames: UInt64, time: TimeInterval)?
     @ObservationIgnored private var timer: Timer?
+    @ObservationIgnored private var benchmark: Benchmark?
+    // Launch arguments "-benchmark [seconds]" start a benchmark once the camera and the models are ready
+    @ObservationIgnored private var autoBenchmark = ProcessInfo.processInfo.arguments.contains("-benchmark")
 
     var specs: [ModelSpec] { inference.specs }
 
@@ -54,6 +60,7 @@ final class AppModel {
         camera.onFrame = { [weak self] frame in self?.handle(frame) }
         motion.onSample = { [weak self] sample in self?.activeRecorder()?.append(motion: sample) }
         inference.onState = { id, state in DispatchQueue.main.async { self.statuses[id]?.state = state } }
+        inference.onLoaded = { id, ms in DispatchQueue.main.async { self.loadTimesMs[id] = ms } }
         inference.onResult = { result in
             let mask = Self.maskImage(result)
             DispatchQueue.main.async { self.store(result, mask: mask) }
@@ -79,7 +86,9 @@ final class AppModel {
         fpsWindow = (frame.id, frame.timestamp)
         let missed = camera.framesMissedByARKit, depth = frame.depth != nil
         let size = CGSize(width: frame.canonicalWidth, height: frame.canonicalHeight)
+        let format = camera.videoFormat.map(ARCameraSource.describe) ?? "-"
         DispatchQueue.main.async {
+            self.videoFormat = format
             self.cameraStatus = "Camera running"
             self.tracking = frame.tracking
             self.frameSize = size
@@ -102,6 +111,7 @@ final class AppModel {
         s.lastFinished = result.finishedTimestamp
         s.runs += 1
         statuses[result.modelID] = s
+        benchmark?.record(result)
         results[result.modelID] = result
         maskImages[result.modelID] = mask
     }
@@ -112,6 +122,42 @@ final class AppModel {
         footprintMB = DeviceDiagnostics.footprintMB
         availableMB = DeviceDiagnostics.availableMB
         inferenceSkipped = inference.skippedFrames
+        stepBenchmark()
+    }
+
+    func startBenchmark() {
+        let ready = Set(statuses.filter { $0.value.state == .ready }.map(\.key))
+        let segments = Benchmark.defaultSegments(ready: ready)
+        guard !segments.isEmpty, !isRecording else {
+            benchmarkStatus = "Benchmark needs the square and camera-shaped Model 3 exports, and no recording"
+            return
+        }
+        let args = ProcessInfo.processInfo.arguments
+        let seconds = args.firstIndex(of: "-benchmark").flatMap { args.indices.contains($0 + 1) ? Double(args[$0 + 1]) : nil }
+        benchmark = Benchmark(segments: segments, duration: seconds ?? 20)
+    }
+
+    private func stepBenchmark() {
+        if autoBenchmark, framesReceived > 90, !statuses.values.contains(where: { $0.state == .loading }) {
+            autoBenchmark = false
+            startBenchmark()
+        }
+        guard let b = benchmark else { return }
+        if let models = b.advance(now: now) {
+            for spec in specs { setModel(spec.id, enabled: models.contains(spec.id)) }
+        }
+        b.sample(now: now, cameraFPS: cameraFPS, skipped: inferenceSkipped)
+        if let seg = b.current {
+            benchmarkStatus = "Benchmark \(b.index + 1)/\(b.segments.count): \(seg.label) - keep the phone still and pointed at a scene"
+        } else if b.isFinished {
+            benchmark = nil
+            do {
+                try b.write(loadTimesMs: loadTimesMs, videoFormat: videoFormat)
+                benchmarkStatus = "Benchmark saved: Benchmarks/\(b.folder.lastPathComponent)"
+            } catch {
+                benchmarkStatus = "Benchmark not saved: \(error.localizedDescription)"
+            }
+        }
     }
 
     func setModel(_ id: String, enabled: Bool) {
@@ -124,11 +170,14 @@ final class AppModel {
     }
 
     func setActive(_ active: Bool) {
+        // Motion runs with the camera, so it is already streaming when a recording starts (it needs ~65 ms to start)
         if active {
             camera.start()
+            motion.start()
         } else {
             stopRecording()
             camera.pause()
+            motion.stop()
         }
     }
 
@@ -143,14 +192,17 @@ final class AppModel {
             var info = base
             info.depthEnabled = self.camera.depthEnabled
             info.framesPerSecond = self.camera.videoFormat?.framesPerSecond
+            info.videoFormat = self.camera.videoFormat.map(ARCameraSource.describe)
+            info.availableVideoFormats = ARCameraSource.availableFormats
             do {
                 let r = try SessionRecorder(folder: folder, info: info)
                 self.lock.lock()
                 self.recorder = r
                 self.missedAtRecordingStart = self.camera.framesMissedByARKit
                 self.lock.unlock()
-                self.motion.start()
                 DispatchQueue.main.async {
+                    // Auto-lock would send the app to the background, which ends the recording
+                    UIApplication.shared.isIdleTimerDisabled = true
                     self.isRecording = true
                     self.recordingMessage = "Recording \(folder.lastPathComponent)"
                 }
@@ -168,9 +220,9 @@ final class AppModel {
             let missed = self.camera.framesMissedByARKit - self.missedAtRecordingStart
             self.lock.unlock()
             guard let r else { return }
-            self.motion.stop()
             r.finish(stopUptime: CACurrentMediaTime(), extraCounts: ["frames_missed_by_arkit": missed]) { info in
                 DispatchQueue.main.async {
+                    UIApplication.shared.isIdleTimerDisabled = false
                     self.isRecording = false
                     let c = info.counts
                     self.recordingMessage = "\(r.folder.lastPathComponent): \(info.status), "

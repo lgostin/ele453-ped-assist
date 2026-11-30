@@ -83,10 +83,15 @@ final class RecordingTests: XCTestCase {
         XCTAssertEqual(e7.iou, 0.7)
         XCTAssertEqual(specs.first { $0.id == "model3b_e3_epoch70" }?.iou, 0.5)
         XCTAssertNil(specs.first { $0.id == "fixture_coco_yolov8n_640" }?.classes)   // "from_checkpoint"
-        let good = EmbeddedModelInfo(id: e7.id, task: "detect", imgsz: 960, classes: e7.classes!, source_sha256: e7.sha256!)
+        let good = EmbeddedModelInfo(id: e7.id, task: "detect", imgsz: 960, input_wh: [960, 960], classes: e7.classes!, source_sha256: e7.sha256!)
         XCTAssertNil(ModelCatalog.check(good, against: e7))
-        let wrongSum = EmbeddedModelInfo(id: e7.id, task: "detect", imgsz: 960, classes: e7.classes!, source_sha256: "0")
+        let wrongSum = EmbeddedModelInfo(id: e7.id, task: "detect", imgsz: 960, input_wh: [960, 960], classes: e7.classes!, source_sha256: "0")
         XCTAssertNotNil(ModelCatalog.check(wrongSum, against: e7))
         XCTAssertNotNil(ModelCatalog.check(nil, against: e7))
+        let rect = try XCTUnwrap(specs.first { $0.id == "model3a_e7_736x960" })
+        XCTAssertEqual(rect.inputWH, [736, 960])
+        let square = EmbeddedModelInfo(id: rect.id, task: "detect", imgsz: 960, input_wh: [960, 960], classes: e7.classes!,
+                                       source_sha256: e7.sha256!)
+        XCTAssertNotNil(ModelCatalog.check(square, against: rect))   // a square export under the rectangular id
     }
 }
