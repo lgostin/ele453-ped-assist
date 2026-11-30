@@ -1,0 +1,17 @@
+# Metadata and checksum for Model 1 v2 weights. The binary is not tracked (.gitignore: *.pt, artifacts/).
+name: lraspp_mbv3_all_384_v2
+role: context                     # Model 1: crossing context
+architecture: torchvision lraspp_mobilenet_v3_large, 2 classes (background, crosswalk)
+input: 384x384 letterbox, RGB, ImageNet mean/std
+file: artifacts/weights/context/lraspp_mbv3_all_384_v2/best.pt   # torch.save({"model", "size", "tier", "epoch", "seg"})
+bytes: 13069874
+sha256: cac8811c94ccb2e08bad67e6b42ecf1163bd68989e181c1cb49fe591afcf79dc
+training:
+  script: models/context/train.py --seg seg_v2
+  args: {tier: all, size: 384, epochs: 40, batch: 16, lr: 0.0005}
+  best_epoch: 28
+  dataset: <data root>/prepared/crossing_context/seg_v2 (lists/*_all.txt)   # models/context/build_seg_v2.py
+  dataset_manifest: data/manifests/prepared/crossing_context/stats_seg_v2.json
+  base_commit: ca9538f
+supersedes: lraspp_mbv3_all_384   # v1 kept for comparison
+results: README.md

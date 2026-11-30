@@ -95,11 +95,17 @@ def get_fpv(dst: Path) -> None:
     (inner[0] if len(inner) == 1 else tmp).rename(dst)
 
 
-def roboflow_export(workspace: str, project: str, version: int, dst: Path) -> None:
-    # YOLOv8 export of one fixed Roboflow Universe version (CC BY 4.0 for every source below)
+def roboflow_export(workspace: str, project: str, version: int, dst: Path, fmt: str = "yolov8") -> None:
+    # export of one fixed Roboflow Universe version (CC BY 4.0 for every source below); yolov8 gives boxes
+    # for detection projects and polygons for instance-segmentation projects
     from roboflow import Roboflow
     rf = Roboflow(api_key=os.environ["ROBOFLOW_API_KEY"])
-    rf.workspace(workspace).project(project).version(version).download("yolov8", location=str(dst))
+    rf.workspace(workspace).project(project).version(version).download(fmt, location=str(dst))
+
+
+def get_sidewalk_semantic(dst: Path) -> None:
+    # parquet shards with image + label PNG bytes; class 3 = flat-crosswalk
+    hf_snapshot("segments/sidewalk-semantic", dst)
 
 
 # registry key -> (workspace, project, version). Versions are fixed so downloads are reproducible;
@@ -109,10 +115,18 @@ ROBOFLOW = {
     "uci_pedsignals": ("uci-senior-project", "pedestrian-signals", 10),      # every version is augmented
     "rf_pedtl": ("imagelable-a", "pedestrian-traffic-lights", 16),
     "rf_combined": ("computervision-k6ypi", "combined-proj", 2),
+    # crosswalk segmentation (Model 1 v2 candidates)
+    "rf_cw_fx95c": ("crosswalk-fx95c", "crosswalk_segmentation", 1, "yolov8"),
+    "rf_cw_janissy": ("janissy", "segmentation-3-pqrfl", 2, "yolov8"),
+    "rf_cw_tcc": ("tcc-xn3st", "crosswalk-seg", 1, "yolov8"),
+    "rf_cw_addinedu_inst": ("addinedu-oj0v3", "crosswalk_project", 7, "yolov8"),
+    "rf_cw_addinedu_ss": ("addinedu-oj0v3", "ss_crosswalk1", 1, "png-mask-semantic"),
+    "rf_cw_zero": ("zero-kpiaq", "unet_crosswalk_detection", 1, "png-mask-semantic"),
 }
 
 GETTERS = {"ceymo": get_ceymo, "ptl": get_ptl, "tlony": get_tlony, "walkscapes": get_walkscapes, "fpv": get_fpv,
-           **{k: (lambda dst, a=v: roboflow_export(*a, dst)) for k, v in ROBOFLOW.items()}}
+           "sidewalk_semantic": get_sidewalk_semantic,
+           **{k: (lambda dst, a=v: roboflow_export(*a[:3], dst, *a[3:])) for k, v in ROBOFLOW.items()}}
 
 
 def main() -> int:
