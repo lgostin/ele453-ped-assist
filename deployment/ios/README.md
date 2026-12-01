@@ -215,6 +215,24 @@ reference (`docs/decisions/2026-12-01-pr7-swift-integration-plan.md`); **signal 
 4. `verify_coreml.py model2_yolov8s_480x640 --images results/ios/models12_parity_v1/images_model2.txt --out results/ios/<run>/`
 5. Rebuild: the build phase bundles the new compiled model; the app checks its embedded checksum against the catalog.
 
+## Builds for another iPhone (e.g. Lola's)
+
+A free Personal Team profile lists the devices it allows and lasts 7 days, so a build for a new phone is rebuilt with
+that phone connected and registered (no password: Xcode uses its signed-in account). Bundle only the demo models:
+
+```bash
+mkdir -p artifacts/exports/coreml/demo_models && cp -Rc artifacts/exports/coreml/compiled/{model1_lraspp_512,model2_yolov8s_480x640,model3a_e7_736x960,model3b_e3_480x640}.mlmodelc artifacts/exports/coreml/demo_models/
+xcodebuild build -project deployment/ios/PedAssist.xcodeproj -scheme PedAssist -configuration Release \
+    -destination 'id=<UDID>' -allowProvisioningUpdates -allowProvisioningDeviceRegistration \
+    PEDASSIST_MODELS_DIR=$PWD/artifacts/exports/coreml/demo_models
+```
+
+Save the app under its own name in `artifacts/builds/`, install with `install_build.sh <build> <UDID>` (name the
+UDID: two phones may be connected), and on the new phone trust the developer once (Settings > General > VPN & Device
+Management). An IPA is `Payload/PedAssist.app` zipped outside the iCloud-synced folder; it is development-signed,
+installs only on the profile's devices and stops working when the profile expires (`security cms -D -i
+PedAssist.app/embedded.mobileprovision` shows the devices and `ExpirationDate`).
+
 ## Demonstration and on-device benchmark
 
 - **Demo:** the diagnostics panel's "Demo 3A 15 Hz + 3B 5 Hz" button (or launch argument `-demo`) runs the
