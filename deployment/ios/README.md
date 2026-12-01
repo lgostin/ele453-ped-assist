@@ -44,6 +44,7 @@ deployment/ios/
     Inference/          ModelCatalog.json + .swift, Letterbox, YOLODetector, CrosswalkSegmenter, InferenceRunner
     Diagnostics/        thermal state, memory, on-device benchmark
     Perception/         Model 3 spatial / temporal component (Swift port, fixture-validated) and its live bridge
+    Alerts/             phrase whitelist (phrases.py), alert manager, speaker queue, Model 1 / 2 crossing scheduler
     Views/              preview, overlay, diagnostics panel, recordings list
   PedAssistTests/       geometry, letterbox / decoding, recording format, recorder end to end, Core ML parity
 ```

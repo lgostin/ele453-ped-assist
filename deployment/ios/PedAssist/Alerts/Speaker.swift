@@ -1,0 +1,45 @@
+import AVFoundation
+
+/// Port of ped_assist/feedback/speech.py: one message at a time from a priority queue (lowest priority number first),
+/// alerts older than maxAgeS dropped because they describe a scene that no longer exists, queued duplicates of the
+/// spoken key dropped, and any text outside Phrases.allowed refused. Speech is off unless switched on; the log keeps
+/// what was (or would have been) said, for the developer panel. Main thread.
+final class Speaker {
+    var speechOn = false
+    let maxAgeS = 1.5
+    private(set) var log: [Alert] = []              // last 20 alerts taken from the queue
+    private var queue: [Alert] = []
+    private var busyUntil = -1e9
+    private let synthesizer = AVSpeechSynthesizer()
+
+    private(set) var refused = 0                    // non-whitelisted messages dropped (a programming error)
+
+    /// Refuses (drops and counts) anything not whitelisted: it is never spoken.
+    func push(_ alerts: [Alert]) {
+        for a in alerts {
+            guard Phrases.isAllowed(a.message) else {
+                refused += 1
+                continue
+            }
+            queue.append(a)
+        }
+    }
+
+    /// Takes the next alert when the previous one has finished; t on the camera clock.
+    @discardableResult
+    func tick(t: Double) -> Alert? {
+        queue.removeAll { t - $0.t > maxAgeS }
+        guard t >= busyUntil, !synthesizer.isSpeaking, !queue.isEmpty else { return nil }
+        queue.sort { ($0.priority, $0.t) < ($1.priority, $1.t) }
+        let a = queue.removeFirst()
+        queue.removeAll { $0.key == a.key }
+        busyUntil = t + 0.3 + 0.33 * Double(a.message.split(separator: " ").count)   // speech.py est_duration
+        log.append(a)
+        if log.count > 20 { log.removeFirst() }
+        if speechOn {
+            try? AVAudioSession.sharedInstance().setCategory(.playback, options: [.duckOthers])
+            synthesizer.speak(AVSpeechUtterance(string: a.message))
+        }
+        return a
+    }
+}

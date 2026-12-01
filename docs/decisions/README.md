@@ -34,6 +34,10 @@ stopped at the runtime integration checkpoint.
 acquisition, recorder, Core ML tooling, diagnostics app); weights still to transfer, device not yet run.
 [`2026-11-30-ios-runtime-integration.md`](2026-11-30-ios-runtime-integration.md): Model 3 component ported to Swift
 (11 fixtures replay); proposed LiDAR geometric-hazard interface and Models 1 / 2 integration needs.
+[`2026-11-30-night-walk-handoff.md`](2026-11-30-night-walk-handoff.md): night walk 20261130-185958 on Windows
+(SHA-256 verified), anomalies, no inference logged.
+[`2026-11-30-ios-alerts-and-scheduler.md`](2026-11-30-ios-alerts-and-scheduler.md): unified alert manager (agreed
+phrases only, ADR 0008 gating, speech off by default) and the provisional Model 1 / 2 crossing scheduler; proposals.
 
 **Branch reconciliation (2026-11-30):** `feat/hazards-foundation`'s shared evaluation partition ADR was numbered
 0007, like `main`'s Models 1 / 2 v1 ADR. Main's record keeps 0007; the partition ADR is now 0009. Handoffs written

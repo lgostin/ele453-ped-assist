@@ -42,6 +42,12 @@ the desktop CPU.
 
 **Team decision (same evening):** 30 Hz provisionally, 15 Hz as the fallback; the outdoor recordings decide.
 
+**Known limitation, confirmed on held-out data** (Windows `a72a79c`, night walk, frozen baseline): 10 of 15 outdoor
+LiDAR events were false `elevation_drop`s on a continuous 17–21 % downhill sidewalk (the hidden-gap grade 0.2 is
+reached by the slope itself; synthetic `slope_down_20pct` shows the same). The Swift port reproduces the frozen
+geometry, so it has the same behaviour; it is not modified here (a geometry change is the Windows owner's, after
+evaluation).
+
 **Conclusion.** At every rate the accepted inference rates, the camera and ARKit were unaffected over these windows,
 and the geometry adds about 2 ms per run (≈ 3 % of one core at 15 Hz) to the serial worker (busy ≈ 46 % before).
 The demo uses **15 Hz**. 30 Hz also fit, but on a 30 s indoor window only; outdoors, warm and over a whole walk it is

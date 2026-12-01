@@ -123,6 +123,13 @@ final class InferenceRunner {
         }
     }
 
+    /// Changes the rate of a model that is on (the crossing scheduler); a model that is off stays off.
+    func setRate(_ id: String, every n: Int) {
+        lock.lock()
+        if enabled.contains(id) { every[id] = max(n, 1) }
+        lock.unlock()
+    }
+
     /// LiDAR level changes (LidarSource, CPU geometry) at most every n-th camera frame, on the frames this worker
     /// processes, after the detectors (their latency is unchanged); 0 = off. A result belongs to the frame it ran on.
     func setLidar(every: Int) {

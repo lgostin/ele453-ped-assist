@@ -73,6 +73,8 @@ fields in the component output, and the rate.
    mismatches. The overlay shows the height change on LiDAR boxes.
 3. LiDAR runs at **30 Hz** in the demo (provisional); **15 Hz** stays the fallback (panel selector, or
    `-lidar-every 2`) if sustained load becomes a problem. To be confirmed on tomorrow's outdoor recordings.
+4. Known limitation kept as is: steep continuous downhill sidewalks (17–21 %) give false `elevation_drop`s (night walk,
+   Windows `a72a79c`: 10 of 15 outdoor LiDAR events). No change to the frozen geometry on the phone.
 
 ## 3. Models 1 and 2 (prepared; waiting for Lola's final checkpoints and interfaces)
 

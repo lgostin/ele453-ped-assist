@@ -51,6 +51,12 @@ final class AppModel {
     var model3Ms = 0.0                         // its processing time (moving average)
     var poseStatus = Model3Live.PoseStatus()    // pose rejection (Phase 6C.1) on the live walking estimate
     var lidar = LidarStatus()                  // LiDAR level-change source (frozen lidar_levelchange_dev_v1)
+    var alertLog: [Alert] = []                 // alerts taken by the speaker (spoken only with speech on)
+    var crossing = false                       // crossing mode of the Model 1 / 2 scheduler
+    var unspokenCount = 0                      // eligible hazards without an agreed phrase (not spoken)
+    var speechOn = false { didSet { speaker.speechOn = speechOn } }
+    @ObservationIgnored let runtime: UnifiedRuntime          // inference queue only
+    @ObservationIgnored let speaker = Speaker()              // main thread
 
     // The recorder is shared by the camera and motion queues (guarded by `lock`); the rest is camera-queue only
     @ObservationIgnored private let lock = NSLock()
@@ -70,23 +76,42 @@ final class AppModel {
     init() {
         model3Live = Model3Live(sources: Dictionary(uniqueKeysWithValues: ModelCatalog.bundled()
             .filter { $0.role == "3a" || $0.role == "3b" }.map { ($0.id, $0.role) }))
+        runtime = UnifiedRuntime(roles: Dictionary(uniqueKeysWithValues: ModelCatalog.bundled().map { ($0.id, $0.role) }))
         for spec in specs { statuses[spec.id] = ModelStatus() }
         camera.onStatus = { message in DispatchQueue.main.async { self.cameraStatus = message } }
         camera.onFrame = { [weak self] frame in self?.handle(frame) }
         motion.onSample = { [weak self] sample in self?.activeRecorder()?.append(motion: sample) }
         inference.onState = { id, state in DispatchQueue.main.async { self.statuses[id]?.state = state } }
         inference.onLoaded = { id, ms in DispatchQueue.main.async { self.loadTimesMs[id] = ms } }
-        // Model 3 spatial / temporal step on every frame where 3A, 3B or the LiDAR geometry ran (inference queue)
+        // Per processed frame (inference queue): Model 3's spatial / temporal step where 3A, 3B or the LiDAR geometry
+        // ran, then the scheduler and the alert manager
         inference.onFrame = { [weak self] frame, outputs, lidar in
-            guard let self, lidar != nil || outputs.keys.contains(where: { self.model3Live.sources[$0] != nil }) else { return }
-            let start = CACurrentMediaTime()
-            let (out, pose) = self.model3Live.process(frame, outputs: outputs, lidar: lidar)
-            let ms = (CACurrentMediaTime() - start) * 1000
+            guard let self else { return }
+            var m3: Model3Output?
+            if lidar != nil || outputs.keys.contains(where: { self.model3Live.sources[$0] != nil }) {
+                let start = CACurrentMediaTime()
+                let (out, pose) = self.model3Live.process(frame, outputs: outputs, lidar: lidar)
+                let ms = (CACurrentMediaTime() - start) * 1000
+                m3 = out
+                DispatchQueue.main.async {
+                    self.now = CACurrentMediaTime()
+                    self.model3 = out
+                    self.poseStatus = pose
+                    self.model3Ms += 0.1 * (ms - self.model3Ms)
+                }
+            }
+            let step = self.runtime.step(t: frame.timestamp, width: Double(frame.canonicalWidth),
+                                         height: Double(frame.canonicalHeight), outputs: outputs, model3: m3)
+            if let rates = step.rates {
+                for spec in self.specs where spec.role == "context" { self.inference.setRate(spec.id, every: rates.model1) }
+                for spec in self.specs where spec.role == "signals" { self.inference.setRate(spec.id, every: rates.model2) }
+            }
+            let unspoken = self.runtime.alerts.unspoken.count
             DispatchQueue.main.async {
-                self.now = CACurrentMediaTime()
-                self.model3 = out
-                self.poseStatus = pose
-                self.model3Ms += 0.1 * (ms - self.model3Ms)
+                self.crossing = step.crossing
+                self.unspokenCount = unspoken
+                self.speaker.push(step.alerts)
+                self.tickSpeaker()
             }
         }
         inference.onLidar = { [weak self] _, capture, ms, _, observations in
@@ -156,8 +181,13 @@ final class AppModel {
         now = CACurrentMediaTime()
     }
 
+    private func tickSpeaker() {
+        if speaker.tick(t: CACurrentMediaTime()) != nil { alertLog = speaker.log }
+    }
+
     private func refresh() {
         now = CACurrentMediaTime()
+        tickSpeaker()
         thermal = DeviceDiagnostics.thermalState
         footprintMB = DeviceDiagnostics.footprintMB
         availableMB = DeviceDiagnostics.availableMB
@@ -236,7 +266,11 @@ final class AppModel {
 
     /// Demonstration preset: the provisional deployment pair at fixed rates (3A 15 Hz, 3B 5 Hz on the 30 fps camera),
     /// everything else off. Fixed rates only; the adaptive scheduler is a later, team-agreed milestone.
-    static let demo = [("model3a_e7_736x960", 2), ("model3b_e3_480x640", 6)]
+    /// Models 1 / 2 join at their normal provisional rates (3 Hz, 1 Hz) once bundled; the crossing scheduler raises
+    /// them during a crossing. A model that is not bundled is skipped.
+    static let demo = [("model3a_e7_736x960", 2), ("model3b_e3_480x640", 6),
+                       ("model1_lraspp_512", CrossingScheduler.model1Every.normal),
+                       ("model2_yolov8s_640", CrossingScheduler.model2Every.normal)]
     /// LiDAR level changes in the demo: every frame (30 Hz), the team's provisional choice (2026-11-30: about 2 ms per
     /// run, no measured effect on the detectors, camera or ARKit, better coverage of short-lived edges); 15 Hz (every
     /// 2nd frame) stays the fallback, in the panel or with the launch argument "-lidar-every n" (0 = off).
@@ -289,7 +323,9 @@ final class AppModel {
                                      "camera_fps": cameraFPS, "capture_latency_ms": captureLatencyMs,
                                      "tracking": tracking, "thermal": thermal,
                                      "footprint_mb": footprintMB, "frames_missed_by_arkit": framesMissedByARKit,
-                                     "inference_skipped": inferenceSkipped, "lidar": lidar.summary, "models": models]
+                                     "inference_skipped": inferenceSkipped, "lidar": lidar.summary, "models": models,
+                                     "crossing": crossing, "speech_on": speechOn, "unspoken_hazards": unspokenCount,
+                                     "alerts": alertLog.suffix(10).map { ["t": $0.t, "message": $0.message, "key": $0.key] }]
         let dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("Diagnostics")
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         // JSONSerialization raises an Objective-C exception (not a Swift error) on NaN or infinity: check first

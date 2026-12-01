@@ -1,0 +1,141 @@
+import Foundation
+
+struct Alert: Equatable {
+    var t: Double
+    var priority: Int                      // lower = spoken first
+    var message: String                    // always one of Phrases.allowed
+    var key: String                        // dedup / cooldown key, e.g. "vehicle:left"
+    var trackID: String?
+}
+
+/// A confirmed Model 2 track (signals, APS pushbuttons): seen on at least 3 runs, as the shared IoU tracker requires.
+struct InfraTrack {
+    var id: Int, cls: String, meanConf: Double, box: Box
+}
+
+/// The unified alert manager: ped_assist/alerts/manager.py (priorities, cooldowns, APS preference, signal vote) with
+/// Model 3's hazards gated as docs/decisions/0008 section 7 agreed: a hazard is announced only once per track, when it
+/// is announcement-eligible (observed now, confirmed, path "in", not a duplicate); never from a persisted, predicted,
+/// uncertain, duplicate or expired hazard; "person moved" only from an observed position out of the path. Hazards
+/// without an agreed phrase (obstacles, stairs, LiDAR level changes, surface damage) are not spoken; they are listed in
+/// `unspoken` for the developer view until the team agrees phrases for them. Nothing is ever said about an absence.
+/// Deterministic: the same inputs and timestamps give the same alerts.
+final class AlertManager {
+    static let priority = ["vehicle": 0, "walk": 1, "dont_walk": 1, "signal_unknown": 1, "aps": 1,
+                           "crossing_ahead": 2, "crowd": 2, "person": 3, "person_moved": 4]
+    static let cooldownS = ["crossing_ahead": 20.0, "aps": 6.0, "signal_unknown": 8.0, "vehicle": 4.0, "person": 4.0,
+                            "crowd": 10.0, "person_moved": 3.0, "walk": 0.0, "dont_walk": 0.0]
+    // 3A's vehicle classes and COCO's (the baseline); Model 2 v1 renamed the signal classes (ADR 0007)
+    static let vehicles: Set = ["vehicle", "two_wheeler", "car", "bus", "truck", "motorcycle", "bicycle"]
+    static let walkClasses: Set = ["ped_walk", "ped_go"], dontClasses: Set = ["ped_dont_walk", "ped_stop"]
+    static let crossingClasses = walkClasses.union(dontClasses).union(["aps_button", "crosswalk"])
+    // AlertConfig defaults of manager.py
+    let vehicleMinProx = 0.06, crowdCount = 4, apsMinConf = 0.45, signalMinConf = 0.40, signalWindow = 15,
+        signalAgree = 0.7, apsGraceS = 2.0
+
+    private var lastSaid: [String: Double] = [:]
+    private var votes: [String] = []
+    private(set) var signalState = "none"          // none / walk / dont_walk / unknown
+    private var lastApsT = -1e9
+    private var vehicleDir: [String: String] = [:], apsDir: [Int: String] = [:]
+    private var announcedPeople: Set<String> = [], announcedOther: Set<String> = []
+    private(set) var unspoken: [(t: Double, trackID: String, cls: String)] = []
+
+    /// One step. hazards: Model 3's output on this frame (nil = no new output); infra: confirmed Model 2 tracks when
+    /// Model 2 ran on this frame (nil = it did not run: no signal vote); crossing: Model 1 crosswalk presence when it ran.
+    func update(t: Double, hazards: [Hazard]?, frameHeight: Double, infra: [InfraTrack]?, frameWidth: Double,
+                crossing: Bool?) -> [Alert] {
+        var out: [Alert] = []
+        if crossing == true || infra?.contains(where: { Self.crossingClasses.contains($0.cls) }) == true {
+            emit(&out, t, "crossing_ahead", "crossing_ahead")
+        }
+        if let infra {
+            let buttons = infra.filter { $0.cls == "aps_button" && $0.meanConf >= apsMinConf }
+            if let b = buttons.max(by: { area($0.box) < area($1.box) }) {
+                lastApsT = t
+                let d = direction(b.box, frameWidth)
+                if apsDir[b.id] != d {                         // new button or direction changed
+                    apsDir[b.id] = d
+                    lastSaid["aps:\(d)"] = nil
+                }
+                emit(&out, t, "aps", "aps:\(d)", track: "signals:\(b.id)", dir: d)
+            }
+            if t - lastApsT > apsGraceS { signal(infra, &out, t) }
+        }
+        if let hazards { hazardAlerts(hazards, frameHeight, &out, t) }
+        return out
+    }
+
+    private func hazardAlerts(_ hazards: [Hazard], _ H: Double, _ out: inout [Alert], _ t: Double) {
+        for v in hazards where Self.vehicles.contains(v.cls) && v.status == "observed" && v.duplicateOf == nil {
+            // Vehicle direction alerts as in manager.py (not path-gated), from fresh observations only
+            guard (v.box.y2 - v.box.y1) / H >= vehicleMinProx, vehicleDir[v.trackID] != v.side else { continue }
+            vehicleDir[v.trackID] = v.side
+            emit(&out, t, "vehicle", "vehicle:\(v.side)", track: v.trackID, dir: v.side)
+        }
+        let people = hazards.filter { $0.cls == "person" }
+        let inPath = people.filter { $0.status == "observed" && $0.path == "in" && $0.duplicateOf == nil }
+        if inPath.count >= crowdCount {
+            emit(&out, t, "crowd", "crowd")
+        } else {
+            for p in people where p.eligible && !announcedPeople.contains(p.trackID) {
+                announcedPeople.insert(p.trackID)
+                emit(&out, t, "person", "person", track: p.trackID)
+            }
+            for p in people where announcedPeople.contains(p.trackID) && p.status == "observed" && p.path == "out"
+                && p.side != "ahead" {
+                announcedPeople.remove(p.trackID)
+                emit(&out, t, "person_moved", "person_moved:\(p.trackID)", track: p.trackID, side: p.side)
+            }
+        }
+        for h in hazards where h.newlyEligible && h.cls != "person" && !Self.vehicles.contains(h.cls)
+            && !announcedOther.contains(h.trackID) {
+            announcedOther.insert(h.trackID)
+            unspoken.append((t, h.trackID, h.cls))
+            if unspoken.count > 50 { unspoken.removeFirst() }
+        }
+    }
+
+    /// manager.py _signal: a vote per Model 2 run; commit to WALK / DON'T WALK only with a full window and >= 70 %.
+    private func signal(_ infra: [InfraTrack], _ out: inout [Alert], _ t: Double) {
+        let walk = infra.contains { Self.walkClasses.contains($0.cls) && $0.meanConf >= signalMinConf }
+        let dont = infra.contains { Self.dontClasses.contains($0.cls) && $0.meanConf >= signalMinConf }
+        let weak = infra.contains { Self.walkClasses.contains($0.cls) || Self.dontClasses.contains($0.cls) }
+        votes.append(walk && dont ? "conflict" : walk ? "walk" : dont ? "dont_walk" : weak ? "weak" : "none")
+        if votes.count > signalWindow { votes.removeFirst() }
+        let n = votes.count, seen = n - votes.filter { $0 == "none" }.count
+        var state = "none"
+        if seen > 0 {
+            let w = votes.filter { $0 == "walk" }.count, d = votes.filter { $0 == "dont_walk" }.count
+            let (top, count) = w >= d ? ("walk", w) : ("dont_walk", d)
+            state = Double(count) >= signalAgree * Double(n) ? top : "unknown"
+            if n < signalWindow && state != "unknown" { return }   // a full window before committing to a state
+        }
+        if state != signalState {
+            signalState = state
+            if state == "walk" || state == "dont_walk" {
+                emit(&out, t, state, "signal:\(state)")
+            } else if state == "unknown" && seen >= n / 2 {
+                emit(&out, t, "signal_unknown", "signal_unknown")
+            }
+        } else if state == "unknown" && seen >= n / 2 {
+            emit(&out, t, "signal_unknown", "signal_unknown")
+        }
+    }
+
+    private func emit(_ out: inout [Alert], _ t: Double, _ base: String, _ key: String, track: String? = nil,
+                      dir: String = "", side: String = "") {
+        guard t - (lastSaid[key] ?? -1e9) >= Self.cooldownS[base, default: 3] else { return }
+        lastSaid[key] = t
+        out.append(Alert(t: t, priority: Self.priority[base]!, message: Phrases.render(base, dir: dir, side: side),
+                         key: key, trackID: track))
+    }
+
+    /// Image thirds of the box centre (geometry/image_zones.direction).
+    private func direction(_ b: Box, _ W: Double) -> String {
+        let u = (b.x1 + b.x2) / 2 / W
+        return u < 1.0 / 3 ? "left" : (u > 2.0 / 3 ? "right" : "ahead")
+    }
+
+    private func area(_ b: Box) -> Double { (b.x2 - b.x1) * (b.y2 - b.y1) }
+}

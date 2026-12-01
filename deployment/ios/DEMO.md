@@ -54,6 +54,13 @@ What to expect, and what to say:
    source is skipped (no evidence), never "nothing there". A 3A `stairs` box over the same edge is one hazard: the
    other track is listed as a duplicate.
 
+**Alerts.** The panel's *Speech* switch is off by default; the panel lists what would be said (the last four
+alerts). Only the agreed phrases of `ped_assist/alerts/phrases.py` exist: "Person ahead" (once per track, only when
+eligible), "Vehicle detected to your left / ahead / to your right", "Crowded area ahead", and, once Models 1 / 2 are
+bundled, crossing, signal and pushbutton phrases. Obstacles, stairs and LiDAR level changes have no agreed phrase and
+are never spoken (the panel counts them). Nothing is ever said about an absence. If speech is switched on for the
+demonstration, keep the volume moderate and explain that it is a developer alert stream, not guidance.
+
 ## Known limits (say them if asked)
 
 - **ARKit position jumps:** on the first walk, 133 single-frame jumps (127 within 30 s; 6 near crossings) with tracking
@@ -64,8 +71,12 @@ What to expect, and what to say:
   poses are the raw ARKit values. Hazards and boxes are not affected.
 - **Level changes (LiDAR):** a development baseline, every threshold set on one walk, no ground truth. On that walk
   (Windows replay) it made the stair top eligible about 1.8 s / 1 m before the edge, so warning distance is short;
-  at 15 Hz one kerb rise was missed; oblique or noisy kerbs can split into two boxes; a 20 % downhill slope gives a
-  false drop (synthetic case); nothing is claimed below about 6 cm. Demonstrate it on a kerb at walking pace, never
+  at 15 Hz one kerb rise was missed; oblique or noisy kerbs can split into two boxes; nothing is claimed below
+  about 6 cm. **Steep downhill sidewalks give false drops:** on the held-out night walk (Windows `a72a79c`) 10 of 15
+  outdoor LiDAR events were `elevation_drop` on a continuous 17–21 % downhill, the limitation the synthetic
+  `slope_down_20pct` case predicted. The frozen geometry is kept as it is; avoid steep downhill sidewalks in the
+  demonstration, or say what the box is if one appears. On the same walk it made the descending stair eligible
+  1.70 s before the descent, found all three ascending flights and had a ground reference on 99 % of outdoor frames. Demonstrate it on a kerb at walking pace, never
   as stair safety. RGB alone found the stairs on 1 of 450 frames.
 - **Distances** are in camera heights; metres need the camera height (LiDAR or a measured value).
 - **Surface damage** (3B) is rare on ordinary sidewalks (6 % of outdoor frames had any 3B detection).

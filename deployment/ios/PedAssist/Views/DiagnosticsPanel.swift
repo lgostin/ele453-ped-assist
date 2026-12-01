@@ -35,6 +35,7 @@ struct DiagnosticsPanel: View {
                             model.poseStatus.rejections, model.poseStatus.offsetM))
                     .foregroundStyle(model.poseStatus.degraded ? .orange : .white)
             }
+            alertsSection
             Divider()
             lidarRow
             ForEach(model.specs) { spec in
@@ -45,6 +46,21 @@ struct DiagnosticsPanel: View {
         .padding(10)
         .background(.black.opacity(0.7), in: RoundedRectangle(cornerRadius: 10))
         .foregroundStyle(.white)
+    }
+
+    /// Alerts: what the alert manager produced (spoken only with speech on), the crossing mode of the Model 1 / 2
+    /// scheduler, and eligible hazards that have no agreed phrase yet (never spoken).
+    private var alertsSection: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Toggle(isOn: Binding(get: { model.speechOn }, set: { model.speechOn = $0 })) {
+                Text("Speech (agreed phrases only)").bold()
+            }
+            Text("Crossing mode \(model.crossing ? "ON (Model 1 5 Hz, Model 2 7.5 Hz)" : "off (3 Hz, 1 Hz)") · "
+                 + "\(model.unspokenCount) hazards without an agreed phrase")
+            ForEach(Array(model.alertLog.suffix(4).enumerated()), id: \.offset) { _, a in
+                Text(String(format: "%.1f s ago: %@", model.now - a.t, a.message)).foregroundStyle(.yellow)
+            }
+        }
     }
 
     /// LiDAR level changes: off, waiting, or rate, geometry time, share of runs with a ground reference (the rest
