@@ -3,7 +3,8 @@
 Three independent checks of a candidate ped_go / ped_stop box, applied after the frozen detector and before the
 interpretation (models/signals/signal_state.py, unchanged):
 
-  geometry  normalized box width, height, area and aspect ratio (h / w) inside the range seen on training labels
+  geometry  ped_go: normalized width, height, area and aspect ratio (h / w) of a plausible signal head;
+            ped_stop: rejected only when larger than half the frame
   color     the lit pixels of a ped_go box must not be dominated by saturated green / cyan / blue (a US WALK
             symbol is lunar white); a ped_stop box is never rejected by colour (it only adds caution)
   context   (run level, in replay / app) WALK needs a recent, independent Model 1 crosswalk observation, and
@@ -28,6 +29,11 @@ GEO_MAX_W = 0.15          # box width / frame width
 GEO_MAX_H = 0.17          # box height / frame height
 GEO_MAX_AREA = 0.02       # (w * h) / (W * H): 0.15 x 0.17 = 0.026, rounded down
 GEO_ASPECT = (0.5, 4.0)   # h / w in pixels; training ped_go / ped_stop p1 .. p99 is 0.51 .. 3.65 (4.71 one source)
+# ped_stop only adds caution, so it is rejected only when it cannot be a head at all (half the frame or more); a
+# close head cut off by the frame edge (night replay 120.9 s: a real hand at the top edge, w 0.16, aspect 0.54)
+# must survive. The aspect test is skipped for any box touching the frame edge (its aspect is not the head's).
+GEO_STOP_MAX = 0.5
+EDGE_PX = 2
 
 # Colour: lit pixels and hue classes (OpenCV HSV: H 0..179, S and V 0..255)
 LIT_REL = 0.55            # lit = V >= LIT_REL x (95th percentile of V in the box) ...
@@ -43,12 +49,15 @@ COLOUR_REJECT = 0.60      # reject ped_go when this share of the lit pixels is s
 def geometry(cls, xyxy, W, H):
     x1, y1, x2, y2 = xyxy
     w, h = max(x2 - x1, 1.0) / W, max(y2 - y1, 1.0) / H
-    f = {"w": round(w, 4), "h": round(h, 4), "area": round(w * h, 6), "aspect": round((h * H) / (w * W), 3)}
-    if cls not in SIGNAL:
+    f = {"w": round(w, 4), "h": round(h, 4), "area": round(w * h, 6), "aspect": round((h * H) / (w * W), 3),
+         "edge": bool(x1 <= EDGE_PX or y1 <= EDGE_PX or x2 >= W - EDGE_PX or y2 >= H - EDGE_PX)}
+    if cls == "ped_stop":
+        return (False, "geometry: too large", f) if (w > GEO_STOP_MAX or h > GEO_STOP_MAX) else (True, "", f)
+    if cls != "ped_go":
         return True, "", f
     if w > GEO_MAX_W or h > GEO_MAX_H or w * h > GEO_MAX_AREA:
         return False, "geometry: too large", f
-    if not GEO_ASPECT[0] <= f["aspect"] <= GEO_ASPECT[1]:
+    if not f["edge"] and not GEO_ASPECT[0] <= f["aspect"] <= GEO_ASPECT[1]:
         return False, "geometry: aspect", f
     return True, "", f
 

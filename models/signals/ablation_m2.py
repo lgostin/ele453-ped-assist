@@ -38,14 +38,19 @@ def load(d: Path):
 
 def verdict(v):
     """Geometry / colour verdicts of one logged detection with the current constants (same rules as verify.py)."""
-    w, h = v["w"], v["h"]
-    if w > V.GEO_MAX_W or h > V.GEO_MAX_H or w * h > V.GEO_MAX_AREA:
+    w, h, cls = v["w"], v["h"], v["cls"]
+    xyxy = v["xyxy"]
+    edge = xyxy[0] <= V.EDGE_PX or xyxy[1] <= V.EDGE_PX or xyxy[2] >= 1440 - V.EDGE_PX or xyxy[3] >= 1920 - V.EDGE_PX
+    if cls == "ped_stop":
+        g_ok = not (w > V.GEO_STOP_MAX or h > V.GEO_STOP_MAX)
+        g_why = "ok" if g_ok else "geometry: too large"
+    elif w > V.GEO_MAX_W or h > V.GEO_MAX_H or w * h > V.GEO_MAX_AREA:
         g_ok, g_why = False, "geometry: too large"
-    elif not V.GEO_ASPECT[0] <= v["aspect"] <= V.GEO_ASPECT[1]:
+    elif not edge and not V.GEO_ASPECT[0] <= v["aspect"] <= V.GEO_ASPECT[1]:
         g_ok, g_why = False, "geometry: aspect"
     else:
         g_ok, g_why = True, "ok"
-    c_ok = not (v["cls"] == "ped_go" and v.get("lit", 0) >= V.MIN_LIT and v.get("green_blue", 0) >= V.COLOUR_REJECT)
+    c_ok = not (cls == "ped_go" and v.get("lit", 0) >= V.MIN_LIT and v.get("green_blue", 0) >= V.COLOUR_REJECT)
     return g_ok, g_why, c_ok
 
 
