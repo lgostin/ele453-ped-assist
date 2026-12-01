@@ -1,0 +1,21 @@
+{
+ "what": "Every level-change eligibility event of v1-v4 on both morning walks (lidar_only clusters, plus the RGB 3A stairs events of the fused runs), judged by eye on the event frame with each version's boxes drawn (private sheets, outside git). These are my judgements, not ground truth; no accuracy, precision or recall follows from them.",
+ "categories": "seen = a level change of the walking surface is visible at the box; none = none visible; unclear",
+ "20261201-074027": [
+  {"t": 75.5, "class": "elevation_drop", "segment": "stairs", "versions": ["v1", "v2"], "judged": "seen", "note": "top step of the short descending stair onto the crosswalk; v3 and v4 have no event"},
+  {"t": 226.0, "class": "elevation_drop", "segment": "slope_down", "versions": ["v1", "v3", "v4"], "judged": "seen", "note": "the low raised kerb along the right edge of the hill sidewalk where a driveway apron meets it: beside the path, |X| >= 0.6 m. Not a continuous-slope false drop although it lies in a slope segment"},
+  {"t": 437.3, "class": "elevation_rise", "segment": "crossing", "versions": ["v1", "v2", "v3", "v4"], "judged": "seen", "note": "raised kerb beside the far-side kerb ramp of the crosswalk (also 438.1 s)"},
+  {"t": 463.5, "class": "elevation_drop", "segment": "outdoor", "versions": ["v1", "v2", "v3", "v4"], "judged": "none", "note": "base of a granite block / planter in the plaza: an object edge, not a level change of the walking surface"},
+  {"t": 48.0, "class": "stairs (RGB 3A, fused runs)", "segment": "damaged", "versions": ["v1", "v2", "v3", "v4"], "judged": "none", "note": "alligator-cracked asphalt; the frozen E7 3A stairs class, identical in every version"},
+  {"t": 379.7, "class": "stairs (RGB 3A, fused runs)", "segment": "outdoor", "versions": ["v1", "v2", "v3", "v4"], "judged": "seen", "note": "a stair rising to the left of the sidewalk, beside the path"}
+ ],
+ "20261201-075216": [
+  {"t": 14.6, "class": "elevation_rise", "segment": "stairs", "versions": ["v1", "v2", "v3", "v4"], "judged": "seen", "note": "first step of the ascending exterior stair"},
+  {"t": 22.7, "class": "elevation_rise", "segment": "stairs", "versions": ["v1", "v2", "v3", "v4"], "judged": "seen", "note": "after the first landing"},
+  {"t": 29.1, "class": "elevation_rise", "segment": "stairs", "versions": ["v1", "v2", "v3", "v4"], "judged": "seen", "note": "second flight (also 30.1, 31.5, 31.7, 32.6 s)"},
+  {"t": 279.6, "class": "elevation_rise", "segment": "indoor", "versions": ["v1", "v2", "v3", "v4"], "judged": "seen", "note": "indoor raised step / platform by the columns (also 280.4 s)"},
+  {"t": 279.7, "class": "elevation_drop", "segment": "indoor", "versions": ["v1", "v2", "v3", "v4"], "judged": "unclear", "note": "motion-blurred frame at the same platform"},
+  {"t": 9.6, "class": "stairs (RGB 3A, fused runs)", "segment": "outdoor", "versions": ["v1", "v2", "v3", "v4"], "judged": "seen", "note": "the ascending stair seen from about 4.5 m outside the doorway (also 24.7-30.8 s on the stair)"},
+  {"t": 281.8, "class": "stairs (RGB 3A, fused runs)", "segment": "indoor", "versions": ["v1", "v2", "v3", "v4"], "judged": "unclear", "note": "judged from the adjacent 280.4 s frame only: probably the same indoor platform step"}
+ ]
+}

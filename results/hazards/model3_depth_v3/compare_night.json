@@ -1,0 +1,4298 @@
+{
+ "lidar_only": {
+  "events": {
+   "v1": [
+    {
+     "t": 89.13,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.31,
+     "stale": false
+    },
+    {
+     "t": 98.26,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.46,
+     "stale": false
+    },
+    {
+     "t": 142.2,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.64,
+     "stale": false
+    },
+    {
+     "t": 142.46,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.34,
+     "stale": false
+    },
+    {
+     "t": 146.4,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "right",
+     "dist": 1.41,
+     "stale": false
+    },
+    {
+     "t": 146.56,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.36,
+     "stale": false
+    },
+    {
+     "t": 147.23,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.8,
+     "stale": false
+    },
+    {
+     "t": 151.53,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.88,
+     "stale": false
+    },
+    {
+     "t": 151.7,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.56,
+     "stale": false
+    },
+    {
+     "t": 152.13,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.29,
+     "stale": false
+    },
+    {
+     "t": 152.26,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.55,
+     "stale": false
+    },
+    {
+     "t": 158.36,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.25,
+     "stale": false
+    },
+    {
+     "t": 238.26,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.07,
+     "stale": false
+    },
+    {
+     "t": 241.8,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.85,
+     "stale": false
+    },
+    {
+     "t": 243.96,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.31,
+     "stale": false
+    },
+    {
+     "t": 252.63,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.62,
+     "stale": false
+    },
+    {
+     "t": 252.86,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.47,
+     "stale": false
+    },
+    {
+     "t": 253.06,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.34,
+     "stale": false
+    },
+    {
+     "t": 253.16,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.39,
+     "stale": false
+    },
+    {
+     "t": 322.8,
+     "cls": "elevation_drop",
+     "seg": "roadway",
+     "side": "ahead",
+     "dist": 1.37,
+     "stale": false
+    },
+    {
+     "t": 348.0,
+     "cls": "elevation_rise",
+     "seg": "roadway",
+     "side": "left",
+     "dist": 1.44,
+     "stale": false
+    },
+    {
+     "t": 348.1,
+     "cls": "elevation_rise",
+     "seg": "roadway",
+     "side": "left",
+     "dist": 1.25,
+     "stale": false
+    },
+    {
+     "t": 365.43,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.4,
+     "stale": false
+    },
+    {
+     "t": 369.1,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.43,
+     "stale": false
+    },
+    {
+     "t": 384.2,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.49,
+     "stale": false
+    },
+    {
+     "t": 384.4,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.46,
+     "stale": false
+    },
+    {
+     "t": 384.46,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.23,
+     "stale": false
+    },
+    {
+     "t": 386.46,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.21,
+     "stale": false
+    },
+    {
+     "t": 386.6,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "left",
+     "dist": 1.29,
+     "stale": false
+    },
+    {
+     "t": 386.9,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.21,
+     "stale": false
+    },
+    {
+     "t": 387.43,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 0.95,
+     "stale": false
+    },
+    {
+     "t": 388.43,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.46,
+     "stale": false
+    },
+    {
+     "t": 388.53,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.16,
+     "stale": false
+    },
+    {
+     "t": 395.26,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.75,
+     "stale": false
+    },
+    {
+     "t": 490.33,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.91,
+     "stale": false
+    },
+    {
+     "t": 490.5,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.08,
+     "stale": false
+    },
+    {
+     "t": 514.27,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.21,
+     "stale": false
+    },
+    {
+     "t": 560.97,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.65,
+     "stale": false
+    },
+    {
+     "t": 561.93,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.26,
+     "stale": false
+    }
+   ],
+   "v2": [
+    {
+     "t": 89.13,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.31,
+     "stale": false
+    },
+    {
+     "t": 98.33,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.42,
+     "stale": false
+    },
+    {
+     "t": 142.2,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.64,
+     "stale": false
+    },
+    {
+     "t": 142.46,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.34,
+     "stale": false
+    },
+    {
+     "t": 146.4,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "right",
+     "dist": 1.41,
+     "stale": false
+    },
+    {
+     "t": 146.56,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.36,
+     "stale": false
+    },
+    {
+     "t": 147.23,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.8,
+     "stale": false
+    },
+    {
+     "t": 151.53,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.88,
+     "stale": false
+    },
+    {
+     "t": 151.7,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.56,
+     "stale": false
+    },
+    {
+     "t": 152.13,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.29,
+     "stale": false
+    },
+    {
+     "t": 152.26,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.55,
+     "stale": false
+    },
+    {
+     "t": 158.36,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.25,
+     "stale": false
+    },
+    {
+     "t": 238.26,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.07,
+     "stale": false
+    },
+    {
+     "t": 241.8,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.85,
+     "stale": false
+    },
+    {
+     "t": 243.96,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.31,
+     "stale": false
+    },
+    {
+     "t": 252.63,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.62,
+     "stale": false
+    },
+    {
+     "t": 252.86,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.47,
+     "stale": false
+    },
+    {
+     "t": 253.06,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.34,
+     "stale": false
+    },
+    {
+     "t": 253.16,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.39,
+     "stale": false
+    },
+    {
+     "t": 322.93,
+     "cls": "elevation_drop",
+     "seg": "roadway",
+     "side": "ahead",
+     "dist": 1.33,
+     "stale": false
+    },
+    {
+     "t": 348.0,
+     "cls": "elevation_rise",
+     "seg": "roadway",
+     "side": "left",
+     "dist": 1.44,
+     "stale": false
+    },
+    {
+     "t": 348.1,
+     "cls": "elevation_rise",
+     "seg": "roadway",
+     "side": "left",
+     "dist": 1.25,
+     "stale": false
+    },
+    {
+     "t": 365.43,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.4,
+     "stale": false
+    },
+    {
+     "t": 369.1,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.43,
+     "stale": false
+    },
+    {
+     "t": 490.33,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.91,
+     "stale": false
+    },
+    {
+     "t": 490.5,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.08,
+     "stale": false
+    },
+    {
+     "t": 560.97,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.65,
+     "stale": false
+    },
+    {
+     "t": 561.93,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.26,
+     "stale": false
+    }
+   ],
+   "v3": [
+    {
+     "t": 89.13,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.31,
+     "stale": false
+    },
+    {
+     "t": 98.26,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.46,
+     "stale": false
+    },
+    {
+     "t": 142.2,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.64,
+     "stale": false
+    },
+    {
+     "t": 142.46,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.34,
+     "stale": false
+    },
+    {
+     "t": 146.4,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "right",
+     "dist": 1.41,
+     "stale": false
+    },
+    {
+     "t": 146.56,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.36,
+     "stale": false
+    },
+    {
+     "t": 147.23,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.8,
+     "stale": false
+    },
+    {
+     "t": 151.53,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.88,
+     "stale": false
+    },
+    {
+     "t": 151.7,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.56,
+     "stale": false
+    },
+    {
+     "t": 152.13,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.29,
+     "stale": false
+    },
+    {
+     "t": 152.26,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.55,
+     "stale": false
+    },
+    {
+     "t": 158.36,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.25,
+     "stale": false
+    },
+    {
+     "t": 238.26,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.07,
+     "stale": false
+    },
+    {
+     "t": 241.8,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.85,
+     "stale": false
+    },
+    {
+     "t": 243.96,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.31,
+     "stale": false
+    },
+    {
+     "t": 252.63,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.62,
+     "stale": false
+    },
+    {
+     "t": 252.86,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.47,
+     "stale": false
+    },
+    {
+     "t": 253.06,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.34,
+     "stale": false
+    },
+    {
+     "t": 253.16,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.39,
+     "stale": false
+    },
+    {
+     "t": 322.8,
+     "cls": "elevation_drop",
+     "seg": "roadway",
+     "side": "ahead",
+     "dist": 1.37,
+     "stale": false
+    },
+    {
+     "t": 348.0,
+     "cls": "elevation_rise",
+     "seg": "roadway",
+     "side": "left",
+     "dist": 1.44,
+     "stale": false
+    },
+    {
+     "t": 348.1,
+     "cls": "elevation_rise",
+     "seg": "roadway",
+     "side": "left",
+     "dist": 1.25,
+     "stale": false
+    },
+    {
+     "t": 365.43,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.4,
+     "stale": false
+    },
+    {
+     "t": 369.1,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.43,
+     "stale": false
+    },
+    {
+     "t": 490.33,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.91,
+     "stale": false
+    },
+    {
+     "t": 490.5,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.08,
+     "stale": false
+    },
+    {
+     "t": 561.27,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.57,
+     "stale": false
+    }
+   ]
+  },
+  "only_in": {
+   "v1": [
+    {
+     "t": 384.2,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.49,
+     "stale": false
+    },
+    {
+     "t": 384.4,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.46,
+     "stale": false
+    },
+    {
+     "t": 384.46,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.23,
+     "stale": false
+    },
+    {
+     "t": 386.46,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.21,
+     "stale": false
+    },
+    {
+     "t": 386.6,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "left",
+     "dist": 1.29,
+     "stale": false
+    },
+    {
+     "t": 386.9,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.21,
+     "stale": false
+    },
+    {
+     "t": 387.43,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 0.95,
+     "stale": false
+    },
+    {
+     "t": 388.43,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.46,
+     "stale": false
+    },
+    {
+     "t": 388.53,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.16,
+     "stale": false
+    },
+    {
+     "t": 395.26,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.75,
+     "stale": false
+    },
+    {
+     "t": 514.27,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.21,
+     "stale": false
+    }
+   ],
+   "v2": [],
+   "v3": []
+  }
+ },
+ "lidar_only_15hz": {
+  "events": {
+   "v1": [
+    {
+     "t": 89.06,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.39,
+     "stale": false
+    },
+    {
+     "t": 98.4,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.43,
+     "stale": false
+    },
+    {
+     "t": 142.4,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.59,
+     "stale": false
+    },
+    {
+     "t": 146.86,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.33,
+     "stale": false
+    },
+    {
+     "t": 147.46,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "right",
+     "dist": 1.47,
+     "stale": false
+    },
+    {
+     "t": 151.53,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.88,
+     "stale": false
+    },
+    {
+     "t": 152.0,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.33,
+     "stale": false
+    },
+    {
+     "t": 158.53,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.09,
+     "stale": false
+    },
+    {
+     "t": 238.33,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.06,
+     "stale": false
+    },
+    {
+     "t": 244.2,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.21,
+     "stale": false
+    },
+    {
+     "t": 252.66,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.54,
+     "stale": false
+    },
+    {
+     "t": 322.86,
+     "cls": "elevation_drop",
+     "seg": "roadway",
+     "side": "ahead",
+     "dist": 1.4,
+     "stale": false
+    },
+    {
+     "t": 348.06,
+     "cls": "elevation_rise",
+     "seg": "roadway",
+     "side": "left",
+     "dist": 1.26,
+     "stale": false
+    },
+    {
+     "t": 365.53,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.3,
+     "stale": false
+    },
+    {
+     "t": 365.93,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 0.82,
+     "stale": false
+    },
+    {
+     "t": 384.33,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.55,
+     "stale": false
+    },
+    {
+     "t": 384.6,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.19,
+     "stale": false
+    },
+    {
+     "t": 384.86,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 0.87,
+     "stale": false
+    },
+    {
+     "t": 386.73,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "left",
+     "dist": 1.2,
+     "stale": false
+    },
+    {
+     "t": 386.93,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.17,
+     "stale": false
+    },
+    {
+     "t": 386.93,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.03,
+     "stale": false
+    },
+    {
+     "t": 387.0,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.11,
+     "stale": false
+    },
+    {
+     "t": 391.66,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "left",
+     "dist": 1.1,
+     "stale": false
+    },
+    {
+     "t": 395.26,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.75,
+     "stale": false
+    },
+    {
+     "t": 396.6,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.06,
+     "stale": false
+    },
+    {
+     "t": 490.6,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.99,
+     "stale": false
+    },
+    {
+     "t": 514.33,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.23,
+     "stale": false
+    },
+    {
+     "t": 561.07,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.56,
+     "stale": false
+    }
+   ],
+   "v2": [
+    {
+     "t": 89.06,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.39,
+     "stale": false
+    },
+    {
+     "t": 98.4,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.43,
+     "stale": false
+    },
+    {
+     "t": 142.4,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.59,
+     "stale": false
+    },
+    {
+     "t": 146.86,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.33,
+     "stale": false
+    },
+    {
+     "t": 147.46,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "right",
+     "dist": 1.47,
+     "stale": false
+    },
+    {
+     "t": 151.53,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.88,
+     "stale": false
+    },
+    {
+     "t": 152.0,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.33,
+     "stale": false
+    },
+    {
+     "t": 158.53,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.09,
+     "stale": false
+    },
+    {
+     "t": 238.33,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.06,
+     "stale": false
+    },
+    {
+     "t": 244.2,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.21,
+     "stale": false
+    },
+    {
+     "t": 252.66,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.54,
+     "stale": false
+    },
+    {
+     "t": 322.93,
+     "cls": "elevation_drop",
+     "seg": "roadway",
+     "side": "ahead",
+     "dist": 1.33,
+     "stale": false
+    },
+    {
+     "t": 348.06,
+     "cls": "elevation_rise",
+     "seg": "roadway",
+     "side": "left",
+     "dist": 1.26,
+     "stale": false
+    },
+    {
+     "t": 365.53,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.3,
+     "stale": false
+    },
+    {
+     "t": 365.93,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 0.82,
+     "stale": false
+    },
+    {
+     "t": 490.6,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.99,
+     "stale": false
+    },
+    {
+     "t": 561.07,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.56,
+     "stale": false
+    }
+   ],
+   "v3": [
+    {
+     "t": 89.06,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.39,
+     "stale": false
+    },
+    {
+     "t": 98.4,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.43,
+     "stale": false
+    },
+    {
+     "t": 142.4,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.59,
+     "stale": false
+    },
+    {
+     "t": 146.86,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.33,
+     "stale": false
+    },
+    {
+     "t": 147.46,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "right",
+     "dist": 1.47,
+     "stale": false
+    },
+    {
+     "t": 151.53,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.88,
+     "stale": false
+    },
+    {
+     "t": 152.0,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.33,
+     "stale": false
+    },
+    {
+     "t": 158.53,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.09,
+     "stale": false
+    },
+    {
+     "t": 238.33,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.06,
+     "stale": false
+    },
+    {
+     "t": 244.2,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.21,
+     "stale": false
+    },
+    {
+     "t": 252.66,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.54,
+     "stale": false
+    },
+    {
+     "t": 322.86,
+     "cls": "elevation_drop",
+     "seg": "roadway",
+     "side": "ahead",
+     "dist": 1.4,
+     "stale": false
+    },
+    {
+     "t": 348.06,
+     "cls": "elevation_rise",
+     "seg": "roadway",
+     "side": "left",
+     "dist": 1.26,
+     "stale": false
+    },
+    {
+     "t": 365.53,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.3,
+     "stale": false
+    },
+    {
+     "t": 365.93,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 0.82,
+     "stale": false
+    },
+    {
+     "t": 490.6,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.99,
+     "stale": false
+    },
+    {
+     "t": 561.13,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.58,
+     "stale": false
+    }
+   ]
+  },
+  "only_in": {
+   "v1": [
+    {
+     "t": 384.33,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.55,
+     "stale": false
+    },
+    {
+     "t": 384.6,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.19,
+     "stale": false
+    },
+    {
+     "t": 384.86,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 0.87,
+     "stale": false
+    },
+    {
+     "t": 386.73,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "left",
+     "dist": 1.2,
+     "stale": false
+    },
+    {
+     "t": 386.93,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.17,
+     "stale": false
+    },
+    {
+     "t": 386.93,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.03,
+     "stale": false
+    },
+    {
+     "t": 387.0,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.11,
+     "stale": false
+    },
+    {
+     "t": 391.66,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "left",
+     "dist": 1.1,
+     "stale": false
+    },
+    {
+     "t": 395.26,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.75,
+     "stale": false
+    },
+    {
+     "t": 396.6,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.06,
+     "stale": false
+    },
+    {
+     "t": 514.33,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.23,
+     "stale": false
+    }
+   ],
+   "v2": [],
+   "v3": []
+  }
+ },
+ "fused": {
+  "events": {
+   "v1": [
+    {
+     "t": 89.13,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.31,
+     "stale": false
+    },
+    {
+     "t": 98.26,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.46,
+     "stale": false
+    },
+    {
+     "t": 127.33,
+     "cls": "stairs",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 15.37,
+     "stale": false
+    },
+    {
+     "t": 130.76,
+     "cls": "stairs",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 11.39,
+     "stale": false
+    },
+    {
+     "t": 141.53,
+     "cls": "stairs",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 9.26,
+     "stale": false
+    },
+    {
+     "t": 142.2,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.64,
+     "stale": false
+    },
+    {
+     "t": 142.46,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.34,
+     "stale": false
+    },
+    {
+     "t": 146.4,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "right",
+     "dist": 1.41,
+     "stale": false
+    },
+    {
+     "t": 146.56,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.36,
+     "stale": false
+    },
+    {
+     "t": 147.23,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.8,
+     "stale": false
+    },
+    {
+     "t": 151.53,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.88,
+     "stale": false
+    },
+    {
+     "t": 151.7,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.56,
+     "stale": false
+    },
+    {
+     "t": 152.13,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.29,
+     "stale": false
+    },
+    {
+     "t": 152.26,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.55,
+     "stale": false
+    },
+    {
+     "t": 158.36,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.25,
+     "stale": false
+    },
+    {
+     "t": 221.23,
+     "cls": "stairs",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 0.87,
+     "stale": false
+    },
+    {
+     "t": 238.26,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.07,
+     "stale": false
+    },
+    {
+     "t": 238.46,
+     "cls": "stairs",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.95,
+     "stale": false
+    },
+    {
+     "t": 241.8,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.85,
+     "stale": false
+    },
+    {
+     "t": 243.96,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.31,
+     "stale": false
+    },
+    {
+     "t": 244.6,
+     "cls": "stairs",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.98,
+     "stale": false
+    },
+    {
+     "t": 252.63,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.62,
+     "stale": false
+    },
+    {
+     "t": 252.86,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.47,
+     "stale": false
+    },
+    {
+     "t": 253.06,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.34,
+     "stale": false
+    },
+    {
+     "t": 253.16,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.39,
+     "stale": false
+    },
+    {
+     "t": 322.8,
+     "cls": "elevation_drop",
+     "seg": "roadway",
+     "side": "ahead",
+     "dist": 1.37,
+     "stale": false
+    },
+    {
+     "t": 348.0,
+     "cls": "elevation_rise",
+     "seg": "roadway",
+     "side": "left",
+     "dist": 1.44,
+     "stale": false
+    },
+    {
+     "t": 348.1,
+     "cls": "elevation_rise",
+     "seg": "roadway",
+     "side": "left",
+     "dist": 1.25,
+     "stale": false
+    },
+    {
+     "t": 365.43,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.4,
+     "stale": false
+    },
+    {
+     "t": 369.1,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.43,
+     "stale": false
+    },
+    {
+     "t": 384.2,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.49,
+     "stale": false
+    },
+    {
+     "t": 384.4,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.46,
+     "stale": false
+    },
+    {
+     "t": 384.46,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.23,
+     "stale": false
+    },
+    {
+     "t": 386.46,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.21,
+     "stale": false
+    },
+    {
+     "t": 386.6,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "left",
+     "dist": 1.29,
+     "stale": false
+    },
+    {
+     "t": 386.9,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.21,
+     "stale": false
+    },
+    {
+     "t": 387.43,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 0.95,
+     "stale": false
+    },
+    {
+     "t": 388.43,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.46,
+     "stale": false
+    },
+    {
+     "t": 388.53,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.16,
+     "stale": false
+    },
+    {
+     "t": 395.26,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.75,
+     "stale": false
+    },
+    {
+     "t": 485.26,
+     "cls": "stairs",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 5.29,
+     "stale": false
+    },
+    {
+     "t": 490.33,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.91,
+     "stale": false
+    },
+    {
+     "t": 490.5,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.08,
+     "stale": false
+    },
+    {
+     "t": 514.27,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.21,
+     "stale": false
+    },
+    {
+     "t": 557.5,
+     "cls": "stairs",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 4.47,
+     "stale": false
+    },
+    {
+     "t": 560.97,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.65,
+     "stale": false
+    },
+    {
+     "t": 561.93,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.26,
+     "stale": false
+    }
+   ],
+   "v2": [
+    {
+     "t": 89.13,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.31,
+     "stale": false
+    },
+    {
+     "t": 98.33,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.42,
+     "stale": false
+    },
+    {
+     "t": 127.33,
+     "cls": "stairs",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 15.37,
+     "stale": false
+    },
+    {
+     "t": 130.76,
+     "cls": "stairs",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 11.39,
+     "stale": false
+    },
+    {
+     "t": 141.53,
+     "cls": "stairs",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 9.26,
+     "stale": false
+    },
+    {
+     "t": 142.2,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.64,
+     "stale": false
+    },
+    {
+     "t": 142.46,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.34,
+     "stale": false
+    },
+    {
+     "t": 146.4,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "right",
+     "dist": 1.41,
+     "stale": false
+    },
+    {
+     "t": 146.56,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.36,
+     "stale": false
+    },
+    {
+     "t": 147.23,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.8,
+     "stale": false
+    },
+    {
+     "t": 151.53,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.88,
+     "stale": false
+    },
+    {
+     "t": 151.7,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.56,
+     "stale": false
+    },
+    {
+     "t": 152.13,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.29,
+     "stale": false
+    },
+    {
+     "t": 152.26,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.55,
+     "stale": false
+    },
+    {
+     "t": 158.36,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.25,
+     "stale": false
+    },
+    {
+     "t": 221.23,
+     "cls": "stairs",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 0.87,
+     "stale": false
+    },
+    {
+     "t": 238.26,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.07,
+     "stale": false
+    },
+    {
+     "t": 238.46,
+     "cls": "stairs",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.95,
+     "stale": false
+    },
+    {
+     "t": 241.8,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.85,
+     "stale": false
+    },
+    {
+     "t": 243.96,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.31,
+     "stale": false
+    },
+    {
+     "t": 244.6,
+     "cls": "stairs",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.98,
+     "stale": false
+    },
+    {
+     "t": 252.63,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.62,
+     "stale": false
+    },
+    {
+     "t": 252.86,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.47,
+     "stale": false
+    },
+    {
+     "t": 253.06,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.34,
+     "stale": false
+    },
+    {
+     "t": 253.16,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.39,
+     "stale": false
+    },
+    {
+     "t": 322.93,
+     "cls": "elevation_drop",
+     "seg": "roadway",
+     "side": "ahead",
+     "dist": 1.33,
+     "stale": false
+    },
+    {
+     "t": 348.0,
+     "cls": "elevation_rise",
+     "seg": "roadway",
+     "side": "left",
+     "dist": 1.44,
+     "stale": false
+    },
+    {
+     "t": 348.1,
+     "cls": "elevation_rise",
+     "seg": "roadway",
+     "side": "left",
+     "dist": 1.25,
+     "stale": false
+    },
+    {
+     "t": 365.43,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.4,
+     "stale": false
+    },
+    {
+     "t": 369.1,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.43,
+     "stale": false
+    },
+    {
+     "t": 485.26,
+     "cls": "stairs",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 5.29,
+     "stale": false
+    },
+    {
+     "t": 490.33,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.91,
+     "stale": false
+    },
+    {
+     "t": 490.5,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.08,
+     "stale": false
+    },
+    {
+     "t": 557.5,
+     "cls": "stairs",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 4.47,
+     "stale": false
+    },
+    {
+     "t": 560.97,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.65,
+     "stale": false
+    },
+    {
+     "t": 561.93,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.26,
+     "stale": false
+    }
+   ],
+   "v3": [
+    {
+     "t": 89.13,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.31,
+     "stale": false
+    },
+    {
+     "t": 98.26,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.46,
+     "stale": false
+    },
+    {
+     "t": 127.33,
+     "cls": "stairs",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 15.37,
+     "stale": false
+    },
+    {
+     "t": 130.76,
+     "cls": "stairs",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 11.39,
+     "stale": false
+    },
+    {
+     "t": 141.53,
+     "cls": "stairs",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 9.26,
+     "stale": false
+    },
+    {
+     "t": 142.2,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.64,
+     "stale": false
+    },
+    {
+     "t": 142.46,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.34,
+     "stale": false
+    },
+    {
+     "t": 146.4,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "right",
+     "dist": 1.41,
+     "stale": false
+    },
+    {
+     "t": 146.56,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.36,
+     "stale": false
+    },
+    {
+     "t": 147.23,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.8,
+     "stale": false
+    },
+    {
+     "t": 151.53,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.88,
+     "stale": false
+    },
+    {
+     "t": 151.7,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.56,
+     "stale": false
+    },
+    {
+     "t": 152.13,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.29,
+     "stale": false
+    },
+    {
+     "t": 152.26,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.55,
+     "stale": false
+    },
+    {
+     "t": 158.36,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.25,
+     "stale": false
+    },
+    {
+     "t": 221.23,
+     "cls": "stairs",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 0.87,
+     "stale": false
+    },
+    {
+     "t": 238.26,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.07,
+     "stale": false
+    },
+    {
+     "t": 238.46,
+     "cls": "stairs",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.95,
+     "stale": false
+    },
+    {
+     "t": 241.8,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.85,
+     "stale": false
+    },
+    {
+     "t": 243.96,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.31,
+     "stale": false
+    },
+    {
+     "t": 244.6,
+     "cls": "stairs",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.98,
+     "stale": false
+    },
+    {
+     "t": 252.63,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.62,
+     "stale": false
+    },
+    {
+     "t": 252.86,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.47,
+     "stale": false
+    },
+    {
+     "t": 253.06,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.34,
+     "stale": false
+    },
+    {
+     "t": 253.16,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.39,
+     "stale": false
+    },
+    {
+     "t": 322.8,
+     "cls": "elevation_drop",
+     "seg": "roadway",
+     "side": "ahead",
+     "dist": 1.37,
+     "stale": false
+    },
+    {
+     "t": 348.0,
+     "cls": "elevation_rise",
+     "seg": "roadway",
+     "side": "left",
+     "dist": 1.44,
+     "stale": false
+    },
+    {
+     "t": 348.1,
+     "cls": "elevation_rise",
+     "seg": "roadway",
+     "side": "left",
+     "dist": 1.25,
+     "stale": false
+    },
+    {
+     "t": 365.43,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.4,
+     "stale": false
+    },
+    {
+     "t": 369.1,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.43,
+     "stale": false
+    },
+    {
+     "t": 485.26,
+     "cls": "stairs",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 5.29,
+     "stale": false
+    },
+    {
+     "t": 490.33,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.91,
+     "stale": false
+    },
+    {
+     "t": 490.5,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.08,
+     "stale": false
+    },
+    {
+     "t": 557.5,
+     "cls": "stairs",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 4.47,
+     "stale": false
+    },
+    {
+     "t": 561.27,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.57,
+     "stale": false
+    }
+   ]
+  },
+  "only_in": {
+   "v1": [
+    {
+     "t": 384.2,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.49,
+     "stale": false
+    },
+    {
+     "t": 384.4,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.46,
+     "stale": false
+    },
+    {
+     "t": 384.46,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.23,
+     "stale": false
+    },
+    {
+     "t": 386.46,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.21,
+     "stale": false
+    },
+    {
+     "t": 386.6,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "left",
+     "dist": 1.29,
+     "stale": false
+    },
+    {
+     "t": 386.9,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.21,
+     "stale": false
+    },
+    {
+     "t": 387.43,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 0.95,
+     "stale": false
+    },
+    {
+     "t": 388.43,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.46,
+     "stale": false
+    },
+    {
+     "t": 388.53,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.16,
+     "stale": false
+    },
+    {
+     "t": 395.26,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.75,
+     "stale": false
+    },
+    {
+     "t": 514.27,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.21,
+     "stale": false
+    }
+   ],
+   "v2": [],
+   "v3": []
+  }
+ },
+ "fused_15_5_lidar15": {
+  "events": {
+   "v1": [
+    {
+     "t": 89.06,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.39,
+     "stale": false
+    },
+    {
+     "t": 98.4,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.43,
+     "stale": false
+    },
+    {
+     "t": 127.33,
+     "cls": "stairs",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 15.37,
+     "stale": false
+    },
+    {
+     "t": 131.36,
+     "cls": "stairs",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 10.58,
+     "stale": false
+    },
+    {
+     "t": 141.53,
+     "cls": "stairs",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 9.26,
+     "stale": false
+    },
+    {
+     "t": 142.4,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.59,
+     "stale": false
+    },
+    {
+     "t": 146.86,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.33,
+     "stale": false
+    },
+    {
+     "t": 147.46,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "right",
+     "dist": 1.47,
+     "stale": false
+    },
+    {
+     "t": 151.53,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.88,
+     "stale": false
+    },
+    {
+     "t": 152.0,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.33,
+     "stale": false
+    },
+    {
+     "t": 158.53,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.09,
+     "stale": false
+    },
+    {
+     "t": 238.33,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.06,
+     "stale": false
+    },
+    {
+     "t": 238.53,
+     "cls": "stairs",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.94,
+     "stale": false
+    },
+    {
+     "t": 244.2,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.21,
+     "stale": false
+    },
+    {
+     "t": 244.6,
+     "cls": "stairs",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.98,
+     "stale": false
+    },
+    {
+     "t": 252.66,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.54,
+     "stale": false
+    },
+    {
+     "t": 322.86,
+     "cls": "elevation_drop",
+     "seg": "roadway",
+     "side": "ahead",
+     "dist": 1.4,
+     "stale": false
+    },
+    {
+     "t": 348.06,
+     "cls": "elevation_rise",
+     "seg": "roadway",
+     "side": "left",
+     "dist": 1.26,
+     "stale": false
+    },
+    {
+     "t": 365.53,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.3,
+     "stale": false
+    },
+    {
+     "t": 365.93,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 0.82,
+     "stale": false
+    },
+    {
+     "t": 384.33,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.55,
+     "stale": false
+    },
+    {
+     "t": 384.6,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.19,
+     "stale": false
+    },
+    {
+     "t": 384.86,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 0.87,
+     "stale": false
+    },
+    {
+     "t": 386.73,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "left",
+     "dist": 1.2,
+     "stale": false
+    },
+    {
+     "t": 386.93,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.17,
+     "stale": false
+    },
+    {
+     "t": 386.93,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.03,
+     "stale": false
+    },
+    {
+     "t": 387.0,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.11,
+     "stale": false
+    },
+    {
+     "t": 391.66,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "left",
+     "dist": 1.1,
+     "stale": false
+    },
+    {
+     "t": 395.26,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.75,
+     "stale": false
+    },
+    {
+     "t": 396.6,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.06,
+     "stale": false
+    },
+    {
+     "t": 486.0,
+     "cls": "stairs",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 3.68,
+     "stale": false
+    },
+    {
+     "t": 490.6,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.99,
+     "stale": false
+    },
+    {
+     "t": 514.33,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.23,
+     "stale": false
+    },
+    {
+     "t": 557.53,
+     "cls": "stairs",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 4.57,
+     "stale": false
+    },
+    {
+     "t": 561.07,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.56,
+     "stale": false
+    }
+   ],
+   "v2": [
+    {
+     "t": 89.06,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.39,
+     "stale": false
+    },
+    {
+     "t": 98.4,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.43,
+     "stale": false
+    },
+    {
+     "t": 127.33,
+     "cls": "stairs",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 15.37,
+     "stale": false
+    },
+    {
+     "t": 131.36,
+     "cls": "stairs",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 10.58,
+     "stale": false
+    },
+    {
+     "t": 141.53,
+     "cls": "stairs",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 9.26,
+     "stale": false
+    },
+    {
+     "t": 142.4,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.59,
+     "stale": false
+    },
+    {
+     "t": 146.86,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.33,
+     "stale": false
+    },
+    {
+     "t": 147.46,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "right",
+     "dist": 1.47,
+     "stale": false
+    },
+    {
+     "t": 151.53,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.88,
+     "stale": false
+    },
+    {
+     "t": 152.0,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.33,
+     "stale": false
+    },
+    {
+     "t": 158.53,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.09,
+     "stale": false
+    },
+    {
+     "t": 238.33,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.06,
+     "stale": false
+    },
+    {
+     "t": 238.53,
+     "cls": "stairs",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.94,
+     "stale": false
+    },
+    {
+     "t": 244.2,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.21,
+     "stale": false
+    },
+    {
+     "t": 244.6,
+     "cls": "stairs",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.98,
+     "stale": false
+    },
+    {
+     "t": 252.66,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.54,
+     "stale": false
+    },
+    {
+     "t": 322.93,
+     "cls": "elevation_drop",
+     "seg": "roadway",
+     "side": "ahead",
+     "dist": 1.33,
+     "stale": false
+    },
+    {
+     "t": 348.06,
+     "cls": "elevation_rise",
+     "seg": "roadway",
+     "side": "left",
+     "dist": 1.26,
+     "stale": false
+    },
+    {
+     "t": 365.53,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.3,
+     "stale": false
+    },
+    {
+     "t": 365.93,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 0.82,
+     "stale": false
+    },
+    {
+     "t": 486.0,
+     "cls": "stairs",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 3.68,
+     "stale": false
+    },
+    {
+     "t": 490.6,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.99,
+     "stale": false
+    },
+    {
+     "t": 557.53,
+     "cls": "stairs",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 4.57,
+     "stale": false
+    },
+    {
+     "t": 561.07,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.56,
+     "stale": false
+    }
+   ],
+   "v3": [
+    {
+     "t": 89.06,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.39,
+     "stale": false
+    },
+    {
+     "t": 98.4,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.43,
+     "stale": false
+    },
+    {
+     "t": 127.33,
+     "cls": "stairs",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 15.37,
+     "stale": false
+    },
+    {
+     "t": 131.36,
+     "cls": "stairs",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 10.58,
+     "stale": false
+    },
+    {
+     "t": 141.53,
+     "cls": "stairs",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 9.26,
+     "stale": false
+    },
+    {
+     "t": 142.4,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.59,
+     "stale": false
+    },
+    {
+     "t": 146.86,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.33,
+     "stale": false
+    },
+    {
+     "t": 147.46,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "right",
+     "dist": 1.47,
+     "stale": false
+    },
+    {
+     "t": 151.53,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.88,
+     "stale": false
+    },
+    {
+     "t": 152.0,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.33,
+     "stale": false
+    },
+    {
+     "t": 158.53,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.09,
+     "stale": false
+    },
+    {
+     "t": 238.33,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.06,
+     "stale": false
+    },
+    {
+     "t": 238.53,
+     "cls": "stairs",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.94,
+     "stale": false
+    },
+    {
+     "t": 244.2,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.21,
+     "stale": false
+    },
+    {
+     "t": 244.6,
+     "cls": "stairs",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.98,
+     "stale": false
+    },
+    {
+     "t": 252.66,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.54,
+     "stale": false
+    },
+    {
+     "t": 322.86,
+     "cls": "elevation_drop",
+     "seg": "roadway",
+     "side": "ahead",
+     "dist": 1.4,
+     "stale": false
+    },
+    {
+     "t": 348.06,
+     "cls": "elevation_rise",
+     "seg": "roadway",
+     "side": "left",
+     "dist": 1.26,
+     "stale": false
+    },
+    {
+     "t": 365.53,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.3,
+     "stale": false
+    },
+    {
+     "t": 365.93,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 0.82,
+     "stale": false
+    },
+    {
+     "t": 486.0,
+     "cls": "stairs",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 3.68,
+     "stale": false
+    },
+    {
+     "t": 490.6,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.99,
+     "stale": false
+    },
+    {
+     "t": 557.53,
+     "cls": "stairs",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 4.57,
+     "stale": false
+    },
+    {
+     "t": 561.13,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.58,
+     "stale": false
+    }
+   ]
+  },
+  "only_in": {
+   "v1": [
+    {
+     "t": 384.33,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.55,
+     "stale": false
+    },
+    {
+     "t": 384.6,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.19,
+     "stale": false
+    },
+    {
+     "t": 384.86,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 0.87,
+     "stale": false
+    },
+    {
+     "t": 386.73,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "left",
+     "dist": 1.2,
+     "stale": false
+    },
+    {
+     "t": 386.93,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.17,
+     "stale": false
+    },
+    {
+     "t": 386.93,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.03,
+     "stale": false
+    },
+    {
+     "t": 387.0,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.11,
+     "stale": false
+    },
+    {
+     "t": 391.66,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "left",
+     "dist": 1.1,
+     "stale": false
+    },
+    {
+     "t": 395.26,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.75,
+     "stale": false
+    },
+    {
+     "t": 396.6,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.06,
+     "stale": false
+    },
+    {
+     "t": 514.33,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.23,
+     "stale": false
+    }
+   ],
+   "v2": [],
+   "v3": []
+  }
+ },
+ "fused_15_5_lidar30": {
+  "events": {
+   "v1": [
+    {
+     "t": 89.13,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.31,
+     "stale": false
+    },
+    {
+     "t": 98.26,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.46,
+     "stale": false
+    },
+    {
+     "t": 127.33,
+     "cls": "stairs",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 15.37,
+     "stale": false
+    },
+    {
+     "t": 131.36,
+     "cls": "stairs",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 10.58,
+     "stale": false
+    },
+    {
+     "t": 141.53,
+     "cls": "stairs",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 9.26,
+     "stale": false
+    },
+    {
+     "t": 142.2,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.64,
+     "stale": false
+    },
+    {
+     "t": 142.46,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.34,
+     "stale": false
+    },
+    {
+     "t": 146.4,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "right",
+     "dist": 1.41,
+     "stale": false
+    },
+    {
+     "t": 146.56,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.36,
+     "stale": false
+    },
+    {
+     "t": 147.23,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.8,
+     "stale": false
+    },
+    {
+     "t": 151.53,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.88,
+     "stale": false
+    },
+    {
+     "t": 151.7,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.56,
+     "stale": false
+    },
+    {
+     "t": 152.13,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.29,
+     "stale": false
+    },
+    {
+     "t": 152.26,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.55,
+     "stale": false
+    },
+    {
+     "t": 158.36,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.25,
+     "stale": false
+    },
+    {
+     "t": 238.26,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.07,
+     "stale": false
+    },
+    {
+     "t": 238.53,
+     "cls": "stairs",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.94,
+     "stale": false
+    },
+    {
+     "t": 241.8,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.85,
+     "stale": false
+    },
+    {
+     "t": 243.96,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.31,
+     "stale": false
+    },
+    {
+     "t": 244.6,
+     "cls": "stairs",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.98,
+     "stale": false
+    },
+    {
+     "t": 252.63,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.62,
+     "stale": false
+    },
+    {
+     "t": 252.86,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.47,
+     "stale": false
+    },
+    {
+     "t": 253.06,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.34,
+     "stale": false
+    },
+    {
+     "t": 253.16,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.39,
+     "stale": false
+    },
+    {
+     "t": 322.8,
+     "cls": "elevation_drop",
+     "seg": "roadway",
+     "side": "ahead",
+     "dist": 1.37,
+     "stale": false
+    },
+    {
+     "t": 348.0,
+     "cls": "elevation_rise",
+     "seg": "roadway",
+     "side": "left",
+     "dist": 1.44,
+     "stale": false
+    },
+    {
+     "t": 348.1,
+     "cls": "elevation_rise",
+     "seg": "roadway",
+     "side": "left",
+     "dist": 1.25,
+     "stale": false
+    },
+    {
+     "t": 365.43,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.4,
+     "stale": false
+    },
+    {
+     "t": 369.1,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.43,
+     "stale": false
+    },
+    {
+     "t": 384.2,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.49,
+     "stale": false
+    },
+    {
+     "t": 384.4,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.46,
+     "stale": false
+    },
+    {
+     "t": 384.46,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.23,
+     "stale": false
+    },
+    {
+     "t": 386.46,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.21,
+     "stale": false
+    },
+    {
+     "t": 386.6,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "left",
+     "dist": 1.29,
+     "stale": false
+    },
+    {
+     "t": 386.9,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.21,
+     "stale": false
+    },
+    {
+     "t": 387.43,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 0.95,
+     "stale": false
+    },
+    {
+     "t": 388.43,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.46,
+     "stale": false
+    },
+    {
+     "t": 388.53,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.16,
+     "stale": false
+    },
+    {
+     "t": 395.26,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.75,
+     "stale": false
+    },
+    {
+     "t": 486.0,
+     "cls": "stairs",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 3.68,
+     "stale": false
+    },
+    {
+     "t": 490.33,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.91,
+     "stale": false
+    },
+    {
+     "t": 490.5,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.08,
+     "stale": false
+    },
+    {
+     "t": 514.27,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.21,
+     "stale": false
+    },
+    {
+     "t": 557.53,
+     "cls": "stairs",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 4.57,
+     "stale": false
+    },
+    {
+     "t": 560.97,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.65,
+     "stale": false
+    },
+    {
+     "t": 561.93,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.26,
+     "stale": false
+    }
+   ],
+   "v2": [
+    {
+     "t": 89.13,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.31,
+     "stale": false
+    },
+    {
+     "t": 98.33,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.42,
+     "stale": false
+    },
+    {
+     "t": 127.33,
+     "cls": "stairs",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 15.37,
+     "stale": false
+    },
+    {
+     "t": 131.36,
+     "cls": "stairs",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 10.58,
+     "stale": false
+    },
+    {
+     "t": 141.53,
+     "cls": "stairs",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 9.26,
+     "stale": false
+    },
+    {
+     "t": 142.2,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.64,
+     "stale": false
+    },
+    {
+     "t": 142.46,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.34,
+     "stale": false
+    },
+    {
+     "t": 146.4,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "right",
+     "dist": 1.41,
+     "stale": false
+    },
+    {
+     "t": 146.56,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.36,
+     "stale": false
+    },
+    {
+     "t": 147.23,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.8,
+     "stale": false
+    },
+    {
+     "t": 151.53,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.88,
+     "stale": false
+    },
+    {
+     "t": 151.7,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.56,
+     "stale": false
+    },
+    {
+     "t": 152.13,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.29,
+     "stale": false
+    },
+    {
+     "t": 152.26,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.55,
+     "stale": false
+    },
+    {
+     "t": 158.36,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.25,
+     "stale": false
+    },
+    {
+     "t": 238.26,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.07,
+     "stale": false
+    },
+    {
+     "t": 238.53,
+     "cls": "stairs",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.94,
+     "stale": false
+    },
+    {
+     "t": 241.8,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.85,
+     "stale": false
+    },
+    {
+     "t": 243.96,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.31,
+     "stale": false
+    },
+    {
+     "t": 244.6,
+     "cls": "stairs",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.98,
+     "stale": false
+    },
+    {
+     "t": 252.63,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.62,
+     "stale": false
+    },
+    {
+     "t": 252.86,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.47,
+     "stale": false
+    },
+    {
+     "t": 253.06,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.34,
+     "stale": false
+    },
+    {
+     "t": 253.16,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.39,
+     "stale": false
+    },
+    {
+     "t": 322.93,
+     "cls": "elevation_drop",
+     "seg": "roadway",
+     "side": "ahead",
+     "dist": 1.33,
+     "stale": false
+    },
+    {
+     "t": 348.0,
+     "cls": "elevation_rise",
+     "seg": "roadway",
+     "side": "left",
+     "dist": 1.44,
+     "stale": false
+    },
+    {
+     "t": 348.1,
+     "cls": "elevation_rise",
+     "seg": "roadway",
+     "side": "left",
+     "dist": 1.25,
+     "stale": false
+    },
+    {
+     "t": 365.43,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.4,
+     "stale": false
+    },
+    {
+     "t": 369.1,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.43,
+     "stale": false
+    },
+    {
+     "t": 486.0,
+     "cls": "stairs",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 3.68,
+     "stale": false
+    },
+    {
+     "t": 490.33,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.91,
+     "stale": false
+    },
+    {
+     "t": 490.5,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.08,
+     "stale": false
+    },
+    {
+     "t": 557.53,
+     "cls": "stairs",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 4.57,
+     "stale": false
+    },
+    {
+     "t": 560.97,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.65,
+     "stale": false
+    },
+    {
+     "t": 561.93,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.26,
+     "stale": false
+    }
+   ],
+   "v3": [
+    {
+     "t": 89.13,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.31,
+     "stale": false
+    },
+    {
+     "t": 98.26,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.46,
+     "stale": false
+    },
+    {
+     "t": 127.33,
+     "cls": "stairs",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 15.37,
+     "stale": false
+    },
+    {
+     "t": 131.36,
+     "cls": "stairs",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 10.58,
+     "stale": false
+    },
+    {
+     "t": 141.53,
+     "cls": "stairs",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 9.26,
+     "stale": false
+    },
+    {
+     "t": 142.2,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.64,
+     "stale": false
+    },
+    {
+     "t": 142.46,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.34,
+     "stale": false
+    },
+    {
+     "t": 146.4,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "right",
+     "dist": 1.41,
+     "stale": false
+    },
+    {
+     "t": 146.56,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.36,
+     "stale": false
+    },
+    {
+     "t": 147.23,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.8,
+     "stale": false
+    },
+    {
+     "t": 151.53,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.88,
+     "stale": false
+    },
+    {
+     "t": 151.7,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.56,
+     "stale": false
+    },
+    {
+     "t": 152.13,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.29,
+     "stale": false
+    },
+    {
+     "t": 152.26,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.55,
+     "stale": false
+    },
+    {
+     "t": 158.36,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.25,
+     "stale": false
+    },
+    {
+     "t": 238.26,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.07,
+     "stale": false
+    },
+    {
+     "t": 238.53,
+     "cls": "stairs",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.94,
+     "stale": false
+    },
+    {
+     "t": 241.8,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.85,
+     "stale": false
+    },
+    {
+     "t": 243.96,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.31,
+     "stale": false
+    },
+    {
+     "t": 244.6,
+     "cls": "stairs",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.98,
+     "stale": false
+    },
+    {
+     "t": 252.63,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.62,
+     "stale": false
+    },
+    {
+     "t": 252.86,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.47,
+     "stale": false
+    },
+    {
+     "t": 253.06,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.34,
+     "stale": false
+    },
+    {
+     "t": 253.16,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.39,
+     "stale": false
+    },
+    {
+     "t": 322.8,
+     "cls": "elevation_drop",
+     "seg": "roadway",
+     "side": "ahead",
+     "dist": 1.37,
+     "stale": false
+    },
+    {
+     "t": 348.0,
+     "cls": "elevation_rise",
+     "seg": "roadway",
+     "side": "left",
+     "dist": 1.44,
+     "stale": false
+    },
+    {
+     "t": 348.1,
+     "cls": "elevation_rise",
+     "seg": "roadway",
+     "side": "left",
+     "dist": 1.25,
+     "stale": false
+    },
+    {
+     "t": 365.43,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.4,
+     "stale": false
+    },
+    {
+     "t": 369.1,
+     "cls": "elevation_rise",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.43,
+     "stale": false
+    },
+    {
+     "t": 486.0,
+     "cls": "stairs",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 3.68,
+     "stale": false
+    },
+    {
+     "t": 490.33,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.91,
+     "stale": false
+    },
+    {
+     "t": 490.5,
+     "cls": "elevation_rise",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.08,
+     "stale": false
+    },
+    {
+     "t": 557.53,
+     "cls": "stairs",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 4.57,
+     "stale": false
+    },
+    {
+     "t": 561.27,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.57,
+     "stale": false
+    }
+   ]
+  },
+  "only_in": {
+   "v1": [
+    {
+     "t": 384.2,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.49,
+     "stale": false
+    },
+    {
+     "t": 384.4,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.46,
+     "stale": false
+    },
+    {
+     "t": 384.46,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.23,
+     "stale": false
+    },
+    {
+     "t": 386.46,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.21,
+     "stale": false
+    },
+    {
+     "t": 386.6,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "left",
+     "dist": 1.29,
+     "stale": false
+    },
+    {
+     "t": 386.9,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.21,
+     "stale": false
+    },
+    {
+     "t": 387.43,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 0.95,
+     "stale": false
+    },
+    {
+     "t": 388.43,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.46,
+     "stale": false
+    },
+    {
+     "t": 388.53,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.16,
+     "stale": false
+    },
+    {
+     "t": 395.26,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.75,
+     "stale": false
+    },
+    {
+     "t": 514.27,
+     "cls": "elevation_drop",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.21,
+     "stale": false
+    }
+   ],
+   "v2": [],
+   "v3": []
+  }
+ }
+}

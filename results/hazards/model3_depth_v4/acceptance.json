@@ -1,0 +1,29 @@
+{
+ "detector": "lidar_levelchange_dev_v4, iteration 4 (DEPTH_V4 = DEPTH_V3 + ref_gradient_reach (0.2, 1.5) m; shadow-only gaps)",
+ "registered": "docs/decisions/2026-12-01-lidar-v4-registration.md (commit 0078990), before any v4 code; criteria those of the v3 registration, unchanged",
+ "data": "synthetic; both 30 November walks (development data). The held-out morning walks were not run or looked at.",
+ "criteria": {
+  "S1 no drop on 15-30 % downhills, clean and noisy": {"pass": true, "detail": "0 of 8 (v1 6, v2 2, v3 0)"},
+  "S2 v1 fixtures unchanged except slope_down_20pct -> []": {"pass": true, "detail": "23 of 23 (v3 failed stairs_down_at_1.5m)"},
+  "S3 edges found by v1 still found": {"pass": true, "detail": "6 of 6"},
+  "S4 no drop at crests and sags, clean and noisy": {"pass": true, "detail": "0 of 12 with a drop (v1 10, v2 2, v3 1)"},
+  "S5 kerbs behind an occlusion gap, camera 1.05 m, wherever v1 finds one": {"pass": true, "detail": "2 of 2 (0.15 m at 2.5 and 3.0 m)"},
+  "D1 day staircase not later than v1": {"pass": false, "detail": "1.57 s every frame and fused 30 Hz against 1.83 s; 1.77 s at 15 Hz (equal). Correction A never applies at the stair top: the nearest visible ground (the reference band, 0.56-1.02 m) is the landing's last strip, so the edge cell lies -0.10 to +0.05 m from the reference, inside the registered 0.2 m minimum baseline"},
+  "D2 day second flight and both kerbs kept": {"pass": true, "detail": "kerb drop 713 s kept at every rate, kerb rise 721 s and second flight kept"},
+  "D3 day no more events on sidewalk, indoor, parking lot": {"pass": true, "detail": "no v4 event without a v1 event within 1 s, every configuration"},
+  "N1 at least 8 of 10 night downhill false drops removed": {"pass": true, "detail": "10 of 10, and the 514 s drop"},
+  "N2 night descending stair not later than v1": {"pass": false, "detail": "1.40 s against 1.70 s every frame; 1.53 s against 1.60 s at 15 Hz; same cause as D1"},
+  "N3 night rises unchanged": {"pass": true},
+  "N4 every night crossing with a v1 event keeps one": {"pass": true},
+  "N5 no new night events elsewhere": {"pass": true},
+  "R both walks: RGB events kept, no stale eligibility": {"pass": true, "detail": "day 454/454, 339/339, 339/339; night 264/264, 182/182, 182/182; stale 0"},
+  "C cost <= +10 %": {"pass": true, "detail": "+1.09 % (day), +1.84 % (night), interleaved v1 / v2 / v3 / v4"}
+ },
+ "outcome": "13 of 15 pass; fails D1 and N2 (stair tops confirmed 0.26-0.30 s later than v1). Not a candidate. Last development iteration before Thursday; reported, not adjusted.",
+ "hybrid_H_not_a_candidate": {
+  "definition": "iteration 3's gradient-relative gap test + v2's absolute steep window (model3_depth_hybrid.py)",
+  "fails": ["S1: 30 % downhill, clean and noisy", "S4: 30 % crest at 1.8 m (clean, noisy) and at 2.5 m (noisy)",
+            "N2: night stair 1.43 s against 1.70 s (every frame), 1.53 s against 1.60 s (15 Hz)"],
+  "keeps": "day staircase 1.83 s, both kerbs, night downhill false drops removed, RGB 100 %, stale 0"
+ }
+}

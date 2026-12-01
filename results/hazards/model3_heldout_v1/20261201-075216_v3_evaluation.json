@@ -1,0 +1,388 @@
+{
+  "events": {
+    "reference": {
+      "indoor": {
+        "level_change_per_min": 2.42,
+        "after_cooldown_per_min": 2.42,
+        "by_class": {
+          "stairs": 1
+        }
+      },
+      "outdoor": {
+        "level_change_per_min": 0.26,
+        "after_cooldown_per_min": 0.26,
+        "by_class": {
+          "stairs": 1
+        }
+      },
+      "stairs": {
+        "level_change_per_min": 7.5,
+        "after_cooldown_per_min": 5.0,
+        "by_class": {
+          "stairs": 3
+        }
+      },
+      "crossing": {
+        "level_change_per_min": 0.0,
+        "after_cooldown_per_min": 0.0,
+        "by_class": {
+          "stairs": 0
+        }
+      },
+      "stale_eligible": 0
+    },
+    "lidar_only": {
+      "indoor": {
+        "level_change_per_min": 7.25,
+        "after_cooldown_per_min": 2.42,
+        "by_class": {
+          "elevation_drop": 1,
+          "elevation_rise": 2
+        }
+      },
+      "outdoor": {
+        "level_change_per_min": 0.0,
+        "after_cooldown_per_min": 0.0,
+        "by_class": {
+          "elevation_drop": 0,
+          "elevation_rise": 0
+        }
+      },
+      "stairs": {
+        "level_change_per_min": 22.5,
+        "after_cooldown_per_min": 7.5,
+        "by_class": {
+          "elevation_drop": 0,
+          "elevation_rise": 9
+        }
+      },
+      "crossing": {
+        "level_change_per_min": 0.0,
+        "after_cooldown_per_min": 0.0,
+        "by_class": {
+          "elevation_drop": 0,
+          "elevation_rise": 0
+        }
+      },
+      "stale_eligible": 0
+    },
+    "fused": {
+      "indoor": {
+        "level_change_per_min": 9.66,
+        "after_cooldown_per_min": 2.42,
+        "by_class": {
+          "elevation_drop": 1,
+          "elevation_rise": 2,
+          "stairs": 1
+        }
+      },
+      "outdoor": {
+        "level_change_per_min": 0.26,
+        "after_cooldown_per_min": 0.26,
+        "by_class": {
+          "elevation_drop": 0,
+          "elevation_rise": 0,
+          "stairs": 1
+        }
+      },
+      "stairs": {
+        "level_change_per_min": 30.0,
+        "after_cooldown_per_min": 7.5,
+        "by_class": {
+          "elevation_drop": 0,
+          "elevation_rise": 9,
+          "stairs": 3
+        }
+      },
+      "crossing": {
+        "level_change_per_min": 0.0,
+        "after_cooldown_per_min": 0.0,
+        "by_class": {
+          "elevation_drop": 0,
+          "elevation_rise": 0,
+          "stairs": 0
+        }
+      },
+      "stale_eligible": 0
+    },
+    "rate_15_5": {
+      "indoor": {
+        "level_change_per_min": 0.0,
+        "after_cooldown_per_min": 0.0,
+        "by_class": {
+          "stairs": 0
+        }
+      },
+      "outdoor": {
+        "level_change_per_min": 0.26,
+        "after_cooldown_per_min": 0.26,
+        "by_class": {
+          "stairs": 1
+        }
+      },
+      "stairs": {
+        "level_change_per_min": 10.0,
+        "after_cooldown_per_min": 7.5,
+        "by_class": {
+          "stairs": 4
+        }
+      },
+      "crossing": {
+        "level_change_per_min": 0.0,
+        "after_cooldown_per_min": 0.0,
+        "by_class": {
+          "stairs": 0
+        }
+      },
+      "stale_eligible": 0
+    },
+    "lidar_only_15hz": {
+      "indoor": {
+        "level_change_per_min": 4.83,
+        "after_cooldown_per_min": 2.42,
+        "by_class": {
+          "elevation_drop": 1,
+          "elevation_rise": 1
+        }
+      },
+      "outdoor": {
+        "level_change_per_min": 0.0,
+        "after_cooldown_per_min": 0.0,
+        "by_class": {
+          "elevation_drop": 0,
+          "elevation_rise": 0
+        }
+      },
+      "stairs": {
+        "level_change_per_min": 17.5,
+        "after_cooldown_per_min": 7.5,
+        "by_class": {
+          "elevation_drop": 0,
+          "elevation_rise": 7
+        }
+      },
+      "crossing": {
+        "level_change_per_min": 0.0,
+        "after_cooldown_per_min": 0.0,
+        "by_class": {
+          "elevation_drop": 0,
+          "elevation_rise": 0
+        }
+      },
+      "stale_eligible": 0
+    },
+    "fused_15_5_lidar15": {
+      "indoor": {
+        "level_change_per_min": 4.83,
+        "after_cooldown_per_min": 2.42,
+        "by_class": {
+          "elevation_drop": 1,
+          "elevation_rise": 1,
+          "stairs": 0
+        }
+      },
+      "outdoor": {
+        "level_change_per_min": 0.26,
+        "after_cooldown_per_min": 0.26,
+        "by_class": {
+          "elevation_drop": 0,
+          "elevation_rise": 0,
+          "stairs": 1
+        }
+      },
+      "stairs": {
+        "level_change_per_min": 27.5,
+        "after_cooldown_per_min": 7.5,
+        "by_class": {
+          "elevation_drop": 0,
+          "elevation_rise": 7,
+          "stairs": 4
+        }
+      },
+      "crossing": {
+        "level_change_per_min": 0.0,
+        "after_cooldown_per_min": 0.0,
+        "by_class": {
+          "elevation_drop": 0,
+          "elevation_rise": 0,
+          "stairs": 0
+        }
+      },
+      "stale_eligible": 0
+    },
+    "fused_15_5_lidar30": {
+      "indoor": {
+        "level_change_per_min": 7.25,
+        "after_cooldown_per_min": 2.42,
+        "by_class": {
+          "elevation_drop": 1,
+          "elevation_rise": 2,
+          "stairs": 0
+        }
+      },
+      "outdoor": {
+        "level_change_per_min": 0.26,
+        "after_cooldown_per_min": 0.26,
+        "by_class": {
+          "elevation_drop": 0,
+          "elevation_rise": 0,
+          "stairs": 1
+        }
+      },
+      "stairs": {
+        "level_change_per_min": 30.0,
+        "after_cooldown_per_min": 7.5,
+        "by_class": {
+          "elevation_drop": 0,
+          "elevation_rise": 9,
+          "stairs": 3
+        }
+      },
+      "crossing": {
+        "level_change_per_min": 0.0,
+        "after_cooldown_per_min": 0.0,
+        "by_class": {
+          "elevation_drop": 0,
+          "elevation_rise": 0,
+          "stairs": 0
+        }
+      },
+      "stale_eligible": 0
+    }
+  },
+  "depth": {
+    "indoor": {
+      "frames": 745,
+      "depth_share": 1.0,
+      "reference_share": 0.7933,
+      "confidence_high_med_low_lower_half": [
+        0.773,
+        0.132,
+        0.096
+      ],
+      "hi_conf_corridor_points_per_1m_bin_median": [
+        1598.0,
+        1987.0,
+        590.0,
+        166.0,
+        0.0,
+        0.0
+      ],
+      "ground_reach_m_median": 3.5,
+      "ground_noise_mm_median_p90": [
+        2.7,
+        22.79
+      ],
+      "ground_height_change_mm_per_frame_median_p95": [
+        6.1,
+        157.7
+      ]
+    },
+    "outdoor": {
+      "frames": 6810,
+      "depth_share": 1.0,
+      "reference_share": 0.9924,
+      "confidence_high_med_low_lower_half": [
+        0.865,
+        0.12,
+        0.016
+      ],
+      "hi_conf_corridor_points_per_1m_bin_median": [
+        0.0,
+        1893.0,
+        650.0,
+        256.0,
+        127.0,
+        70.0
+      ],
+      "ground_reach_m_median": 5.5,
+      "ground_noise_mm_median_p90": [
+        2.08,
+        8.62
+      ],
+      "ground_height_change_mm_per_frame_median_p95": [
+        7.2,
+        18.4
+      ]
+    },
+    "stairs": {
+      "frames": 720,
+      "depth_share": 1.0,
+      "reference_share": 0.7583,
+      "confidence_high_med_low_lower_half": [
+        0.853,
+        0.12,
+        0.026
+      ],
+      "hi_conf_corridor_points_per_1m_bin_median": [
+        1294.5,
+        2412.5,
+        532.5,
+        106.5,
+        33.5,
+        0.0
+      ],
+      "ground_reach_m_median": 4.0,
+      "ground_noise_mm_median_p90": [
+        14.68,
+        61.02
+      ],
+      "ground_height_change_mm_per_frame_median_p95": [
+        9.0,
+        34.6
+      ]
+    },
+    "crossing": {
+      "frames": 390,
+      "depth_share": 1.0,
+      "reference_share": 1.0,
+      "confidence_high_med_low_lower_half": [
+        0.935,
+        0.063,
+        0.003
+      ],
+      "hi_conf_corridor_points_per_1m_bin_median": [
+        0.0,
+        2012.0,
+        644.0,
+        254.0,
+        126.0,
+        69.5
+      ],
+      "ground_reach_m_median": 6.0,
+      "ground_noise_mm_median_p90": [
+        2.08,
+        4.1
+      ],
+      "ground_height_change_mm_per_frame_median_p95": [
+        6.9,
+        17.6
+      ]
+    },
+    "detector_ms_mean_p95": [
+      11.78,
+      15.48
+    ]
+  },
+  "rgb_kept_in_fused": {
+    "reference_events": 85,
+    "variant_events": 85,
+    "matched_share": 1.0,
+    "matched_delay_mean_s": 0.0,
+    "matched_delay_p90_s": 0.0
+  },
+  "rgb_kept_in_fused_15_5_lidar15": {
+    "reference_events": 59,
+    "variant_events": 59,
+    "matched_share": 1.0,
+    "matched_delay_mean_s": 0.0,
+    "matched_delay_p90_s": 0.0
+  },
+  "rgb_kept_in_fused_15_5_lidar30": {
+    "reference_events": 59,
+    "variant_events": 59,
+    "matched_share": 1.0,
+    "matched_delay_mean_s": 0.0,
+    "matched_delay_p90_s": 0.0
+  }
+}

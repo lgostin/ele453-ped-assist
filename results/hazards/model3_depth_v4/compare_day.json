@@ -1,0 +1,1324 @@
+{
+ "lidar_only": {
+  "events": {
+   "v1": [
+    {
+     "t": 26.3,
+     "cls": "elevation_drop",
+     "seg": "parking_lot",
+     "side": "ahead",
+     "dist": 1.68,
+     "stale": false
+    },
+    {
+     "t": 325.3,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.52,
+     "stale": false
+    },
+    {
+     "t": 325.9,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.24,
+     "stale": false
+    },
+    {
+     "t": 332.04,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.85,
+     "stale": false
+    },
+    {
+     "t": 332.57,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.82,
+     "stale": false
+    },
+    {
+     "t": 333.17,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.65,
+     "stale": false
+    },
+    {
+     "t": 712.87,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.57,
+     "stale": false
+    },
+    {
+     "t": 713.14,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.11,
+     "stale": false
+    },
+    {
+     "t": 721.51,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.49,
+     "stale": false
+    }
+   ],
+   "v2": [
+    {
+     "t": 26.3,
+     "cls": "elevation_drop",
+     "seg": "parking_lot",
+     "side": "ahead",
+     "dist": 1.68,
+     "stale": false
+    },
+    {
+     "t": 325.3,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.52,
+     "stale": false
+    },
+    {
+     "t": 325.9,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.24,
+     "stale": false
+    },
+    {
+     "t": 332.04,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.85,
+     "stale": false
+    },
+    {
+     "t": 332.57,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.82,
+     "stale": false
+    },
+    {
+     "t": 333.17,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.65,
+     "stale": false
+    },
+    {
+     "t": 721.51,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.49,
+     "stale": false
+    }
+   ],
+   "v3": [
+    {
+     "t": 26.3,
+     "cls": "elevation_drop",
+     "seg": "parking_lot",
+     "side": "ahead",
+     "dist": 1.68,
+     "stale": false
+    },
+    {
+     "t": 325.57,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.79,
+     "stale": false
+    },
+    {
+     "t": 326.7,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.27,
+     "stale": false
+    },
+    {
+     "t": 332.04,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.85,
+     "stale": false
+    },
+    {
+     "t": 332.64,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.74,
+     "stale": false
+    },
+    {
+     "t": 332.74,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.98,
+     "stale": false
+    },
+    {
+     "t": 712.87,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.57,
+     "stale": false
+    },
+    {
+     "t": 713.14,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.11,
+     "stale": false
+    },
+    {
+     "t": 721.51,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.49,
+     "stale": false
+    }
+   ],
+   "v4": [
+    {
+     "t": 26.3,
+     "cls": "elevation_drop",
+     "seg": "parking_lot",
+     "side": "ahead",
+     "dist": 1.68,
+     "stale": false
+    },
+    {
+     "t": 325.57,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.79,
+     "stale": false
+    },
+    {
+     "t": 326.7,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.27,
+     "stale": false
+    },
+    {
+     "t": 332.04,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.85,
+     "stale": false
+    },
+    {
+     "t": 332.64,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.74,
+     "stale": false
+    },
+    {
+     "t": 332.74,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.98,
+     "stale": false
+    },
+    {
+     "t": 712.87,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.57,
+     "stale": false
+    },
+    {
+     "t": 713.14,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.11,
+     "stale": false
+    },
+    {
+     "t": 721.51,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.49,
+     "stale": false
+    }
+   ]
+  },
+  "only_in": {
+   "v1": [],
+   "v2": [],
+   "v3": [],
+   "v4": []
+  }
+ },
+ "lidar_only_15hz": {
+  "events": {
+   "v1": [
+    {
+     "t": 26.37,
+     "cls": "elevation_drop",
+     "seg": "parking_lot",
+     "side": "right",
+     "dist": 1.63,
+     "stale": false
+    },
+    {
+     "t": 325.37,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.62,
+     "stale": false
+    },
+    {
+     "t": 326.37,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.47,
+     "stale": false
+    },
+    {
+     "t": 327.1,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.55,
+     "stale": false
+    },
+    {
+     "t": 332.64,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.76,
+     "stale": false
+    },
+    {
+     "t": 713.04,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "right",
+     "dist": 1.29,
+     "stale": false
+    },
+    {
+     "t": 713.31,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "right",
+     "dist": 0.88,
+     "stale": false
+    }
+   ],
+   "v2": [
+    {
+     "t": 26.37,
+     "cls": "elevation_drop",
+     "seg": "parking_lot",
+     "side": "right",
+     "dist": 1.63,
+     "stale": false
+    },
+    {
+     "t": 325.37,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.62,
+     "stale": false
+    },
+    {
+     "t": 326.37,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.47,
+     "stale": false
+    },
+    {
+     "t": 327.1,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.55,
+     "stale": false
+    },
+    {
+     "t": 332.64,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.76,
+     "stale": false
+    }
+   ],
+   "v3": [
+    {
+     "t": 26.37,
+     "cls": "elevation_drop",
+     "seg": "parking_lot",
+     "side": "right",
+     "dist": 1.63,
+     "stale": false
+    },
+    {
+     "t": 325.37,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.62,
+     "stale": false
+    },
+    {
+     "t": 332.77,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.94,
+     "stale": false
+    },
+    {
+     "t": 713.04,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "right",
+     "dist": 1.29,
+     "stale": false
+    },
+    {
+     "t": 713.31,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "right",
+     "dist": 0.88,
+     "stale": false
+    }
+   ],
+   "v4": [
+    {
+     "t": 26.37,
+     "cls": "elevation_drop",
+     "seg": "parking_lot",
+     "side": "right",
+     "dist": 1.63,
+     "stale": false
+    },
+    {
+     "t": 325.37,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.62,
+     "stale": false
+    },
+    {
+     "t": 332.77,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.94,
+     "stale": false
+    },
+    {
+     "t": 713.04,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "right",
+     "dist": 1.29,
+     "stale": false
+    },
+    {
+     "t": 713.31,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "right",
+     "dist": 0.88,
+     "stale": false
+    }
+   ]
+  },
+  "only_in": {
+   "v1": [],
+   "v2": [],
+   "v3": [],
+   "v4": []
+  }
+ },
+ "fused": {
+  "events": {
+   "v1": [
+    {
+     "t": 26.3,
+     "cls": "elevation_drop",
+     "seg": "parking_lot",
+     "side": "ahead",
+     "dist": 1.68,
+     "stale": false
+    },
+    {
+     "t": 33.4,
+     "cls": "stairs",
+     "seg": "parking_lot",
+     "side": "ahead",
+     "dist": 0.97,
+     "stale": false
+    },
+    {
+     "t": 44.9,
+     "cls": "stairs",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.09,
+     "stale": false
+    },
+    {
+     "t": 325.3,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.52,
+     "stale": false
+    },
+    {
+     "t": 325.9,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.24,
+     "stale": false
+    },
+    {
+     "t": 332.04,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.85,
+     "stale": false
+    },
+    {
+     "t": 332.57,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.82,
+     "stale": false
+    },
+    {
+     "t": 333.17,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.65,
+     "stale": false
+    },
+    {
+     "t": 712.87,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.57,
+     "stale": false
+    },
+    {
+     "t": 713.14,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.11,
+     "stale": false
+    },
+    {
+     "t": 721.51,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.49,
+     "stale": false
+    }
+   ],
+   "v2": [
+    {
+     "t": 26.3,
+     "cls": "elevation_drop",
+     "seg": "parking_lot",
+     "side": "ahead",
+     "dist": 1.68,
+     "stale": false
+    },
+    {
+     "t": 33.4,
+     "cls": "stairs",
+     "seg": "parking_lot",
+     "side": "ahead",
+     "dist": 0.97,
+     "stale": false
+    },
+    {
+     "t": 44.9,
+     "cls": "stairs",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.09,
+     "stale": false
+    },
+    {
+     "t": 325.3,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.52,
+     "stale": false
+    },
+    {
+     "t": 325.9,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.24,
+     "stale": false
+    },
+    {
+     "t": 332.04,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.85,
+     "stale": false
+    },
+    {
+     "t": 332.57,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.82,
+     "stale": false
+    },
+    {
+     "t": 333.17,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.65,
+     "stale": false
+    },
+    {
+     "t": 721.51,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.49,
+     "stale": false
+    }
+   ],
+   "v3": [
+    {
+     "t": 26.3,
+     "cls": "elevation_drop",
+     "seg": "parking_lot",
+     "side": "ahead",
+     "dist": 1.68,
+     "stale": false
+    },
+    {
+     "t": 33.4,
+     "cls": "stairs",
+     "seg": "parking_lot",
+     "side": "ahead",
+     "dist": 0.97,
+     "stale": false
+    },
+    {
+     "t": 44.9,
+     "cls": "stairs",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.09,
+     "stale": false
+    },
+    {
+     "t": 325.57,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.79,
+     "stale": false
+    },
+    {
+     "t": 326.7,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.27,
+     "stale": false
+    },
+    {
+     "t": 332.04,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.85,
+     "stale": false
+    },
+    {
+     "t": 332.64,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.74,
+     "stale": false
+    },
+    {
+     "t": 332.74,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.98,
+     "stale": false
+    },
+    {
+     "t": 712.87,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.57,
+     "stale": false
+    },
+    {
+     "t": 713.14,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.11,
+     "stale": false
+    },
+    {
+     "t": 721.51,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.49,
+     "stale": false
+    }
+   ],
+   "v4": [
+    {
+     "t": 26.3,
+     "cls": "elevation_drop",
+     "seg": "parking_lot",
+     "side": "ahead",
+     "dist": 1.68,
+     "stale": false
+    },
+    {
+     "t": 33.4,
+     "cls": "stairs",
+     "seg": "parking_lot",
+     "side": "ahead",
+     "dist": 0.97,
+     "stale": false
+    },
+    {
+     "t": 44.9,
+     "cls": "stairs",
+     "seg": "outdoor",
+     "side": "ahead",
+     "dist": 1.09,
+     "stale": false
+    },
+    {
+     "t": 325.57,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.79,
+     "stale": false
+    },
+    {
+     "t": 326.7,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.27,
+     "stale": false
+    },
+    {
+     "t": 332.04,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.85,
+     "stale": false
+    },
+    {
+     "t": 332.64,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.74,
+     "stale": false
+    },
+    {
+     "t": 332.74,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.98,
+     "stale": false
+    },
+    {
+     "t": 712.87,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.57,
+     "stale": false
+    },
+    {
+     "t": 713.14,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.11,
+     "stale": false
+    },
+    {
+     "t": 721.51,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.49,
+     "stale": false
+    }
+   ]
+  },
+  "only_in": {
+   "v1": [],
+   "v2": [],
+   "v3": [],
+   "v4": []
+  }
+ },
+ "fused_15_5_lidar15": {
+  "events": {
+   "v1": [
+    {
+     "t": 26.37,
+     "cls": "elevation_drop",
+     "seg": "parking_lot",
+     "side": "right",
+     "dist": 1.63,
+     "stale": false
+    },
+    {
+     "t": 325.37,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.62,
+     "stale": false
+    },
+    {
+     "t": 326.37,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.47,
+     "stale": false
+    },
+    {
+     "t": 327.1,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.55,
+     "stale": false
+    },
+    {
+     "t": 332.64,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.76,
+     "stale": false
+    },
+    {
+     "t": 713.04,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "right",
+     "dist": 1.29,
+     "stale": false
+    },
+    {
+     "t": 713.31,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "right",
+     "dist": 0.88,
+     "stale": false
+    }
+   ],
+   "v2": [
+    {
+     "t": 26.37,
+     "cls": "elevation_drop",
+     "seg": "parking_lot",
+     "side": "right",
+     "dist": 1.63,
+     "stale": false
+    },
+    {
+     "t": 325.37,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.62,
+     "stale": false
+    },
+    {
+     "t": 326.37,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.47,
+     "stale": false
+    },
+    {
+     "t": 327.1,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.55,
+     "stale": false
+    },
+    {
+     "t": 332.64,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.76,
+     "stale": false
+    }
+   ],
+   "v3": [
+    {
+     "t": 26.37,
+     "cls": "elevation_drop",
+     "seg": "parking_lot",
+     "side": "right",
+     "dist": 1.63,
+     "stale": false
+    },
+    {
+     "t": 325.37,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.62,
+     "stale": false
+    },
+    {
+     "t": 332.77,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.94,
+     "stale": false
+    },
+    {
+     "t": 713.04,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "right",
+     "dist": 1.29,
+     "stale": false
+    },
+    {
+     "t": 713.31,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "right",
+     "dist": 0.88,
+     "stale": false
+    }
+   ],
+   "v4": [
+    {
+     "t": 26.37,
+     "cls": "elevation_drop",
+     "seg": "parking_lot",
+     "side": "right",
+     "dist": 1.63,
+     "stale": false
+    },
+    {
+     "t": 325.37,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.62,
+     "stale": false
+    },
+    {
+     "t": 332.77,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.94,
+     "stale": false
+    },
+    {
+     "t": 713.04,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "right",
+     "dist": 1.29,
+     "stale": false
+    },
+    {
+     "t": 713.31,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "right",
+     "dist": 0.88,
+     "stale": false
+    }
+   ]
+  },
+  "only_in": {
+   "v1": [],
+   "v2": [],
+   "v3": [],
+   "v4": []
+  }
+ },
+ "fused_15_5_lidar30": {
+  "events": {
+   "v1": [
+    {
+     "t": 26.3,
+     "cls": "elevation_drop",
+     "seg": "parking_lot",
+     "side": "ahead",
+     "dist": 1.68,
+     "stale": false
+    },
+    {
+     "t": 325.3,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.52,
+     "stale": false
+    },
+    {
+     "t": 325.9,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.24,
+     "stale": false
+    },
+    {
+     "t": 332.04,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.85,
+     "stale": false
+    },
+    {
+     "t": 332.57,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.82,
+     "stale": false
+    },
+    {
+     "t": 333.17,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.65,
+     "stale": false
+    },
+    {
+     "t": 712.87,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.57,
+     "stale": false
+    },
+    {
+     "t": 713.14,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.11,
+     "stale": false
+    },
+    {
+     "t": 721.51,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.49,
+     "stale": false
+    }
+   ],
+   "v2": [
+    {
+     "t": 26.3,
+     "cls": "elevation_drop",
+     "seg": "parking_lot",
+     "side": "ahead",
+     "dist": 1.68,
+     "stale": false
+    },
+    {
+     "t": 325.3,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.52,
+     "stale": false
+    },
+    {
+     "t": 325.9,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.24,
+     "stale": false
+    },
+    {
+     "t": 332.04,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.85,
+     "stale": false
+    },
+    {
+     "t": 332.57,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.82,
+     "stale": false
+    },
+    {
+     "t": 333.17,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.65,
+     "stale": false
+    },
+    {
+     "t": 721.51,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.49,
+     "stale": false
+    }
+   ],
+   "v3": [
+    {
+     "t": 26.3,
+     "cls": "elevation_drop",
+     "seg": "parking_lot",
+     "side": "ahead",
+     "dist": 1.68,
+     "stale": false
+    },
+    {
+     "t": 325.57,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.79,
+     "stale": false
+    },
+    {
+     "t": 326.7,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.27,
+     "stale": false
+    },
+    {
+     "t": 332.04,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.85,
+     "stale": false
+    },
+    {
+     "t": 332.64,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.74,
+     "stale": false
+    },
+    {
+     "t": 332.74,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.98,
+     "stale": false
+    },
+    {
+     "t": 712.87,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.57,
+     "stale": false
+    },
+    {
+     "t": 713.14,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.11,
+     "stale": false
+    },
+    {
+     "t": 721.51,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.49,
+     "stale": false
+    }
+   ],
+   "v4": [
+    {
+     "t": 26.3,
+     "cls": "elevation_drop",
+     "seg": "parking_lot",
+     "side": "ahead",
+     "dist": 1.68,
+     "stale": false
+    },
+    {
+     "t": 325.57,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.79,
+     "stale": false
+    },
+    {
+     "t": 326.7,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 1.27,
+     "stale": false
+    },
+    {
+     "t": 332.04,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.85,
+     "stale": false
+    },
+    {
+     "t": 332.64,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.74,
+     "stale": false
+    },
+    {
+     "t": 332.74,
+     "cls": "elevation_drop",
+     "seg": "stairs",
+     "side": "ahead",
+     "dist": 0.98,
+     "stale": false
+    },
+    {
+     "t": 712.87,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.57,
+     "stale": false
+    },
+    {
+     "t": 713.14,
+     "cls": "elevation_drop",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.11,
+     "stale": false
+    },
+    {
+     "t": 721.51,
+     "cls": "elevation_rise",
+     "seg": "crossing",
+     "side": "ahead",
+     "dist": 1.49,
+     "stale": false
+    }
+   ]
+  },
+  "only_in": {
+   "v1": [],
+   "v2": [],
+   "v3": [],
+   "v4": []
+  }
+ }
+}
