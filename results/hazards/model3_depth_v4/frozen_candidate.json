@@ -1,0 +1,22 @@
+{
+  "name": "lidar_levelchange_dev_v4",
+  "frozen": "2026-12-01, at commit 8604dfe (pushed to origin/feat/model3-rgb-baseline)",
+  "status": "final experimental research candidate; disqualified from deployment under the registered criteria (fails D1, N2: stair tops confirmed 0.26-0.30 s later than v1). Not ported, not deployed.",
+  "decided_by": "Daniel, 2026-12-01 (docs/decisions/2026-12-01-heldout-comparative-amendment.md)",
+  "algorithm": "models/hazards/spatial/depth_hazards_v4.py detect(); v1's to_image_box() and observation interface (models/hazards/perception/lidar.py)",
+  "params": {"min_conf": 2, "step": 2, "cell": 0.1, "z_range": [0.4, 5.0], "x_half": 1.2, "ref_z": [0.4, 2.5],
+             "camera_height": [0.8, 2.0], "ref_x": 0.6, "min_ref_points": 30, "max_above": 0.4, "min_points": 3,
+             "max_gap": 0.6, "min_drop": 0.1, "min_rise": 0.06, "max_rise": 0.4, "min_grade": 0.35, "min_width": 0.3,
+             "max_gap_drop": 1.5, "min_grade_hidden": 0.2, "near_band": 0.3, "plateau": 0.04, "ground_tol": 0.08,
+             "close_cells": 5, "gap_cells": 2, "steep_cells": 3, "slope_cells": 6, "slope_min_cells": 3,
+             "excess_drop": 0.1, "ref_gradient_reach": [0.2, 1.5]},
+  "git_blobs_at_freeze": {"models/hazards/spatial/depth_hazards_v4.py": "330ed9afe062fe3f243bc57d868f927febfe28e6",
+                          "models/hazards/spatial/depth_hazards_v3.py": "9de966871f3b86313a1cab11df7560205f12047d",
+                          "models/hazards/spatial/depth_hazards_v2.py": "cf7a56c42523829c0c28cad0837c873550752068",
+                          "models/hazards/spatial/depth_hazards.py": "d5c17e408042b088d4d70d96a545488488ec6534",
+                          "models/hazards/spatial/depth_plane.py": "b50a02bf1e8bcd03fd9925d4ff27832206a474e7",
+                          "models/hazards/perception/lidar.py": "7ca9435b4afc05f7b439df97a61c81eb3f0e6a3c",
+                          "models/hazards/spatial/classes.py": "018f644a5fc3e73047c1ddfcffee33b576ea6ec1"},
+  "development_results": "results/hazards/model3_depth_v4/acceptance.json (13 of 15)",
+  "component": {"min_hits": 3, "max_age_s": 1.0, "announce_conf": 0.35, "note": "Model 3 component defaults, unchanged"}
+}
