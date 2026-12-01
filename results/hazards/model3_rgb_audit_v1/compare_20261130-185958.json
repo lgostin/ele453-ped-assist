@@ -1,0 +1,39 @@
+{
+ "frames_old": 17615,
+ "frames_new": 17615,
+ "models_identical": true,
+ "3a": {
+  "frames_identical": 17615,
+  "frames_same_classes_box_or_conf_differs": 0,
+  "frames_different_count_or_classes": 0,
+  "max_box_delta_px": 0,
+  "max_conf_delta": 0,
+  "detections_old": 43501,
+  "detections_new": 43501,
+  "new_total_ms_mean_p95": [
+   6.45,
+   7.58
+  ],
+  "new_inference_ms_mean_p95": [
+   4.16,
+   4.94
+  ]
+ },
+ "3b": {
+  "frames_identical": 17615,
+  "frames_same_classes_box_or_conf_differs": 0,
+  "frames_different_count_or_classes": 0,
+  "max_box_delta_px": 0,
+  "max_conf_delta": 0,
+  "detections_old": 1741,
+  "detections_new": 1741,
+  "new_total_ms_mean_p95": [
+   5.39,
+   6.43
+  ],
+  "new_inference_ms_mean_p95": [
+   3.8,
+   4.54
+  ]
+ }
+}

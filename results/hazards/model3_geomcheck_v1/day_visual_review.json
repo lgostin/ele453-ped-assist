@@ -1,0 +1,44 @@
+{
+ "what": "Visual review of the check's rejections and of the large boxes it keeps (day walk, development data). My judgements, not ground truth. Sheets are private and local (artifacts/hazards/model3_geomcheck/day_dev/sheets).",
+ "rejected_episode_sample": {
+  "tiles": 32,
+  "false": 26,
+  "wrong_class_on_real_obstacle_with_a_correct_box_also_present": 2,
+  "wrong_class_on_real_obstacle_without_any_other_box": 3,
+  "wrong_class_on_person_with_person_box": 1,
+  "notes": [
+   "dog 1-9: frame-filling boxes over paths, leaves, floors",
+   "dog 10: on a running person (person also boxed)",
+   "bollard 11-18: pendant lights and ceiling fixtures",
+   "cone_barrel 19: orange van (also boxed as vehicle)",
+   "cone_barrel 20-22: tall indoor pillars (no other box: lost)",
+   "trash_bin 23: passing car (also boxed as vehicle)",
+   "trash_bin 24-32: walls, ceilings, corridors, doors"
+  ]
+ },
+ "rejections_on_judged_audit_frames": {
+  "count": 3,
+  "judged_false_positive": 3,
+  "judged_correct": 0
+ },
+ "correct_trash_bin_detections_in_the_audit_kept": [
+  "545.4 s bin at an entrance",
+  "670.0 s blue bin with broom"
+ ],
+ "removed_eligibility_events_every_frame": {
+  "count": 18,
+  "false": 16,
+  "wide_box_over_a_real_obstacle_outside_the_ontology": 2,
+  "real_obstacle_cases": [
+   "635.5 s indoor pillar labelled cone_barrel",
+   "820.9 s sandwich-board sign covered by a wide trash_bin box"
+  ]
+ },
+ "kept_large_boxes_sample": {
+  "tiles": 16,
+  "dog_false_but_below_horizon": 10,
+  "trash_bin_on_near_car_wrong_class": 3,
+  "trash_bin_false": 3,
+  "conclusion": "ground-hugging frame-filling boxes are geometrically possible for a large near object, so the horizon test cannot remove them"
+ }
+}

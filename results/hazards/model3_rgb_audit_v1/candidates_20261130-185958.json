@@ -1,0 +1,9083 @@
+{
+ "b3": [
+  {
+   "start": 1.27,
+   "end": 1.27,
+   "frames": 1,
+   "segment": "indoor",
+   "max_conf": 0.4798,
+   "classes": [
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 2.27,
+   "end": 2.33,
+   "frames": 3,
+   "segment": "indoor",
+   "max_conf": 0.5671,
+   "classes": [
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 7.7,
+   "end": 7.9,
+   "frames": 2,
+   "segment": "indoor",
+   "max_conf": 0.2696,
+   "classes": [
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 13.4,
+   "end": 13.67,
+   "frames": 6,
+   "segment": "indoor",
+   "max_conf": 0.544,
+   "classes": [
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 20.33,
+   "end": 20.73,
+   "frames": 3,
+   "segment": "outdoor",
+   "max_conf": 0.6073,
+   "classes": [
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 24.27,
+   "end": 24.27,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.3168,
+   "classes": [
+    "pole",
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 25.43,
+   "end": 25.43,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.2682,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 28.27,
+   "end": 28.27,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.3224,
+   "classes": [
+    "pole",
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 31.57,
+   "end": 31.57,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.3248,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 32.17,
+   "end": 36.0,
+   "frames": 56,
+   "segment": "outdoor",
+   "max_conf": 0.878,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage",
+    "trash_bin",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 36.73,
+   "end": 38.27,
+   "frames": 18,
+   "segment": "outdoor",
+   "max_conf": 0.6134,
+   "classes": [
+    "pole",
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 39.37,
+   "end": 39.37,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.3591,
+   "classes": [
+    "pole",
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 40.57,
+   "end": 40.57,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.2592,
+   "classes": [
+    "pole",
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 41.1,
+   "end": 41.1,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.2987,
+   "classes": [
+    "pole",
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 41.77,
+   "end": 41.77,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.3006,
+   "classes": [
+    "pole",
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 43.3,
+   "end": 43.9,
+   "frames": 12,
+   "segment": "outdoor",
+   "max_conf": 0.4816,
+   "classes": [
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 44.5,
+   "end": 44.5,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.3071,
+   "classes": [
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 74.37,
+   "end": 75.5,
+   "frames": 19,
+   "segment": "outdoor",
+   "max_conf": 0.6297,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 79.47,
+   "end": 81.33,
+   "frames": 27,
+   "segment": "crossing",
+   "max_conf": 0.7975,
+   "classes": [
+    "bollard",
+    "person",
+    "pole",
+    "surface_damage",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 82.13,
+   "end": 82.27,
+   "frames": 3,
+   "segment": "crossing",
+   "max_conf": 0.5898,
+   "classes": [
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 83.6,
+   "end": 89.86,
+   "frames": 72,
+   "segment": "crossing",
+   "max_conf": 0.7019,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 90.46,
+   "end": 90.46,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.3706,
+   "classes": [
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 91.6,
+   "end": 91.6,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.4637,
+   "classes": [
+    "pole",
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 92.8,
+   "end": 92.96,
+   "frames": 3,
+   "segment": "outdoor",
+   "max_conf": 0.5014,
+   "classes": [
+    "bollard",
+    "pole",
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 94.03,
+   "end": 94.53,
+   "frames": 6,
+   "segment": "outdoor",
+   "max_conf": 0.5963,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 98.66,
+   "end": 99.83,
+   "frames": 23,
+   "segment": "crossing",
+   "max_conf": 0.757,
+   "classes": [
+    "cone_barrel",
+    "person",
+    "pole",
+    "surface_damage",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 100.9,
+   "end": 101.36,
+   "frames": 8,
+   "segment": "crossing",
+   "max_conf": 0.7363,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "pole",
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 101.96,
+   "end": 102.3,
+   "frames": 5,
+   "segment": "crossing",
+   "max_conf": 0.3401,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 103.86,
+   "end": 103.86,
+   "frames": 1,
+   "segment": "crossing",
+   "max_conf": 0.6203,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 107.46,
+   "end": 114.5,
+   "frames": 121,
+   "segment": "crossing",
+   "max_conf": 0.8764,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "pole",
+    "surface_damage",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 116.2,
+   "end": 116.4,
+   "frames": 2,
+   "segment": "crossing",
+   "max_conf": 0.3693,
+   "classes": [
+    "barrier",
+    "pole",
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 117.46,
+   "end": 119.1,
+   "frames": 17,
+   "segment": "crossing",
+   "max_conf": 0.8058,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 121.2,
+   "end": 121.63,
+   "frames": 10,
+   "segment": "outdoor",
+   "max_conf": 0.7521,
+   "classes": [
+    "bollard",
+    "person",
+    "pole",
+    "stairs",
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 124.2,
+   "end": 124.2,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.3032,
+   "classes": [
+    "cone_barrel",
+    "person",
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 125.73,
+   "end": 125.83,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.6097,
+   "classes": [
+    "person",
+    "pole",
+    "stairs",
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 126.73,
+   "end": 126.73,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.3035,
+   "classes": [
+    "person",
+    "pole",
+    "stairs",
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 127.73,
+   "end": 128.13,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.396,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 150.03,
+   "end": 150.03,
+   "frames": 1,
+   "segment": "stairs",
+   "max_conf": 0.265,
+   "classes": [
+    "bollard",
+    "pole",
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 164.4,
+   "end": 164.4,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.2519,
+   "classes": [
+    "person",
+    "surface_damage",
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 167.03,
+   "end": 167.46,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.3104,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 170.1,
+   "end": 170.23,
+   "frames": 4,
+   "segment": "outdoor",
+   "max_conf": 0.7937,
+   "classes": [
+    "person",
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 177.53,
+   "end": 178.73,
+   "frames": 13,
+   "segment": "outdoor",
+   "max_conf": 0.5047,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage",
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 193.5,
+   "end": 193.5,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.2919,
+   "classes": [
+    "person",
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 197.1,
+   "end": 198.16,
+   "frames": 7,
+   "segment": "outdoor",
+   "max_conf": 0.4475,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage",
+    "tree"
+   ]
+  },
+  {
+   "start": 200.06,
+   "end": 200.8,
+   "frames": 7,
+   "segment": "outdoor",
+   "max_conf": 0.4432,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage",
+    "tree"
+   ]
+  },
+  {
+   "start": 204.7,
+   "end": 204.9,
+   "frames": 5,
+   "segment": "outdoor",
+   "max_conf": 0.4622,
+   "classes": [
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 208.43,
+   "end": 208.56,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.2762,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 212.13,
+   "end": 212.13,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.2503,
+   "classes": [
+    "person",
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 216.0,
+   "end": 216.2,
+   "frames": 3,
+   "segment": "outdoor",
+   "max_conf": 0.3669,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 217.4,
+   "end": 217.4,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.2656,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 219.3,
+   "end": 219.56,
+   "frames": 5,
+   "segment": "outdoor",
+   "max_conf": 0.5373,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 222.2,
+   "end": 222.2,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.311,
+   "classes": [
+    "pole",
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 224.43,
+   "end": 225.36,
+   "frames": 4,
+   "segment": "outdoor",
+   "max_conf": 0.4605,
+   "classes": [
+    "pole",
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 240.4,
+   "end": 240.96,
+   "frames": 5,
+   "segment": "stairs",
+   "max_conf": 0.5574,
+   "classes": [
+    "pole",
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 246.6,
+   "end": 247.5,
+   "frames": 5,
+   "segment": "stairs",
+   "max_conf": 0.4983,
+   "classes": [
+    "pole",
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 248.23,
+   "end": 248.26,
+   "frames": 2,
+   "segment": "crossing",
+   "max_conf": 0.2999,
+   "classes": [
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 252.23,
+   "end": 253.06,
+   "frames": 24,
+   "segment": "crossing",
+   "max_conf": 0.8649,
+   "classes": [
+    "surface_damage",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 258.8,
+   "end": 261.46,
+   "frames": 40,
+   "segment": "crossing",
+   "max_conf": 0.8391,
+   "classes": [
+    "cone_barrel",
+    "dog",
+    "person",
+    "pole",
+    "surface_damage",
+    "tree"
+   ]
+  },
+  {
+   "start": 262.4,
+   "end": 262.4,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.3235,
+   "classes": [
+    "pole",
+    "surface_damage",
+    "tree"
+   ]
+  },
+  {
+   "start": 282.6,
+   "end": 282.6,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.3528,
+   "classes": [
+    "pole",
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 291.16,
+   "end": 291.2,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.4173,
+   "classes": [
+    "pole",
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 296.5,
+   "end": 296.5,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.2916,
+   "classes": [
+    "surface_damage",
+    "tree"
+   ]
+  },
+  {
+   "start": 298.06,
+   "end": 300.4,
+   "frames": 35,
+   "segment": "outdoor",
+   "max_conf": 0.8783,
+   "classes": [
+    "dog",
+    "person",
+    "pole",
+    "surface_damage",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 301.06,
+   "end": 301.23,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.4599,
+   "classes": [
+    "surface_damage",
+    "tree"
+   ]
+  },
+  {
+   "start": 303.16,
+   "end": 304.96,
+   "frames": 22,
+   "segment": "outdoor",
+   "max_conf": 0.7591,
+   "classes": [
+    "dog",
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 305.56,
+   "end": 305.56,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.2691,
+   "classes": [
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 306.2,
+   "end": 306.2,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.34,
+   "classes": [
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 306.96,
+   "end": 306.96,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.4381,
+   "classes": [
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 315.53,
+   "end": 315.53,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.2816,
+   "classes": [
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 316.23,
+   "end": 317.06,
+   "frames": 16,
+   "segment": "outdoor",
+   "max_conf": 0.7444,
+   "classes": [
+    "person",
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 317.8,
+   "end": 317.8,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.8148,
+   "classes": [
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 323.9,
+   "end": 324.53,
+   "frames": 14,
+   "segment": "roadway",
+   "max_conf": 0.526,
+   "classes": [
+    "fire_hydrant",
+    "pole",
+    "surface_damage",
+    "trash_bin",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 325.9,
+   "end": 326.33,
+   "frames": 2,
+   "segment": "roadway",
+   "max_conf": 0.3478,
+   "classes": [
+    "pole",
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 327.3,
+   "end": 327.3,
+   "frames": 1,
+   "segment": "roadway",
+   "max_conf": 0.2904,
+   "classes": [
+    "cone_barrel",
+    "pole",
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 327.9,
+   "end": 327.9,
+   "frames": 1,
+   "segment": "roadway",
+   "max_conf": 0.3297,
+   "classes": [
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 329.6,
+   "end": 330.26,
+   "frames": 18,
+   "segment": "roadway",
+   "max_conf": 0.811,
+   "classes": [
+    "dog",
+    "pole",
+    "surface_damage",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 331.33,
+   "end": 331.46,
+   "frames": 3,
+   "segment": "roadway",
+   "max_conf": 0.601,
+   "classes": [
+    "pole",
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 332.03,
+   "end": 332.66,
+   "frames": 5,
+   "segment": "roadway",
+   "max_conf": 0.6092,
+   "classes": [
+    "dog",
+    "pole",
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 334.4,
+   "end": 334.4,
+   "frames": 1,
+   "segment": "roadway",
+   "max_conf": 0.2623,
+   "classes": [
+    "dog",
+    "pole",
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 337.96,
+   "end": 338.06,
+   "frames": 3,
+   "segment": "roadway",
+   "max_conf": 0.3139,
+   "classes": [
+    "pole",
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 338.8,
+   "end": 338.8,
+   "frames": 1,
+   "segment": "roadway",
+   "max_conf": 0.3247,
+   "classes": [
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 339.9,
+   "end": 339.9,
+   "frames": 1,
+   "segment": "roadway",
+   "max_conf": 0.3534,
+   "classes": [
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 341.5,
+   "end": 342.2,
+   "frames": 3,
+   "segment": "roadway",
+   "max_conf": 0.5202,
+   "classes": [
+    "dog",
+    "pole",
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 344.73,
+   "end": 344.83,
+   "frames": 3,
+   "segment": "roadway",
+   "max_conf": 0.4181,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 347.83,
+   "end": 348.36,
+   "frames": 7,
+   "segment": "roadway",
+   "max_conf": 0.5457,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage",
+    "trash_bin",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 350.33,
+   "end": 353.8,
+   "frames": 65,
+   "segment": "roadway",
+   "max_conf": 0.8225,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage",
+    "trash_bin",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 355.06,
+   "end": 355.3,
+   "frames": 6,
+   "segment": "outdoor",
+   "max_conf": 0.6096,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 356.1,
+   "end": 360.73,
+   "frames": 102,
+   "segment": "crossing",
+   "max_conf": 0.8466,
+   "classes": [
+    "dog",
+    "person",
+    "pole",
+    "surface_damage",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 361.6,
+   "end": 363.96,
+   "frames": 53,
+   "segment": "crossing",
+   "max_conf": 0.9013,
+   "classes": [
+    "surface_damage",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 364.66,
+   "end": 367.86,
+   "frames": 80,
+   "segment": "crossing",
+   "max_conf": 0.8455,
+   "classes": [
+    "dog",
+    "stairs",
+    "surface_damage",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 368.46,
+   "end": 369.76,
+   "frames": 19,
+   "segment": "outdoor",
+   "max_conf": 0.823,
+   "classes": [
+    "dog",
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 370.86,
+   "end": 370.86,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.2876,
+   "classes": [
+    "surface_damage",
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 372.6,
+   "end": 372.6,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.315,
+   "classes": [
+    "pole",
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 373.46,
+   "end": 373.46,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.4243,
+   "classes": [
+    "pole",
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 374.23,
+   "end": 374.36,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.6231,
+   "classes": [
+    "pole",
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 375.2,
+   "end": 375.76,
+   "frames": 10,
+   "segment": "outdoor",
+   "max_conf": 0.8525,
+   "classes": [
+    "cone_barrel",
+    "fire_hydrant",
+    "person",
+    "pole",
+    "surface_damage",
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 382.26,
+   "end": 383.6,
+   "frames": 16,
+   "segment": "outdoor",
+   "max_conf": 0.7914,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 397.46,
+   "end": 399.6,
+   "frames": 13,
+   "segment": "outdoor",
+   "max_conf": 0.6794,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage",
+    "tree"
+   ]
+  },
+  {
+   "start": 400.33,
+   "end": 400.4,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.5483,
+   "classes": [
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 402.83,
+   "end": 402.86,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.7351,
+   "classes": [
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 406.7,
+   "end": 406.7,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.368,
+   "classes": [
+    "pole",
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 407.6,
+   "end": 407.6,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.4252,
+   "classes": [
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 408.7,
+   "end": 408.7,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.4448,
+   "classes": [
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 413.03,
+   "end": 413.03,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.254,
+   "classes": [
+    "surface_damage",
+    "tree"
+   ]
+  },
+  {
+   "start": 416.56,
+   "end": 416.56,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.2887,
+   "classes": [
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 417.73,
+   "end": 418.46,
+   "frames": 9,
+   "segment": "outdoor",
+   "max_conf": 0.6992,
+   "classes": [
+    "surface_damage",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 424.16,
+   "end": 424.36,
+   "frames": 3,
+   "segment": "outdoor",
+   "max_conf": 0.3297,
+   "classes": [
+    "pole",
+    "surface_damage",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 424.86,
+   "end": 425.33,
+   "frames": 6,
+   "segment": "outdoor",
+   "max_conf": 0.4979,
+   "classes": [
+    "pole",
+    "surface_damage",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 426.2,
+   "end": 426.4,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.478,
+   "classes": [
+    "surface_damage",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 427.03,
+   "end": 427.03,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.3345,
+   "classes": [
+    "pole",
+    "surface_damage",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 427.73,
+   "end": 427.73,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.3713,
+   "classes": [
+    "pole",
+    "surface_damage",
+    "tree"
+   ]
+  },
+  {
+   "start": 429.63,
+   "end": 430.03,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.3556,
+   "classes": [
+    "pole",
+    "surface_damage",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 433.23,
+   "end": 433.23,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.2868,
+   "classes": [
+    "surface_damage",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 434.3,
+   "end": 434.3,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.4816,
+   "classes": [
+    "surface_damage",
+    "tree"
+   ]
+  },
+  {
+   "start": 435.8,
+   "end": 435.8,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.3807,
+   "classes": [
+    "surface_damage",
+    "tree"
+   ]
+  },
+  {
+   "start": 436.5,
+   "end": 436.6,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.4902,
+   "classes": [
+    "surface_damage",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 437.4,
+   "end": 437.4,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.3776,
+   "classes": [
+    "surface_damage",
+    "tree"
+   ]
+  },
+  {
+   "start": 440.23,
+   "end": 440.23,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.3879,
+   "classes": [
+    "person",
+    "surface_damage",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 440.8,
+   "end": 441.1,
+   "frames": 6,
+   "segment": "outdoor",
+   "max_conf": 0.5441,
+   "classes": [
+    "pole",
+    "surface_damage",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 449.63,
+   "end": 449.63,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.4004,
+   "classes": [
+    "pole",
+    "surface_damage",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 462.43,
+   "end": 462.43,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.3044,
+   "classes": [
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 464.3,
+   "end": 464.3,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.5876,
+   "classes": [
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 465.86,
+   "end": 466.83,
+   "frames": 9,
+   "segment": "outdoor",
+   "max_conf": 0.4668,
+   "classes": [
+    "pole",
+    "surface_damage",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 467.36,
+   "end": 469.86,
+   "frames": 54,
+   "segment": "outdoor",
+   "max_conf": 0.8613,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 470.53,
+   "end": 471.23,
+   "frames": 10,
+   "segment": "outdoor",
+   "max_conf": 0.8094,
+   "classes": [
+    "pole",
+    "surface_damage",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 472.1,
+   "end": 473.33,
+   "frames": 12,
+   "segment": "outdoor",
+   "max_conf": 0.7746,
+   "classes": [
+    "dog",
+    "pole",
+    "surface_damage",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 473.83,
+   "end": 475.56,
+   "frames": 24,
+   "segment": "outdoor",
+   "max_conf": 0.6308,
+   "classes": [
+    "dog",
+    "fire_hydrant",
+    "pole",
+    "surface_damage",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 479.63,
+   "end": 479.63,
+   "frames": 1,
+   "segment": "crossing",
+   "max_conf": 0.2645,
+   "classes": [
+    "fire_hydrant",
+    "pole",
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 480.2,
+   "end": 481.2,
+   "frames": 14,
+   "segment": "crossing",
+   "max_conf": 0.6697,
+   "classes": [
+    "fire_hydrant",
+    "pole",
+    "surface_damage",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 483.23,
+   "end": 483.4,
+   "frames": 2,
+   "segment": "crossing",
+   "max_conf": 0.3806,
+   "classes": [
+    "pole",
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 486.3,
+   "end": 486.3,
+   "frames": 1,
+   "segment": "crossing",
+   "max_conf": 0.4464,
+   "classes": [
+    "pole",
+    "stairs",
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 487.66,
+   "end": 487.66,
+   "frames": 1,
+   "segment": "stairs",
+   "max_conf": 0.2998,
+   "classes": [
+    "pole",
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 491.73,
+   "end": 491.76,
+   "frames": 2,
+   "segment": "stairs",
+   "max_conf": 0.2783,
+   "classes": [
+    "pole",
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 493.2,
+   "end": 493.2,
+   "frames": 1,
+   "segment": "stairs",
+   "max_conf": 0.2852,
+   "classes": [
+    "dog",
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 494.43,
+   "end": 494.43,
+   "frames": 1,
+   "segment": "stairs",
+   "max_conf": 0.2694,
+   "classes": [
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 496.56,
+   "end": 496.76,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.5384,
+   "classes": [
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 498.0,
+   "end": 498.2,
+   "frames": 6,
+   "segment": "outdoor",
+   "max_conf": 0.6441,
+   "classes": [
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 501.03,
+   "end": 501.2,
+   "frames": 3,
+   "segment": "outdoor",
+   "max_conf": 0.3692,
+   "classes": [
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 503.2,
+   "end": 503.46,
+   "frames": 5,
+   "segment": "outdoor",
+   "max_conf": 0.7064,
+   "classes": [
+    "pole",
+    "surface_damage",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 504.77,
+   "end": 504.77,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.3561,
+   "classes": [
+    "dog",
+    "pole",
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 505.83,
+   "end": 505.97,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.5189,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 511.13,
+   "end": 511.23,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.3076,
+   "classes": [
+    "surface_damage",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 512.67,
+   "end": 512.67,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.2583,
+   "classes": [
+    "surface_damage",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 513.27,
+   "end": 513.27,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.4521,
+   "classes": [
+    "surface_damage",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 516.23,
+   "end": 516.37,
+   "frames": 2,
+   "segment": "roadway",
+   "max_conf": 0.3767,
+   "classes": [
+    "pole",
+    "surface_damage",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 517.0,
+   "end": 517.37,
+   "frames": 2,
+   "segment": "roadway",
+   "max_conf": 0.5007,
+   "classes": [
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 518.17,
+   "end": 518.17,
+   "frames": 1,
+   "segment": "roadway",
+   "max_conf": 0.2726,
+   "classes": [
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 518.77,
+   "end": 518.77,
+   "frames": 1,
+   "segment": "roadway",
+   "max_conf": 0.3246,
+   "classes": [
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 521.57,
+   "end": 521.57,
+   "frames": 1,
+   "segment": "roadway",
+   "max_conf": 0.53,
+   "classes": [
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 522.27,
+   "end": 522.27,
+   "frames": 1,
+   "segment": "roadway",
+   "max_conf": 0.5374,
+   "classes": [
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 524.4,
+   "end": 524.4,
+   "frames": 1,
+   "segment": "roadway",
+   "max_conf": 0.2589,
+   "classes": [
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 530.27,
+   "end": 531.37,
+   "frames": 10,
+   "segment": "roadway",
+   "max_conf": 0.5022,
+   "classes": [
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 533.77,
+   "end": 533.77,
+   "frames": 1,
+   "segment": "roadway",
+   "max_conf": 0.3512,
+   "classes": [
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 534.3,
+   "end": 534.3,
+   "frames": 1,
+   "segment": "roadway",
+   "max_conf": 0.3387,
+   "classes": [
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 535.37,
+   "end": 535.37,
+   "frames": 1,
+   "segment": "roadway",
+   "max_conf": 0.4461,
+   "classes": [
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 535.87,
+   "end": 535.87,
+   "frames": 1,
+   "segment": "roadway",
+   "max_conf": 0.619,
+   "classes": [
+    "person",
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 536.37,
+   "end": 536.37,
+   "frames": 1,
+   "segment": "parking_lot",
+   "max_conf": 0.3202,
+   "classes": [
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 537.47,
+   "end": 537.47,
+   "frames": 1,
+   "segment": "parking_lot",
+   "max_conf": 0.2832,
+   "classes": [
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 538.97,
+   "end": 539.33,
+   "frames": 4,
+   "segment": "parking_lot",
+   "max_conf": 0.5213,
+   "classes": [
+    "surface_damage",
+    "two_wheeler"
+   ]
+  },
+  {
+   "start": 539.93,
+   "end": 540.43,
+   "frames": 6,
+   "segment": "parking_lot",
+   "max_conf": 0.5912,
+   "classes": [
+    "person",
+    "surface_damage",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 541.0,
+   "end": 542.13,
+   "frames": 9,
+   "segment": "parking_lot",
+   "max_conf": 0.4811,
+   "classes": [
+    "person",
+    "surface_damage",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 543.13,
+   "end": 544.33,
+   "frames": 13,
+   "segment": "parking_lot",
+   "max_conf": 0.6984,
+   "classes": [
+    "surface_damage",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 545.9,
+   "end": 548.03,
+   "frames": 24,
+   "segment": "parking_lot",
+   "max_conf": 0.6382,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "surface_damage",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 549.03,
+   "end": 549.6,
+   "frames": 6,
+   "segment": "parking_lot",
+   "max_conf": 0.6266,
+   "classes": [
+    "dog",
+    "surface_damage",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 550.27,
+   "end": 555.43,
+   "frames": 67,
+   "segment": "parking_lot",
+   "max_conf": 0.7942,
+   "classes": [
+    "person",
+    "surface_damage",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 556.03,
+   "end": 556.57,
+   "frames": 6,
+   "segment": "parking_lot",
+   "max_conf": 0.6472,
+   "classes": [
+    "stairs",
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 557.43,
+   "end": 557.87,
+   "frames": 6,
+   "segment": "stairs",
+   "max_conf": 0.4716,
+   "classes": [
+    "stairs",
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 558.77,
+   "end": 559.0,
+   "frames": 3,
+   "segment": "stairs",
+   "max_conf": 0.5673,
+   "classes": [
+    "stairs",
+    "surface_damage",
+    "trash_bin",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 560.07,
+   "end": 560.1,
+   "frames": 2,
+   "segment": "stairs",
+   "max_conf": 0.4854,
+   "classes": [
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 561.23,
+   "end": 561.27,
+   "frames": 2,
+   "segment": "stairs",
+   "max_conf": 0.587,
+   "classes": [
+    "surface_damage",
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 561.8,
+   "end": 562.07,
+   "frames": 3,
+   "segment": "stairs",
+   "max_conf": 0.2821,
+   "classes": [
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 562.8,
+   "end": 563.2,
+   "frames": 6,
+   "segment": "stairs",
+   "max_conf": 0.7385,
+   "classes": [
+    "dog",
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 564.67,
+   "end": 564.67,
+   "frames": 1,
+   "segment": "stairs",
+   "max_conf": 0.3346,
+   "classes": [
+    "dog",
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 566.53,
+   "end": 566.53,
+   "frames": 1,
+   "segment": "indoor",
+   "max_conf": 0.4268,
+   "classes": [
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 570.0,
+   "end": 571.4,
+   "frames": 22,
+   "segment": "indoor",
+   "max_conf": 0.6339,
+   "classes": [
+    "dog",
+    "person",
+    "surface_damage",
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 572.2,
+   "end": 579.67,
+   "frames": 87,
+   "segment": "indoor",
+   "max_conf": 0.7471,
+   "classes": [
+    "cone_barrel",
+    "dog",
+    "person",
+    "surface_damage",
+    "trash_bin",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 580.17,
+   "end": 580.33,
+   "frames": 6,
+   "segment": "indoor",
+   "max_conf": 0.7561,
+   "classes": [
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 581.2,
+   "end": 581.2,
+   "frames": 1,
+   "segment": "indoor",
+   "max_conf": 0.2657,
+   "classes": [
+    "person",
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 582.77,
+   "end": 582.77,
+   "frames": 1,
+   "segment": "indoor",
+   "max_conf": 0.301,
+   "classes": [
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 585.43,
+   "end": 586.07,
+   "frames": 5,
+   "segment": "indoor",
+   "max_conf": 0.591,
+   "classes": [
+    "dog",
+    "person",
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 586.8,
+   "end": 586.87,
+   "frames": 3,
+   "segment": "indoor",
+   "max_conf": 0.471,
+   "classes": [
+    "dog",
+    "surface_damage",
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 588.43,
+   "end": 588.87,
+   "frames": 3,
+   "segment": "indoor",
+   "max_conf": 0.2716,
+   "classes": [
+    "surface_damage"
+   ]
+  }
+ ],
+ "rare_hi": [
+  {
+   "start": 1.97,
+   "end": 2.03,
+   "frames": 3,
+   "segment": "indoor",
+   "max_conf": 0.804,
+   "classes": [
+    "person",
+    "two_wheeler"
+   ]
+  },
+  {
+   "start": 3.6,
+   "end": 3.87,
+   "frames": 6,
+   "segment": "indoor",
+   "max_conf": 0.7645,
+   "classes": [
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 10.6,
+   "end": 10.87,
+   "frames": 5,
+   "segment": "indoor",
+   "max_conf": 0.8279,
+   "classes": [
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 14.43,
+   "end": 14.43,
+   "frames": 1,
+   "segment": "indoor",
+   "max_conf": 0.6022,
+   "classes": [
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 15.7,
+   "end": 15.93,
+   "frames": 2,
+   "segment": "indoor",
+   "max_conf": 0.6244,
+   "classes": [
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 27.13,
+   "end": 27.13,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.6352,
+   "classes": [
+    "cone_barrel",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 55.8,
+   "end": 55.8,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.8556,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "pole"
+   ]
+  },
+  {
+   "start": 57.63,
+   "end": 63.17,
+   "frames": 35,
+   "segment": "outdoor",
+   "max_conf": 0.8314,
+   "classes": [
+    "cone_barrel",
+    "fire_hydrant",
+    "person",
+    "pole",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 63.8,
+   "end": 63.8,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.7384,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 64.33,
+   "end": 68.3,
+   "frames": 69,
+   "segment": "outdoor",
+   "max_conf": 0.9459,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "pole",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 69.33,
+   "end": 69.5,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.8704,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 70.53,
+   "end": 71.4,
+   "frames": 10,
+   "segment": "outdoor",
+   "max_conf": 0.9096,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "pole",
+    "trash_bin",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 73.87,
+   "end": 73.87,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.6995,
+   "classes": [
+    "fire_hydrant",
+    "pole",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 90.33,
+   "end": 90.33,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.8142,
+   "classes": [
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 93.2,
+   "end": 93.23,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.7931,
+   "classes": [
+    "bollard",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 97.76,
+   "end": 98.16,
+   "frames": 2,
+   "segment": "crossing",
+   "max_conf": 0.8002,
+   "classes": [
+    "cone_barrel",
+    "pole",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 98.96,
+   "end": 100.06,
+   "frames": 4,
+   "segment": "crossing",
+   "max_conf": 0.8746,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 101.03,
+   "end": 101.33,
+   "frames": 2,
+   "segment": "crossing",
+   "max_conf": 0.8668,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "pole",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 103.5,
+   "end": 103.93,
+   "frames": 5,
+   "segment": "crossing",
+   "max_conf": 0.8399,
+   "classes": [
+    "person",
+    "pole",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 105.36,
+   "end": 105.7,
+   "frames": 3,
+   "segment": "crossing",
+   "max_conf": 0.8256,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "pole",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 107.2,
+   "end": 108.2,
+   "frames": 4,
+   "segment": "crossing",
+   "max_conf": 0.8362,
+   "classes": [
+    "person",
+    "pole",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 108.96,
+   "end": 108.96,
+   "frames": 1,
+   "segment": "crossing",
+   "max_conf": 0.9061,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 110.0,
+   "end": 110.03,
+   "frames": 2,
+   "segment": "crossing",
+   "max_conf": 0.8115,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "pole",
+    "surface_damage",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 113.0,
+   "end": 113.03,
+   "frames": 2,
+   "segment": "crossing",
+   "max_conf": 0.718,
+   "classes": [
+    "person",
+    "pole",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 114.86,
+   "end": 116.03,
+   "frames": 16,
+   "segment": "crossing",
+   "max_conf": 0.8614,
+   "classes": [
+    "cone_barrel",
+    "fire_hydrant",
+    "person",
+    "pole",
+    "trash_bin",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 116.8,
+   "end": 116.9,
+   "frames": 4,
+   "segment": "crossing",
+   "max_conf": 0.8778,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "pole",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 119.23,
+   "end": 119.23,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.8339,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "pole"
+   ]
+  },
+  {
+   "start": 121.76,
+   "end": 121.76,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.8313,
+   "classes": [
+    "bollard",
+    "person",
+    "pole"
+   ]
+  },
+  {
+   "start": 125.83,
+   "end": 125.83,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.8182,
+   "classes": [
+    "person",
+    "stairs",
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 128.6,
+   "end": 129.4,
+   "frames": 7,
+   "segment": "outdoor",
+   "max_conf": 0.6916,
+   "classes": [
+    "person",
+    "pole",
+    "stairs",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 130.23,
+   "end": 130.23,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.8133,
+   "classes": [
+    "person",
+    "stairs",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 130.76,
+   "end": 130.76,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.6865,
+   "classes": [
+    "person",
+    "pole",
+    "stairs",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 131.3,
+   "end": 131.66,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.7751,
+   "classes": [
+    "person",
+    "pole",
+    "stairs",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 132.4,
+   "end": 132.63,
+   "frames": 6,
+   "segment": "outdoor",
+   "max_conf": 0.8107,
+   "classes": [
+    "person",
+    "pole",
+    "stairs",
+    "trash_bin",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 133.43,
+   "end": 135.4,
+   "frames": 14,
+   "segment": "outdoor",
+   "max_conf": 0.7986,
+   "classes": [
+    "person",
+    "pole",
+    "stairs",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 136.03,
+   "end": 136.93,
+   "frames": 8,
+   "segment": "outdoor",
+   "max_conf": 0.8211,
+   "classes": [
+    "person",
+    "pole",
+    "stairs",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 148.56,
+   "end": 148.73,
+   "frames": 4,
+   "segment": "stairs",
+   "max_conf": 0.8132,
+   "classes": [
+    "bollard"
+   ]
+  },
+  {
+   "start": 149.73,
+   "end": 151.33,
+   "frames": 22,
+   "segment": "stairs",
+   "max_conf": 0.8672,
+   "classes": [
+    "bollard",
+    "pole",
+    "stairs"
+   ]
+  },
+  {
+   "start": 151.93,
+   "end": 157.96,
+   "frames": 158,
+   "segment": "stairs",
+   "max_conf": 0.964,
+   "classes": [
+    "bollard",
+    "cone_barrel",
+    "pole",
+    "stairs",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 164.06,
+   "end": 164.06,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.6274,
+   "classes": [
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 164.73,
+   "end": 165.9,
+   "frames": 12,
+   "segment": "outdoor",
+   "max_conf": 0.8111,
+   "classes": [
+    "person",
+    "pole",
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 166.56,
+   "end": 166.56,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.7379,
+   "classes": [
+    "person",
+    "pole",
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 167.6,
+   "end": 167.6,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.755,
+   "classes": [
+    "person",
+    "pole",
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 206.9,
+   "end": 207.1,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.6638,
+   "classes": [
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 208.6,
+   "end": 208.6,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.6503,
+   "classes": [
+    "person",
+    "pole",
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 212.66,
+   "end": 213.23,
+   "frames": 4,
+   "segment": "outdoor",
+   "max_conf": 0.8716,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "pole",
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 221.16,
+   "end": 221.16,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.734,
+   "classes": [
+    "pole",
+    "stairs"
+   ]
+  },
+  {
+   "start": 223.16,
+   "end": 223.16,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.772,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "pole"
+   ]
+  },
+  {
+   "start": 226.16,
+   "end": 226.46,
+   "frames": 3,
+   "segment": "outdoor",
+   "max_conf": 0.6688,
+   "classes": [
+    "dog"
+   ]
+  },
+  {
+   "start": 227.7,
+   "end": 227.8,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.7781,
+   "classes": [
+    "barrier",
+    "fire_hydrant",
+    "pole",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 238.46,
+   "end": 238.46,
+   "frames": 1,
+   "segment": "stairs",
+   "max_conf": 0.6714,
+   "classes": [
+    "stairs"
+   ]
+  },
+  {
+   "start": 245.03,
+   "end": 245.03,
+   "frames": 1,
+   "segment": "stairs",
+   "max_conf": 0.63,
+   "classes": [
+    "stairs"
+   ]
+  },
+  {
+   "start": 246.2,
+   "end": 246.2,
+   "frames": 1,
+   "segment": "stairs",
+   "max_conf": 0.7253,
+   "classes": [
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 250.0,
+   "end": 250.0,
+   "frames": 1,
+   "segment": "crossing",
+   "max_conf": 0.8759,
+   "classes": [
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 252.6,
+   "end": 252.6,
+   "frames": 1,
+   "segment": "crossing",
+   "max_conf": 0.8855,
+   "classes": [
+    "surface_damage",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 258.0,
+   "end": 258.1,
+   "frames": 4,
+   "segment": "crossing",
+   "max_conf": 0.8461,
+   "classes": [
+    "trash_bin",
+    "tree"
+   ]
+  },
+  {
+   "start": 269.6,
+   "end": 269.83,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.626,
+   "classes": [
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 271.36,
+   "end": 271.36,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.8253,
+   "classes": [
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 272.86,
+   "end": 272.86,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.6644,
+   "classes": [
+    "two_wheeler"
+   ]
+  },
+  {
+   "start": 274.23,
+   "end": 274.23,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.7476,
+   "classes": [
+    "fire_hydrant"
+   ]
+  },
+  {
+   "start": 274.73,
+   "end": 274.86,
+   "frames": 3,
+   "segment": "outdoor",
+   "max_conf": 0.7445,
+   "classes": [
+    "fire_hydrant"
+   ]
+  },
+  {
+   "start": 276.43,
+   "end": 278.6,
+   "frames": 28,
+   "segment": "outdoor",
+   "max_conf": 0.9113,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "pole",
+    "trash_bin",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 293.76,
+   "end": 294.23,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.6518,
+   "classes": [
+    "barrier",
+    "pole"
+   ]
+  },
+  {
+   "start": 295.7,
+   "end": 295.7,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.6209,
+   "classes": [
+    "barrier",
+    "tree"
+   ]
+  },
+  {
+   "start": 300.46,
+   "end": 300.46,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.6845,
+   "classes": [
+    "dog",
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 303.8,
+   "end": 303.83,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.7268,
+   "classes": [
+    "dog",
+    "pole",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 308.36,
+   "end": 308.36,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.6056,
+   "classes": [
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 309.6,
+   "end": 309.6,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.6755,
+   "classes": [
+    "trash_bin",
+    "two_wheeler"
+   ]
+  },
+  {
+   "start": 329.76,
+   "end": 330.16,
+   "frames": 4,
+   "segment": "roadway",
+   "max_conf": 0.7412,
+   "classes": [
+    "dog",
+    "pole",
+    "surface_damage",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 338.73,
+   "end": 339.7,
+   "frames": 12,
+   "segment": "roadway",
+   "max_conf": 0.8472,
+   "classes": [
+    "cone_barrel",
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 352.13,
+   "end": 352.4,
+   "frames": 6,
+   "segment": "roadway",
+   "max_conf": 0.7126,
+   "classes": [
+    "surface_damage",
+    "two_wheeler"
+   ]
+  },
+  {
+   "start": 357.06,
+   "end": 357.06,
+   "frames": 1,
+   "segment": "crossing",
+   "max_conf": 0.8297,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage",
+    "tree",
+    "two_wheeler"
+   ]
+  },
+  {
+   "start": 361.06,
+   "end": 361.46,
+   "frames": 2,
+   "segment": "crossing",
+   "max_conf": 0.837,
+   "classes": [
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 368.9,
+   "end": 369.3,
+   "frames": 5,
+   "segment": "outdoor",
+   "max_conf": 0.7148,
+   "classes": [
+    "dog",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 370.16,
+   "end": 370.5,
+   "frames": 6,
+   "segment": "outdoor",
+   "max_conf": 0.7578,
+   "classes": [
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 371.0,
+   "end": 371.4,
+   "frames": 4,
+   "segment": "outdoor",
+   "max_conf": 0.6326,
+   "classes": [
+    "pole",
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 375.76,
+   "end": 376.3,
+   "frames": 4,
+   "segment": "outdoor",
+   "max_conf": 0.8387,
+   "classes": [
+    "cone_barrel",
+    "fire_hydrant",
+    "person",
+    "pole",
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 473.96,
+   "end": 477.3,
+   "frames": 44,
+   "segment": "outdoor",
+   "max_conf": 0.8767,
+   "classes": [
+    "dog",
+    "fire_hydrant",
+    "person",
+    "pole",
+    "surface_damage",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 478.26,
+   "end": 478.26,
+   "frames": 1,
+   "segment": "crossing",
+   "max_conf": 0.7328,
+   "classes": [
+    "pole",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 479.03,
+   "end": 479.83,
+   "frames": 14,
+   "segment": "crossing",
+   "max_conf": 0.8908,
+   "classes": [
+    "fire_hydrant",
+    "pole",
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 482.36,
+   "end": 482.6,
+   "frames": 6,
+   "segment": "crossing",
+   "max_conf": 0.8781,
+   "classes": [
+    "fire_hydrant",
+    "pole",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 483.56,
+   "end": 483.56,
+   "frames": 1,
+   "segment": "crossing",
+   "max_conf": 0.6435,
+   "classes": [
+    "pole",
+    "trash_bin",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 485.2,
+   "end": 486.13,
+   "frames": 4,
+   "segment": "crossing",
+   "max_conf": 0.7369,
+   "classes": [
+    "pole",
+    "stairs",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 489.73,
+   "end": 489.73,
+   "frames": 1,
+   "segment": "stairs",
+   "max_conf": 0.6448,
+   "classes": [
+    "bollard",
+    "cone_barrel",
+    "pole"
+   ]
+  },
+  {
+   "start": 493.23,
+   "end": 493.23,
+   "frames": 1,
+   "segment": "stairs",
+   "max_conf": 0.6857,
+   "classes": [
+    "dog",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 498.26,
+   "end": 498.26,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.6832,
+   "classes": [
+    "dog",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 504.7,
+   "end": 504.93,
+   "frames": 4,
+   "segment": "outdoor",
+   "max_conf": 0.867,
+   "classes": [
+    "dog",
+    "pole",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 507.87,
+   "end": 508.23,
+   "frames": 8,
+   "segment": "outdoor",
+   "max_conf": 0.8132,
+   "classes": [
+    "person",
+    "pole",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 509.7,
+   "end": 509.7,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.8513,
+   "classes": [
+    "pole",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 510.33,
+   "end": 510.33,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.6887,
+   "classes": [
+    "two_wheeler"
+   ]
+  },
+  {
+   "start": 510.93,
+   "end": 510.93,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.7316,
+   "classes": [
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 511.43,
+   "end": 511.43,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.8258,
+   "classes": [
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 512.23,
+   "end": 512.3,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.7934,
+   "classes": [
+    "trash_bin",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 513.13,
+   "end": 513.23,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.6908,
+   "classes": [
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 514.2,
+   "end": 514.2,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.7973,
+   "classes": [
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 538.73,
+   "end": 538.9,
+   "frames": 3,
+   "segment": "parking_lot",
+   "max_conf": 0.6435,
+   "classes": [
+    "two_wheeler"
+   ]
+  },
+  {
+   "start": 540.4,
+   "end": 540.4,
+   "frames": 1,
+   "segment": "parking_lot",
+   "max_conf": 0.6232,
+   "classes": [
+    "surface_damage",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 545.13,
+   "end": 545.4,
+   "frames": 5,
+   "segment": "parking_lot",
+   "max_conf": 0.8891,
+   "classes": [
+    "dog",
+    "fire_hydrant",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 546.03,
+   "end": 548.33,
+   "frames": 26,
+   "segment": "parking_lot",
+   "max_conf": 0.8701,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "surface_damage",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 549.3,
+   "end": 549.7,
+   "frames": 4,
+   "segment": "parking_lot",
+   "max_conf": 0.8487,
+   "classes": [
+    "surface_damage",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 550.83,
+   "end": 550.93,
+   "frames": 2,
+   "segment": "parking_lot",
+   "max_conf": 0.8427,
+   "classes": [
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 551.53,
+   "end": 552.5,
+   "frames": 6,
+   "segment": "parking_lot",
+   "max_conf": 0.8424,
+   "classes": [
+    "surface_damage",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 557.1,
+   "end": 558.97,
+   "frames": 15,
+   "segment": "stairs",
+   "max_conf": 0.8556,
+   "classes": [
+    "dog",
+    "person",
+    "stairs",
+    "surface_damage",
+    "trash_bin",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 562.77,
+   "end": 562.77,
+   "frames": 1,
+   "segment": "stairs",
+   "max_conf": 0.619,
+   "classes": [
+    "dog"
+   ]
+  },
+  {
+   "start": 563.9,
+   "end": 564.87,
+   "frames": 8,
+   "segment": "stairs",
+   "max_conf": 0.8132,
+   "classes": [
+    "dog",
+    "pole",
+    "surface_damage",
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 567.7,
+   "end": 568.23,
+   "frames": 13,
+   "segment": "indoor",
+   "max_conf": 0.7374,
+   "classes": [
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 572.6,
+   "end": 572.6,
+   "frames": 1,
+   "segment": "indoor",
+   "max_conf": 0.7343,
+   "classes": [
+    "dog"
+   ]
+  },
+  {
+   "start": 574.33,
+   "end": 574.5,
+   "frames": 3,
+   "segment": "indoor",
+   "max_conf": 0.628,
+   "classes": [
+    "surface_damage",
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 575.33,
+   "end": 575.33,
+   "frames": 1,
+   "segment": "indoor",
+   "max_conf": 0.7889,
+   "classes": [
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 576.57,
+   "end": 576.93,
+   "frames": 5,
+   "segment": "indoor",
+   "max_conf": 0.6678,
+   "classes": [
+    "dog",
+    "person",
+    "surface_damage",
+    "trash_bin",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 577.97,
+   "end": 578.27,
+   "frames": 6,
+   "segment": "indoor",
+   "max_conf": 0.7497,
+   "classes": [
+    "cone_barrel",
+    "dog",
+    "surface_damage",
+    "trash_bin",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 579.0,
+   "end": 579.3,
+   "frames": 2,
+   "segment": "indoor",
+   "max_conf": 0.6143,
+   "classes": [
+    "cone_barrel",
+    "dog"
+   ]
+  },
+  {
+   "start": 579.83,
+   "end": 579.83,
+   "frames": 1,
+   "segment": "indoor",
+   "max_conf": 0.63,
+   "classes": [
+    "dog"
+   ]
+  },
+  {
+   "start": 580.63,
+   "end": 580.63,
+   "frames": 1,
+   "segment": "indoor",
+   "max_conf": 0.6799,
+   "classes": [
+    "dog"
+   ]
+  },
+  {
+   "start": 584.73,
+   "end": 585.1,
+   "frames": 5,
+   "segment": "indoor",
+   "max_conf": 0.7864,
+   "classes": [
+    "dog",
+    "person"
+   ]
+  }
+ ],
+ "large": [
+  {
+   "start": 0.87,
+   "end": 1.87,
+   "frames": 8,
+   "segment": "indoor",
+   "max_conf": 0.5932,
+   "classes": [
+    "dog",
+    "pole",
+    "surface_damage",
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 3.0,
+   "end": 4.2,
+   "frames": 20,
+   "segment": "indoor",
+   "max_conf": 0.7645,
+   "classes": [
+    "barrier",
+    "cone_barrel",
+    "pole",
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 6.77,
+   "end": 7.0,
+   "frames": 2,
+   "segment": "indoor",
+   "max_conf": 0.274,
+   "classes": [
+    "person",
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 8.1,
+   "end": 9.93,
+   "frames": 14,
+   "segment": "indoor",
+   "max_conf": 0.5264,
+   "classes": [
+    "dog",
+    "trash_bin",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 10.57,
+   "end": 10.9,
+   "frames": 9,
+   "segment": "indoor",
+   "max_conf": 0.8279,
+   "classes": [
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 12.2,
+   "end": 12.2,
+   "frames": 1,
+   "segment": "indoor",
+   "max_conf": 0.2968,
+   "classes": [
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 13.4,
+   "end": 14.43,
+   "frames": 12,
+   "segment": "indoor",
+   "max_conf": 0.6022,
+   "classes": [
+    "surface_damage",
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 15.67,
+   "end": 16.83,
+   "frames": 8,
+   "segment": "indoor",
+   "max_conf": 0.6244,
+   "classes": [
+    "trash_bin",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 17.57,
+   "end": 21.0,
+   "frames": 64,
+   "segment": "outdoor",
+   "max_conf": 0.7582,
+   "classes": [
+    "person",
+    "pole",
+    "trash_bin",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 22.07,
+   "end": 22.07,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.5715,
+   "classes": [
+    "pole"
+   ]
+  },
+  {
+   "start": 23.43,
+   "end": 43.0,
+   "frames": 509,
+   "segment": "outdoor",
+   "max_conf": 0.8933,
+   "classes": [
+    "barrier",
+    "cone_barrel",
+    "fire_hydrant",
+    "person",
+    "pole",
+    "surface_damage",
+    "trash_bin",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 44.93,
+   "end": 45.6,
+   "frames": 6,
+   "segment": "outdoor",
+   "max_conf": 0.825,
+   "classes": [
+    "person",
+    "pole",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 48.4,
+   "end": 57.63,
+   "frames": 127,
+   "segment": "outdoor",
+   "max_conf": 0.8556,
+   "classes": [
+    "dog",
+    "fire_hydrant",
+    "person",
+    "pole",
+    "trash_bin",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 58.83,
+   "end": 80.4,
+   "frames": 392,
+   "segment": "outdoor",
+   "max_conf": 0.9459,
+   "classes": [
+    "bollard",
+    "cone_barrel",
+    "dog",
+    "fire_hydrant",
+    "person",
+    "pole",
+    "surface_damage",
+    "trash_bin",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 82.13,
+   "end": 82.27,
+   "frames": 3,
+   "segment": "crossing",
+   "max_conf": 0.3823,
+   "classes": [
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 83.17,
+   "end": 83.17,
+   "frames": 1,
+   "segment": "crossing",
+   "max_conf": 0.2658,
+   "classes": [
+    "vehicle"
+   ]
+  },
+  {
+   "start": 84.93,
+   "end": 85.46,
+   "frames": 3,
+   "segment": "crossing",
+   "max_conf": 0.3954,
+   "classes": [
+    "pole",
+    "surface_damage",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 86.06,
+   "end": 86.06,
+   "frames": 1,
+   "segment": "crossing",
+   "max_conf": 0.3198,
+   "classes": [
+    "surface_damage",
+    "two_wheeler"
+   ]
+  },
+  {
+   "start": 86.63,
+   "end": 93.3,
+   "frames": 99,
+   "segment": "crossing",
+   "max_conf": 0.8952,
+   "classes": [
+    "bollard",
+    "person",
+    "pole",
+    "surface_damage",
+    "trash_bin",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 94.1,
+   "end": 94.53,
+   "frames": 12,
+   "segment": "outdoor",
+   "max_conf": 0.853,
+   "classes": [
+    "barrier",
+    "person",
+    "pole",
+    "surface_damage",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 95.6,
+   "end": 121.63,
+   "frames": 715,
+   "segment": "outdoor",
+   "max_conf": 0.9061,
+   "classes": [
+    "barrier",
+    "bollard",
+    "cone_barrel",
+    "dog",
+    "fire_hydrant",
+    "person",
+    "pole",
+    "stairs",
+    "surface_damage",
+    "trash_bin",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 122.16,
+   "end": 122.66,
+   "frames": 5,
+   "segment": "outdoor",
+   "max_conf": 0.8782,
+   "classes": [
+    "person",
+    "pole"
+   ]
+  },
+  {
+   "start": 123.46,
+   "end": 124.76,
+   "frames": 24,
+   "segment": "outdoor",
+   "max_conf": 0.8916,
+   "classes": [
+    "cone_barrel",
+    "dog",
+    "person",
+    "pole",
+    "stairs",
+    "surface_damage",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 125.6,
+   "end": 125.96,
+   "frames": 6,
+   "segment": "outdoor",
+   "max_conf": 0.8382,
+   "classes": [
+    "person",
+    "pole",
+    "stairs",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 126.63,
+   "end": 130.63,
+   "frames": 77,
+   "segment": "outdoor",
+   "max_conf": 0.9003,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "pole",
+    "stairs",
+    "surface_damage",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 131.16,
+   "end": 131.43,
+   "frames": 9,
+   "segment": "outdoor",
+   "max_conf": 0.7818,
+   "classes": [
+    "person",
+    "pole",
+    "stairs",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 132.16,
+   "end": 133.63,
+   "frames": 22,
+   "segment": "outdoor",
+   "max_conf": 0.8107,
+   "classes": [
+    "person",
+    "pole",
+    "stairs",
+    "trash_bin",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 134.43,
+   "end": 134.76,
+   "frames": 11,
+   "segment": "outdoor",
+   "max_conf": 0.7928,
+   "classes": [
+    "person",
+    "pole",
+    "stairs",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 135.4,
+   "end": 135.83,
+   "frames": 11,
+   "segment": "outdoor",
+   "max_conf": 0.7566,
+   "classes": [
+    "bollard",
+    "person",
+    "pole",
+    "stairs",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 136.76,
+   "end": 136.93,
+   "frames": 6,
+   "segment": "outdoor",
+   "max_conf": 0.7577,
+   "classes": [
+    "person",
+    "pole",
+    "stairs",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 137.73,
+   "end": 138.1,
+   "frames": 6,
+   "segment": "outdoor",
+   "max_conf": 0.7762,
+   "classes": [
+    "person",
+    "pole",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 138.86,
+   "end": 139.43,
+   "frames": 10,
+   "segment": "outdoor",
+   "max_conf": 0.7983,
+   "classes": [
+    "bollard",
+    "person",
+    "pole",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 140.03,
+   "end": 140.4,
+   "frames": 5,
+   "segment": "outdoor",
+   "max_conf": 0.8093,
+   "classes": [
+    "pole",
+    "stairs",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 141.0,
+   "end": 141.66,
+   "frames": 7,
+   "segment": "outdoor",
+   "max_conf": 0.5324,
+   "classes": [
+    "person",
+    "pole",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 142.36,
+   "end": 144.53,
+   "frames": 30,
+   "segment": "outdoor",
+   "max_conf": 0.7736,
+   "classes": [
+    "person",
+    "pole",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 146.4,
+   "end": 146.4,
+   "frames": 1,
+   "segment": "stairs",
+   "max_conf": 0.7301,
+   "classes": [
+    "bollard",
+    "pole"
+   ]
+  },
+  {
+   "start": 148.1,
+   "end": 148.26,
+   "frames": 6,
+   "segment": "stairs",
+   "max_conf": 0.6588,
+   "classes": [
+    "bollard",
+    "pole",
+    "stairs"
+   ]
+  },
+  {
+   "start": 148.86,
+   "end": 150.26,
+   "frames": 15,
+   "segment": "stairs",
+   "max_conf": 0.8251,
+   "classes": [
+    "bollard",
+    "person",
+    "pole",
+    "stairs",
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 151.13,
+   "end": 151.23,
+   "frames": 3,
+   "segment": "stairs",
+   "max_conf": 0.839,
+   "classes": [
+    "bollard",
+    "pole",
+    "stairs"
+   ]
+  },
+  {
+   "start": 152.0,
+   "end": 152.0,
+   "frames": 1,
+   "segment": "stairs",
+   "max_conf": 0.8734,
+   "classes": [
+    "bollard",
+    "pole",
+    "stairs"
+   ]
+  },
+  {
+   "start": 154.06,
+   "end": 155.83,
+   "frames": 32,
+   "segment": "stairs",
+   "max_conf": 0.9494,
+   "classes": [
+    "bollard",
+    "cone_barrel",
+    "pole",
+    "stairs",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 156.43,
+   "end": 159.7,
+   "frames": 31,
+   "segment": "stairs",
+   "max_conf": 0.8642,
+   "classes": [
+    "barrier",
+    "bollard",
+    "fire_hydrant",
+    "person",
+    "pole",
+    "trash_bin",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 160.43,
+   "end": 160.6,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.4992,
+   "classes": [
+    "person",
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 161.23,
+   "end": 161.8,
+   "frames": 3,
+   "segment": "outdoor",
+   "max_conf": 0.6986,
+   "classes": [
+    "person",
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 163.06,
+   "end": 173.5,
+   "frames": 199,
+   "segment": "outdoor",
+   "max_conf": 0.8393,
+   "classes": [
+    "cone_barrel",
+    "person",
+    "pole",
+    "surface_damage",
+    "trash_bin",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 174.2,
+   "end": 180.33,
+   "frames": 138,
+   "segment": "outdoor",
+   "max_conf": 0.8645,
+   "classes": [
+    "cone_barrel",
+    "person",
+    "pole",
+    "surface_damage",
+    "trash_bin",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 181.0,
+   "end": 181.6,
+   "frames": 17,
+   "segment": "outdoor",
+   "max_conf": 0.8703,
+   "classes": [
+    "person",
+    "pole"
+   ]
+  },
+  {
+   "start": 182.4,
+   "end": 185.1,
+   "frames": 25,
+   "segment": "outdoor",
+   "max_conf": 0.8699,
+   "classes": [
+    "cone_barrel",
+    "person",
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 185.9,
+   "end": 185.93,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.7949,
+   "classes": [
+    "person",
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 187.03,
+   "end": 187.06,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.8103,
+   "classes": [
+    "person",
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 187.8,
+   "end": 188.36,
+   "frames": 14,
+   "segment": "outdoor",
+   "max_conf": 0.8908,
+   "classes": [
+    "person",
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 189.23,
+   "end": 190.73,
+   "frames": 20,
+   "segment": "outdoor",
+   "max_conf": 0.8738,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "pole",
+    "trash_bin",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 191.46,
+   "end": 199.06,
+   "frames": 151,
+   "segment": "outdoor",
+   "max_conf": 0.8906,
+   "classes": [
+    "cone_barrel",
+    "dog",
+    "person",
+    "pole",
+    "surface_damage",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 200.9,
+   "end": 200.9,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.7574,
+   "classes": [
+    "person"
+   ]
+  },
+  {
+   "start": 201.73,
+   "end": 201.93,
+   "frames": 5,
+   "segment": "outdoor",
+   "max_conf": 0.8497,
+   "classes": [
+    "person",
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 202.5,
+   "end": 202.53,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.8464,
+   "classes": [
+    "person"
+   ]
+  },
+  {
+   "start": 203.46,
+   "end": 203.56,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.8148,
+   "classes": [
+    "person"
+   ]
+  },
+  {
+   "start": 204.7,
+   "end": 204.9,
+   "frames": 5,
+   "segment": "outdoor",
+   "max_conf": null,
+   "classes": [
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 208.1,
+   "end": 208.26,
+   "frames": 3,
+   "segment": "outdoor",
+   "max_conf": 0.7472,
+   "classes": [
+    "pole",
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 209.6,
+   "end": 209.6,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.3208,
+   "classes": [
+    "pole"
+   ]
+  },
+  {
+   "start": 210.23,
+   "end": 212.53,
+   "frames": 19,
+   "segment": "outdoor",
+   "max_conf": 0.8764,
+   "classes": [
+    "person",
+    "pole",
+    "trash_bin",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 213.23,
+   "end": 213.76,
+   "frames": 4,
+   "segment": "outdoor",
+   "max_conf": 0.8516,
+   "classes": [
+    "person",
+    "pole",
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 216.4,
+   "end": 234.7,
+   "frames": 442,
+   "segment": "outdoor",
+   "max_conf": 0.8807,
+   "classes": [
+    "barrier",
+    "cone_barrel",
+    "dog",
+    "fire_hydrant",
+    "person",
+    "pole",
+    "stairs",
+    "surface_damage",
+    "trash_bin",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 235.6,
+   "end": 235.6,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.3199,
+   "classes": [
+    "pole"
+   ]
+  },
+  {
+   "start": 236.56,
+   "end": 236.73,
+   "frames": 5,
+   "segment": "outdoor",
+   "max_conf": 0.4475,
+   "classes": [
+    "pole"
+   ]
+  },
+  {
+   "start": 237.56,
+   "end": 239.2,
+   "frames": 21,
+   "segment": "outdoor",
+   "max_conf": 0.6714,
+   "classes": [
+    "pole",
+    "stairs"
+   ]
+  },
+  {
+   "start": 240.66,
+   "end": 240.7,
+   "frames": 2,
+   "segment": "stairs",
+   "max_conf": 0.3208,
+   "classes": [
+    "pole",
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 241.36,
+   "end": 242.06,
+   "frames": 7,
+   "segment": "stairs",
+   "max_conf": 0.589,
+   "classes": [
+    "pole",
+    "stairs"
+   ]
+  },
+  {
+   "start": 242.63,
+   "end": 242.63,
+   "frames": 1,
+   "segment": "stairs",
+   "max_conf": 0.3948,
+   "classes": [
+    "pole"
+   ]
+  },
+  {
+   "start": 243.2,
+   "end": 248.26,
+   "frames": 80,
+   "segment": "stairs",
+   "max_conf": 0.8954,
+   "classes": [
+    "barrier",
+    "pole",
+    "stairs",
+    "surface_damage",
+    "trash_bin",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 250.03,
+   "end": 250.03,
+   "frames": 1,
+   "segment": "crossing",
+   "max_conf": 0.8829,
+   "classes": [
+    "trash_bin",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 253.93,
+   "end": 254.3,
+   "frames": 8,
+   "segment": "crossing",
+   "max_conf": 0.8963,
+   "classes": [
+    "trash_bin",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 254.86,
+   "end": 256.6,
+   "frames": 17,
+   "segment": "crossing",
+   "max_conf": 0.8822,
+   "classes": [
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 257.13,
+   "end": 261.46,
+   "frames": 71,
+   "segment": "crossing",
+   "max_conf": 0.8247,
+   "classes": [
+    "cone_barrel",
+    "dog",
+    "person",
+    "pole",
+    "surface_damage",
+    "trash_bin",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 262.26,
+   "end": 266.03,
+   "frames": 77,
+   "segment": "outdoor",
+   "max_conf": 0.7746,
+   "classes": [
+    "cone_barrel",
+    "person",
+    "pole",
+    "surface_damage",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 266.6,
+   "end": 268.36,
+   "frames": 15,
+   "segment": "outdoor",
+   "max_conf": 0.5871,
+   "classes": [
+    "dog",
+    "pole",
+    "trash_bin",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 269.43,
+   "end": 270.06,
+   "frames": 6,
+   "segment": "outdoor",
+   "max_conf": 0.626,
+   "classes": [
+    "trash_bin",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 271.2,
+   "end": 271.43,
+   "frames": 4,
+   "segment": "outdoor",
+   "max_conf": 0.8253,
+   "classes": [
+    "person",
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 272.36,
+   "end": 272.36,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.4463,
+   "classes": [
+    "person"
+   ]
+  },
+  {
+   "start": 273.43,
+   "end": 273.6,
+   "frames": 3,
+   "segment": "outdoor",
+   "max_conf": 0.5962,
+   "classes": [
+    "cone_barrel",
+    "dog"
+   ]
+  },
+  {
+   "start": 274.13,
+   "end": 274.56,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.4824,
+   "classes": [
+    "dog",
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 275.26,
+   "end": 275.26,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.4379,
+   "classes": [
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 276.4,
+   "end": 276.4,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.2751,
+   "classes": [
+    "fire_hydrant",
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 276.93,
+   "end": 280.26,
+   "frames": 39,
+   "segment": "outdoor",
+   "max_conf": 0.8946,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "pole",
+    "trash_bin",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 280.8,
+   "end": 282.96,
+   "frames": 31,
+   "segment": "outdoor",
+   "max_conf": 0.8184,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage",
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 283.63,
+   "end": 283.63,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.4385,
+   "classes": [
+    "pole"
+   ]
+  },
+  {
+   "start": 284.23,
+   "end": 284.63,
+   "frames": 5,
+   "segment": "outdoor",
+   "max_conf": 0.4184,
+   "classes": [
+    "pole",
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 285.76,
+   "end": 291.66,
+   "frames": 86,
+   "segment": "outdoor",
+   "max_conf": 0.6997,
+   "classes": [
+    "barrier",
+    "cone_barrel",
+    "pole",
+    "surface_damage",
+    "trash_bin",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 292.2,
+   "end": 300.63,
+   "frames": 132,
+   "segment": "outdoor",
+   "max_conf": 0.7917,
+   "classes": [
+    "barrier",
+    "dog",
+    "person",
+    "pole",
+    "surface_damage",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 301.4,
+   "end": 301.76,
+   "frames": 5,
+   "segment": "outdoor",
+   "max_conf": 0.3317,
+   "classes": [
+    "pole",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 303.83,
+   "end": 303.83,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.7268,
+   "classes": [
+    "dog",
+    "pole",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 305.56,
+   "end": 305.56,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": null,
+   "classes": [
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 307.96,
+   "end": 310.9,
+   "frames": 30,
+   "segment": "outdoor",
+   "max_conf": 0.6755,
+   "classes": [
+    "trash_bin",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 312.03,
+   "end": 312.03,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.5659,
+   "classes": [
+    "vehicle"
+   ]
+  },
+  {
+   "start": 312.63,
+   "end": 312.63,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.6654,
+   "classes": [
+    "vehicle"
+   ]
+  },
+  {
+   "start": 313.56,
+   "end": 317.36,
+   "frames": 40,
+   "segment": "outdoor",
+   "max_conf": 0.7679,
+   "classes": [
+    "dog",
+    "person",
+    "surface_damage",
+    "trash_bin",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 318.03,
+   "end": 318.03,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.2781,
+   "classes": [
+    "pole",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 319.7,
+   "end": 338.13,
+   "frames": 348,
+   "segment": "outdoor",
+   "max_conf": 0.8261,
+   "classes": [
+    "cone_barrel",
+    "dog",
+    "fire_hydrant",
+    "person",
+    "pole",
+    "surface_damage",
+    "trash_bin",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 339.03,
+   "end": 360.73,
+   "frames": 451,
+   "segment": "roadway",
+   "max_conf": 0.9199,
+   "classes": [
+    "cone_barrel",
+    "dog",
+    "fire_hydrant",
+    "person",
+    "pole",
+    "surface_damage",
+    "trash_bin",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 361.26,
+   "end": 363.63,
+   "frames": 52,
+   "segment": "crossing",
+   "max_conf": 0.9038,
+   "classes": [
+    "pole",
+    "surface_damage",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 364.3,
+   "end": 379.3,
+   "frames": 325,
+   "segment": "crossing",
+   "max_conf": 0.8601,
+   "classes": [
+    "cone_barrel",
+    "dog",
+    "fire_hydrant",
+    "person",
+    "pole",
+    "stairs",
+    "surface_damage",
+    "trash_bin",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 380.13,
+   "end": 390.73,
+   "frames": 222,
+   "segment": "outdoor",
+   "max_conf": 0.8638,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 391.33,
+   "end": 391.83,
+   "frames": 6,
+   "segment": "outdoor",
+   "max_conf": 0.6695,
+   "classes": [
+    "person",
+    "pole",
+    "trash_bin",
+    "tree"
+   ]
+  },
+  {
+   "start": 392.66,
+   "end": 392.93,
+   "frames": 8,
+   "segment": "outdoor",
+   "max_conf": 0.6223,
+   "classes": [
+    "person",
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 393.7,
+   "end": 393.83,
+   "frames": 3,
+   "segment": "outdoor",
+   "max_conf": 0.7551,
+   "classes": [
+    "person",
+    "tree"
+   ]
+  },
+  {
+   "start": 394.96,
+   "end": 397.3,
+   "frames": 23,
+   "segment": "outdoor",
+   "max_conf": 0.8589,
+   "classes": [
+    "person",
+    "pole",
+    "trash_bin",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 397.93,
+   "end": 398.2,
+   "frames": 4,
+   "segment": "outdoor",
+   "max_conf": 0.8666,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage",
+    "tree"
+   ]
+  },
+  {
+   "start": 398.9,
+   "end": 399.46,
+   "frames": 6,
+   "segment": "outdoor",
+   "max_conf": 0.896,
+   "classes": [
+    "person",
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 400.03,
+   "end": 400.03,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.4499,
+   "classes": [
+    "pole"
+   ]
+  },
+  {
+   "start": 401.36,
+   "end": 401.46,
+   "frames": 3,
+   "segment": "outdoor",
+   "max_conf": 0.3435,
+   "classes": [
+    "pole",
+    "stairs"
+   ]
+  },
+  {
+   "start": 402.5,
+   "end": 402.53,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.4691,
+   "classes": [
+    "pole"
+   ]
+  },
+  {
+   "start": 403.9,
+   "end": 403.96,
+   "frames": 3,
+   "segment": "outdoor",
+   "max_conf": 0.5352,
+   "classes": [
+    "vehicle"
+   ]
+  },
+  {
+   "start": 405.43,
+   "end": 405.43,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.3032,
+   "classes": [
+    "pole"
+   ]
+  },
+  {
+   "start": 406.43,
+   "end": 406.7,
+   "frames": 3,
+   "segment": "outdoor",
+   "max_conf": 0.519,
+   "classes": [
+    "pole",
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 407.33,
+   "end": 407.4,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.342,
+   "classes": [
+    "pole"
+   ]
+  },
+  {
+   "start": 407.93,
+   "end": 415.76,
+   "frames": 158,
+   "segment": "outdoor",
+   "max_conf": 0.7426,
+   "classes": [
+    "dog",
+    "pole",
+    "trash_bin",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 416.26,
+   "end": 416.56,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.5736,
+   "classes": [
+    "surface_damage",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 418.46,
+   "end": 458.56,
+   "frames": 911,
+   "segment": "outdoor",
+   "max_conf": 0.8695,
+   "classes": [
+    "cone_barrel",
+    "dog",
+    "person",
+    "pole",
+    "surface_damage",
+    "trash_bin",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 459.1,
+   "end": 491.93,
+   "frames": 840,
+   "segment": "outdoor",
+   "max_conf": 0.9137,
+   "classes": [
+    "barrier",
+    "bollard",
+    "cone_barrel",
+    "dog",
+    "fire_hydrant",
+    "person",
+    "pole",
+    "stairs",
+    "surface_damage",
+    "trash_bin",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 492.53,
+   "end": 494.0,
+   "frames": 17,
+   "segment": "stairs",
+   "max_conf": 0.8716,
+   "classes": [
+    "dog",
+    "pole",
+    "stairs",
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 494.76,
+   "end": 495.43,
+   "frames": 6,
+   "segment": "stairs",
+   "max_conf": 0.7296,
+   "classes": [
+    "dog",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 496.16,
+   "end": 496.16,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.3124,
+   "classes": [
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 496.66,
+   "end": 496.76,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.4559,
+   "classes": [
+    "dog",
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 497.93,
+   "end": 498.83,
+   "frames": 4,
+   "segment": "outdoor",
+   "max_conf": 0.6832,
+   "classes": [
+    "dog",
+    "stairs",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 499.4,
+   "end": 499.6,
+   "frames": 4,
+   "segment": "outdoor",
+   "max_conf": 0.4619,
+   "classes": [
+    "dog"
+   ]
+  },
+  {
+   "start": 500.56,
+   "end": 500.83,
+   "frames": 4,
+   "segment": "outdoor",
+   "max_conf": 0.4847,
+   "classes": [
+    "dog",
+    "stairs"
+   ]
+  },
+  {
+   "start": 501.53,
+   "end": 501.56,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.3391,
+   "classes": [
+    "dog"
+   ]
+  },
+  {
+   "start": 502.3,
+   "end": 502.86,
+   "frames": 4,
+   "segment": "outdoor",
+   "max_conf": 0.5613,
+   "classes": [
+    "dog",
+    "pole",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 504.3,
+   "end": 504.83,
+   "frames": 3,
+   "segment": "outdoor",
+   "max_conf": 0.8712,
+   "classes": [
+    "dog",
+    "pole",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 505.73,
+   "end": 506.03,
+   "frames": 5,
+   "segment": "outdoor",
+   "max_conf": 0.8134,
+   "classes": [
+    "dog",
+    "pole",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 507.03,
+   "end": 516.4,
+   "frames": 146,
+   "segment": "outdoor",
+   "max_conf": 0.909,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage",
+    "trash_bin",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 518.13,
+   "end": 518.13,
+   "frames": 1,
+   "segment": "roadway",
+   "max_conf": 0.4216,
+   "classes": [
+    "vehicle"
+   ]
+  },
+  {
+   "start": 519.8,
+   "end": 520.23,
+   "frames": 2,
+   "segment": "roadway",
+   "max_conf": 0.361,
+   "classes": [
+    "vehicle"
+   ]
+  },
+  {
+   "start": 528.9,
+   "end": 528.9,
+   "frames": 1,
+   "segment": "roadway",
+   "max_conf": 0.3322,
+   "classes": [
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 530.37,
+   "end": 530.37,
+   "frames": 1,
+   "segment": "roadway",
+   "max_conf": 0.2987,
+   "classes": [
+    "pole"
+   ]
+  },
+  {
+   "start": 533.63,
+   "end": 533.63,
+   "frames": 1,
+   "segment": "roadway",
+   "max_conf": 0.2697,
+   "classes": [
+    "dog"
+   ]
+  },
+  {
+   "start": 535.63,
+   "end": 535.63,
+   "frames": 1,
+   "segment": "roadway",
+   "max_conf": 0.5162,
+   "classes": [
+    "person",
+    "pole",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 537.2,
+   "end": 538.07,
+   "frames": 5,
+   "segment": "parking_lot",
+   "max_conf": 0.5744,
+   "classes": [
+    "dog",
+    "pole",
+    "two_wheeler"
+   ]
+  },
+  {
+   "start": 539.03,
+   "end": 539.4,
+   "frames": 3,
+   "segment": "parking_lot",
+   "max_conf": 0.4748,
+   "classes": [
+    "dog"
+   ]
+  },
+  {
+   "start": 546.33,
+   "end": 546.97,
+   "frames": 11,
+   "segment": "parking_lot",
+   "max_conf": 0.8297,
+   "classes": [
+    "fire_hydrant",
+    "surface_damage",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 547.73,
+   "end": 547.73,
+   "frames": 1,
+   "segment": "parking_lot",
+   "max_conf": 0.833,
+   "classes": [
+    "surface_damage",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 549.43,
+   "end": 549.47,
+   "frames": 2,
+   "segment": "parking_lot",
+   "max_conf": 0.7611,
+   "classes": [
+    "dog",
+    "surface_damage",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 551.7,
+   "end": 552.97,
+   "frames": 14,
+   "segment": "parking_lot",
+   "max_conf": 0.869,
+   "classes": [
+    "pole",
+    "surface_damage",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 553.67,
+   "end": 555.43,
+   "frames": 27,
+   "segment": "parking_lot",
+   "max_conf": 0.9023,
+   "classes": [
+    "person",
+    "surface_damage",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 556.03,
+   "end": 556.57,
+   "frames": 6,
+   "segment": "parking_lot",
+   "max_conf": 0.8281,
+   "classes": [
+    "stairs",
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 557.43,
+   "end": 557.77,
+   "frames": 4,
+   "segment": "stairs",
+   "max_conf": 0.6553,
+   "classes": [
+    "stairs",
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 558.5,
+   "end": 559.2,
+   "frames": 15,
+   "segment": "stairs",
+   "max_conf": 0.8556,
+   "classes": [
+    "dog",
+    "stairs",
+    "surface_damage",
+    "trash_bin",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 560.07,
+   "end": 560.1,
+   "frames": 2,
+   "segment": "stairs",
+   "max_conf": null,
+   "classes": [
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 561.27,
+   "end": 561.27,
+   "frames": 1,
+   "segment": "stairs",
+   "max_conf": 0.2796,
+   "classes": [
+    "surface_damage",
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 563.27,
+   "end": 563.7,
+   "frames": 3,
+   "segment": "stairs",
+   "max_conf": 0.4558,
+   "classes": [
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 564.8,
+   "end": 565.2,
+   "frames": 6,
+   "segment": "stairs",
+   "max_conf": 0.7821,
+   "classes": [
+    "dog",
+    "pole",
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 565.77,
+   "end": 565.77,
+   "frames": 1,
+   "segment": "stairs",
+   "max_conf": 0.3574,
+   "classes": [
+    "dog"
+   ]
+  },
+  {
+   "start": 567.17,
+   "end": 579.93,
+   "frames": 244,
+   "segment": "indoor",
+   "max_conf": 0.7889,
+   "classes": [
+    "cone_barrel",
+    "dog",
+    "person",
+    "surface_damage",
+    "trash_bin",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 581.63,
+   "end": 581.63,
+   "frames": 1,
+   "segment": "indoor",
+   "max_conf": 0.3981,
+   "classes": [
+    "person",
+    "trash_bin",
+    "two_wheeler"
+   ]
+  },
+  {
+   "start": 582.13,
+   "end": 582.77,
+   "frames": 4,
+   "segment": "indoor",
+   "max_conf": 0.5374,
+   "classes": [
+    "dog",
+    "person",
+    "surface_damage",
+    "trash_bin",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 583.43,
+   "end": 584.13,
+   "frames": 5,
+   "segment": "indoor",
+   "max_conf": 0.5746,
+   "classes": [
+    "dog",
+    "person",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 585.07,
+   "end": 589.0,
+   "frames": 64,
+   "segment": "indoor",
+   "max_conf": 0.6498,
+   "classes": [
+    "cone_barrel",
+    "dog",
+    "person",
+    "surface_damage",
+    "trash_bin",
+    "two_wheeler",
+    "vehicle"
+   ]
+  }
+ ],
+ "flip": [
+  {
+   "start": 2.03,
+   "end": 2.03,
+   "frames": 1,
+   "segment": "indoor",
+   "max_conf": 0.6477,
+   "classes": [
+    "person",
+    "two_wheeler"
+   ]
+  },
+  {
+   "start": 21.1,
+   "end": 21.1,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.7295,
+   "classes": [
+    "person",
+    "pole"
+   ]
+  },
+  {
+   "start": 25.87,
+   "end": 25.87,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.275,
+   "classes": [
+    "vehicle"
+   ]
+  },
+  {
+   "start": 52.83,
+   "end": 53.23,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.6842,
+   "classes": [
+    "person",
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 54.17,
+   "end": 54.43,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.7723,
+   "classes": [
+    "person",
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 55.5,
+   "end": 55.77,
+   "frames": 3,
+   "segment": "outdoor",
+   "max_conf": 0.8252,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 58.23,
+   "end": 58.23,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.7204,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 60.0,
+   "end": 60.0,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.7411,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 60.67,
+   "end": 61.77,
+   "frames": 6,
+   "segment": "outdoor",
+   "max_conf": 0.7771,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "pole",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 62.83,
+   "end": 62.83,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.7931,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 63.4,
+   "end": 63.57,
+   "frames": 3,
+   "segment": "outdoor",
+   "max_conf": 0.7741,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "pole",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 64.1,
+   "end": 64.97,
+   "frames": 6,
+   "segment": "outdoor",
+   "max_conf": 0.8473,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "pole",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 66.23,
+   "end": 66.3,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.7808,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "pole",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 67.2,
+   "end": 67.2,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.7156,
+   "classes": [
+    "person",
+    "pole",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 69.1,
+   "end": 69.1,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.8312,
+   "classes": [
+    "person",
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 70.0,
+   "end": 70.0,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.8138,
+   "classes": [
+    "person",
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 71.0,
+   "end": 72.9,
+   "frames": 13,
+   "segment": "outdoor",
+   "max_conf": 0.8627,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "pole",
+    "trash_bin",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 90.33,
+   "end": 90.33,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.8142,
+   "classes": [
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 94.9,
+   "end": 94.9,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.7238,
+   "classes": [
+    "pole",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 98.93,
+   "end": 100.06,
+   "frames": 9,
+   "segment": "crossing",
+   "max_conf": 0.8746,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 101.33,
+   "end": 101.46,
+   "frames": 2,
+   "segment": "crossing",
+   "max_conf": 0.8744,
+   "classes": [
+    "person",
+    "pole",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 103.16,
+   "end": 104.03,
+   "frames": 6,
+   "segment": "crossing",
+   "max_conf": 0.8399,
+   "classes": [
+    "person",
+    "pole",
+    "trash_bin",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 105.26,
+   "end": 105.33,
+   "frames": 2,
+   "segment": "crossing",
+   "max_conf": 0.8377,
+   "classes": [
+    "cone_barrel",
+    "person",
+    "pole",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 106.1,
+   "end": 106.36,
+   "frames": 2,
+   "segment": "crossing",
+   "max_conf": 0.7955,
+   "classes": [
+    "person",
+    "pole",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 107.16,
+   "end": 108.23,
+   "frames": 10,
+   "segment": "crossing",
+   "max_conf": 0.8821,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 108.86,
+   "end": 113.33,
+   "frames": 28,
+   "segment": "crossing",
+   "max_conf": 0.9061,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "pole",
+    "surface_damage",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 114.26,
+   "end": 114.26,
+   "frames": 1,
+   "segment": "crossing",
+   "max_conf": 0.6204,
+   "classes": [
+    "pole",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 114.9,
+   "end": 115.56,
+   "frames": 6,
+   "segment": "crossing",
+   "max_conf": 0.7676,
+   "classes": [
+    "cone_barrel",
+    "person",
+    "pole",
+    "trash_bin",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 116.53,
+   "end": 116.6,
+   "frames": 2,
+   "segment": "crossing",
+   "max_conf": 0.7366,
+   "classes": [
+    "pole",
+    "stairs",
+    "tree"
+   ]
+  },
+  {
+   "start": 124.2,
+   "end": 124.2,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.8125,
+   "classes": [
+    "cone_barrel",
+    "person",
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 128.6,
+   "end": 128.6,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.6349,
+   "classes": [
+    "stairs",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 129.33,
+   "end": 129.33,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.6189,
+   "classes": [
+    "person",
+    "pole",
+    "stairs",
+    "tree"
+   ]
+  },
+  {
+   "start": 132.73,
+   "end": 132.73,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.3843,
+   "classes": [
+    "person",
+    "pole",
+    "two_wheeler"
+   ]
+  },
+  {
+   "start": 133.73,
+   "end": 133.73,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.6841,
+   "classes": [
+    "person",
+    "pole",
+    "two_wheeler"
+   ]
+  },
+  {
+   "start": 134.56,
+   "end": 135.03,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.7985,
+   "classes": [
+    "person",
+    "pole",
+    "stairs",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 171.0,
+   "end": 171.0,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.5526,
+   "classes": [
+    "pole",
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 189.73,
+   "end": 189.73,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.8069,
+   "classes": [
+    "person",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 195.0,
+   "end": 195.0,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.8728,
+   "classes": [
+    "person",
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 195.63,
+   "end": 195.63,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.701,
+   "classes": [
+    "person",
+    "tree"
+   ]
+  },
+  {
+   "start": 196.23,
+   "end": 197.9,
+   "frames": 12,
+   "segment": "outdoor",
+   "max_conf": 0.8421,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage",
+    "tree"
+   ]
+  },
+  {
+   "start": 198.43,
+   "end": 198.83,
+   "frames": 3,
+   "segment": "outdoor",
+   "max_conf": 0.8371,
+   "classes": [
+    "person",
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 201.83,
+   "end": 201.83,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.8198,
+   "classes": [
+    "person",
+    "pole"
+   ]
+  },
+  {
+   "start": 212.66,
+   "end": 212.66,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.6532,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "pole"
+   ]
+  },
+  {
+   "start": 219.83,
+   "end": 219.83,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.5757,
+   "classes": [
+    "dog",
+    "person",
+    "pole"
+   ]
+  },
+  {
+   "start": 226.43,
+   "end": 226.46,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.6688,
+   "classes": [
+    "dog",
+    "fire_hydrant",
+    "pole"
+   ]
+  },
+  {
+   "start": 246.2,
+   "end": 246.23,
+   "frames": 2,
+   "segment": "stairs",
+   "max_conf": 0.8765,
+   "classes": [
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 249.86,
+   "end": 250.76,
+   "frames": 7,
+   "segment": "crossing",
+   "max_conf": 0.8829,
+   "classes": [
+    "trash_bin",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 252.6,
+   "end": 252.7,
+   "frames": 3,
+   "segment": "crossing",
+   "max_conf": 0.8855,
+   "classes": [
+    "surface_damage",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 258.0,
+   "end": 258.3,
+   "frames": 2,
+   "segment": "crossing",
+   "max_conf": 0.8452,
+   "classes": [
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 267.36,
+   "end": 267.36,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.2647,
+   "classes": [
+    "dog"
+   ]
+  },
+  {
+   "start": 273.73,
+   "end": 274.03,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.4408,
+   "classes": [
+    "bollard",
+    "cone_barrel"
+   ]
+  },
+  {
+   "start": 278.56,
+   "end": 278.63,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.6568,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "pole"
+   ]
+  },
+  {
+   "start": 288.06,
+   "end": 288.06,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.3013,
+   "classes": [
+    "cone_barrel",
+    "tree"
+   ]
+  },
+  {
+   "start": 289.66,
+   "end": 289.66,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.6997,
+   "classes": [
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 291.46,
+   "end": 291.46,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.5177,
+   "classes": [
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 294.96,
+   "end": 294.96,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.4712,
+   "classes": [
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 296.13,
+   "end": 296.13,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.6635,
+   "classes": [
+    "tree"
+   ]
+  },
+  {
+   "start": 297.2,
+   "end": 297.33,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.5095,
+   "classes": [
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 298.13,
+   "end": 298.13,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.5403,
+   "classes": [
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 299.06,
+   "end": 300.4,
+   "frames": 10,
+   "segment": "outdoor",
+   "max_conf": 0.5775,
+   "classes": [
+    "dog",
+    "person",
+    "pole",
+    "surface_damage",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 327.6,
+   "end": 327.6,
+   "frames": 1,
+   "segment": "roadway",
+   "max_conf": 0.6151,
+   "classes": [
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 329.96,
+   "end": 330.13,
+   "frames": 3,
+   "segment": "roadway",
+   "max_conf": 0.7412,
+   "classes": [
+    "dog",
+    "pole",
+    "surface_damage",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 333.26,
+   "end": 334.13,
+   "frames": 3,
+   "segment": "roadway",
+   "max_conf": 0.6449,
+   "classes": [
+    "dog",
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 335.33,
+   "end": 335.33,
+   "frames": 1,
+   "segment": "roadway",
+   "max_conf": 0.6457,
+   "classes": [
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 336.06,
+   "end": 336.06,
+   "frames": 1,
+   "segment": "roadway",
+   "max_conf": 0.6625,
+   "classes": [
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 340.6,
+   "end": 340.6,
+   "frames": 1,
+   "segment": "roadway",
+   "max_conf": 0.6726,
+   "classes": [
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 341.33,
+   "end": 341.9,
+   "frames": 4,
+   "segment": "roadway",
+   "max_conf": 0.7268,
+   "classes": [
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 342.66,
+   "end": 343.13,
+   "frames": 3,
+   "segment": "roadway",
+   "max_conf": 0.6409,
+   "classes": [
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 344.03,
+   "end": 344.1,
+   "frames": 2,
+   "segment": "roadway",
+   "max_conf": 0.5921,
+   "classes": [
+    "fire_hydrant",
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 344.83,
+   "end": 344.83,
+   "frames": 1,
+   "segment": "roadway",
+   "max_conf": 0.6612,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 346.26,
+   "end": 346.26,
+   "frames": 1,
+   "segment": "roadway",
+   "max_conf": 0.5295,
+   "classes": [
+    "person",
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 346.83,
+   "end": 346.83,
+   "frames": 1,
+   "segment": "roadway",
+   "max_conf": 0.6545,
+   "classes": [
+    "person",
+    "pole",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 347.36,
+   "end": 348.0,
+   "frames": 5,
+   "segment": "roadway",
+   "max_conf": 0.6419,
+   "classes": [
+    "person",
+    "pole",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 348.56,
+   "end": 348.63,
+   "frames": 2,
+   "segment": "roadway",
+   "max_conf": 0.6435,
+   "classes": [
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 349.46,
+   "end": 349.53,
+   "frames": 2,
+   "segment": "roadway",
+   "max_conf": 0.6377,
+   "classes": [
+    "person",
+    "pole",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 350.26,
+   "end": 350.26,
+   "frames": 1,
+   "segment": "roadway",
+   "max_conf": 0.5005,
+   "classes": [
+    "tree"
+   ]
+  },
+  {
+   "start": 351.56,
+   "end": 351.56,
+   "frames": 1,
+   "segment": "roadway",
+   "max_conf": 0.7293,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage",
+    "tree"
+   ]
+  },
+  {
+   "start": 352.16,
+   "end": 352.9,
+   "frames": 5,
+   "segment": "roadway",
+   "max_conf": 0.8565,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 357.0,
+   "end": 357.0,
+   "frames": 1,
+   "segment": "crossing",
+   "max_conf": 0.4946,
+   "classes": [
+    "pole",
+    "surface_damage",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 361.06,
+   "end": 361.46,
+   "frames": 2,
+   "segment": "crossing",
+   "max_conf": 0.837,
+   "classes": [
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 362.66,
+   "end": 362.66,
+   "frames": 1,
+   "segment": "crossing",
+   "max_conf": 0.5818,
+   "classes": [
+    "surface_damage",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 375.7,
+   "end": 375.7,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.3206,
+   "classes": [
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 376.33,
+   "end": 376.33,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.8346,
+   "classes": [
+    "person",
+    "pole"
+   ]
+  },
+  {
+   "start": 377.3,
+   "end": 377.3,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.765,
+   "classes": [
+    "person",
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 377.8,
+   "end": 378.3,
+   "frames": 3,
+   "segment": "outdoor",
+   "max_conf": 0.8014,
+   "classes": [
+    "cone_barrel",
+    "person",
+    "pole",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 379.9,
+   "end": 380.23,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.8197,
+   "classes": [
+    "person",
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 381.66,
+   "end": 381.66,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.4329,
+   "classes": [
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 382.73,
+   "end": 385.6,
+   "frames": 20,
+   "segment": "outdoor",
+   "max_conf": 0.7371,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 386.5,
+   "end": 386.7,
+   "frames": 3,
+   "segment": "outdoor",
+   "max_conf": 0.546,
+   "classes": [
+    "person",
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 388.9,
+   "end": 391.46,
+   "frames": 17,
+   "segment": "outdoor",
+   "max_conf": 0.6832,
+   "classes": [
+    "person",
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 392.76,
+   "end": 392.76,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.5496,
+   "classes": [
+    "person",
+    "pole"
+   ]
+  },
+  {
+   "start": 395.3,
+   "end": 395.3,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.7979,
+   "classes": [
+    "person",
+    "pole"
+   ]
+  },
+  {
+   "start": 395.93,
+   "end": 395.93,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.8478,
+   "classes": [
+    "barrier",
+    "person",
+    "tree"
+   ]
+  },
+  {
+   "start": 409.23,
+   "end": 409.23,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.4861,
+   "classes": [
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 410.33,
+   "end": 410.33,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.4536,
+   "classes": [
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 411.2,
+   "end": 411.83,
+   "frames": 6,
+   "segment": "outdoor",
+   "max_conf": 0.4843,
+   "classes": [
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 412.33,
+   "end": 412.96,
+   "frames": 6,
+   "segment": "outdoor",
+   "max_conf": 0.6695,
+   "classes": [
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 413.73,
+   "end": 414.46,
+   "frames": 5,
+   "segment": "outdoor",
+   "max_conf": 0.7045,
+   "classes": [
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 425.43,
+   "end": 425.43,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.636,
+   "classes": [
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 427.96,
+   "end": 427.96,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.6136,
+   "classes": [
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 429.03,
+   "end": 429.03,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.5914,
+   "classes": [
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 441.53,
+   "end": 441.53,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.4626,
+   "classes": [
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 456.26,
+   "end": 457.16,
+   "frames": 7,
+   "segment": "outdoor",
+   "max_conf": 0.8161,
+   "classes": [
+    "person",
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 458.53,
+   "end": 459.23,
+   "frames": 6,
+   "segment": "outdoor",
+   "max_conf": 0.8307,
+   "classes": [
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 459.73,
+   "end": 460.16,
+   "frames": 3,
+   "segment": "outdoor",
+   "max_conf": 0.8806,
+   "classes": [
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 462.96,
+   "end": 462.96,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.6904,
+   "classes": [
+    "pole",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 465.23,
+   "end": 465.23,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.6648,
+   "classes": [
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 466.5,
+   "end": 466.5,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.4264,
+   "classes": [
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 470.66,
+   "end": 470.66,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.6599,
+   "classes": [
+    "pole",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 472.2,
+   "end": 472.2,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.671,
+   "classes": [
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 472.76,
+   "end": 472.76,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.704,
+   "classes": [
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 473.56,
+   "end": 474.53,
+   "frames": 6,
+   "segment": "outdoor",
+   "max_conf": 0.7868,
+   "classes": [
+    "dog",
+    "fire_hydrant",
+    "pole",
+    "surface_damage",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 476.53,
+   "end": 477.3,
+   "frames": 3,
+   "segment": "crossing",
+   "max_conf": 0.8206,
+   "classes": [
+    "fire_hydrant",
+    "pole",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 478.4,
+   "end": 478.73,
+   "frames": 3,
+   "segment": "crossing",
+   "max_conf": 0.8361,
+   "classes": [
+    "pole",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 484.4,
+   "end": 484.86,
+   "frames": 2,
+   "segment": "crossing",
+   "max_conf": 0.7472,
+   "classes": [
+    "barrier",
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 485.66,
+   "end": 485.66,
+   "frames": 1,
+   "segment": "crossing",
+   "max_conf": 0.6366,
+   "classes": [
+    "pole",
+    "stairs",
+    "two_wheeler"
+   ]
+  },
+  {
+   "start": 492.76,
+   "end": 492.76,
+   "frames": 1,
+   "segment": "stairs",
+   "max_conf": 0.7089,
+   "classes": [
+    "stairs",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 500.6,
+   "end": 500.6,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.3158,
+   "classes": [
+    "dog"
+   ]
+  },
+  {
+   "start": 502.76,
+   "end": 504.2,
+   "frames": 16,
+   "segment": "outdoor",
+   "max_conf": 0.8831,
+   "classes": [
+    "dog",
+    "pole",
+    "surface_damage",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 507.2,
+   "end": 508.23,
+   "frames": 11,
+   "segment": "outdoor",
+   "max_conf": 0.845,
+   "classes": [
+    "person",
+    "pole",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 509.4,
+   "end": 512.47,
+   "frames": 19,
+   "segment": "outdoor",
+   "max_conf": 0.8833,
+   "classes": [
+    "person",
+    "pole",
+    "trash_bin",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 513.07,
+   "end": 513.27,
+   "frames": 5,
+   "segment": "outdoor",
+   "max_conf": 0.8752,
+   "classes": [
+    "pole",
+    "surface_damage",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 514.2,
+   "end": 514.37,
+   "frames": 3,
+   "segment": "outdoor",
+   "max_conf": 0.7973,
+   "classes": [
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 529.87,
+   "end": 530.17,
+   "frames": 3,
+   "segment": "roadway",
+   "max_conf": 0.4579,
+   "classes": [
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 539.93,
+   "end": 539.93,
+   "frames": 1,
+   "segment": "parking_lot",
+   "max_conf": 0.3862,
+   "classes": [
+    "person",
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 540.43,
+   "end": 540.43,
+   "frames": 1,
+   "segment": "parking_lot",
+   "max_conf": 0.7147,
+   "classes": [
+    "person",
+    "surface_damage",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 541.33,
+   "end": 541.33,
+   "frames": 1,
+   "segment": "parking_lot",
+   "max_conf": 0.4237,
+   "classes": [
+    "two_wheeler"
+   ]
+  },
+  {
+   "start": 542.1,
+   "end": 542.23,
+   "frames": 3,
+   "segment": "parking_lot",
+   "max_conf": 0.7138,
+   "classes": [
+    "surface_damage",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 542.87,
+   "end": 543.77,
+   "frames": 5,
+   "segment": "parking_lot",
+   "max_conf": 0.8476,
+   "classes": [
+    "person",
+    "surface_damage",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 544.4,
+   "end": 544.4,
+   "frames": 1,
+   "segment": "parking_lot",
+   "max_conf": 0.6887,
+   "classes": [
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 544.97,
+   "end": 548.33,
+   "frames": 20,
+   "segment": "parking_lot",
+   "max_conf": 0.8783,
+   "classes": [
+    "dog",
+    "fire_hydrant",
+    "person",
+    "surface_damage",
+    "trash_bin",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 548.9,
+   "end": 552.53,
+   "frames": 35,
+   "segment": "parking_lot",
+   "max_conf": 0.8943,
+   "classes": [
+    "dog",
+    "person",
+    "surface_damage",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 553.67,
+   "end": 554.67,
+   "frames": 5,
+   "segment": "parking_lot",
+   "max_conf": 0.8806,
+   "classes": [
+    "surface_damage",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 568.37,
+   "end": 569.83,
+   "frames": 7,
+   "segment": "indoor",
+   "max_conf": 0.5672,
+   "classes": [
+    "dog",
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 572.1,
+   "end": 572.3,
+   "frames": 2,
+   "segment": "indoor",
+   "max_conf": 0.4143,
+   "classes": [
+    "dog",
+    "person"
+   ]
+  },
+  {
+   "start": 573.3,
+   "end": 573.4,
+   "frames": 2,
+   "segment": "indoor",
+   "max_conf": 0.5697,
+   "classes": [
+    "cone_barrel",
+    "dog",
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 575.43,
+   "end": 575.43,
+   "frames": 1,
+   "segment": "indoor",
+   "max_conf": 0.5748,
+   "classes": [
+    "dog",
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 575.97,
+   "end": 576.2,
+   "frames": 3,
+   "segment": "indoor",
+   "max_conf": 0.4731,
+   "classes": [
+    "dog",
+    "person",
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 576.87,
+   "end": 576.9,
+   "frames": 2,
+   "segment": "indoor",
+   "max_conf": 0.6637,
+   "classes": [
+    "cone_barrel",
+    "dog",
+    "surface_damage",
+    "trash_bin",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 578.33,
+   "end": 578.73,
+   "frames": 7,
+   "segment": "indoor",
+   "max_conf": 0.5433,
+   "classes": [
+    "dog",
+    "person",
+    "surface_damage",
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 579.37,
+   "end": 579.4,
+   "frames": 2,
+   "segment": "indoor",
+   "max_conf": 0.4311,
+   "classes": [
+    "dog",
+    "person",
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 579.97,
+   "end": 580.0,
+   "frames": 2,
+   "segment": "indoor",
+   "max_conf": 0.4504,
+   "classes": [
+    "dog",
+    "person",
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 580.6,
+   "end": 580.63,
+   "frames": 2,
+   "segment": "indoor",
+   "max_conf": 0.6799,
+   "classes": [
+    "dog",
+    "person"
+   ]
+  },
+  {
+   "start": 581.3,
+   "end": 581.6,
+   "frames": 4,
+   "segment": "indoor",
+   "max_conf": 0.5653,
+   "classes": [
+    "dog",
+    "person",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 582.53,
+   "end": 582.57,
+   "frames": 2,
+   "segment": "indoor",
+   "max_conf": 0.3847,
+   "classes": [
+    "dog",
+    "person"
+   ]
+  },
+  {
+   "start": 584.37,
+   "end": 584.53,
+   "frames": 3,
+   "segment": "indoor",
+   "max_conf": 0.5224,
+   "classes": [
+    "dog",
+    "person"
+   ]
+  },
+  {
+   "start": 585.1,
+   "end": 585.1,
+   "frames": 1,
+   "segment": "indoor",
+   "max_conf": 0.6498,
+   "classes": [
+    "dog",
+    "person"
+   ]
+  },
+  {
+   "start": 586.23,
+   "end": 586.43,
+   "frames": 6,
+   "segment": "indoor",
+   "max_conf": 0.5974,
+   "classes": [
+    "dog",
+    "trash_bin",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 586.97,
+   "end": 587.97,
+   "frames": 5,
+   "segment": "indoor",
+   "max_conf": 0.4921,
+   "classes": [
+    "two_wheeler",
+    "vehicle"
+   ]
+  }
+ ],
+ "dup": [
+  {
+   "start": 2.03,
+   "end": 2.03,
+   "frames": 1,
+   "segment": "indoor",
+   "max_conf": 0.6477,
+   "classes": [
+    "person",
+    "two_wheeler"
+   ]
+  },
+  {
+   "start": 3.43,
+   "end": 3.43,
+   "frames": 1,
+   "segment": "indoor",
+   "max_conf": 0.5429,
+   "classes": [
+    "barrier",
+    "pole",
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 26.8,
+   "end": 26.8,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.6106,
+   "classes": [
+    "cone_barrel",
+    "pole"
+   ]
+  },
+  {
+   "start": 27.33,
+   "end": 27.33,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.3665,
+   "classes": [
+    "cone_barrel",
+    "pole"
+   ]
+  },
+  {
+   "start": 28.3,
+   "end": 28.3,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.3607,
+   "classes": [
+    "cone_barrel",
+    "pole"
+   ]
+  },
+  {
+   "start": 52.83,
+   "end": 53.27,
+   "frames": 3,
+   "segment": "outdoor",
+   "max_conf": 0.6842,
+   "classes": [
+    "person",
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 54.17,
+   "end": 54.43,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.7723,
+   "classes": [
+    "person",
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 55.5,
+   "end": 55.8,
+   "frames": 4,
+   "segment": "outdoor",
+   "max_conf": 0.8556,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 58.23,
+   "end": 58.23,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.7204,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 59.9,
+   "end": 61.77,
+   "frames": 13,
+   "segment": "outdoor",
+   "max_conf": 0.7782,
+   "classes": [
+    "cone_barrel",
+    "fire_hydrant",
+    "person",
+    "pole",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 62.7,
+   "end": 62.83,
+   "frames": 3,
+   "segment": "outdoor",
+   "max_conf": 0.7931,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "pole",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 63.77,
+   "end": 65.03,
+   "frames": 9,
+   "segment": "outdoor",
+   "max_conf": 0.8473,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "pole",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 66.23,
+   "end": 66.27,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.7732,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "pole",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 67.2,
+   "end": 68.03,
+   "frames": 6,
+   "segment": "outdoor",
+   "max_conf": 0.8744,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "pole",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 69.53,
+   "end": 69.53,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.7594,
+   "classes": [
+    "dog",
+    "person",
+    "pole",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 70.53,
+   "end": 70.53,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.9096,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "pole",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 71.13,
+   "end": 72.2,
+   "frames": 5,
+   "segment": "outdoor",
+   "max_conf": 0.843,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 72.83,
+   "end": 73.23,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.8627,
+   "classes": [
+    "person",
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 78.6,
+   "end": 78.6,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.6682,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 96.96,
+   "end": 97.06,
+   "frames": 2,
+   "segment": "crossing",
+   "max_conf": 0.8892,
+   "classes": [
+    "person",
+    "pole",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 97.66,
+   "end": 97.83,
+   "frames": 2,
+   "segment": "crossing",
+   "max_conf": 0.857,
+   "classes": [
+    "cone_barrel",
+    "person",
+    "pole",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 98.93,
+   "end": 99.1,
+   "frames": 4,
+   "segment": "crossing",
+   "max_conf": 0.8362,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 99.63,
+   "end": 100.06,
+   "frames": 4,
+   "segment": "crossing",
+   "max_conf": 0.8746,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 101.33,
+   "end": 101.53,
+   "frames": 4,
+   "segment": "crossing",
+   "max_conf": 0.8966,
+   "classes": [
+    "person",
+    "pole",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 103.16,
+   "end": 103.5,
+   "frames": 2,
+   "segment": "crossing",
+   "max_conf": 0.8271,
+   "classes": [
+    "person",
+    "pole",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 105.26,
+   "end": 105.36,
+   "frames": 4,
+   "segment": "crossing",
+   "max_conf": 0.8377,
+   "classes": [
+    "cone_barrel",
+    "person",
+    "pole",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 106.1,
+   "end": 106.36,
+   "frames": 2,
+   "segment": "crossing",
+   "max_conf": 0.7955,
+   "classes": [
+    "person",
+    "pole",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 107.16,
+   "end": 108.13,
+   "frames": 10,
+   "segment": "crossing",
+   "max_conf": 0.8821,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 108.86,
+   "end": 110.1,
+   "frames": 11,
+   "segment": "crossing",
+   "max_conf": 0.9061,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "pole",
+    "surface_damage",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 110.66,
+   "end": 111.13,
+   "frames": 3,
+   "segment": "crossing",
+   "max_conf": 0.8561,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "pole",
+    "surface_damage",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 112.06,
+   "end": 113.23,
+   "frames": 13,
+   "segment": "crossing",
+   "max_conf": 0.7882,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "pole",
+    "surface_damage",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 114.83,
+   "end": 115.4,
+   "frames": 6,
+   "segment": "crossing",
+   "max_conf": 0.7439,
+   "classes": [
+    "pole",
+    "trash_bin",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 116.5,
+   "end": 116.5,
+   "frames": 1,
+   "segment": "crossing",
+   "max_conf": 0.7093,
+   "classes": [
+    "pole",
+    "stairs",
+    "tree"
+   ]
+  },
+  {
+   "start": 123.56,
+   "end": 123.56,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.8697,
+   "classes": [
+    "person",
+    "pole"
+   ]
+  },
+  {
+   "start": 128.6,
+   "end": 128.6,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.6349,
+   "classes": [
+    "stairs",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 167.86,
+   "end": 167.86,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.7912,
+   "classes": [
+    "cone_barrel",
+    "person",
+    "pole",
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 189.73,
+   "end": 189.73,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.8069,
+   "classes": [
+    "person",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 195.0,
+   "end": 195.0,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.8728,
+   "classes": [
+    "person",
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 196.26,
+   "end": 196.46,
+   "frames": 3,
+   "segment": "outdoor",
+   "max_conf": 0.8179,
+   "classes": [
+    "person",
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 197.1,
+   "end": 197.1,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.8193,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage",
+    "tree"
+   ]
+  },
+  {
+   "start": 198.43,
+   "end": 198.83,
+   "frames": 3,
+   "segment": "outdoor",
+   "max_conf": 0.8371,
+   "classes": [
+    "person",
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 212.66,
+   "end": 212.66,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.6532,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "pole"
+   ]
+  },
+  {
+   "start": 214.93,
+   "end": 214.93,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.4926,
+   "classes": [
+    "dog",
+    "person"
+   ]
+  },
+  {
+   "start": 219.83,
+   "end": 219.83,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.5757,
+   "classes": [
+    "dog",
+    "person",
+    "pole"
+   ]
+  },
+  {
+   "start": 249.86,
+   "end": 250.23,
+   "frames": 4,
+   "segment": "crossing",
+   "max_conf": 0.8855,
+   "classes": [
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 252.6,
+   "end": 252.7,
+   "frames": 2,
+   "segment": "crossing",
+   "max_conf": 0.8855,
+   "classes": [
+    "surface_damage",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 274.03,
+   "end": 274.03,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.4408,
+   "classes": [
+    "bollard",
+    "cone_barrel"
+   ]
+  },
+  {
+   "start": 278.56,
+   "end": 278.56,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.6568,
+   "classes": [
+    "fire_hydrant",
+    "person"
+   ]
+  },
+  {
+   "start": 289.66,
+   "end": 289.66,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.6997,
+   "classes": [
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 291.46,
+   "end": 291.46,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.5177,
+   "classes": [
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 294.76,
+   "end": 294.76,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.5578,
+   "classes": [
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 296.1,
+   "end": 296.1,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.5988,
+   "classes": [
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 296.8,
+   "end": 298.2,
+   "frames": 7,
+   "segment": "outdoor",
+   "max_conf": 0.757,
+   "classes": [
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 299.06,
+   "end": 300.26,
+   "frames": 7,
+   "segment": "outdoor",
+   "max_conf": 0.6662,
+   "classes": [
+    "dog",
+    "person",
+    "pole",
+    "surface_damage",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 322.2,
+   "end": 322.2,
+   "frames": 1,
+   "segment": "roadway",
+   "max_conf": 0.4396,
+   "classes": [
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 324.43,
+   "end": 324.43,
+   "frames": 1,
+   "segment": "roadway",
+   "max_conf": 0.3632,
+   "classes": [
+    "pole",
+    "surface_damage",
+    "tree"
+   ]
+  },
+  {
+   "start": 325.33,
+   "end": 325.33,
+   "frames": 1,
+   "segment": "roadway",
+   "max_conf": 0.4356,
+   "classes": [
+    "pole",
+    "trash_bin",
+    "tree"
+   ]
+  },
+  {
+   "start": 326.73,
+   "end": 326.73,
+   "frames": 1,
+   "segment": "roadway",
+   "max_conf": 0.632,
+   "classes": [
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 327.6,
+   "end": 327.6,
+   "frames": 1,
+   "segment": "roadway",
+   "max_conf": 0.6151,
+   "classes": [
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 329.43,
+   "end": 329.43,
+   "frames": 1,
+   "segment": "roadway",
+   "max_conf": 0.5985,
+   "classes": [
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 329.96,
+   "end": 330.13,
+   "frames": 2,
+   "segment": "roadway",
+   "max_conf": 0.7412,
+   "classes": [
+    "dog",
+    "pole",
+    "surface_damage",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 332.73,
+   "end": 332.73,
+   "frames": 1,
+   "segment": "roadway",
+   "max_conf": 0.6463,
+   "classes": [
+    "dog",
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 333.26,
+   "end": 334.13,
+   "frames": 4,
+   "segment": "roadway",
+   "max_conf": 0.6449,
+   "classes": [
+    "dog",
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 335.33,
+   "end": 335.5,
+   "frames": 2,
+   "segment": "roadway",
+   "max_conf": 0.6457,
+   "classes": [
+    "dog",
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 336.06,
+   "end": 336.13,
+   "frames": 3,
+   "segment": "roadway",
+   "max_conf": 0.6625,
+   "classes": [
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 340.6,
+   "end": 340.6,
+   "frames": 1,
+   "segment": "roadway",
+   "max_conf": 0.6726,
+   "classes": [
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 341.33,
+   "end": 341.96,
+   "frames": 8,
+   "segment": "roadway",
+   "max_conf": 0.7268,
+   "classes": [
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 342.7,
+   "end": 343.13,
+   "frames": 4,
+   "segment": "roadway",
+   "max_conf": 0.6409,
+   "classes": [
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 344.03,
+   "end": 344.06,
+   "frames": 2,
+   "segment": "roadway",
+   "max_conf": 0.6572,
+   "classes": [
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 344.83,
+   "end": 344.83,
+   "frames": 1,
+   "segment": "roadway",
+   "max_conf": 0.6612,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 346.26,
+   "end": 346.56,
+   "frames": 4,
+   "segment": "roadway",
+   "max_conf": 0.536,
+   "classes": [
+    "person",
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 347.36,
+   "end": 348.0,
+   "frames": 3,
+   "segment": "roadway",
+   "max_conf": 0.5372,
+   "classes": [
+    "person",
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 348.5,
+   "end": 348.56,
+   "frames": 2,
+   "segment": "roadway",
+   "max_conf": 0.6883,
+   "classes": [
+    "person",
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 349.23,
+   "end": 349.63,
+   "frames": 3,
+   "segment": "roadway",
+   "max_conf": 0.6705,
+   "classes": [
+    "pole",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 352.76,
+   "end": 353.0,
+   "frames": 2,
+   "segment": "roadway",
+   "max_conf": 0.8565,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 357.0,
+   "end": 357.0,
+   "frames": 1,
+   "segment": "crossing",
+   "max_conf": 0.4946,
+   "classes": [
+    "pole",
+    "surface_damage",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 358.8,
+   "end": 358.8,
+   "frames": 1,
+   "segment": "crossing",
+   "max_conf": 0.4597,
+   "classes": [
+    "surface_damage",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 361.06,
+   "end": 361.46,
+   "frames": 2,
+   "segment": "crossing",
+   "max_conf": 0.837,
+   "classes": [
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 362.66,
+   "end": 362.66,
+   "frames": 1,
+   "segment": "crossing",
+   "max_conf": 0.5818,
+   "classes": [
+    "surface_damage",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 375.7,
+   "end": 375.7,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.3206,
+   "classes": [
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 376.43,
+   "end": 376.43,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.8198,
+   "classes": [
+    "cone_barrel",
+    "person",
+    "pole"
+   ]
+  },
+  {
+   "start": 377.3,
+   "end": 377.93,
+   "frames": 6,
+   "segment": "outdoor",
+   "max_conf": 0.8567,
+   "classes": [
+    "cone_barrel",
+    "person",
+    "pole",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 381.66,
+   "end": 381.66,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.4329,
+   "classes": [
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 382.73,
+   "end": 385.33,
+   "frames": 21,
+   "segment": "outdoor",
+   "max_conf": 0.7371,
+   "classes": [
+    "person",
+    "pole",
+    "surface_damage",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 386.63,
+   "end": 386.66,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.4964,
+   "classes": [
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 388.9,
+   "end": 389.93,
+   "frames": 9,
+   "segment": "outdoor",
+   "max_conf": 0.6832,
+   "classes": [
+    "person",
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 390.6,
+   "end": 390.6,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.4553,
+   "classes": [
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 391.4,
+   "end": 391.4,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.5017,
+   "classes": [
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 395.1,
+   "end": 395.16,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.8165,
+   "classes": [
+    "person",
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 408.46,
+   "end": 408.46,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.3541,
+   "classes": [
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 410.33,
+   "end": 410.33,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.4536,
+   "classes": [
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 411.2,
+   "end": 411.83,
+   "frames": 5,
+   "segment": "outdoor",
+   "max_conf": 0.4843,
+   "classes": [
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 412.86,
+   "end": 412.86,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.3867,
+   "classes": [
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 414.03,
+   "end": 414.2,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.4891,
+   "classes": [
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 414.8,
+   "end": 414.86,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.3856,
+   "classes": [
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 425.43,
+   "end": 425.43,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.636,
+   "classes": [
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 427.96,
+   "end": 428.0,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.7181,
+   "classes": [
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 428.83,
+   "end": 429.66,
+   "frames": 10,
+   "segment": "outdoor",
+   "max_conf": 0.7794,
+   "classes": [
+    "pole",
+    "surface_damage",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 455.23,
+   "end": 455.23,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.5814,
+   "classes": [
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 456.13,
+   "end": 457.16,
+   "frames": 11,
+   "segment": "outdoor",
+   "max_conf": 0.8161,
+   "classes": [
+    "person",
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 458.53,
+   "end": 458.86,
+   "frames": 3,
+   "segment": "outdoor",
+   "max_conf": 0.787,
+   "classes": [
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 459.83,
+   "end": 460.16,
+   "frames": 2,
+   "segment": "outdoor",
+   "max_conf": 0.8806,
+   "classes": [
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 460.73,
+   "end": 460.73,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.8456,
+   "classes": [
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 462.63,
+   "end": 462.63,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.5908,
+   "classes": [
+    "person",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 472.2,
+   "end": 472.76,
+   "frames": 3,
+   "segment": "outdoor",
+   "max_conf": 0.7307,
+   "classes": [
+    "pole",
+    "surface_damage",
+    "tree"
+   ]
+  },
+  {
+   "start": 473.56,
+   "end": 473.56,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.7868,
+   "classes": [
+    "fire_hydrant",
+    "pole",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 474.2,
+   "end": 474.53,
+   "frames": 4,
+   "segment": "outdoor",
+   "max_conf": 0.7766,
+   "classes": [
+    "dog",
+    "fire_hydrant",
+    "pole",
+    "surface_damage",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 476.53,
+   "end": 477.3,
+   "frames": 4,
+   "segment": "crossing",
+   "max_conf": 0.8206,
+   "classes": [
+    "cone_barrel",
+    "fire_hydrant",
+    "pole",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 477.9,
+   "end": 477.9,
+   "frames": 1,
+   "segment": "crossing",
+   "max_conf": 0.7753,
+   "classes": [
+    "pole",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 478.4,
+   "end": 478.66,
+   "frames": 2,
+   "segment": "crossing",
+   "max_conf": 0.8361,
+   "classes": [
+    "pole",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 484.4,
+   "end": 484.4,
+   "frames": 1,
+   "segment": "crossing",
+   "max_conf": 0.631,
+   "classes": [
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 486.03,
+   "end": 486.03,
+   "frames": 1,
+   "segment": "crossing",
+   "max_conf": 0.3899,
+   "classes": [
+    "bollard",
+    "cone_barrel",
+    "pole"
+   ]
+  },
+  {
+   "start": 503.2,
+   "end": 503.6,
+   "frames": 5,
+   "segment": "outdoor",
+   "max_conf": 0.8831,
+   "classes": [
+    "pole",
+    "surface_damage",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 504.2,
+   "end": 504.2,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.7844,
+   "classes": [
+    "pole",
+    "tree",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 507.2,
+   "end": 508.23,
+   "frames": 5,
+   "segment": "outdoor",
+   "max_conf": 0.8284,
+   "classes": [
+    "person",
+    "pole",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 509.7,
+   "end": 509.7,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.8513,
+   "classes": [
+    "pole",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 511.77,
+   "end": 512.47,
+   "frames": 4,
+   "segment": "outdoor",
+   "max_conf": 0.8827,
+   "classes": [
+    "person",
+    "pole",
+    "tree",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 513.13,
+   "end": 513.13,
+   "frames": 1,
+   "segment": "outdoor",
+   "max_conf": 0.6265,
+   "classes": [
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 529.7,
+   "end": 530.3,
+   "frames": 5,
+   "segment": "roadway",
+   "max_conf": 0.4579,
+   "classes": [
+    "pole",
+    "tree"
+   ]
+  },
+  {
+   "start": 541.67,
+   "end": 541.67,
+   "frames": 1,
+   "segment": "parking_lot",
+   "max_conf": 0.5454,
+   "classes": [
+    "person",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 542.9,
+   "end": 542.9,
+   "frames": 1,
+   "segment": "parking_lot",
+   "max_conf": 0.5297,
+   "classes": [
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 544.4,
+   "end": 544.4,
+   "frames": 1,
+   "segment": "parking_lot",
+   "max_conf": 0.6887,
+   "classes": [
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 544.97,
+   "end": 545.47,
+   "frames": 3,
+   "segment": "parking_lot",
+   "max_conf": 0.81,
+   "classes": [
+    "dog",
+    "fire_hydrant",
+    "trash_bin",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 546.0,
+   "end": 548.37,
+   "frames": 36,
+   "segment": "parking_lot",
+   "max_conf": 0.8492,
+   "classes": [
+    "fire_hydrant",
+    "person",
+    "surface_damage",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 548.9,
+   "end": 552.23,
+   "frames": 22,
+   "segment": "parking_lot",
+   "max_conf": 0.8534,
+   "classes": [
+    "person",
+    "surface_damage",
+    "two_wheeler",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 568.8,
+   "end": 568.93,
+   "frames": 2,
+   "segment": "indoor",
+   "max_conf": 0.3927,
+   "classes": [
+    "dog",
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 572.3,
+   "end": 572.43,
+   "frames": 3,
+   "segment": "indoor",
+   "max_conf": 0.487,
+   "classes": [
+    "dog",
+    "person"
+   ]
+  },
+  {
+   "start": 575.47,
+   "end": 575.47,
+   "frames": 1,
+   "segment": "indoor",
+   "max_conf": 0.3867,
+   "classes": [
+    "dog",
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 575.97,
+   "end": 576.07,
+   "frames": 2,
+   "segment": "indoor",
+   "max_conf": 0.4731,
+   "classes": [
+    "dog",
+    "person",
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 578.33,
+   "end": 578.73,
+   "frames": 4,
+   "segment": "indoor",
+   "max_conf": 0.5414,
+   "classes": [
+    "dog",
+    "person",
+    "surface_damage",
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 579.4,
+   "end": 579.4,
+   "frames": 1,
+   "segment": "indoor",
+   "max_conf": 0.3452,
+   "classes": [
+    "dog",
+    "person",
+    "surface_damage"
+   ]
+  },
+  {
+   "start": 579.97,
+   "end": 579.97,
+   "frames": 1,
+   "segment": "indoor",
+   "max_conf": 0.4504,
+   "classes": [
+    "dog",
+    "trash_bin"
+   ]
+  },
+  {
+   "start": 581.3,
+   "end": 581.87,
+   "frames": 8,
+   "segment": "indoor",
+   "max_conf": 0.6846,
+   "classes": [
+    "dog",
+    "person",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 584.37,
+   "end": 584.53,
+   "frames": 2,
+   "segment": "indoor",
+   "max_conf": 0.3899,
+   "classes": [
+    "dog",
+    "person"
+   ]
+  },
+  {
+   "start": 586.4,
+   "end": 586.4,
+   "frames": 1,
+   "segment": "indoor",
+   "max_conf": 0.4938,
+   "classes": [
+    "trash_bin",
+    "vehicle"
+   ]
+  },
+  {
+   "start": 587.03,
+   "end": 587.5,
+   "frames": 4,
+   "segment": "indoor",
+   "max_conf": 0.4921,
+   "classes": [
+    "two_wheeler",
+    "vehicle"
+   ]
+  }
+ ],
+ "none_outdoor": []
+}

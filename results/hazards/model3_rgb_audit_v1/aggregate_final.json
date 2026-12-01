@@ -1,0 +1,197 @@
+{
+ "day": {
+  "sequences": 26,
+  "frames": 121,
+  "frames_at_recording_start_end": 0,
+  "3a_totals": {
+   "correct": 614,
+   "fp": 14,
+   "wrong_class": 2,
+   "duplicate": 22,
+   "poor_loc": 3,
+   "indeterminate": 55
+  },
+  "3a_by_class": {
+   "correct": {
+    "pole": 169,
+    "person": 161,
+    "fire_hydrant": 4,
+    "vehicle": 196,
+    "tree": 82,
+    "trash_bin": 2
+   },
+   "fp": {
+    "person": 2,
+    "trash_bin": 6,
+    "tree": 2,
+    "dog": 1,
+    "pole": 1,
+    "vehicle": 2
+   },
+   "wrong_class": {
+    "fire_hydrant->person": 2
+   },
+   "duplicate": {
+    "pole": 12,
+    "vehicle": 5,
+    "person": 2,
+    "tree": 3
+   },
+   "poor_loc": {
+    "vehicle": 3
+   },
+   "indeterminate": {
+    "pole": 7,
+    "vehicle": 9,
+    "person": 25,
+    "two_wheeler": 4,
+    "fire_hydrant": 3,
+    "cone_barrel": 1,
+    "trash_bin": 1,
+    "bollard": 2,
+    "tree": 3
+   }
+  },
+  "3a_miss_frames_by_class": {
+   "stairs": 10,
+   "pole": 4,
+   "tree": 2,
+   "person": 4,
+   "trash_bin": 7,
+   "barrier": 13,
+   "bollard": 3
+  },
+  "3a_in_path_miss_frames": {
+   "stairs": 9
+  },
+  "frames_correctly_empty": 9,
+  "3b_subset": {
+   "fp": 9,
+   "duplicate": 2
+  },
+  "3b_all": {
+   "fp": 12,
+   "duplicate": 2,
+   "indeterminate": 1
+  },
+  "3b_conf": {
+   "fp": [
+    0.36,
+    0.31,
+    0.78,
+    12
+   ],
+   "duplicate": [
+    0.3,
+    0.28,
+    0.32,
+    2
+   ],
+   "indeterminate": [
+    0.62,
+    0.62,
+    0.62,
+    1
+   ]
+  },
+  "3b_damage_miss_records": 2
+ },
+ "night": {
+  "sequences": 22,
+  "frames": 111,
+  "frames_at_recording_start_end": 11,
+  "3a_totals": {
+   "correct": 227,
+   "fp": 16,
+   "wrong_class": 10,
+   "duplicate": 10,
+   "poor_loc": 1,
+   "indeterminate": 33
+  },
+  "3a_by_class": {
+   "correct": {
+    "vehicle": 73,
+    "pole": 68,
+    "stairs": 2,
+    "person": 75,
+    "tree": 8,
+    "fire_hydrant": 1
+   },
+   "fp": {
+    "dog": 7,
+    "person": 1,
+    "cone_barrel": 3,
+    "trash_bin": 2,
+    "pole": 3
+   },
+   "wrong_class": {
+    "trash_bin->vehicle": 1,
+    "vehicle->cone_barrel": 1,
+    "vehicle->barrier": 5,
+    "two_wheeler->vehicle": 3
+   },
+   "duplicate": {
+    "two_wheeler": 1,
+    "pole": 4,
+    "vehicle": 1,
+    "person": 1,
+    "tree": 3
+   },
+   "poor_loc": {
+    "person": 1
+   },
+   "indeterminate": {
+    "vehicle": 5,
+    "two_wheeler": 1,
+    "pole": 12,
+    "fire_hydrant": 2,
+    "bollard": 6,
+    "person": 2,
+    "tree": 4,
+    "barrier": 1
+   }
+  },
+  "3a_miss_frames_by_class": {
+   "barrier": 9,
+   "vehicle": 10,
+   "stairs": 27,
+   "cone_barrel": 5,
+   "pole": 6
+  },
+  "3a_in_path_miss_frames": {
+   "stairs": 18
+  },
+  "frames_correctly_empty": 12,
+  "3b_subset": {
+   "poor_loc": 3,
+   "fp": 15,
+   "indeterminate": 2
+  },
+  "3b_all": {
+   "poor_loc": 5,
+   "fp": 18,
+   "indeterminate": 2
+  },
+  "3b_conf": {
+   "poor_loc": [
+    0.55,
+    0.26,
+    0.76,
+    5
+   ],
+   "fp": [
+    0.41,
+    0.25,
+    0.82,
+    18
+   ],
+   "indeterminate": [
+    0.47,
+    0.31,
+    0.64,
+    2
+   ]
+  },
+  "3b_damage_miss_records": 4
+ }
+}

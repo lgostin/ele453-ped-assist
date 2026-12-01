@@ -46,6 +46,11 @@ unchanged.
 before any held-out data was looked at; v4 frozen as the final research candidate, deployment criteria unchanged.
 [`2026-12-01-lidar-final-freeze.md`](2026-12-01-lidar-final-freeze.md): spatial algorithm development concluded;
 v1-v4 frozen; v1 the deployed demonstration baseline, v2-v4 experimental and not approved for deployment.
+[`2026-12-01-model3a-geomcheck-registration.md`](2026-12-01-model3a-geomcheck-registration.md): experimental Model 3A
+horizon check for short classes (outside PR #6), development result on the day walk, frozen candidate and held-out
+protocol.
+[`2026-12-01-demo-configuration-recommendation.md`](2026-12-01-demo-configuration-recommendation.md): recommended
+demonstration configuration (3A validated classes only, 3B diagnostic only, LiDAR v1 for level changes); proposal.
 
 **Branch reconciliation (2026-11-30):** `feat/hazards-foundation`'s shared evaluation partition ADR was numbered
 0007, like `main`'s Models 1 / 2 v1 ADR. Main's record keeps 0007; the partition ADR is now 0009. Handoffs written

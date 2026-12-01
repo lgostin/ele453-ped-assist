@@ -1,0 +1,1 @@
+Committed copies with machine-specific paths replaced by placeholders. The unmodified originals and their checksums (SHA256SUMS) stay in artifacts/hazards/model3_rgb_audit/incident_2026-12-01/.

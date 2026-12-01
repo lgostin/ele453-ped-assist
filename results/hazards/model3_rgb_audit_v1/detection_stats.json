@@ -1,0 +1,65 @@
+{
+ "day": {
+  "frames": 25460,
+  "frames_with_box_over_30pct": 903,
+  "by_class": {
+   "trash_bin": 355,
+   "dog": 222,
+   "vehicle": 162,
+   "surface_damage": 85,
+   "person": 81,
+   "stairs": 37,
+   "tree": 27,
+   "pole": 11
+  },
+  "3a_detections_by_class": {
+   "pole": 41684,
+   "vehicle": 40569,
+   "person": 39985,
+   "tree": 26888,
+   "fire_hydrant": 1664,
+   "two_wheeler": 1531,
+   "trash_bin": 1529,
+   "cone_barrel": 470,
+   "bollard": 346,
+   "dog": 266,
+   "barrier": 107,
+   "stairs": 61
+  },
+  "3b_detections": 1336,
+  "frames_with_3b": 1271
+ },
+ "night": {
+  "frames": 17615,
+  "frames_with_box_over_30pct": 1503,
+  "by_class": {
+   "surface_damage": 520,
+   "trash_bin": 457,
+   "dog": 266,
+   "vehicle": 166,
+   "person": 90,
+   "cone_barrel": 46,
+   "stairs": 45,
+   "two_wheeler": 33,
+   "pole": 14,
+   "tree": 2,
+   "fire_hydrant": 1
+  },
+  "3a_detections_by_class": {
+   "vehicle": 13664,
+   "pole": 11589,
+   "person": 11061,
+   "tree": 3879,
+   "two_wheeler": 655,
+   "trash_bin": 620,
+   "fire_hydrant": 582,
+   "dog": 502,
+   "stairs": 376,
+   "bollard": 313,
+   "cone_barrel": 212,
+   "barrier": 48
+  },
+  "3b_detections": 1741,
+  "frames_with_3b": 1602
+ }
+}

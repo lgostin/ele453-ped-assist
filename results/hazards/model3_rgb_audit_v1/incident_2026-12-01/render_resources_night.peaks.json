@@ -1,0 +1,14 @@
+{
+  "command": "python artifacts/hazards/model3_rgb_audit/tools/audit_video.py --walk night --dets artifacts/hazards/model3_rgb_audit/dets_cuda_20261130-185958.jsonl --runs artifacts/hazards/model3_rgb_audit/runs_20261130-185958 --artifacts artifacts/hazards --out-dir artifacts/hazards/model3_rgb_audit/videos",
+  "exit_code": 0,
+  "peaks": {
+    "ram_used_pct": 11.6,
+    "ram_avail_gb": 82.7,
+    "pagefile_pct": 1.9,
+    "pages_per_sec": 10905.138415,
+    "vram_used_mb": 884,
+    "job_ram_gb": 1.5
+  },
+  "suspended": false,
+  "leftover_children": []
+}
