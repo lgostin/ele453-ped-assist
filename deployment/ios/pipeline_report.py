@@ -70,8 +70,17 @@ def summarise(folder: Path, warmup: float = 5.0) -> dict:
     if samples:
         num = lambda k: np.array([float(s[k]) for s in samples])
         states = [s["thermal"] for s in samples]
+        # Camera delivery from the frame counter (the app's fps display holds its last value when frames stop)
+        st, recv = num("t"), num("frames_received")
+        stall, since = 0.0, st[0]
+        for k in range(1, len(st)):
+            if recv[k] > recv[k - 1]:
+                since = st[k]
+            stall = max(stall, st[k] - since)
         out["samples"] = {
-            "camera_fps": pct(num("camera_fps"), (5, 50)),
+            "camera_delivery_hz": round(float((recv[-1] - recv[0]) / (st[-1] - st[0])), 2) if st[-1] > st[0] else None,
+            "camera_longest_stall_s": round(stall, 1),
+            "camera_fps_display": pct(num("camera_fps"), (5, 50)),
             "arkit_missed_during": int(num("arkit_missed")[-1] - num("arkit_missed")[0]),
             "worker_skipped_during": int(num("worker_skipped")[-1] - num("worker_skipped")[0]),
             "camera_frames_during": int(num("frames_received")[-1] - num("frames_received")[0]),
