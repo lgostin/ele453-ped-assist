@@ -52,7 +52,7 @@
    "walking_state": "unknown"
   },
   {
-   "t": 0.6,
+   "t": 0.6000000000000001,
    "present": true,
    "fraction": 0.01,
    "confidence": 0.0,

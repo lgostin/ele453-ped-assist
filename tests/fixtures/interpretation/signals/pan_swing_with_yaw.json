@@ -38,7 +38,7 @@
    "camera_yaw_deg": 0.0
   },
   {
-   "t": 0.133333,
+   "t": 0.13333333333333333,
    "detections": [
     {
      "cls": "ped_go",
@@ -60,15 +60,15 @@
     "reason": ""
    },
    "walking": {
-    "psi_deg": -8.134713728260222,
+    "psi_deg": -8.134732861516003,
     "sd_deg": 3.0000000000000004,
     "state": "walking",
     "tracking": "normal"
    },
-   "camera_yaw_deg": 8.134713728260222
+   "camera_yaw_deg": 8.134732861516003
   },
   {
-   "t": 0.266667,
+   "t": 0.26666666666666666,
    "detections": [
     {
      "cls": "ped_go",
@@ -90,12 +90,12 @@
     "reason": ""
    },
    "walking": {
-    "psi_deg": -14.862910523778382,
+    "psi_deg": -14.862896509547882,
     "sd_deg": 3.0000000000000004,
     "state": "walking",
     "tracking": "normal"
    },
-   "camera_yaw_deg": 14.862910523778382
+   "camera_yaw_deg": 14.862896509547882
   },
   {
    "t": 0.4,
@@ -128,7 +128,7 @@
    "camera_yaw_deg": 19.02113032590307
   },
   {
-   "t": 0.533333,
+   "t": 0.5333333333333333,
    "detections": [
     {
      "cls": "ped_go",
@@ -150,15 +150,15 @@
     "reason": ""
    },
    "walking": {
-    "psi_deg": -19.890440096593576,
+    "psi_deg": -19.890437907365467,
     "sd_deg": 3.0000000000000004,
     "state": "walking",
     "tracking": "normal"
    },
-   "camera_yaw_deg": 19.890440096593576
+   "camera_yaw_deg": 19.890437907365467
   },
   {
-   "t": 0.666667,
+   "t": 0.6666666666666666,
    "detections": [
     {
      "cls": "ped_go",
@@ -180,12 +180,12 @@
     "reason": ""
    },
    "walking": {
-    "psi_deg": -17.320497603703767,
+    "psi_deg": -17.320508075688775,
     "sd_deg": 3.0000000000000004,
     "state": "walking",
     "tracking": "normal"
    },
-   "camera_yaw_deg": 17.320497603703767
+   "camera_yaw_deg": 17.320508075688775
   },
   {
    "t": 0.8,
@@ -218,7 +218,7 @@
    "camera_yaw_deg": 11.755705045849465
   },
   {
-   "t": 0.933333,
+   "t": 0.9333333333333333,
    "detections": [
     {
      "cls": "ped_go",
@@ -240,15 +240,15 @@
     "reason": ""
    },
    "walking": {
-    "psi_deg": -4.158254302628353,
+    "psi_deg": -4.158233816355186,
     "sd_deg": 3.0000000000000004,
     "state": "walking",
     "tracking": "normal"
    },
-   "camera_yaw_deg": 4.158254302628353
+   "camera_yaw_deg": 4.158233816355186
   },
   {
-   "t": 1.066667,
+   "t": 1.0666666666666667,
    "detections": [
     {
      "cls": "ped_go",
@@ -270,12 +270,12 @@
     "reason": ""
    },
    "walking": {
-    "psi_deg": 4.1582543026283485,
+    "psi_deg": 4.158233816355182,
     "sd_deg": 3.0000000000000004,
     "state": "walking",
     "tracking": "normal"
    },
-   "camera_yaw_deg": -4.1582543026283485
+   "camera_yaw_deg": -4.158233816355182
   },
   {
    "t": 1.2,
@@ -308,7 +308,7 @@
    "camera_yaw_deg": -11.75570504584946
   },
   {
-   "t": 1.333333,
+   "t": 1.3333333333333333,
    "detections": [
     {
      "cls": "ped_go",
@@ -330,15 +330,15 @@
     "reason": ""
    },
    "walking": {
-    "psi_deg": 17.32049760370376,
+    "psi_deg": 17.320508075688767,
     "sd_deg": 3.0000000000000004,
     "state": "walking",
     "tracking": "normal"
    },
-   "camera_yaw_deg": -17.32049760370376
+   "camera_yaw_deg": -17.320508075688767
   },
   {
-   "t": 1.466667,
+   "t": 1.4666666666666666,
    "detections": [
     {
      "cls": "ped_go",
@@ -360,12 +360,12 @@
     "reason": ""
    },
    "walking": {
-    "psi_deg": 19.890440096593576,
+    "psi_deg": 19.890437907365467,
     "sd_deg": 3.0000000000000004,
     "state": "walking",
     "tracking": "normal"
    },
-   "camera_yaw_deg": -19.890440096593576
+   "camera_yaw_deg": -19.890437907365467
   },
   {
    "t": 1.6,
@@ -398,7 +398,7 @@
    "camera_yaw_deg": -19.021130325903073
   },
   {
-   "t": 1.733333,
+   "t": 1.7333333333333334,
    "detections": [
     {
      "cls": "ped_go",
@@ -420,15 +420,15 @@
     "reason": ""
    },
    "walking": {
-    "psi_deg": 14.862910523778385,
+    "psi_deg": 14.86289650954788,
     "sd_deg": 3.0000000000000004,
     "state": "walking",
     "tracking": "normal"
    },
-   "camera_yaw_deg": -14.862910523778385
+   "camera_yaw_deg": -14.86289650954788
   },
   {
-   "t": 1.866667,
+   "t": 1.8666666666666667,
    "detections": [
     {
      "cls": "ped_go",
@@ -450,12 +450,12 @@
     "reason": ""
    },
    "walking": {
-    "psi_deg": 8.134713728260225,
+    "psi_deg": 8.134732861516003,
     "sd_deg": 3.0000000000000004,
     "state": "walking",
     "tracking": "normal"
    },
-   "camera_yaw_deg": -8.134713728260225
+   "camera_yaw_deg": -8.134732861516003
   },
   {
    "t": 2.0,
@@ -488,7 +488,7 @@
    "camera_yaw_deg": -4.898587196589413e-15
   },
   {
-   "t": 2.133333,
+   "t": 2.1333333333333333,
    "detections": [
     {
      "cls": "ped_go",
@@ -510,15 +510,15 @@
     "reason": ""
    },
    "walking": {
-    "psi_deg": -8.134713728260218,
+    "psi_deg": -8.134732861515994,
     "sd_deg": 3.0000000000000004,
     "state": "walking",
     "tracking": "normal"
    },
-   "camera_yaw_deg": 8.134713728260218
+   "camera_yaw_deg": 8.134732861515994
   },
   {
-   "t": 2.266667,
+   "t": 2.2666666666666666,
    "detections": [
     {
      "cls": "ped_go",
@@ -540,12 +540,12 @@
     "reason": ""
    },
    "walking": {
-    "psi_deg": -14.862910523778378,
+    "psi_deg": -14.862896509547873,
     "sd_deg": 3.0000000000000004,
     "state": "walking",
     "tracking": "normal"
    },
-   "camera_yaw_deg": 14.862910523778378
+   "camera_yaw_deg": 14.862896509547873
   },
   {
    "t": 2.4,
@@ -578,7 +578,7 @@
    "camera_yaw_deg": 19.02113032590307
   },
   {
-   "t": 2.533333,
+   "t": 2.533333333333333,
    "detections": [
     {
      "cls": "ped_go",
@@ -600,15 +600,15 @@
     "reason": ""
    },
    "walking": {
-    "psi_deg": -19.89044009659358,
+    "psi_deg": -19.890437907365467,
     "sd_deg": 3.0000000000000004,
     "state": "walking",
     "tracking": "normal"
    },
-   "camera_yaw_deg": 19.89044009659358
+   "camera_yaw_deg": 19.890437907365467
   },
   {
-   "t": 2.666667,
+   "t": 2.6666666666666665,
    "detections": [
     {
      "cls": "ped_go",
@@ -630,12 +630,12 @@
     "reason": ""
    },
    "walking": {
-    "psi_deg": -17.320497603703767,
+    "psi_deg": -17.32050807568878,
     "sd_deg": 3.0000000000000004,
     "state": "walking",
     "tracking": "normal"
    },
-   "camera_yaw_deg": 17.320497603703767
+   "camera_yaw_deg": 17.32050807568878
   },
   {
    "t": 2.8,
