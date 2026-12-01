@@ -152,6 +152,13 @@ verified (0 mismatched, 0 missing, 0 unlisted). The phone still holds the origin
 | gravity, ARKit vs CoreMotion | median 1.61°, max 2.09° | median 1.67°, max 3.88° |
 
 `20261201-073928` (1.2 s) and `20261201-073929` (2.5 s) are accidental starts, complete and intact, too short for
-a sync estimate. **Windows transfer prepared, not sent:** `artifacts/recordings/transfer_20261201/` holds both walks
-as uncompressed tars without AppleDouble files (`COPYFILE_DISABLE=1 tar --no-xattrs`), their manifests and reports,
-the tars' SHA-256 and `HANDOFF.md` (destination `$PED_ASSIST_DATA_ROOT/datasets/iphone_spatial/<session>/`).
+a sync estimate.
+
+**Windows transfer of both walks (done 2026-12-01, approved by Daniel):** uncompressed tars without AppleDouble
+files (`COPYFILE_DISABLE=1 tar --no-xattrs`, kept in `artifacts/recordings/transfer_20261201/` on the Mac), `scp`
+over Tailscale into a staging folder; tar SHA-256 equal on both machines; extracted with Windows' own `tar.exe` into
+`$PED_ASSIST_DATA_ROOT/datasets/iphone_spatial/<session>/`. Verified on Windows with PowerShell `Get-FileHash`
+against the manifests (no repository code): **074027: 28,798 / 28,798 files, 1,793,783,554 bytes; 075216: 17,334 /
+17,334 files, 1,068,367,706 bytes; 0 mismatched, 0 missing, 0 unlisted, 0 AppleDouble**. Files read-only; manifest,
+report and `HANDOFF.md` (held-out rules) beside each session; staging and tars removed on Windows. The Mac and iPhone
+copies are unchanged.

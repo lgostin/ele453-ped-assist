@@ -8,6 +8,8 @@ import XCTest
 /// that verify_coreml.py saved. Runs on the simulator only when the exports are given:
 ///   TEST_RUNNER_PEDASSIST_EXPORTS=<repo>/artifacts/exports/coreml xcodebuild test ...
 /// Tolerances are looser than verify_coreml.py's, because the resize differs (Core Image instead of OpenCV).
+/// The project-model limits (Models 1 and 2) are application-level acceptance limits chosen on 2026-12-01 after a
+/// measured run, not strict parity; strict parity failed for both (results/ios/models12_parity_v1/README.md).
 final class CoreMLParityTests: XCTestCase {
     private let context = CIContext(options: [.workingColorSpace: NSNull(), .outputColorSpace: NSNull()])
 
@@ -36,8 +38,8 @@ final class CoreMLParityTests: XCTestCase {
         try checkDetection("fixture_coco_yolov8n_640", minIoU: 0.9, maxDconf: 0.05, nearThreshold: 0.05)
     }
 
-    /// Model 2 (camera-shaped) on 200 walk frames (deployment/ios/README.md, Models 1 and 2). Signal boxes are small
-    /// (often under 30 px), so a pixel of resize difference moves the IoU more than on the fixture.
+    /// Model 2 (camera-shaped) on 200 walk frames. Acceptance limits, set after measurement (2026-12-01: min IoU
+    /// 0.82, max |dconf| 0.053). Signal boxes are small (often under 30 px), so a pixel moves the IoU by several percent.
     func testModel2MatchesPyTorch() throws {
         try checkDetection("model2_yolov8s_480x640", minIoU: 0.7, maxDconf: 0.1, nearThreshold: 0.1)
     }
@@ -47,7 +49,8 @@ final class CoreMLParityTests: XCTestCase {
     }
 
     /// Model 1 on 200 walk frames: pixel agreement where the reference is confident, and the presence decision
-    /// (crosswalk on >= 0.005 of the valid pixels, Lola's threshold). Measured 2026-12-01: per frame >= 0.966, 2 flips.
+    /// (crosswalk on >= 0.005 of the valid pixels, Lola's threshold). Acceptance limits, set after measurement
+    /// (2026-12-01: per frame >= 0.966, mean 0.998, 2 flips; a first limit of 0.99 per frame failed on 8 frames).
     /// The app resizes with Core Image Lanczos (training: OpenCV INTER_AREA) and the simulator runs float16 on the CPU;
     /// on large striped crosswalks that moves up to 3 % of the confident pixels at stripe edges. A wrong letterbox
     /// offset or padding fails these limits by far.

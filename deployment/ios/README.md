@@ -197,8 +197,10 @@ Until the Windows branch is merged, the fixtures are a git-ignored extract (`git
 Lola's handoff of 2026-11-30: Model 1 `model1_lraspp_512` (LR-ASPP MobileNetV3, `d6bf7675…`) and Model 2
 `model2_yolov8s_480x640` (YOLOv8s, `76159fc4…`, **provisional**), exported here (the handoff had no Core ML files).
 Model 2 runs camera-shaped (480 × 640), the shape of Ultralytics' rectangular letterbox used in her evaluation; the
-square 640 export differs from it on 62 of 200 walk frames. Verification and parity:
-`results/ios/models12_parity_v1/`. Rates: Model 1 every 10th / 6th frame, Model 2 every 30th / 4th (normal /
+square 640 export differs from it on 62 of 200 walk frames. Verification: `results/ios/models12_parity_v1/`. Strict
+parity (`verify_coreml.py` tolerances) **fails** for both models (float16 at small boxes and mask edges); they are
+integrated on a separate application-level acceptance (decisions equal on 198 / 200 and 199 / 200 frames, limits
+chosen after measurement), not on strict parity. Rates: Model 1 every 10th / 6th frame, Model 2 every 30th / 4th (normal /
 crossing), from `CrossingScheduler`. The overlay colours signal classes (WALK green, DON'T WALK red, countdown
 orange, button cyan, vehicle lights dashed as context only) and shows Model 1's mask with its valid-pixel fraction.
 Their interpretation is still the provisional scaffold (`UnifiedRuntime`), to be replaced by a port of Lola's

@@ -1,0 +1,17 @@
+{
+  "note": "Application-level acceptance, NOT strict parity: limits for the project models were chosen on 2026-12-01 after a first measured run. Strict parity (verify_coreml.py tolerances) failed for both models; see verify_*.json and README.md.",
+  "source": "PedAssistTests/CoreMLParityTests.swift on the iPhone 17 Pro simulator (Core ML CPU, float16), commit 8cce2ce, references artifacts/exports/coreml/verify_<id>.json from the same 200 frames per model",
+  "decision_level": {
+    "model1_presence_0.005_coreml_all_vs_pytorch": {"limit": ">= 0.98 of frames", "agree": 198, "frames": 200},
+    "model2_decided_classes_0.40_coreml_480x640_vs_ultralytics_predict": {"limit": ">= 0.98 of frames", "agree": 199, "frames": 200}
+  },
+  "app_pipeline": {
+    "model1_lraspp_512": {"limits": {"per_frame_confident_agreement_min": 0.96, "mean_confident_agreement_min": 0.99, "presence_flips_max": 4},
+                          "first_limit_tried": {"per_frame_confident_agreement_min": 0.99, "frames_below": 8},
+                          "measured": {"frames": 200, "min_agreement": 0.9657, "mean_agreement": 0.9980, "presence_flips": 2}},
+    "model2_yolov8s_480x640": {"limits": {"min_iou": 0.7, "max_abs_dconf": 0.1, "unmatched_within_of_floor": 0.1},
+                               "measured": {"frames": 200, "matched": 245, "unmatched_near_floor": 6, "mean_iou": 0.9656, "min_iou": 0.8197, "mean_abs_dconf": 0.0086, "max_abs_dconf": 0.0533}},
+    "fixture_coco_yolov8n_640": {"limits": {"min_iou": 0.9, "max_abs_dconf": 0.05}, "measured": {"min_iou": 0.9918, "max_abs_dconf": 0.0058}},
+    "fixture_lraspp_person_512": {"limits": {"per_frame_confident_agreement_min": 0.99, "presence_flips_max": 0}, "measured": {"min_agreement": 0.9992, "presence_flips": 0}}
+  }
+}

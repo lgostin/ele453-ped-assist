@@ -8,8 +8,13 @@ evidence of a free path, and a WALK signal or an empty corridor is never a reaso
 traffic; cross only as you normally would.
 
 Stable build: tag `ios-demo-2026-11-30` (`03a3803`); signed copy in `artifacts/builds/ios-demo-2026-11-30/`
-(git-ignored; Personal Team profile valid until 7 December 2026). Reinstall:
-`xcrun devicectl device install app --device <id> artifacts/builds/ios-demo-2026-11-30/PedAssist.app`.
+(git-ignored; Personal Team profile valid until 7 December 2026). Integrated test build (Models 1 and 2 added, signal
+speech withheld): `artifacts/builds/ios-demo-2026-12-01-models12/` (`8cce2ce`). Install or reinstall either with
+`sh deployment/ios/install_build.sh artifacts/builds/<name> <device id>` (without the device id it only verifies).
+The script checks the signature strictly on a clean copy: the builds folder is synced by iCloud Drive, whose File
+Provider adds Finder metadata that a strict `codesign` check rejects in place (the signatures are intact; all seven
+builds pass on a clean copy). Installing keeps the app's recordings. Before installing: copy any new recordings off
+the phone first (`deployment/ios/README.md`, Recording).
 
 ## Before
 

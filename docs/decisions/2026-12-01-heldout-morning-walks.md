@@ -32,6 +32,6 @@ The two short sessions of the same morning (`20261201-073928`, 1.2 s; `20261201-
 format checks only, same rule.
 
 Storage: Mac `artifacts/recordings/iphone/<session>/` (read-only), reports and manifests in
-`artifacts/recordings/inventory/<session>/`; Windows (when transferred)
-`$PED_ASSIST_DATA_ROOT/datasets/iphone_spatial/<session>/`. Privacy as for every recording: faces and plates are not
+`artifacts/recordings/inventory/<session>/`; Windows (transferred and verified 2026-12-01)
+`$PED_ASSIST_DATA_ROOT/datasets/iphone_spatial/<session>/`, with `<session>.HANDOFF.md` beside each. Privacy as for every recording: faces and plates are not
 blurred; nothing is uploaded to third parties.
