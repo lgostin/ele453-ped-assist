@@ -229,6 +229,8 @@ reference (`docs/decisions/2026-12-01-pr7-swift-integration-plan.md`); **signal 
   `Documents/Benchmarks/pipeline-<time>/`; `-force-crossing` holds the crossing-mode rates, `-demo-only id,id` runs a
   subset (with `-lidar-every 0` for no LiDAR), `-pipeline-seconds n` stops after n seconds. Summarise with
   `python deployment/ios/pipeline_report.py <folder>`. Measurement only, never in a demonstration.
+  `sh deployment/ios/pipeline_bench.sh <device id> <out>` runs the agreed set (~26 min): each network alone at its
+  crossing rate, LiDAR alone, all at the normal rates, all in crossing mode, and 10 min sustained in crossing mode.
 
 ## Tests
 

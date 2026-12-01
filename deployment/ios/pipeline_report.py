@@ -3,6 +3,8 @@
 
   python deployment/ios/pipeline_report.py <Documents/Benchmarks/pipeline-<time> copied off the phone> [--out x.json]
 
+The first --warmup seconds (default 5: model loading and the first, slower Core ML predictions) are left out.
+
 Per model and for LiDAR, over the measured span (capture times of the first and last processed frame):
   completed / failed runs (LiDAR: ran / skipped = no depth or ground reference / failed), actual rate against the
   nominal 30 / every Hz, delayed runs (frames_since_last > every: the worker reached the model late), latency from
@@ -34,12 +36,17 @@ def pct(values, qs=(50, 95)) -> dict:
             "mean": round(float(v.mean()), 2)}
 
 
-def summarise(folder: Path) -> dict:
+def summarise(folder: Path, warmup: float = 5.0) -> dict:
     runs, frames, samples = (read(folder / f"{n}.csv") for n in ("runs", "frames", "samples"))
+    if frames:
+        start = min(float(f["capture_t"]) for f in frames) + warmup
+        runs = [r for r in runs if float(r["capture_t"]) >= start]
+        frames = [f for f in frames if float(f["capture_t"]) >= start]
+        samples = [s for s in samples if float(s["t"]) >= start]
     meta = json.loads((folder / "meta.json").read_text()) if (folder / "meta.json").exists() else {}
     t = np.array([float(f["capture_t"]) for f in frames])
     span = float(t.max() - t.min()) if len(t) > 1 else 0.0
-    out = {"meta": meta, "span_s": round(span, 1), "models": {}}
+    out = {"meta": meta, "warmup_s": warmup, "span_s": round(span, 1), "models": {}}
     for model in sorted({r["model"] for r in runs}):
         rs = [r for r in runs if r["model"] == model]
         every = int(rs[-1]["every"])
@@ -81,8 +88,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("folders", nargs="+", type=Path)
     ap.add_argument("--out", type=Path, help="write the summaries (a list) to this JSON file")
+    ap.add_argument("--warmup", type=float, default=5.0, help="seconds left out at the start")
     a = ap.parse_args()
-    reports = [{"folder": f.name, **summarise(f)} for f in a.folders]
+    reports = [{"folder": f.name, **summarise(f, a.warmup)} for f in a.folders]
     text = json.dumps(reports, indent=2)
     if a.out:
         a.out.write_text(text + "\n")
