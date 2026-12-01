@@ -136,8 +136,8 @@ but it stays in the rival check as DON'T WALK. In the replays this removes that 
 scenarios `stop_head_unseen_rival_go` (WALK at 2.27 s before the fix, never after) and `stop_head_unseen_rival_stop`.
 After the fix, no WALK run has a DON'T WALK head within 1.5 s before it. The remaining 11 night WALK episodes
 (46.3, 50.3, 50.8, 65.4, 67.3–67.4, 68.0, 69.3–69.5, 326.7–327.1, 349.0–349.2, 349.4–349.6, 350.1 s) have go
-confidences 0.4–0.8, bearings −8° to +16° and no rival head; whether each is a real WALK needs the frames
-(`<replay out>/snapshots/*_walk.jpg`), which this review did not inspect.
+confidences 0.4–0.8, bearings −8° to +16° and no rival head; they were reviewed visually afterwards (next section):
+all eleven are false.
 
 **Signal-head association and temporal confirmation.** WALK never lasts: every night episode ends at the next run with
 an `unknown` state. Two causes, both upstream of the decision rules (which behave as specified: WALK needs fresh go,
@@ -177,3 +177,46 @@ README names the commit they were generated on, the only line that changes betwe
 untouched); desktop GPU timings; WALK continuity limited by detector confidence and pitch-induced association breaks;
 flashing unreliable at night; pushbutton detections can enter crossing mode away from crossings. Pedestrian signal
 speech stays disabled.
+
+## Visual review 2026-12-01: night WALK episodes
+
+Reviewed on the team's desktop from the 5b62fce replay of 20261130-185958 (the code under review; 44d34ab and later
+only add documentation). For each episode, the frames from 2 s before to 2 s after (about 4 per second, 14–15 frames)
+were drawn with the Model 2 boxes of the latest completed run, the followed head and the walking direction, plus crops
+around the followed head. No frame, crop or screenshot is in the repository; the review sheets stay with the
+recordings. Classes: **correct** (the followed box is the pedestrian signal for the crossing ahead and it shows WALK),
+**incorrect**, **indeterminate** (cannot be told from the frames). Meeting the interpretation rules was not taken as
+evidence of correctness.
+
+| episode (s) | runs | scene | followed "ped_go" box | class |
+|---|---|---|---|---|
+| 46.3 | 1 | footpath across a lawn, no road or crosswalk in view | lit green window of a residence hall | incorrect |
+| 50.3 | 1 | same footpath | same building, green window | incorrect |
+| 50.8 | 1 | same footpath | same building, green window | incorrect |
+| 65.4 | 1 | footpath towards an intersection; a real pedestrian signal is detected as stop (0.85) at 65.2 s to the left | green window high on the building | incorrect |
+| 67.3–67.4 | 2 | same approach; real signal detected as stop (0.3–0.4, below the threshold) | green window | incorrect |
+| 68.0 | 1 | same approach | green window | incorrect |
+| 69.3–69.5 | 2 | same approach, fast pan | green window | incorrect |
+| 326.7–327.1 | 4 | unlit road beside construction barriers, no signal in view | a box spanning the dark lower third of the frame (pavement in shadow) | incorrect |
+| 349.0–349.2 | 2 | road beside barriers, parking garage ahead, no signal in view | a frame-wide box over the sky and the garage's top deck | incorrect |
+| 349.4–349.6 | 2 | same | same | incorrect |
+| 350.1 | 1 | same | same | incorrect |
+| 105.2 (corrected) | — | at the kerb of a marked crosswalk; the crossing's pedestrian signal across the street shows the hand (detected stop 0.79–0.84 before and 0.57–0.82 after) | before the fix: a small blue light at the left edge (go 0.70–0.77); after the fix: no WALK (unknown, "competing heads disagree") | before: incorrect; after: correct |
+
+Result: 0 of 11 remaining WALK episodes is correct; all 11 (18 WALK runs) are false WALKs from Model 2 false
+positives that the interpretation rules accept: lit windows of one building (7 episodes), and implausibly large boxes on
+dark pavement or sky (4 episodes, boxes a third of the frame or wider). The 105.2 s correction is confirmed: the
+followed head was a blue light, not a pedestrian signal, and the crossing's real signal showed DON'T WALK. In the
+65–69 s episodes the user was approaching an intersection whose pedestrian signal was detected as stop, so these are
+the unsafe kind. Crossing mode itself was entered by these detections in three places (46.3, 50.3 and 349.0 s: reason
+"signal"), on a footpath and a road with no crossing.
+
+The selected heads do not correspond to any crossing direction: none of the followed boxes is a pedestrian signal.
+The day recording produced no WALK, so no WALK at all in the two development walks is correct.
+
+**Blocker.** The Python interpretation behaves as specified, but end-to-end WALK from the current Model 2 checkpoint is
+not trustworthy at night: every WALK it produced on the development recordings was false. Signal speech must stay
+disabled, and WALK should not be shown or announced from this checkpoint. Options for the team to decide (none done
+here, as instructed: no threshold changes, retraining or scope changes): a plausibility gate on signal boxes (size,
+aspect ratio, position) in the interpretation, requiring crosswalk or pushbutton evidence before a signal can enter
+crossing mode or authorise WALK, and hard-negative training for lit windows and large dark regions.
