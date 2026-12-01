@@ -30,6 +30,8 @@ training campaign E1–E7, recommended 3A / 3B models, stopped at the model sele
 [`2026-11-30-model3-deployment-handoff.md`](2026-11-30-model3-deployment-handoff.md): frozen Model 3 selection
 (3A E7 / E1, 3B E3 / E4), held-out results, weights, pre- / post-processing, Core ML and spatial compatibility;
 stopped at the runtime integration checkpoint.
+[`2026-11-30-models-1-2-interpretation.md`](2026-11-30-models-1-2-interpretation.md): Models 1 / 2 interpretation
+(crossing geometry, signal state over time, crossing mode, schedule) as the Python reference for the iPhone port; Proposed.
 
 **Branch reconciliation (2026-11-30):** `feat/hazards-foundation`'s shared evaluation partition ADR was numbered
 0007, like `main`'s Models 1 / 2 v1 ADR. Main's record keeps 0007; the partition ADR is now 0009. Handoffs written
