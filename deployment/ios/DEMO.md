@@ -1,8 +1,8 @@
 # Outdoor walking demonstration (runbook)
 
 **What it shows:** the frozen Model 3 detectors running on the iPhone (3A E7 736 × 960 at 15 Hz, 3B E3 480 × 640 at
-5 Hz, Neural Engine + CPU) and the Swift Model 3 component: tracking, walking direction, the walking corridor and
-announcement eligibility. **It is a developer demonstration, not guidance.** Nothing is spoken, a missing box is never
+5 Hz, Neural Engine + CPU), the LiDAR level-change geometry (frozen development baseline, 15 Hz, CPU) and the Swift
+Model 3 component: tracking, walking direction, the walking corridor and announcement eligibility. **It is a developer demonstration, not guidance.** Nothing is spoken, a missing box is never
 evidence of a free path, and a WALK signal or an empty corridor is never a reason to cross. A second person watches
 traffic; cross only as you normally would.
 
@@ -47,6 +47,11 @@ What to expect, and what to say:
    (`persisted`); eligibility appears about 1 s after an object first shows (15 / 5 Hz rates, Phase 6C.1 replay:
    median first eligibility 1.27 s).
 5. **Stopping:** state `stationary`, the last direction held, σ growing slowly.
+6. **Kerbs and steps** (LiDAR, panel line `LiDAR level changes`): approaching a kerb or a step down / up within about
+   1–2 m, a flat box `elevation_drop` / `elevation_rise` appears on the ground at the edge, and the panel lists it as
+   `drop 1.4 m -0.12 m`. `ground ref` is the share of runs that found the ground just ahead; without it the LiDAR
+   source is skipped (no evidence), never "nothing there". A 3A `stairs` box over the same edge is one hazard: the
+   other track is listed as a duplicate.
 
 ## Known limits (say them if asked)
 
@@ -56,8 +61,11 @@ What to expect, and what to say:
   with σ at least 25° (`heading only (pose degraded)`), so most hazards become `uncertain` rather than `in`. At the
   switch into or out of that fallback the corridor can still move by up to ~54° (12 times on the first walk). Recorded
   poses are the raw ARKit values. Hazards and boxes are not affected.
-- **Stairs:** RGB alone found the descending stairs of the first walk on 1 of 450 frames; LiDAR geometry (Windows
-  work) is the planned answer. Do not demonstrate stair detection.
+- **Level changes (LiDAR):** a development baseline, every threshold set on one walk, no ground truth. On that walk
+  (Windows replay) it made the stair top eligible about 1.8 s / 1 m before the edge, so warning distance is short;
+  at 15 Hz one kerb rise was missed; oblique or noisy kerbs can split into two boxes; a 20 % downhill slope gives a
+  false drop (synthetic case); nothing is claimed below about 6 cm. Demonstrate it on a kerb at walking pace, never
+  as stair safety. RGB alone found the stairs on 1 of 450 frames.
 - **Distances** are in camera heights; metres need the camera height (LiDAR or a measured value).
 - **Surface damage** (3B) is rare on ordinary sidewalks (6 % of outdoor frames had any 3B detection).
 - Detector and conversion limits: `results/ios/` (input shape, parity, device benchmark).

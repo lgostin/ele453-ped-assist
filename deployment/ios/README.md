@@ -33,6 +33,8 @@ deployment/ios/
   replay.py             per-frame replay in canonical conventions (image, K, gravity, pose, depth)
   make_pose_fixtures.py Python -> Swift fixtures for PoseFilter (from the 6C.1 pose_filter.py)
   make_walk_replay.py   recorded walk + 6C.1 detection cache -> input for PedAssistTests/WalkReplayTests
+  make_lidar_replay.py  Python LiDAR reference (450bf90) on a recorded walk -> PedAssistTests/LidarWalkReplayTests
+  lidar_rate_bench.sh   on-device demo with the LiDAR geometry at 0 / 5 / 10 / 15 / 30 Hz (demo_status.json snapshots)
   Config/               PedAssist.xcconfig, Info.plist; Signing.local.xcconfig (yours, git-ignored)
   PedAssist.xcodeproj   synchronised folders: files added under PedAssist/ or PedAssistTests/ join the build
   PedAssist/
@@ -180,12 +182,22 @@ fixtures replay within tolerance (`TEST_RUNNER_PEDASSIST_MODEL3_FIXTURES=<fixtur
 `Model3Live` feeds it the live detectors, gravity, pose and camera rotation; the pose position first passes `PoseFilter` (port of Phase 6C.1 `pose_filter.py`, `7710b4e`; fixtures in `PedAssistTests/Fixtures/pose_filter`, real-walk check in `results/ios/pose_filter_v1`). Details and the proposed LiDAR / Models
 1-2 interfaces: `docs/decisions/2026-11-30-ios-runtime-integration.md`.
 
+**LiDAR source `lidar`.** `DepthHazards` / `DepthLevelChanges` / `LidarSource` port the frozen Windows baseline
+`lidar_levelchange_dev_v1` (`450bf90`, `models/hazards/spatial/DEPTH_HAZARDS_SPEC.md`): level changes ahead (kerbs,
+steps, stair tops) from ARKit scene depth, as flat detections of `elevation_drop` / `elevation_rise` (class group
+`level_change` with 3A's `stairs`). Thresholds frozen; validation and on-device cost in `results/ios/lidar_v1/`. Tests:
+`TEST_RUNNER_PEDASSIST_DEPTH_FIXTURES=<tests/fixtures/model3_depth>` (24 geometry cases),
+`TEST_RUNNER_PEDASSIST_MODEL3_FIXTURES=<tests/fixtures/model3 at 450bf90>` (adds `lidar_level_change`), and
+`TEST_RUNNER_PEDASSIST_LIDAR_REPLAY=<make_lidar_replay.py outputs> TEST_RUNNER_PEDASSIST_RECORDINGS=<sessions>`.
+Until the Windows branch is merged, the fixtures are a git-ignored extract (`git archive 450bf90 tests/fixtures`).
+
 ## Demonstration and on-device benchmark
 
 - **Demo:** the diagnostics panel's "Demo 3A 15 Hz + 3B 5 Hz" button (or launch argument `-demo`) runs the
   provisional deployment pair, `model3a_e7_736x960` every 2nd frame and `model3b_e3_480x640` every 6th, on the Neural
-  Engine, with boxes over the preview. Fixed rates for demonstration; the adaptive scheduler is a later milestone.
-  Models load when switched on and unload when switched off.
+  Engine, with boxes over the preview, and the LiDAR geometry every 2nd frame (15 Hz, CPU; `-lidar-every n` changes
+  it, 0 = off). Fixed rates for demonstration; the adaptive scheduler is a later milestone. Models load when switched
+  on and unload when switched off; a model switched on by hand uses the same rate as in the demo.
 - **Benchmark:** the "Benchmark" button or `xcrun devicectl device process launch --device <id> <bundle id> -benchmark 1`
   (`-benchmark 0.1` = 10 % length) runs `BenchmarkPlan.standard` (~17 min) on the live camera; copy
   `Documents/Benchmarks/<time>` off the phone and run `benchmark_report.py`. Results: `results/ios/device_benchmark_v1/`.

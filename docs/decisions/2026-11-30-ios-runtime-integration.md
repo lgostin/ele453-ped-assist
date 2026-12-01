@@ -1,6 +1,6 @@
 # iPhone runtime integration: Model 3 port, LiDAR geometric hazards, Models 1 / 2 (2026-11-30)
 
-**Status:** Model 3 part done; LiDAR and Models 1 / 2 parts **proposed**, for team agreement. Branch
+**Status:** Model 3 part done; LiDAR source ported (section 2, update); Models 1 / 2 **proposed**, for team agreement. Branch
 `feat/ios-deployment`. Nothing in `ped_assist/`, `models/` or the frozen settings changed.
 
 ## 1. Model 3 spatial / temporal component in Swift (done)
@@ -52,6 +52,16 @@ of the time and the Neural Engine and GPU are shared with ARKit (unlimited infer
 run the geometry on the CPU (Accelerate / vDSP) at ≤ 5 Hz on its own queue, with the newest-frame policy. The same
 portable-fixture approach (inputs: small depth maps, intrinsics, pose; expected observations) would let the Swift port
 be checked against the Python reference.
+
+**Update (2026-11-30 evening): ported.** Windows answered this proposal with `lidar_levelchange_dev_v1` (`450bf90`,
+`docs/decisions/2026-11-30-lidar-level-change-handoff.md` there). The Swift port (`DepthHazards`, `DepthLevelChanges`,
+`LidarSource`) equals the Python reference on all 24 geometry fixtures, the `lidar_level_change` sequence fixture and
+8,577 real depth maps of both walks; on the phone it costs about 2 ms per run and left the 15 / 5 Hz detectors, the
+camera and ARKit unaffected at 5–30 Hz (`results/ios/lidar_v1`). One deviation from the proposal above: it runs on
+the inference worker after the detectors, not on its own queue, so each result belongs to its own frame (as in the
+Windows rate replay) and no cross-queue hand-off is needed; at 2 ms that delays nothing measurably. The demo runs it
+at 15 Hz. Open, for the team (Windows handoff §3): cross-source duplicates (now the component's rule), metric
+fields in the component output, and the rate.
 
 ## 3. Models 1 and 2 (prepared; waiting for Lola's final checkpoints and interfaces)
 
