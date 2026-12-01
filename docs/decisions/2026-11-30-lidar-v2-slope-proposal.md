@@ -135,3 +135,17 @@ Everything else is v1. No parameter is changed after this point without being re
 **Outcome:**
 - all criteria pass: v2 becomes a candidate for the independent controlled evaluation, still not deployed;
 - any criterion fails: report it as is.
+
+## 7. Iteration log
+
+### Iteration 1 (`gap_needs_steep: False`, as registered in §6): fails S1
+
+- **Synthetic result:** drops remain on the clean and noisy 20, 25 and 30 % slopes, now at about 2.7 m. S2 fails on `slope_down_20pct`; S3 passes. Not evaluated on the walks.
+- **Cause:** beyond about 2.7 m a receding slope is sampled sparsely. Cells there hold 2–3 points, against `min_points` 3, so they alternate between observed and empty, and condition 1 sees "occlusion gaps" where nothing is hidden.
+
+### Iteration 2, registered before running (`gap_needs_steep: True`)
+
+- **Change:** an occlusion gap counts only if the fall across it is itself steep. With $i$ and $j$ the observed rows on either side of the empty run, it needs $(h_i - h_j)/((j - i)\,c) \ge$ `steep_grade` (0.35).
+- **Reason:** behind a real drop of depth $h$, the hidden length is about $D\,h/(H_c - h)$, so the fall across the gap has grade about $(H_c - h)/D$. That is ≥ 0.35 out to about 3 m for a 1.05–1.3 m camera. A sparsely sampled 20 % slope falls at 0.2 across any gap.
+- **Unchanged:** condition 2, all parameter values and all criteria.
+- **Expected cost:** kerbs seen only from beyond about 3 m behind a long gap may no longer qualify through condition 1. They can still qualify through condition 2, or nearer through the near rule.
