@@ -1,20 +1,40 @@
 # Outdoor walking demonstration (runbook)
 
 **What it shows:** the frozen Model 3 detectors running on the iPhone (3A E7 736 × 960 at 15 Hz, 3B E3 480 × 640 at
-5 Hz, Neural Engine + CPU), the LiDAR level-change geometry (frozen development baseline, 30 Hz on the CPU; 15 Hz is
+5 Hz, Neural Engine + CPU), Models 1 and 2 (crosswalk segmentation at 3 / 5 Hz, signals at 1 / 7.5 Hz in normal /
+crossing mode; Model 2 provisional, its interpretation a scaffold, signal alerts never spoken), the LiDAR level-change geometry (frozen development baseline, 30 Hz on the CPU; 15 Hz is
 the fallback in the panel's LiDAR selector) and the Swift
 Model 3 component: tracking, walking direction, the walking corridor and announcement eligibility. **It is a developer demonstration, not guidance.** Nothing is spoken, a missing box is never
 evidence of a free path, and a WALK signal or an empty corridor is never a reason to cross. A second person watches
 traffic; cross only as you normally would.
 
-Stable build: tag `ios-demo-2026-11-30` (`03a3803`); signed copy in `artifacts/builds/ios-demo-2026-11-30/`
-(git-ignored; Personal Team profile valid until 7 December 2026). Integrated test build (Models 1 and 2 added, signal
-speech withheld): `artifacts/builds/ios-demo-2026-12-01-models12/` (`8cce2ce`). Install or reinstall either with
-`sh deployment/ios/install_build.sh artifacts/builds/<name> <device id>` (without the device id it only verifies).
-The script checks the signature strictly on a clean copy: the builds folder is synced by iCloud Drive, whose File
-Provider adds Finder metadata that a strict `codesign` check rejects in place (the signatures are intact; all seven
-builds pass on a clean copy). Installing keeps the app's recordings. Before installing: copy any new recordings off
-the phone first (`deployment/ios/README.md`, Recording).
+**Current demonstration build (both phones): `artifacts/builds/ios-2026-12-01-panel/`** (`ea8c291`; git-ignored).
+Release, all 13 compiled models, signed for Daniel's iPhone 16 Pro (UDID ending `FA801C`) and Lola's iPhone 14 Pro
+(`68201E`); the Personal Team profile **expires 8 December 2026, 16:43 UTC**, after which it must be rebuilt
+(`deployment/ios/README.md`, Builds for another iPhone). Installed on both phones on 1 December. Install or reinstall
+with `sh deployment/ios/install_build.sh artifacts/builds/ios-2026-12-01-panel <device id>` (without the device id
+it only verifies). The script checks the signature strictly on a clean copy: the builds folder is synced by iCloud
+Drive, whose File Provider adds Finder metadata that a strict `codesign` check rejects in place (the signatures are
+intact; every build passes on a clean copy). Installing keeps the app's recordings; copy any new recordings off the
+phone first (`deployment/ios/README.md`, Recording). Lola's IPAs: `artifacts/handoffs/app_for_lola_20261201/`.
+
+Earlier builds, kept unchanged (all in `artifacts/builds/`): `ios-demo-2026-11-30` (tag `ios-demo-2026-11-30`, the
+stable Model 3 demo; profile until 7 December 2026), `-alerts`, `-lidar`, `-lidar30`, `-posefilter`, `-uifix`,
+`ios-demo-2026-12-01-models12` (`8cce2ce`, first integrated build, Daniel's phone only), `ios-lola-2026-12-01-models12`
+(`75f123d`, 4 models, both phones) and `ios-lola-2026-12-01-full` (`a3d7fa6`, 13 models, both phones, old panel).
+
+**The panel (from `ea8c291`).** Models start **off** after every launch; nothing is remembered between launches.
+**Demo: Models 1, 2, 3A, 3B + LiDAR** switches on the four **Current models** at the agreed rates and LiDAR at 30 Hz
+(the same as launching with `-demo`). The model list shows only models in the build, in three groups: **Current
+models** (the demo preset, `AppModel.demo`), **Legacy and alternative models** (7 earlier or square-input variants,
+collapsed; switch one on by hand only for comparisons, it runs at its role's demo rate) and **Test fixtures** (2
+tooling models, collapsed, not project models); catalog models left out of a build are counted in one line.
+**Benchmark** is at the bottom: it switches every model off and runs a ~17 min measurement.
+
+**Screen awake.** The app disables Auto-Lock only during an active demo (from the Demo press or `-demo` until the app
+is closed or Benchmark is started), a recording (until Stop, unless a demo is still running) and the benchmark. iOS
+ignores it when the app is closed or in the background. Switching the models off by hand does not end the demo, so
+close the app (swipe it away) when finished, to save battery.
 
 ## Before
 
