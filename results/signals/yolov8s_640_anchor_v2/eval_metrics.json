@@ -1,0 +1,175 @@
+{
+  "per_source": {
+    "roboflow_pedlight": {
+      "split": "test",
+      "mAP50": 0.731,
+      "mAP50-95": 0.3231,
+      "per_class": {
+        "ped_go": {
+          "P": 0.863,
+          "R": 0.762,
+          "AP50": 0.794
+        },
+        "ped_stop": {
+          "P": 0.79,
+          "R": 0.582,
+          "AP50": 0.668
+        }
+      }
+    },
+    "ped_push_button": {
+      "split": "test",
+      "mAP50": 0.6717,
+      "mAP50-95": 0.2311,
+      "per_class": {
+        "aps_button": {
+          "P": 0.777,
+          "R": 0.667,
+          "AP50": 0.672
+        }
+      }
+    },
+    "tlony": {
+      "split": "val",
+      "mAP50": 0.2618,
+      "mAP50-95": 0.1175,
+      "per_class": {
+        "ped_go": {
+          "P": 0.0,
+          "R": 0.0,
+          "AP50": 0.023
+        },
+        "ped_stop": {
+          "P": 0.59,
+          "R": 0.25,
+          "AP50": 0.325
+        },
+        "ped_unknown": {
+          "P": 0.484,
+          "R": 0.139,
+          "AP50": 0.139
+        },
+        "veh_red": {
+          "P": 0.658,
+          "R": 0.485,
+          "AP50": 0.47
+        },
+        "veh_green": {
+          "P": 0.607,
+          "R": 0.261,
+          "AP50": 0.296
+        },
+        "veh_unknown": {
+          "P": 0.588,
+          "R": 0.325,
+          "AP50": 0.317
+        }
+      }
+    },
+    "uci_pedsignals": {
+      "split": "test",
+      "mAP50": 0.9988,
+      "mAP50-95": 0.7853,
+      "per_class": {
+        "ped_go": {
+          "P": 0.975,
+          "R": 1.0,
+          "AP50": 0.998
+        },
+        "ped_stop": {
+          "P": 0.983,
+          "R": 1.0,
+          "AP50": 1.0
+        }
+      }
+    },
+    "rf_pedtl": {
+      "split": "test",
+      "mAP50": 0.91,
+      "mAP50-95": 0.5962,
+      "per_class": {
+        "ped_go": {
+          "P": 0.945,
+          "R": 0.917,
+          "AP50": 0.931
+        },
+        "ped_stop": {
+          "P": 0.902,
+          "R": 0.878,
+          "AP50": 0.89
+        },
+        "ped_countdown": {
+          "P": 0.935,
+          "R": 0.786,
+          "AP50": 0.909
+        }
+      }
+    },
+    "rf_combined": {
+      "split": "test",
+      "mAP50": 0.7083,
+      "mAP50-95": 0.2151,
+      "per_class": {
+        "aps_button": {
+          "P": 0.678,
+          "R": 0.654,
+          "AP50": 0.708
+        }
+      }
+    }
+  },
+  "ptl_image_level": {
+    "all": {
+      "images": 609,
+      "accuracy_on_lit": 0.964,
+      "accuracy_when_answered": 0.9981,
+      "reject_rate": 0.0342,
+      "unsafe_go": "1/280",
+      "unsafe_go_rate": 0.0036,
+      "confusion[truth][pred]": {
+        "go": {
+          "go": 319,
+          "stop": 0,
+          "unknown": 10
+        },
+        "stop": {
+          "go": 1,
+          "stop": 216,
+          "unknown": 9
+        },
+        "none": {
+          "go": 0,
+          "stop": 2,
+          "unknown": 52
+        }
+      }
+    },
+    "clean": {
+      "images": 462,
+      "accuracy_on_lit": 0.9633,
+      "accuracy_when_answered": 1.0,
+      "reject_rate": 0.0367,
+      "unsafe_go": "0/241",
+      "unsafe_go_rate": 0.0,
+      "confusion[truth][pred]": {
+        "go": {
+          "go": 214,
+          "stop": 0,
+          "unknown": 7
+        },
+        "stop": {
+          "go": 0,
+          "stop": 180,
+          "unknown": 8
+        },
+        "none": {
+          "go": 0,
+          "stop": 2,
+          "unknown": 51
+        }
+      }
+    }
+  },
+  "conf": 0.4,
+  "imgsz": 640
+}

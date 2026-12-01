@@ -1,0 +1,7 @@
+# Checksum of the Model 2 v3 candidate. Binary not tracked (.gitignore: *.pt, artifacts/).
+name: yolov8s_640_anchor_v2
+file: artifacts/runs/signals/yolov8s_640_anchor_v2/weights/best.pt
+bytes: 22517226
+sha256: e6b8e136512a02796ae66899277d6c2b984266c7244313c6e8726a29d118638f
+training: {script: "models/signals/train.py --loss anchor", data: prepared/signals_aps_v2, imgsz: 640, mosaic: 0, best_epoch: 92, epochs_run: 122}
+deployed: false   # yolov8s_640_masked_v2 stays the Model 2 checkpoint for now
