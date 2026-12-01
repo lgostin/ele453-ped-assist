@@ -220,3 +220,15 @@ disabled, and WALK should not be shown or announced from this checkpoint. Option
 here, as instructed: no threshold changes, retraining or scope changes): a plausibility gate on signal boxes (size,
 aspect ratio, position) in the interpretation, requiring crosswalk or pushbutton evidence before a signal can enter
 crossing mode or authorise WALK, and hard-negative training for lit windows and large dark regions.
+
+## Fixture correction 2026-12-01: timestamps at full precision
+
+Found by the Swift parity check on the Mac: reading `signals/dont_walk_to_walk.json` back from disk gave WALK at
+2.933333 s where the file expects DON'T WALK. The generator rounded run times to 6 decimals; that run is exactly
+WINDOW_S (1.2 s) after the last stop, and the rounded difference 2.933333 − 1.733333 = 1.2000000000000002 falls just
+outside the window, while the exact difference (22/7.5 − 13/7.5 = 1.1999999999999997) falls inside. The regeneration
+test compared regenerated and committed files with a 1e-6 tolerance, which hid the difference. Fix: every stored time
+(`t` of runs, queries and context observations) keeps full float precision (JSON stores the shortest exact form);
+other floats keep 4 decimals. The 1.2 s threshold is unchanged. Regression tests now replay every committed signal
+and context fixture from disk (as a port reads them) and require stored times to match the generator exactly. All
+fixtures were regenerated: only times and the per-run heading / yaw derived from them changed, no expected result.

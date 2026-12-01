@@ -48,7 +48,7 @@
    "camera_yaw_deg": 0.0
   },
   {
-   "t": 0.133333,
+   "t": 0.13333333333333333,
    "detections": [
     {
      "cls": "ped_go",
@@ -88,7 +88,7 @@
    "camera_yaw_deg": 0.0
   },
   {
-   "t": 0.266667,
+   "t": 0.26666666666666666,
    "detections": [
     {
      "cls": "ped_go",
@@ -168,7 +168,7 @@
    "camera_yaw_deg": 0.0
   },
   {
-   "t": 0.533333,
+   "t": 0.5333333333333333,
    "detections": [
     {
      "cls": "ped_go",
@@ -208,7 +208,7 @@
    "camera_yaw_deg": 0.0
   },
   {
-   "t": 0.666667,
+   "t": 0.6666666666666666,
    "detections": [
     {
      "cls": "ped_go",
@@ -288,7 +288,7 @@
    "camera_yaw_deg": 0.0
   },
   {
-   "t": 0.933333,
+   "t": 0.9333333333333333,
    "detections": [
     {
      "cls": "ped_go",
@@ -328,7 +328,7 @@
    "camera_yaw_deg": 0.0
   },
   {
-   "t": 1.066667,
+   "t": 1.0666666666666667,
    "detections": [
     {
      "cls": "ped_go",
@@ -360,12 +360,12 @@
     "reason": ""
    },
    "walking": {
-    "psi_deg": -3.3333500000000016,
+    "psi_deg": -3.3333333333333326,
     "sd_deg": 3.0000000000000004,
     "state": "walking",
     "tracking": "normal"
    },
-   "camera_yaw_deg": 3.3333500000000016
+   "camera_yaw_deg": 3.3333333333333326
   },
   {
    "t": 1.2,
@@ -408,7 +408,7 @@
    "camera_yaw_deg": 9.999999999999998
   },
   {
-   "t": 1.333333,
+   "t": 1.3333333333333333,
    "detections": [
     {
      "cls": "ped_go",
@@ -440,15 +440,15 @@
     "reason": ""
    },
    "walking": {
-    "psi_deg": -16.666650000000004,
+    "psi_deg": -16.666666666666664,
     "sd_deg": 3.0000000000000004,
     "state": "walking",
     "tracking": "normal"
    },
-   "camera_yaw_deg": 16.666650000000004
+   "camera_yaw_deg": 16.666666666666664
   },
   {
-   "t": 1.466667,
+   "t": 1.4666666666666666,
    "detections": [
     {
      "cls": "ped_go",
@@ -528,7 +528,7 @@
    "camera_yaw_deg": 20.0
   },
   {
-   "t": 1.733333,
+   "t": 1.7333333333333334,
    "detections": [
     {
      "cls": "ped_go",
@@ -568,7 +568,7 @@
    "camera_yaw_deg": 20.0
   },
   {
-   "t": 1.866667,
+   "t": 1.8666666666666667,
    "detections": [
     {
      "cls": "ped_go",
@@ -648,7 +648,7 @@
    "camera_yaw_deg": 20.0
   },
   {
-   "t": 2.133333,
+   "t": 2.1333333333333333,
    "detections": [
     {
      "cls": "ped_go",
@@ -688,7 +688,7 @@
    "camera_yaw_deg": 20.0
   },
   {
-   "t": 2.266667,
+   "t": 2.2666666666666666,
    "detections": [
     {
      "cls": "ped_go",
@@ -768,7 +768,7 @@
    "camera_yaw_deg": 20.0
   },
   {
-   "t": 2.533333,
+   "t": 2.533333333333333,
    "detections": [
     {
      "cls": "ped_go",
@@ -808,7 +808,7 @@
    "camera_yaw_deg": 20.0
   },
   {
-   "t": 2.666667,
+   "t": 2.6666666666666665,
    "detections": [
     {
      "cls": "ped_go",

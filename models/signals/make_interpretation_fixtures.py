@@ -50,9 +50,21 @@ CROSSING_CASES = {  # name: (crosswalk args, psi_deg of the walking direction, W
 
 
 def num(v):
+    """Non-temporal floats (angles, distances, fractions): 4 decimals."""
     if isinstance(v, float):
         return None if math.isnan(v) else round(v, 4)
     return v
+
+
+TIME_KEYS = ("t",)
+
+
+def fields(d: dict) -> dict:
+    """A record for a fixture. Times keep full float precision: the interpretation compares time differences
+    with window edges (e.g. WINDOW_S = 1.2 s), and a time rounded to 6 decimals can land on the other side of an
+    edge (dont_walk_to_walk, 2.933333 - 1.733333 = 1.2000000000000002 > 1.2). JSON keeps a float exactly
+    (shortest round-trip representation), so a port reading these files sees the generator's times bit for bit."""
+    return {k: (v if k in TIME_KEYS and not (isinstance(v, float) and math.isnan(v)) else num(v)) for k, v in d.items()}
 
 
 def walking_json(w):
@@ -71,7 +83,7 @@ def signal_fixture(name):
     per_run = callable(sc["walking"]) or callable(sc["camera_yaw"])
     out = {"frame": [W, H], "horizon": "prior (level camera)",
            "walking": None if per_run else walking_json(sc["walking"]), "crossing_deg": sc["crossing_deg"],
-           "runs": [{"t": round(t, 6), "detections": [{"cls": d.cls, "conf": d.conf, "xyxy": list(d.xyxy)}
+           "runs": [{"t": t, "detections": [{"cls": d.cls, "conf": d.conf, "xyxy": list(d.xyxy)}
                                                      for d in dets], "expected": expected(o)}
                     for (t, dets), (_, o) in zip(sc["runs"], seq)],
             "queries": [{"t": q, "expected": expected(o)} for q, o in queries]}
@@ -90,7 +102,7 @@ def crossing_fixture(args, psi_deg, walking):
     o = observe_crossing(prob, W, H, 0.0, hz, cfg, walking)
     return {"frame": [W, H], "horizon": {"y": hz.y, "roll": hz.roll}, "walking": walking_json(walking),
             "spatial_config": asdict(cfg), "prob_percent": np.round(prob * 100).astype(int).tolist(),
-            "expected": {k: num(v) for k, v in asdict(o).items()}}
+            "expected": fields(asdict(o))}
 
 
 def context_fixture(observations, times):
@@ -100,8 +112,8 @@ def context_fixture(observations, times):
         while i < len(obs) and obs[i].t <= t:
             ctx.add_model1(obs[i])
             i += 1
-        out.append({"t": t, "expected": {k: num(v) for k, v in asdict(ctx.at(t)).items()}})
-    return {"observations": [{k: num(v) for k, v in asdict(o).items()} for o in obs], "queries": out}
+        out.append({"t": t, "expected": fields(asdict(ctx.at(t)))})
+    return {"observations": [fields(asdict(o)) for o in obs], "queries": out}
 
 
 def obs(t, angle, present=True):
@@ -139,7 +151,8 @@ def main():
         "Notes for the port: `walking: null` means the default `Walking()` (psi 0, sd 25 degrees, state unknown); "
         "axial angles are folded into [-90, 90), so -90 and 90 are the same axis and compare modulo 180. "
         "Pan scenarios carry `walking` and `camera_yaw_deg` per run (top-level `walking` is then null); "
-        "`camera_yaw_deg: null` means no ARKit yaw for that run.\n")
+        "`camera_yaw_deg: null` means no ARKit yaw for that run. Times (`t`) are stored at full float precision: "
+        "read them as doubles and use them unchanged (several runs sit exactly on a window edge).\n")
     print("wrote", a.out)
 
 
