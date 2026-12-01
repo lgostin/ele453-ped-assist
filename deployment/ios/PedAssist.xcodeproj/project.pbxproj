@@ -193,7 +193,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "# Copies the models compiled by deployment/ios/export_coreml.py (git-ignored) into the app.\n# A missing model is reported as \"not bundled\" by the app, never as an empty result.\nSRC=\"${SRCROOT}/../../artifacts/exports/coreml/compiled\"\nDEST=\"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/Models\"\nrm -rf \"$DEST\"\nmkdir -p \"$DEST\"\nfor m in \"$SRC\"/*.mlmodelc; do\n  [ -e \"$m\" ] && cp -R \"$m\" \"$DEST/\" && echo \"bundled $(basename \"$m\")\"\ndone\nexit 0\n";
+			shellScript = "# Copies the models compiled by deployment/ios/export_coreml.py (git-ignored) into the app.\n# A missing model is reported as \"not bundled\" by the app, never as an empty result.\n# PEDASSIST_MODELS_DIR (build setting) bundles another folder, e.g. only the demo models for a handoff build.\nSRC=\"${PEDASSIST_MODELS_DIR:-${SRCROOT}/../../artifacts/exports/coreml/compiled}\"\nDEST=\"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/Models\"\nrm -rf \"$DEST\"\nmkdir -p \"$DEST\"\nfor m in \"$SRC\"/*.mlmodelc; do\n  [ -e \"$m\" ] && cp -R \"$m\" \"$DEST/\" && echo \"bundled $(basename \"$m\")\"\ndone\nexit 0\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
