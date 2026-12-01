@@ -35,6 +35,9 @@ baseline (`lidar_levelchange_dev_v1`), the `lidar` source interface against the 
 5 Hz, Swift fixtures and porting steps.
 [`2026-11-30-lidar-v2-slope-proposal.md`](2026-11-30-lidar-v2-slope-proposal.md): proposed v2 correction for false
 drops on steep continuous slopes (seen synthetically and on the night walk); not implemented, v1 stays frozen.
+[`2026-12-01-lidar-v3-registration.md`](2026-12-01-lidar-v3-registration.md): LiDAR v3 (iteration 3, falls measured
+against the local surface gradient): formulation, parameters, acceptance criteria and held-out protocol, registered
+before implementation.
 
 **Branch reconciliation (2026-11-30):** `feat/hazards-foundation`'s shared evaluation partition ADR was numbered
 0007, like `main`'s Models 1 / 2 v1 ADR. Main's record keeps 0007; the partition ADR is now 0009. Handoffs written
