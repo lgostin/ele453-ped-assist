@@ -2,7 +2,8 @@
 
 Compiled 2026-12-01 from the committed documentation, experiment reports and decision records. It was first compiled
 in the morning, at `4f926e9`, and revised in the afternoon with the LiDAR v3 / v4 iterations, the held-out morning
-walks, the integrated iPhone benchmark and the iPhone 14 Pro check. Nothing here is a new measurement. Every number is
+walks, the integrated iPhone benchmark and the iPhone 14 Pro check. It was revised again in the evening with the
+Model 2 retrain (`feat/signals-v3-anchor-loss`) and the team decisions listed in §0. Nothing here is a new measurement. Every number is
 copied from the file cited next to it. Missing results are marked **⟨PENDING⟩**, and claims the evidence does not
 support are listed in §19. Neither is estimated.
 
@@ -19,6 +20,11 @@ repository root. Branches keep moving, so cite and read by commit hash, not bran
 | **[ios2]** | `2c0b34b76796025b9a1a20798e8de4ac552c0cdc` | `origin/feat/ios-deployment`, afternoon review (7 commits beyond `ac981fa`, not merged) | integrated four-network + LiDAR benchmark, iPhone 14 Pro check, strict vs application-level parity, current panel and demo build |
 | **[interp]** | `137b3ba3cec7674e17806ecf6328394710c3d80b` | `origin/feat/interpretation-m12` (no new commits since the morning) | Models 1 / 2 interpretation layer (Python reference) |
 | **[viz]** | `a244a67b60f1d15eb52442a766454297caa9551c` | `feat/offline-visualization`, **local only: not on `origin`** | offline walk viewer, annotated clip export, clip list |
+| **[sig3]** | `b9038233929d8fcb7f1968e9e17047ac1b63f756` | `origin/feat/signals-v3-anchor-loss` (2 commits beyond `7ea4908`, not merged; the training option is `2e0b05e840f0f3cc3dbaa19ce6643dfa5817c2ea`) | Model 2 retrain with the corrected class-loss mask and mosaic off; evaluation and recorded outcome |
+
+**PR #7** (the Models 1 / 2 interpretation): its head on GitHub at the evening fetch was `137b3ba`, the [interp]
+commit above. The revised implementation awaiting code review is therefore not yet visible on `origin`, and nothing in
+this report describes it.
 
 The unlabelled tag moved from `7b7fb2a` (morning) to `6b17ac9`. Between them, the only existing file modified is
 `models/hazards/experiments/model3_depth_detect.py`; the other 69 changed files are new. So every unlabelled citation
@@ -41,11 +47,17 @@ already an ancestor of `7b7fb2a`, so its content is covered by the first row:
 | `origin/refactor/repository-structure` | `4d3ac3a1a2cc46b3ef9bdc240b8d59378d0e16b1` |
 | `integration/dataset-engineering` (local) | `49256e1b47c42c85166ed462573f653250f850e3` |
 
-**Model 2 retrain.** No branch on `origin`, and no local worktree, holds results of a retrained Model 2 or a
-decision to keep the original checkpoint. The only mentions are plans: "masked-loss retrain pending" ([ios2]
-`docs/decisions/2026-12-01-pr7-swift-integration-plan.md:84`) and "For Lola's retrained Model 2" ([ios2]
-`results/ios/pipeline_benchmark_v1/README.md:85-87`). §6.3 and §19 treat it as unsupported until the results are
-pushed.
+**Team decisions of 1 December 2026.** The team communicated these for this report. None of them is yet recorded in
+`docs/decisions/` on any branch, and several branch documents still describe them as open (§17).
+
+| decision | status | what remains unvalidated |
+|---|---|---|
+| Model 2: keep the original checkpoint `yolov8s_640_masked_v2`; the retrained v3 candidate is not adopted (§6.3) | decided | the original checkpoint still carries the masked-loss training error |
+| Adaptive execution rates (Model 1 3 / 5 Hz, Model 2 1 / 7.5 Hz; 3A 15, 3B 5, LiDAR 30 Hz) | approved, implemented and benchmarked (§9, §12.1) | whether they help at real crossings |
+| Crossing-mode exit after 3 s without evidence | approved as an interface decision | integration validation. The entry conditions are not covered by this approval |
+| LiDAR v1 as the demonstration baseline; v2, v3, v4 and the hybrid H frozen | decided: every experimental alternative is **rejected for deployment** (§8.2.5) | — |
+| Models 1 / 2 interpretation architecture | approved in principle | PR #7's revised implementation awaits code review; the phone still runs the scaffold |
+| Pedestrian signal speech | stays **disabled** (`Speaker.signalSpeech = false`) | — |
 
 **Publication check.** This report contains:
 
@@ -99,7 +111,7 @@ read from the committed result files only, and the clips in §16 are listed by f
 | Public validation splits | Dev | — | used for checkpoint and model selection |
 | 3A test, GuideCaneOD (2,294 images) | **Ind-P** | the selection was committed in `996fa09` before opening. v2 models: 0 group links to test images. 93 images linked to 3A v1's training data and 30 confirmed COCO train2017 images are reported; the "leakage-reduced" subset removes them | COCO overlap was compared against only 1,581 downloaded images (1.3 % of train2017), so the 30 are a lower bound. The leakage-reduced partition is "reduced, not clean". The report calls the partitions "not fully independent" (`results/hazards/phase4_final/README.md:34-56`) |
 | 3B test: IndianFootpath (86), HRP4K (836), RDD2022 (336) | **Ind-P** | 0 links to any training set under the global leak-group rule | the same partial COCO check applies. There is no verified-negative test set, so the false-detection rate $f$ is unmeasurable on test (`results/hazards/phase4_final/README.md:160-164`) |
-| Models 1 / 2 test splits (official or regrouped by leak group; `clean_eval` subsets) | **Ind-P** | within-source leakage controlled (`docs/datasets/DATASET_REPORT.md:256-284`, `:392-398`). 802 `rf_pedtl` photos removed as copies of PTL val / test | test sets were evaluated by the developer, not frozen in advance like Model 3's. The cross-dataset partition of ADR 0009 is Proposed, not implemented. The PTL gain is "partly same-collection domain match" (`results/signals/yolov8n_640_masked_v2/README.md:48-50`) |
+| Models 1 / 2 test splits (official or regrouped by leak group; `clean_eval` subsets) | **Ind-P** | within-source leakage controlled (`docs/datasets/DATASET_REPORT.md:256-284`, `:392-398`). 802 `rf_pedtl` photos removed as copies of PTL val / test | test sets were evaluated by the developer, not frozen in advance like Model 3's. The same Model 2 test lists chose the size (sweep) and decided v2 vs v3 (§6.3), so for Model 2 they are also selection data. The cross-dataset partition of ADR 0009 is Proposed, not implemented. The PTL gain is "partly same-collection domain match" (`results/signals/yolov8n_640_masked_v2/README.md:48-50`) |
 | CeyMo and PTL for Model 1 presence ("unseen" datasets) | **Ind-P** at dataset level | never used in Model 1 training | no frozen protocol; thresholds were reported at several values |
 | WalkScapes val, 224 static photos (spatial geometry) | **Ind-P for 3A only** | not used to train or select 3A | used as 3B E3 negatives, so **not independent for 3B**; also used while designing the spatial geometry (`docs/decisions/0008-spatial-perception-interface.md:189-193`) |
 | Animated-photo "indep" split (3 photos, 12 objects) | **Ind-P for the pre-merge choice only** | evaluated once (`results/hazards/model3_v1/README.md:11`, `:188`) | tiny; animated still photos, not video |
@@ -134,6 +146,7 @@ frames. They are not accuracy, precision or recall (`results/hazards/MODEL3_DAY_
 | 12 | **LiDAR v1, held-out morning walk**, short descending stair | eligible **2.53 s** before the descent (2.23 s at 15 Hz), edge 1.8 / 1.6 m. Ascending stair, kerb rise and indoor step all found. 0 continuous-slope false drops on a hill of at most −16 % | M, HO, Evt (one stair case; no ground truth) | `results/hazards/model3_heldout_v1/README.md:36-49` |
 | 13 | LiDAR slope corrections v2 → v4, pre-registered | development: v4 passes **13 of 15** and removes every synthetic and night slope false drop. **No version qualifies**: v4 warns 0.26–0.30 s later on development stairs, and **misses** the held-out stair that v1 warns of 2.5 s ahead. v1 stays deployed | M, Dev + HO, Evt | `results/hazards/MODEL3_LIDAR_SLOPE_ITERATIONS.md:32-56`, `:113-123` |
 | 14 | iPhone 14 Pro, second device | installs, loads all four networks + LiDAR, holds the normal rates for 54 s, records a valid session. **Functional check, not a benchmark**, not comparable with row 9 | M, Func | [ios2] `results/ios/device_validation_iphone14pro_v1/README.md:3-9`, `:18-37` |
+| 15 | Model 2 retrain, corrected class-loss mask **and** mosaic off (v3), vs the deployed v2 | not better overall. Pushbuttons 0.759 → 0.672 and pole pushbuttons 0.799 → 0.708; countdown 0.882 → 0.909; PTL lit accuracy 96.8 % → 96.4 %; unsafe GO 0 / 241 (clean) for both. **The original checkpoint is kept.** Two factors changed at once, so their effects are not separated | M, Ind-P (test lists also used for this decision), Det | [sig3] `results/signals/yolov8s_640_anchor_v2/README.md:16-35` |
 
 ## 2. Project objectives and system architecture
 
@@ -159,7 +172,7 @@ the iPhone 16 Pro with LiDAR ([ios] `results/ios/device_benchmark_v1/README.md:3
 | | Model 1: crossing context | Model 2: signals and pushbuttons | Model 3: environment / hazards |
 |---|---|---|---|
 | task | crosswalk segmentation, giving presence and geometry | detection: 8 signal classes + `aps_button` | 3A: 12 obstacle classes; 3B: surface damage; LiDAR level changes; spatial and temporal reasoning |
-| network (selected) | LR-ASPP MobileNetV3-Large, 512 px | YOLOv8s, 640 px (480 × 640 on the iPhone), **provisional** | 3A YOLOv8n E7 960 px (736 × 960 on the iPhone); 3B YOLOv8n E3 640 px (480 × 640 on the iPhone) |
+| network (selected) | LR-ASPP MobileNetV3-Large, 512 px | YOLOv8s, 640 px (480 × 640 on the iPhone); original checkpoint kept after the retrain (§6.3) | 3A YOLOv8n E7 960 px (736 × 960 on the iPhone); 3B YOLOv8n E3 640 px (480 × 640 on the iPhone) |
 | rate on the iPhone (held on device, §12.1) | 3 Hz; 5 Hz in crossing mode | 1 Hz; 7.5 Hz in crossing mode | 3A 15 Hz, 3B 5 Hz, LiDAR 30 Hz (15 Hz fallback) |
 | owner | Lola | Lola | Daniel |
 
@@ -290,10 +303,10 @@ A 390-frame annotation protocol was written for the day walk: 26 sequences × 15
 | subsystem | candidates tried | selected | why (as written) | source |
 |---|---|---|---|---|
 | Model 1 | LR-ASPP MobileNetV3-Large (3.2 M parameters) at 384 / 512 / 640, data v1 / v2 | **LR-ASPP 512, `seg_v2`** (sha256 `d6bf7675…`) | sweep: larger inputs find more small crosswalks; CeyMo false alarms rise at 640; cost grows with input side² | `results/sweeps/2026-11-30_size_capacity/README.md:34-45`; [interp] `docs/decisions/2026-11-30-models-1-2-interpretation.md:10` |
-| Model 2 | YOLOv8n / s at 640 / 832, data v1 / v2 | **YOLOv8s 640** (sha256 `76159fc4…`), **provisional** | "s 640 is the best all-round model (pushbuttons + PTL decision) at 3.5x the compute of n 640" | `results/sweeps/2026-11-30_size_capacity/README.md:27-30`; [ios] `ModelCatalog.json:61-72` |
+| Model 2 | YOLOv8n / s at 640 / 832, data v1 / v2; YOLOv8s 640 v3 (corrected mask, mosaic off) | **YOLOv8s 640 `masked_v2`** (sha256 `76159fc4…`), **kept** after the v3 comparison; still carries the masked-loss training error | size: "s 640 is the best all-round model (pushbuttons + PTL decision) at 3.5x the compute of n 640". v3: "Net: not better" | `results/sweeps/2026-11-30_size_capacity/README.md:27-30`; [ios] `ModelCatalog.json:61-72`; [sig3] `results/signals/yolov8s_640_anchor_v2/README.md:29-35` |
 | 3A | COCO yolov8n (no training); 3A v1; E1, E2, E5, E6, E7 | **E7: YOLOv8n, 960 px, 12 classes** | pre-registered rule: highest $A$ at 640 (E1), then 960 if thin-class and small-object AP50 each gain ≥ 0.03. Gains measured: +0.079 and +0.105 | `results/hazards/phase4_campaign/PLAN.md:110-117`; `results/hazards/phase4_campaign/README.md:11` |
 | 3B | Canny edge proposals; 3B v1; E3, E4, E5 | **E3 `epoch70`** (application-driven) | the rule picks E4 ($B$ 0.5565 vs 0.5524). E3 was chosen because pedestrian-view high-severity recall and area precision matter more than road potholes; the $B$ gap is below checkpoint noise. Decided before any test partition was opened | `results/hazards/phase4_campaign/PLAN.md:181-191` (amendment 7) |
-| LiDAR | level-change geometry v1; v2 (iterations 1–2), v3, v4, hybrid H | **v1 kept as the deployed demonstration baseline** (`450bf90`, tag `lidar-dev-baseline-v1`). v2–v4 frozen as experimental, not approved | each experimental version fails registered criteria (v2: S1, D2; v3: S2, S4, D1, N2; v4: D1, N2), and v3 / v4 miss the held-out stair (§8.2) | `docs/decisions/2026-12-01-lidar-final-freeze.md:12-17`; `results/hazards/model3_depth_v1/frozen_baseline.json` |
+| LiDAR | level-change geometry v1; v2 (iterations 1–2), v3, v4, hybrid H | **v1 kept as the deployed demonstration baseline** (`450bf90`, tag `lidar-dev-baseline-v1`). v2–v4 and hybrid H frozen and **rejected for deployment** | each experimental version fails registered criteria (v2: S1, D2; v3: S2, S4, D1, N2; v4: D1, N2), and v3 / v4 miss the held-out stair (§8.2) | `docs/decisions/2026-12-01-lidar-final-freeze.md:12-17`; `results/hazards/model3_depth_v1/frozen_baseline.json` |
 
 Frozen operating points:
 
@@ -315,7 +328,9 @@ Weight checksums are recorded in `results/hazards/phase4_final/frozen_manifest.y
   - selection metrics and per-run success criteria were **pre-registered**;
   - the whole campaign took ≈ 9.5 GPU hours.
 - **Model 2 per-source class-loss masking.** Each source's photo only contributes loss for the classes that source
-  labels (`models/signals/README.md:20-32`). This is **flawed under mosaic** (§13).
+  labels (`models/signals/README.md:20-32`). This is **flawed under mosaic** (§13). A corrected per-anchor mask
+  (`train.py --loss anchor`, reusing `models/hazards/masked_loss.py`) was added in [sig3] `2e0b05e`. It requires
+  mosaic off, because tiles from sources with different masks cannot share one mask (§6.3).
 - **Reproducibility.** Each run folder records the script, `args.yaml`, dataset version and weights sha256 (pattern
   `results/baseline/infra_yolov8n_320/`).
 - **Workstation.** Ryzen 9 9950X3D, RTX 5080. Measured defaults: 6 workers, pinned memory. yolov8n batch 64 at 640
@@ -431,11 +446,66 @@ Caveats:
 - TLoNY is unsolved: the median signal is about 6 px at 640.
 - Every number in this table comes from training under the flawed masked loss (§13).
 
-**⟨PENDING: Model 2 retrain with the corrected masked loss, and the decision to keep or replace the original
-checkpoint.⟩** No published branch holds a retrain run folder, a comparison table or a recorded decision (§0). The
-app still bundles the original checkpoint (`76159fc4…`), labelled provisional ([ios2] `deployment/ios/README.md:195-209`).
-Until the comparison is pushed with its run folder, "we retrained Model 2 and kept the original checkpoint" is not a
-supported claim (§19).
+**Model 2 v3 retrain: corrected class-loss mask, mosaic off** ([sig3] `results/signals/yolov8s_640_anchor_v2/`).
+
+**What changed.** Compared with the deployed `yolov8s_640_masked_v2`, the run uses the same:
+
+- data (`prepared/signals_aps_v2`);
+- network (YOLOv8s, COCO-pretrained) and input size (640);
+- schedule (150 epochs, patience 30, batch 32, seed 0, lr0 0.01);
+- evaluation lists, with conf 0.40 for PTL.
+
+The two `args.yaml` files differ only in `mosaic` (1.0 → 0.0) and the run name. The loss is selected by a script flag,
+`--loss anchor`, which does not appear in `args.yaml`. MixUp, CutMix and copy-paste were already 0 in the v2 run.
+
+Sources: `README.md:3-14`; `args.yaml`; `results/sweeps/2026-11-30_size_capacity/signals_yolov8s_640_masked_v2_args.yaml`.
+
+**Two factors changed at once.**
+
+- **The loss.** The per-anchor class mask means a labelled box always trains its own class. A class is trained as
+  background only on images whose source labels it exhaustively.
+- **The augmentation.** Mosaic is off, because the corrected mask cannot be applied to tiles from different sources.
+
+**The experiment therefore does not isolate the effect of either change.** Neither "corrected mask, mosaic on" nor
+"old mask, mosaic off" was trained. The source's own reading attributes the gains to the mask and the losses to
+mosaic. That attribution is a plausible interpretation (**A**), not a measured decomposition
+(`README.md:31-32`).
+
+**Test results** (M, Det; Model 2 test lists, Ind-P, now also used for this decision). Source: [sig3]
+`results/signals/yolov8s_640_anchor_v2/README.md:16-27`, `eval_metrics.json`; v2 from
+`results/sweeps/2026-11-30_size_capacity/signals_yolov8s_640_masked_v2_eval.json`.
+
+| test source (mAP50) | v2 masked, mosaic on (**kept**) | v3 corrected mask, mosaic off | Δ |
+|---|---|---|---|
+| Roboflow ped-light | **0.7925** | 0.731 | −0.06; `ped_stop` 0.793 → 0.668, recall 0.756 → 0.582 |
+| close-up pushbuttons (`aps_button`) | **0.759** | 0.672 | −0.09 |
+| pole pushbuttons (29 images) | **0.799** | 0.708 | −0.09 |
+| TLoNY (val, 23 images) | 0.268 | 0.262 | −0.01; `veh_red` 0.386 → 0.470 |
+| UCI | 1.000 | 0.999 | 0 |
+| imagelable-a (`rf_pedtl`) | 0.911 | 0.910 | 0; `ped_countdown` 0.882 → **0.909** |
+| PTL lit accuracy / reject rate, all (609 images) | **96.8 % / 2.9 %** | 96.4 % / 3.4 % | −0.4 pt |
+| PTL lit accuracy, clean subset (462 images) | 96.3 % | 96.3 % | 0 |
+| PTL unsafe GO, all / clean | 1 / 280; 0 / 241 | 1 / 280; 0 / 241 | 0 |
+
+**Limits on reading the table.**
+
+- **No uncertainty is reported.** There is one seed per configuration, and no bootstrap or Wilson intervals. The
+  pushbutton sets are small (the pole set has 29 images), so the size of each difference is not established
+  statistically.
+- **Checkpoint selection used a non-comparable metric.** v3 stopped at epoch 122, with its best epoch at 92, chosen on
+  a validation mAP50 that "scores every class on every image, including classes a source never labels"
+  (`README.md:13-14`).
+- **Test lists as selection data.** The test lists were used to choose between v2 and v3, so for Model 2 they now
+  serve as selection data as well as test data.
+
+**Decision (team, 1 December 2026).**
+
+- **Keep `yolov8s_640_masked_v2` as the deployed Model 2**, and document its training error.
+- The v3 checkpoint (sha256 `e6b8e136…`) is recorded with `deployed: false` ([sig3] `weights.yaml`).
+- The proposed fix that keeps mosaic is a same-source mosaic sampler, in which all four tiles come from sources with
+  the same class mask. It is **P**: neither model has it ([sig3] `README.md:32-35`).
+- The app bundles the kept checkpoint (`76159fc4…`) unchanged, so no Core ML export, parity or benchmark result in this
+  report is affected.
 
 ### 6.4 Model 3 detectors on the held-out test partitions
 
@@ -773,7 +843,7 @@ different stages of the pipeline (`results/hazards/MODEL3_LIDAR_SLOPE_ITERATIONS
   - poor kerb confirmation at 5 Hz;
   - object bases occasionally reported as drops;
   - no claim below the decimetre scale.
-- **v2, v3 and v4 are frozen as experimental and not approved.** v4 is the final research candidate
+- **v2, v3, v4 and the hybrid H are frozen and rejected for deployment** (team decision, §0). v4 is the final research candidate
   (`results/hazards/model3_depth_v4/frozen_candidate.json`).
 - Development is concluded: no v5, no tuning, no Swift port, no further evaluation. The expected failures are kept as
   strict `xfail` tests.
@@ -826,7 +896,7 @@ Sources: `docs/decisions/2026-12-01-lidar-final-freeze.md:3-43`; `results/hazard
 | `Inference/` | catalog of compiled Core ML models (`ModelCatalog.json`), Core Image letterbox, YOLO decoding, crosswalk segmenter; **one serial inference worker** |
 | `Perception/` | Swift port of the Model 3 spatial / temporal component (11 / 11 fixtures), pose filter, LiDAR level-change geometry v1 |
 | `Alerts/` | phrase whitelist, alert manager, speaker queue, `CrossingScheduler` |
-| `App/UnifiedRuntime.swift` | Models 1 / 2 interpretation, still the **provisional scaffold**; Lola's Python reference ([interp]) is not ported |
+| `App/UnifiedRuntime.swift` | Models 1 / 2 interpretation, still the **provisional scaffold**. The architecture of Lola's Python reference ([interp]) is approved in principle; its Swift port (PR #7, revised) awaits code review |
 | `Recording/`, `Diagnostics/`, `Views/` | session recorder, pipeline log and benchmark, preview overlay and diagnostics panel |
 
 **Adaptive scheduling: two modes, implemented and running on device**
@@ -838,14 +908,20 @@ Sources: `docs/decisions/2026-12-01-lidar-final-freeze.md:3-43`; `results/hazard
 | 3B E3 480 × 640 | 5 Hz (every 6th frame) | 5 Hz | M: rate held |
 | LiDAR geometry v1 | 30 Hz (every frame; 15 Hz fallback) | same | M: rate held |
 | Model 1 LR-ASPP 512 | 3 Hz (every 10th) | 5 Hz (every 6th) | M: rate held |
-| Model 2 YOLOv8s 480 × 640 | 1 Hz (every 30th) | 7.5 Hz (every 4th) | M: rate held; model provisional |
+| Model 2 YOLOv8s 480 × 640 | 1 Hz (every 30th) | 7.5 Hz (every 4th) | M: rate held; original checkpoint |
 
 - **Switching rule.** Crossing mode is entered on crossing evidence: a Model 1 crosswalk fraction ≥ 0.005, or a
   confirmed Model 2 signal or pushbutton track. It is left 3 s after the last evidence. Model 2's periodic run is the
   fallback for a crossing Model 1 missed.
 - The rule is deterministic for given inputs (ADR 0004).
-- The rates and hysteresis values are implemented, but they are still **proposals (P)** awaiting team confirmation
-  (`CrossingScheduler.swift:3-8`; `ARCHITECTURE.md:104`).
+- **Status (team decisions, §0):**
+  - The **execution rates** in the table are **approved**, implemented and benchmarked.
+  - The **3 s exit hysteresis** is **approved as an interface decision**, pending integration validation.
+  - The **entry conditions** were not part of that approval. They also differ from Lola's reference, which enters on
+    one Model 1 run with a crosswalk present, a signal head in a decided state, or a pushbutton ≥ 0.40 ([interp]
+    `docs/decisions/2026-11-30-models-1-2-interpretation.md:22-24`; §17).
+  - The code comments still call the rates and hysteresis proposals (`CrossingScheduler.swift:3-8`;
+    `ARCHITECTURE.md:104`; §17).
 - **What is validated (M, Func only).**
   - The rates hold in both modes (§12.1).
   - The switch reacts to evidence. On the device it was triggered **spuriously indoors**:
@@ -855,8 +931,8 @@ Sources: `docs/decisions/2026-12-01-lidar-final-freeze.md:3-43`; `results/hazard
 
     Sources: [ios2] `results/ios/pipeline_benchmark_v1/README.md:79-87`;
     [ios2] `results/ios/device_validation_iphone14pro_v1/README.md:14`.
-- **Not validated:** whether crossing mode is entered at real crossings, and in time. No outdoor crossing has been
-  measured.
+- **Not validated:** whether crossing mode is entered at real crossings, and in time, and so whether the approved
+  rates are effective there. No outdoor crossing has been measured.
 
 **Deployment and application capabilities** ([ios2] `deployment/ios/DEMO.md:11-37`; [ios2] `deployment/ios/README.md:218-257`):
 
@@ -899,7 +975,7 @@ Sources: [ios] `deployment/ios/PedAssist/Alerts/Speaker.swift:3-13`, `:43-47`;
 
 | category | eligibility (when an alert is produced) | speech policy | source |
 |---|---|---|---|
-| **Pedestrian signal** (WALK, DON'T WALK, signal uncertain) | Model 2 track with 3 hits; vote over 15 Model 2 runs, ≥ 70 % agreement, confidence ≥ 0.40, full window before committing. Used only when no pushbutton was seen in the last 2 s | **disabled**: `Speaker.signalSpeech = false`. Logged, shown and counted as `withheld`, **never spoken even with speech on**, until Model 2 (provisional) and the interpretation port are validated (team decision 2026-12-01) | `Speaker.swift:7-11`, `:43-47`; `AlertManager.swift:103-125`; [ios] `docs/decisions/2026-12-01-pr7-swift-integration-plan.md:3-6` |
+| **Pedestrian signal** (WALK, DON'T WALK, signal uncertain) | Model 2 track with 3 hits; vote over 15 Model 2 runs, ≥ 70 % agreement, confidence ≥ 0.40, full window before committing. Used only when no pushbutton was seen in the last 2 s | **disabled**: `Speaker.signalSpeech = false`. Logged, shown and counted as `withheld`, **never spoken even with speech on**. The team confirmed on 1 December that it stays disabled; it was originally tied to validating Model 2 and the interpretation port | `Speaker.swift:7-11`, `:43-47`; `AlertManager.swift:103-125`; [ios] `docs/decisions/2026-12-01-pr7-swift-integration-plan.md:3-6` |
 | APS pushbutton ("Pedestrian button detected …") | Model 2 `aps_button` track, confidence ≥ 0.45; cooldown 6 s | spoken when speech is on (provisional scaffold interpretation) | `AlertManager.swift:33`, `:61` |
 | Crossing ahead | Model 1 crosswalk presence, or a crossing-class Model 2 track; cooldown 20 s | spoken when speech is on | `AlertManager.swift:26`, `:50` |
 | Vehicle (left / ahead / right) | observed 3A vehicle track, not a duplicate, box height ≥ 6 % of the image; once per track and direction | spoken when speech is on | `AlertManager.swift:74` |
@@ -913,7 +989,14 @@ obstacle categories are never turned into phrases in the first place.
 **Signal confirmation latency** is an analytical estimate (P), not measured: about 1.5 s in crossing mode, about 4.5 s
 or more on the 1 Hz fallback ([ios] `docs/decisions/2026-11-30-ios-alerts-and-scheduler.md:57-67`).
 
-**Models 1 / 2 interpretation layer** ([interp] `docs/decisions/2026-11-30-models-1-2-interpretation.md`), status P:
+**Models 1 / 2 interpretation layer** ([interp] `docs/decisions/2026-11-30-models-1-2-interpretation.md`).
+
+- **Status:** the architecture is approved in principle.
+- The revised implementation in PR #7 awaits code review and is not visible on `origin` (§0).
+- On the phone, the scaffold `UnifiedRuntime` is still what runs.
+- **⟨PENDING: final interpretation integration results⟩**
+
+Contents of the reference:
 
 - Signal-head tracking and a 1.2 s state window.
 - WALK needs go for ≥ 0.3 s and ≥ 70 % of sightings, giving ≈ 0.4 s at 7.5 Hz.
@@ -1231,7 +1314,8 @@ LiDAR v1–v4 on the desktop (one thread, interleaved, every 6th frame): v1 9.13
 | Strict Core ML parity, Models 1 / 2 | FAIL for both; integrated on application-level limits chosen after measurement | §10; [ios2] `results/ios/models12_parity_v1/README.md:48-61` |
 | First integrated iPhone benchmark run | invalid: LiDAR ground check failed, Model 1 read the floor as a crosswalk, the camera stalled 18 s into one phase | [ios2] `results/ios/pipeline_benchmark_v1/README.md:79-82` |
 | Model 2 false positive (observation) | a WALK signal reported indoors, confirmed by the tracker, held crossing mode for 16 s; nothing spoken | [ios2] `results/ios/pipeline_benchmark_v1/README.md:85-87` |
-| Model 2 masked loss under mosaic | only the first mosaic tile's source mask is applied to all 4 tiles: unlabelled classes are trained as background and some positives get no class gradient. Affects v1, v2 and every sweep run | `docs/decisions/2026-11-29-masked-loss-note-for-model2.md:23-38` |
+| Model 2 masked loss under mosaic | only the first mosaic tile's source mask is applied to all 4 tiles: unlabelled classes are trained as background and some positives get no class gradient. Affects v1, v2 and every sweep run, including the deployed checkpoint | `docs/decisions/2026-11-29-masked-loss-note-for-model2.md:23-38` |
+| Model 2 v3 retrain: corrected mask with mosaic off | not better overall. Pushbuttons −0.09 mAP50 (close-up and pole); Roboflow stop 0.793 → 0.668; PTL 96.8 % → 96.4 %. Gains only on countdown (+0.03) and vehicle red. Not adopted. The loss and the augmentation changed together, so neither effect is isolated | §6.3; [sig3] `results/signals/yolov8s_640_anchor_v2/README.md:16-35` |
 | Core ML parity tolerances | not met (§10) | [ios] `results/ios/parity_nms_v1/README.md:63-66` |
 | iPhone cpuAndGPU and unlimited rates | camera stalls (26–28 fps; ≈ 1 fps when saturated) | [ios] `results/ios/device_benchmark_v1/README.md:41-52`, `:78-83` |
 
@@ -1256,8 +1340,9 @@ LiDAR v1–v4 on the desktop (one thread, interleaved, every 6th frame): v1 9.13
 - **Dog** is worse than COCO; **two_wheeler** regresses on test vs 3A v1.
 - **3B boxes over-cover damage** by 2.2–2.4×. There is no verified-negative test set, and 3B adoption is still
   conditional (ADR 0005).
-- **Model 2 is provisional.**
-  - No retrain results are published.
+- **The deployed Model 2 keeps a known training error.**
+  - The corrected-mask retrain was not better, so the masked-loss-flawed checkpoint stays.
+  - The fix that would keep mosaic, a same-source mosaic sampler, is untried.
   - TLoNY-size signals are unsolved.
   - It produced an indoor WALK false positive on the device.
   - Signal speech is withheld on the phone.
@@ -1278,13 +1363,14 @@ Completed since the morning version of this report, and so no longer pending:
 
 | item | status | where the result will go |
 |---|---|---|
-| Model 2 retrain with corrected masked loss, and the keep / replace decision | ⟨PENDING: **no results on any published branch**; see §0, §19⟩ | `results/signals/` |
-| Further LiDAR development | **closed** by decision; any later iteration needs new held-out data | `docs/decisions/2026-12-01-lidar-final-freeze.md` |
+| Model 2 same-source mosaic sampler (corrected mask with mosaic on) | ⟨PENDING: proposed only; would separate the loss effect from the mosaic effect⟩ | `results/signals/` |
+| Further LiDAR development | **closed** by decision; every experimental version rejected for deployment; any later iteration needs new held-out data | `docs/decisions/2026-12-01-lidar-final-freeze.md` |
+| Integration validation of the 3 s crossing-mode exit | ⟨PENDING: approved as an interface decision⟩ | [ios2] `results/ios/` |
 | Evening return walk of 1 December | ⟨PENDING: unused; reserved as a separate independent session⟩ | — |
 | Unplugged, outdoor and walking iPhone runs | ⟨PENDING⟩ | [ios2] `results/ios/` |
 | RGB-only operation on a phone without LiDAR | ⟨PENDING: untested⟩ | [ios2] `results/ios/` |
 | Crossing-mode behaviour at real crossings | ⟨PENDING: not measured⟩ | [ios2] `results/ios/` |
-| Port of the Models 1 / 2 interpretation to Swift | ⟨PENDING: the scaffold is still used⟩ | [ios2] `docs/decisions/2026-12-01-pr7-swift-integration-plan.md` |
+| Port of the Models 1 / 2 interpretation to Swift, and its integration results | ⟨PENDING: architecture approved in principle; PR #7's revised implementation awaits code review; the scaffold is still used⟩ | [ios2] `docs/decisions/2026-12-01-pr7-swift-integration-plan.md`; PR #7 |
 | Models 1 / 2 interpretation on real recordings | ⟨PENDING⟩ | [interp] |
 | Integrated system evaluation (all subsystems, alerts) | ⟨PENDING: "has not been done"⟩ | `docs/decisions/2026-11-30-model3-deployment-handoff.md:108-111` |
 | 390-frame walk annotation → per-frame detection metrics on iPhone frames | ⟨PENDING⟩ | `results/hazards/` |
@@ -1380,7 +1466,15 @@ Slide-ready table: [ios] `results/ios/device_benchmark_v1/table.md`.
 | "Held-out" night walk in the demo runbook | `DEMO.md` calls it "the held-out night walk" without qualification; it is development data for v2–v4 | [ios2] `deployment/ios/DEMO.md:102`; `results/hazards/MODEL3_LIDAR_SLOPE_ITERATIONS.md:3-5` |
 | v1 stair warning distance | the freeze record lists "0.6–1 m" (development stairs); the held-out stair edge was 1.6–1.8 m. Both hold for their own case: quote them per case, not as one range | `docs/decisions/2026-12-01-lidar-final-freeze.md:26`; `results/hazards/model3_heldout_v1/README.md:40` |
 | v3 and the held-out walks | the v3 README says v3 was "not run on the held-out morning walks". The later amendment ran it once. The README is correct for its own commit (`217c927`) | `results/hazards/model3_depth_v3/README.md:18-20`; `docs/decisions/2026-12-01-heldout-comparative-amendment.md` |
-| Model 2 retrain | the benchmark README refers to "Lola's retrained Model 2", but no retrain results are published | [ios2] `results/ios/pipeline_benchmark_v1/README.md:85-87` |
+| Model 2 retrain, in the iOS branch | the benchmark README writes "For Lola's retrained Model 2", the integration plan says "masked-loss retrain pending", and the iOS README gives "the masked-loss retrain" as an example of replacing Model 2. The retrain exists and was **not adopted** | [ios2] `results/ios/pipeline_benchmark_v1/README.md:85-87`; [ios2] `docs/decisions/2026-12-01-pr7-swift-integration-plan.md:84`; [ios2] `deployment/ios/README.md:210` |
+| Model 2 decision status, in the signals branch | the README says "**Decision (Lola, pending)**", and `weights.yaml` says "stays the Model 2 checkpoint for now". The team decision of 1 December is final for the presentation | [sig3] `results/signals/yolov8s_640_anchor_v2/README.md:32`; [sig3] `weights.yaml:7` |
+| What the Model 2 retrain changed | the commit message and the README say mosaic, MixUp and copy-paste were turned off. In the v2 run's `args.yaml`, MixUp, CutMix and copy-paste were already 0, so only mosaic actually changed | [sig3] `b903823` message; `README.md:10-11`; both `args.yaml` files |
+| Roboflow ped-light mAP50 of the kept Model 2 | 0.793 (sweep README) vs 0.792 (v3 README); the evaluation file gives 0.7925 | `results/sweeps/2026-11-30_size_capacity/README.md:12-25`; [sig3] `README.md:20` |
+| Model 2 retrain run records | the committed `args.yaml` and `run_signals_v3.bat` contain absolute machine paths, and the script runs without `scripts/resource_monitor.py` (reason given: a 32 GB desktop). CLAUDE.md asks for neither machine paths nor unmonitored runs. No resource peaks are recorded | [sig3] `scripts/windows/run_signals_v3.bat`; `results/signals/yolov8s_640_anchor_v2/args.yaml:4` |
+| Rates and hysteresis status | `CrossingScheduler.swift` calls the rates "provisional … subject to Lola's confirmation" and the hysteresis values "proposals". The iOS scheduler decision lists the hysteresis "for team review", and `ARCHITECTURE.md` §5 lists scheduling as Open. The rates are now approved and the 3 s exit is approved as an interface | [ios2] `CrossingScheduler.swift:3-8`; [ios2] `docs/decisions/2026-11-30-ios-alerts-and-scheduler.md:35-39`; `ARCHITECTURE.md:97-105` |
+| Crossing-mode entry conditions | Swift enters on Model 1 fraction ≥ 0.005 or a confirmed Model 2 signal or pushbutton track. Lola's reference enters on one Model 1 run with a crosswalk present, a signal head in a decided state, or a pushbutton ≥ 0.40. Both leave after 3 s | [ios2] `CrossingScheduler.swift:6-7`, `:18-24`; [interp] `docs/decisions/2026-11-30-models-1-2-interpretation.md:22-24` |
+| LiDAR status wording | the freeze record says "not approved" for v2–v4; its status table does not list the hybrid H (it appears only among the preserved records). The team decision is "rejected for deployment", covering every experimental alternative | `docs/decisions/2026-12-01-lidar-final-freeze.md:15-17` |
+| Team decisions not recorded | none of the six decisions in §0 is in `docs/decisions/` on any branch | — |
 | `CrossingScheduler` comment | "8 Hz during a crossing"; every 4th frame is 7.5 Hz, which the comment itself explains | [ios2] `CrossingScheduler.swift:3-5` |
 | 3A on-device latency | 20.5 ms (earlier two-network benchmark) vs 12.2 ms (integrated benchmark): different builds and set-ups; the speed-up is not investigated | [ios] `results/ios/device_benchmark_v1/README.md:56-65`; [ios2] `results/ios/pipeline_benchmark_v1/README.md:62-66` |
 | Baseline-vs-proposal | lists PTL baseline and size runs as "pending" (as of 28 Nov) | `docs/proposal/baseline_vs_proposal.md:39-42` |
@@ -1406,6 +1500,7 @@ Short names used in this report:
 | Day / night | `results/hazards/MODEL3_DAY_NIGHT_COMPARISON.md`, `results/hazards/model3_night_v1/README.md`, `results/hazards/model3_rgb_v1/README.md` |
 | Model 1 | `results/context/lraspp_mbv3_all_384{,_v2}/` |
 | Model 2 | `results/signals/yolov8n_640_masked{,_v2}/`; `docs/decisions/2026-11-29-masked-loss-note-for-model2.md` |
+| Model 2 retrain (v3) | [sig3] `results/signals/yolov8s_640_anchor_v2/` (`README.md`, `eval_metrics.json`, `args.yaml`, `weights.yaml`, `results.csv`); [sig3] `models/signals/train.py` (`--loss anchor`, `2e0b05e`); `results/sweeps/2026-11-30_size_capacity/signals_yolov8s_640_masked_v2_{args.yaml,eval.json}` |
 | Sweep | `results/sweeps/2026-11-30_size_capacity/` |
 | Datasets | `docs/datasets/DATASET_REPORT.md`, `results/hazards/dataset_audit_v1/`, `results/hazards/ground_audit_v1/` |
 | iPhone | [ios] `results/ios/{device_benchmark_v1,input_shape_v1,parity_nms_v1,models12_parity_v1,coreml_fixture_check_v1,lidar_v1,pose_filter_v1,recordings_v1}/`; [ios] `deployment/ios/README.md`, `DEMO.md` |
@@ -1418,7 +1513,9 @@ sources above.
 
 | claim to avoid | why it is not supported | what can be said instead |
 |---|---|---|
-| "We retrained Model 2 with the corrected loss and kept the original checkpoint" | no retrain run, comparison or decision record exists on any published branch (§0, §6.3) | "Model 2 is provisional; a corrected retrain is ⟨PENDING⟩" until the results are pushed |
+| "Fixing the loss hurt pushbuttons" or "turning mosaic off caused the drop" | the loss and mosaic changed together; neither effect is isolated (§6.3) | "the corrected mask with mosaic off was not better overall; the two changes are confounded" |
+| "The original Model 2 is correct" or "the masked-loss flaw doesn't matter" | the kept checkpoint still has the training error; the comparison only shows the tried alternative was not better | "we kept the original checkpoint because the one corrected alternative we trained was not better" |
+| Model 2 v2 vs v3 differences as significant | one seed each, no intervals, small pushbuttons sets (29 pole images) | report the differences, without a significance claim |
 | Any accuracy, precision, recall or miss rate on the iPhone walks | no ground truth; event judgements are the developer's, not blind | event counts, lead times and judged events, labelled as such |
 | "The slope correction generalises to independent data" | the held-out hill (≤ −16 %) produced no false drop in any version, v1 included | "v4 removed every synthetic and development-night slope false drop; the held-out walks did not test it" |
 | "LiDAR v1 has no false drops on held-out data" (as evidence on slopes) | same: the hill was not steep enough; there was also one object-base event judged "none" | "0 continuous-slope false drops on a hill of at most −16 %" |
@@ -1429,8 +1526,9 @@ sources above.
 | iPhone 14 Pro performance, or a 14 Pro vs 16 Pro comparison | one 54 s functional check, explicitly "not comparable" | "the app installs and runs on a second LiDAR iPhone" |
 | Operation on iPhones without LiDAR | untested; expected from the code only | ⟨PENDING⟩ |
 | "Core ML conversion is equivalent to PyTorch" | strict parity failed for every export; the Models 1 / 2 acceptance limits were set after measurement | AP and decision-level agreement figures (§10), each with its limit and when it was set |
-| "The scheduler adapts correctly at crossings" | crossing mode was only forced, or triggered by false evidence indoors | "two-mode scheduler implemented; all rates held in both modes" |
-| Signal reading or pushbutton guidance on the phone | signal speech is disabled; the interpretation is a scaffold; Model 2 is provisional and gave an indoor WALK false positive | Model 2 image-level results on PTL (§6.3), as data-set results |
+| "The scheduler adapts correctly at crossings", or "the 3 s hysteresis is validated" | crossing mode was only forced, or triggered by false evidence indoors; the 3 s exit is approved as an interface, pending integration validation | "the approved two-mode rates are implemented and held on device; their effect at real crossings is not yet measured" |
+| Signal reading or pushbutton guidance on the phone | signal speech is disabled; the interpretation on the phone is the scaffold (the approved architecture is not yet merged); Model 2 gave an indoor WALK false positive | Model 2 image-level results on PTL (§6.3), as data-set results |
+| Results of the approved interpretation architecture on the phone | PR #7's revised implementation is awaiting code review; no integration results exist | ⟨PENDING⟩ |
 | User benefit, safety or "ready for visually impaired users" | no integrated system evaluation, no user study; the app's own text says it gives no guidance | "a developer demonstration of the perception pipeline" |
 | Fully independent test results | no dataset reaches Ind-V (§0) | "held-out test partitions with partially verified independence" |
 | "The clips are anonymised" | best effort only, explicitly no privacy guarantee | review each clip by eye before showing it |

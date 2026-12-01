@@ -2,7 +2,8 @@
 
 This outline is a proposal. Every number in it comes from [`final_results_report.md`](final_results_report.md),
 which gives each source path and its exact commit, and the section numbers below (§) point into that report. Revised
-on the afternoon of 1 December with the LiDAR v1–v4 results, the held-out morning walks and the iPhone benchmarks.
+on the afternoon of 1 December with the LiDAR v1–v4 results, the held-out morning walks and the iPhone benchmarks. It
+was revised again in the evening with the Model 2 retrain and the team decisions of report §0.
 
 Labels, as defined in report §0:
 
@@ -50,8 +51,12 @@ before it is shown (§16).
   - Model 2: signals and pushbuttons.
   - Model 3: 3A obstacles, 3B surface damage, LiDAR level changes.
   - One serial inference worker; the camera never waits.
-  - Rates, normal / crossing: 3A 15 / 15, 3B 5 / 5, LiDAR 30 / 30, Model 1 3 / 5, Model 2 1 / 7.5 Hz.
-  - The hysteresis values are P.
+  - Rates, normal / crossing: 3A 15 / 15, 3B 5 / 5, LiDAR 30 / 30, Model 1 3 / 5, Model 2 1 / 7.5 Hz. These are
+    approved by the team, implemented and benchmarked; their effect at real crossings is not yet validated.
+  - The crossing-mode exit after 3 s without evidence is approved as an interface decision, pending integration
+    validation.
+  - Models 1 / 2 interpretation: the architecture is approved in principle; the phone still runs the scaffold while
+    PR #7's revised implementation awaits code review.
 - Visual: to make — a block diagram from `ARCHITECTURE.md:30-43`, updated with the Swift layers of §9 and the
   crossing-mode switch.
 
@@ -132,21 +137,31 @@ before it is shown (§16).
   - On the phone: 4.4 ms at 5 Hz (M, Func).
 - Visual: to make — a bar chart of IoU per source, v1 vs v2.
 
-**11. Model 2: signals and pushbuttons (provisional)**
-- Claim: the v2 data turned a mostly-abstaining signal reader into a usable one on PTL, without unsafe GO answers on
-  the clean subset. It is still provisional.
-- Evidence (M, Ind-P, Det at image level; §6.3):
-  - PTL lit accuracy 12.8 % → 95.5 % (YOLOv8s: 96.8 %).
-  - Unsafe GO 0 / 241 on the clean subset.
+**11. Model 2: signals and pushbuttons, and the retrain we did not adopt**
+- Claim:
+  - The v2 data turned a mostly-abstaining signal reader into a usable one on PTL, without unsafe GO answers on the
+    clean subset.
+  - A retrain with the corrected class-loss mask and mosaic off was not better overall, so the original checkpoint is
+    kept.
+- Evidence (M, Ind-P, Det; §6.3):
+  - PTL lit accuracy 12.8 % → 95.5 % (YOLOv8s: 96.8 %); unsafe GO 0 / 241 on the clean subset.
   - Pole pushbuttons AP50 0.799 (YOLOv8s).
+  - Retrain v3 against the kept v2:
+    - close-up pushbuttons 0.759 → 0.672, pole 0.799 → 0.708;
+    - Roboflow stop 0.793 → 0.668;
+    - countdown 0.882 → 0.909, vehicle red 0.386 → 0.470;
+    - PTL 96.8 % → 96.4 %, unsafe GO unchanged (0 / 241 clean).
+  - **Two things changed at once (the loss and mosaic), so the experiment cannot say which one caused which
+    difference.** One seed each, no intervals.
 - Caveats on the slide:
-  - trained under the flawed masked loss;
+  - the kept checkpoint still carries the masked-loss training error;
+  - the fix that keeps mosaic (a same-source mosaic sampler) is proposed, untried;
+  - the test lists were also used for this decision;
   - TLoNY-size signals unsolved; the PTL gain is partly a domain match;
   - an indoor WALK false positive on the device;
-  - signal speech disabled.
-- Visual: existing — `results/signals/yolov8n_640_masked_v2/val_batch0_pred.jpg`.
-- Placeholder: **⟨PENDING: corrected masked-loss retrain and the keep / replace decision. No results are published
-  yet (report §0, §19). Results: ⟨to be filled when the run folder is pushed⟩⟩**
+  - signal speech stays disabled.
+- Visual: to make — a paired bar chart, v2 vs v3 mAP50 per test source, from report §6.3, captioned "loss and
+  augmentation changed together"; existing — `results/signals/yolov8n_640_masked_v2/val_batch0_pred.jpg`.
 
 **12. Model 3B, and spatial and temporal perception**
 - Claim: pedestrian-view damage detection works partly. Tracking with gravity, VIO and gating keeps hazards stable and
@@ -159,8 +174,9 @@ before it is shown (§16).
   issue); `results/hazards/spatial_v0/figures/in_vs_out.jpg`.
 
 **13. What did not work (1): four attempts to fix LiDAR's downhill false drops**
-- Claim: every correction that removed slope false drops also cost stair warnings, so v1 stays deployed. On the
-  development walks the warning came late; on the held-out walk it was missing, for a different reason.
+- Claim: every correction that removed slope false drops also cost stair warnings. v1 stays the demonstration
+  baseline, and every experimental alternative is frozen and rejected for deployment. On the development walks the
+  warning came late; on the held-out walk it was missing, for a different reason.
 - Evidence (M, Dev + HO, Evt; §8.2):
   - v1: 10 false drops on the 17–21 % night downhill.
   - v2: 11 / 13 criteria; loses a real kerb.
@@ -182,7 +198,8 @@ before it is shown (§16).
   - E5, one unified model: no candidate met its minimums.
   - E6 (extra data) missed its criteria.
   - E3 area precision 0.307 against its pre-registered ≥ 0.31.
-  - Model 2 masked loss is flawed under mosaic.
+  - Model 2 masked loss is flawed under mosaic. The corrected-mask retrain (mosaic off) was not better and was not
+    adopted, and the two changes are confounded (slide 11).
   - Strict Core ML parity failed for every export. The Models 1 / 2 acceptance limits were chosen after measurement.
   - The first iPhone benchmark run was invalid.
 - Visual: to make — a list with one line per failure and its measured value.
@@ -212,7 +229,10 @@ before it is shown (§16).
 - Evidence (§14, §19):
   - No walk ground truth; no fully verified independent set; one held-out route with one descending stair.
   - Device runs were plugged in, indoors and static.
-  - The scheduler was validated for rates, not for detecting real crossings.
+  - The scheduler was validated for rates, not for detecting real crossings; the 3 s exit awaits integration
+    validation.
+  - The deployed Model 2 keeps a known training error.
+  - The approved interpretation architecture is not yet on the phone.
   - No user study.
   - Not claimed: walk accuracy, on-device detection quality, slope-fix generalisation, operation without LiDAR, safety
     or sufficiency of the warning time.
@@ -221,8 +241,11 @@ before it is shown (§16).
 **18. Next steps and pending results**
 - Claim: the remaining work is evaluation and integration, not new models.
 - Evidence (§15):
-  - Model 2 retrain results; unplugged and outdoor device runs; crossing-mode behaviour at real crossings.
-  - Swift port of the Models 1 / 2 interpretation; the 390-frame annotation; the ADR 0009 partition.
+  - Unplugged and outdoor device runs; crossing-mode behaviour at real crossings; integration validation of the 3 s
+    exit.
+  - Code review of PR #7 (Models 1 / 2 interpretation) and its integration results: **⟨PENDING⟩**.
+  - Model 2: a same-source mosaic sampler (P), which would also separate the loss effect from the mosaic effect.
+  - The 390-frame annotation; the ADR 0009 partition.
   - The evening return walk as new held-out data. Proposed LiDAR future work (P): the user's surface gradient from
     ARKit history, metric-space association, finer near-field cells.
 - Visual: to make — a checklist, with each **⟨PENDING⟩** item shown as pending.
@@ -230,7 +253,7 @@ before it is shown (§16).
 **Backup slides:**
 
 - the full per-class 3A table (§6.4);
-- the sweep tables (§6.3);
+- the sweep tables, and the full Model 2 v2 vs v3 table (§6.3);
 - the v1–v4 criterion grid (§8.2);
 - the held-out comparison table (§8.2.3);
 - the full iPhone benchmark tables (§12.1);
