@@ -152,5 +152,12 @@ Almost all of the Python time is interpreter loops over a few hundred cells, so 
    - `model3_ios_metrics.py`, `model3_walking_check.py`, `model3_depth_eval.py`.
 4. Keep `DEPTH`, the thresholds and the confirmation policy unchanged, and report the night walk apart from the first walk.
 5. If anything is later tuned on it, it stops being held-out data.
+
+**Done (2026-11-30): `results/hazards/model3_night_v1/`.** Integrity was verified independently (35,234 / 35,234 files).
+- **Descending stair:** LiDAR found it 1.70 s before the descent at 30 Hz (1.60 s at 15 Hz), with the edge 0.9 m ahead.
+- **Ascending stairs:** all three flights gave rises.
+- **Steep downhill:** the known false drop on a 17–21 % downhill sidewalk appeared on real data (10 events).
+- **RGB:** fused kept 100 % of RGB events at every rate.
+- Nothing was tuned.
 - The LiDAR is an active sensor, but ARKit tracking (pose, gravity) and the RGB detectors may degrade in the dark, so report reference availability and tracking state too.
 - It is still not ground truth. Physical measurements (the list in `results/hazards/model3_depth_v1/README.md` §8) remain needed.

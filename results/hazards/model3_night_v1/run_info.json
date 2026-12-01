@@ -1,0 +1,22 @@
+{
+  "session": "20261130-185958 (night walk; held out: no parameter set on it)",
+  "branch": "feat/model3-rgb-baseline after 6b9d881 / d0bb296 / db411a6 and the fused_15_5_lidar30 configuration",
+  "frozen": {
+    "detectors": "3A model3a_e7_960, 3B model3b_e3_epoch70 (results/hazards/phase4_final/frozen_manifest.yaml)",
+    "component": "Model 3 defaults (min_hits 3)",
+    "lidar": "lidar_levelchange_dev_v1 (results/hazards/model3_depth_v1/frozen_baseline.json)"
+  },
+  "ios_tooling": "deployment/ios recording.py / replay.py from origin/feat/ios-deployment 2da2d07 (read-only worktree)",
+  "device": "AMD Ryzen 9 9950X3D, RTX 5080 for the detection cache only (one GPU job under scripts/resource_monitor.py), CPU for everything else",
+  "derived_private": "artifacts/hazards/model3_night_v1/ (detection and depth caches, replay outputs; git-ignored); contact sheets in a temporary folder only",
+  "commands": [
+    "python models/hazards/experiments/model3_recording_check.py --session <session> --ios-tools <deployment/ios> --out results/hazards/model3_night_v1/recording_check.json",
+    "python scripts/resource_monitor.py --suspend --log artifacts/hazards/model3_night_v1/detect_resources.csv -- python models/hazards/experiments/model3_ios_detect.py --session <session> --ios-tools <deployment/ios> --weights-dir <artifacts/weights/model3> --out artifacts/hazards/model3_night_v1/dets_20261130-185958.jsonl",
+    "python models/hazards/experiments/model3_depth_detect.py --session <session> --ios-tools <deployment/ios> --out artifacts/hazards/model3_night_v1/depth_20261130-185958.jsonl",
+    "python models/hazards/experiments/model3_ios_eval.py --session <session> --ios-tools <deployment/ios> --cache <dets.jsonl> [--depth-cache <depth.jsonl>] --out artifacts/hazards/model3_night_v1/runs --config reference,rate_15_5,lidar_only,lidar_only_15hz,lidar_only_10hz,lidar_only_5hz,fused,fused_15_5_lidar15,fused_15_5_lidar30,fused_15_5_lidar5",
+    "python models/hazards/experiments/model3_ios_metrics.py --runs <runs with reference, rate_15_5> --cache <dets.jsonl> --segments results/hazards/model3_night_v1/segments_20261130-185958.json --out results/hazards/model3_night_v1/baseline.json",
+    "python models/hazards/experiments/model3_walking_check.py --session <session> --ios-tools <deployment/ios> --segments <segments.json> --out results/hazards/model3_night_v1/walking.json",
+    "python models/hazards/experiments/model3_depth_eval.py --session <session> --ios-tools <deployment/ios> --runs <runs> --depth-cache <depth.jsonl> --segments <segments.json> --out results/hazards/model3_night_v1/evaluation.json"
+  ],
+  "not_done": "no training, no tuning, no labels, no ground truth, no change to ped_assist/, deployment/ios, the frozen detectors or DEPTH"
+}

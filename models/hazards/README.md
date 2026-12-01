@@ -110,7 +110,8 @@ Results: `results/hazards/obstacles_pretrained_v0/` (3A benchmark and failure ca
 `results/hazards/spatial_v2/` (robustness: walking direction, long objects, class flips, persistence, announcement gating; iPhone capture spec in `docs/datasets/IPHONE_SPATIAL_CAPTURE.md`),
 `results/hazards/model3_v1/` (the component with the frozen E7 / E3: re-evaluation, confidence and duplicates, schedules, benchmark),
 `results/hazards/model3_rgb_v1/` (Phase 6C.1: the RGB baseline on the first real iPhone walk, no depth, no labels yet),
-`results/hazards/model3_depth_v1/` (Phase 6C: LiDAR level-change perception, RGB vs LiDAR vs fused on the first walk).
+`results/hazards/model3_depth_v1/` (Phase 6C: LiDAR level-change perception, RGB vs LiDAR vs fused on the first walk),
+`results/hazards/model3_night_v1/` (the frozen evaluation of the held-out night walk, reported apart).
 spatial_v0–v2 used the earlier 3A v1 / 3B v1 detections (640 px); model3_v1 uses the frozen selection.
 Incoming data: `docs/datasets/HAZARDS_DATA_PLAN.md`.
 
