@@ -11,6 +11,14 @@ struct SpatialDetection {
     var box: Box
     var tag = ""
     var uid = 0
+    var meta: GeoMeta?                     // geometric metadata of the observation it came from (LiDAR), else nil
+}
+
+/// Geometric metadata of a LiDAR observation (interface.GeoDetection at d0bb296): it travels with its own detection
+/// into the track (detections are copied whole) and reaches Hazard.meta, never by matching boxes to observations.
+struct GeoMeta {
+    var heightChangeM: Double              // signed, negative = down
+    var footprintM: [(Double, Double)]     // edge band (x right, z forward), gravity-aligned frame at its capture
 }
 
 final class SpatialTrack {

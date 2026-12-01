@@ -1,7 +1,8 @@
 # Outdoor walking demonstration (runbook)
 
 **What it shows:** the frozen Model 3 detectors running on the iPhone (3A E7 736 × 960 at 15 Hz, 3B E3 480 × 640 at
-5 Hz, Neural Engine + CPU), the LiDAR level-change geometry (frozen development baseline, 15 Hz, CPU) and the Swift
+5 Hz, Neural Engine + CPU), the LiDAR level-change geometry (frozen development baseline, 30 Hz on the CPU; 15 Hz is
+the fallback in the panel's LiDAR selector) and the Swift
 Model 3 component: tracking, walking direction, the walking corridor and announcement eligibility. **It is a developer demonstration, not guidance.** Nothing is spoken, a missing box is never
 evidence of a free path, and a WALK signal or an empty corridor is never a reason to cross. A second person watches
 traffic; cross only as you normally would.
@@ -48,8 +49,8 @@ What to expect, and what to say:
    median first eligibility 1.27 s).
 5. **Stopping:** state `stationary`, the last direction held, σ growing slowly.
 6. **Kerbs and steps** (LiDAR, panel line `LiDAR level changes`): approaching a kerb or a step down / up within about
-   1–2 m, a flat box `elevation_drop` / `elevation_rise` appears on the ground at the edge, and the panel lists it as
-   `drop 1.4 m -0.12 m`. `ground ref` is the share of runs that found the ground just ahead; without it the LiDAR
+   1–2 m, a flat box `elevation_drop -0.12m` / `elevation_rise +0.12m` (measured height change) appears on the ground
+   at the edge, and the panel lists it as `drop 1.4 m -0.12 m`. `ground ref` is the share of runs that found the ground just ahead; without it the LiDAR
    source is skipped (no evidence), never "nothing there". A 3A `stairs` box over the same edge is one hazard: the
    other track is listed as a duplicate.
 

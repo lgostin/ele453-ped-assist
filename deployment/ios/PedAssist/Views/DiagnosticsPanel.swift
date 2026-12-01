@@ -52,8 +52,15 @@ struct DiagnosticsPanel: View {
     private var lidarRow: some View {
         let l = model.lidar
         return VStack(alignment: .leading, spacing: 2) {
-            Toggle(isOn: Binding(get: { l.enabled }, set: { model.setLidar(every: $0 ? AppModel.demoLidarEvery : 0) })) {
+            HStack {
                 Text("LiDAR level changes [lidar]").bold()
+                // 30 Hz is the provisional choice; 15 Hz is the fallback if sustained load becomes a problem
+                Picker("LiDAR rate", selection: Binding(get: { l.every }, set: { model.setLidar(every: $0) })) {
+                    Text("off").tag(0)
+                    Text("15 Hz").tag(AppModel.lidarFallbackEvery)
+                    Text("30 Hz").tag(1)
+                }
+                .pickerStyle(.segmented)
             }
             Text(!l.enabled ? "off (lidar_levelchange_dev_v1, frozen)" : l.runs == 0 ? "on, no result yet" :
                     String(format: "%.1f Hz · geometry %.1f ms (p95 %.1f) · ground ref %.0f%% · edges: %@", l.rateHz,

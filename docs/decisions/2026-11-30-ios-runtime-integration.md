@@ -63,6 +63,17 @@ Windows rate replay) and no cross-queue hand-off is needed; at 2 ms that delays 
 at 15 Hz. Open, for the team (Windows handoff §3): cross-source duplicates (now the component's rule), metric
 fields in the component output, and the rate.
 
+**Team decisions (2026-11-30, late evening), applied:**
+1. RGB–LiDAR duplicates are resolved inside spatial perception: the existing rule (class group `level_change`; the
+   overlapping track is reported in `duplicates` and is not eligible), as in Python.
+2. Geometric measurements travel with their originating observations through track association: `GeoMeta`
+   (`height_change_m`, `footprint_m`) on each LiDAR detection reaches `Hazard.meta` from the track's last matched
+   detection, never by box overlap. This matches Windows `d0bb296` (`interface.GeoDetection`); its updated
+   `lidar_level_change.json` (17 hazards with `meta`) replays exactly, and dropping the pass-through gives 17
+   mismatches. The overlay shows the height change on LiDAR boxes.
+3. LiDAR runs at **30 Hz** in the demo (provisional); **15 Hz** stays the fallback (panel selector, or
+   `-lidar-every 2`) if sustained load becomes a problem. To be confirmed on tomorrow's outdoor recordings.
+
 ## 3. Models 1 and 2 (prepared; waiting for Lola's final checkpoints and interfaces)
 
 In place: catalog entries (`model1_lraspp_512`, `model2_yolov8s_640`), Core ML export and verification

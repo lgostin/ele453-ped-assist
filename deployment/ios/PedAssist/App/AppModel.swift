@@ -237,11 +237,13 @@ final class AppModel {
     /// Demonstration preset: the provisional deployment pair at fixed rates (3A 15 Hz, 3B 5 Hz on the 30 fps camera),
     /// everything else off. Fixed rates only; the adaptive scheduler is a later, team-agreed milestone.
     static let demo = [("model3a_e7_736x960", 2), ("model3b_e3_480x640", 6)]
-    /// LiDAR level changes in the demo: every 2nd frame (15 Hz); launch argument "-lidar-every n" overrides it
-    /// (0 = off; 6, 3, 2, 1 = 5, 10, 15, 30 Hz) for the rate comparison.
+    /// LiDAR level changes in the demo: every frame (30 Hz), the team's provisional choice (2026-11-30: about 2 ms per
+    /// run, no measured effect on the detectors, camera or ARKit, better coverage of short-lived edges); 15 Hz (every
+    /// 2nd frame) stays the fallback, in the panel or with the launch argument "-lidar-every n" (0 = off).
+    static let lidarFallbackEvery = 2
     static let demoLidarEvery: Int = {
         let args = ProcessInfo.processInfo.arguments
-        return args.firstIndex(of: "-lidar-every").flatMap { args.indices.contains($0 + 1) ? Int(args[$0 + 1]) : nil } ?? 2
+        return args.firstIndex(of: "-lidar-every").flatMap { args.indices.contains($0 + 1) ? Int(args[$0 + 1]) : nil } ?? 1
     }()
 
     @ObservationIgnored private var demoStarted: TimeInterval?

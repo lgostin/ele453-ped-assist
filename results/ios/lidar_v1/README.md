@@ -40,6 +40,8 @@ throughout. A run without a ground reference stops early (0.2–0.4 ms), so cost
 faster mean at 30 Hz is probably the CPU staying at a higher clock. The Python reference took 9.6–12.9 ms per frame on
 the desktop CPU.
 
+**Team decision (same evening):** 30 Hz provisionally, 15 Hz as the fallback; the outdoor recordings decide.
+
 **Conclusion.** At every rate the accepted inference rates, the camera and ARKit were unaffected over these windows,
 and the geometry adds about 2 ms per run (≈ 3 % of one core at 15 Hz) to the serial worker (busy ≈ 46 % before).
 The demo uses **15 Hz**. 30 Hz also fit, but on a 30 s indoor window only; outdoors, warm and over a whole walk it is

@@ -66,7 +66,8 @@ final class Model3FixtureTests: XCTestCase {
             let dets = (r["detections"] as? [[String: Any]] ?? []).map { d -> SpatialDetection in
                 let b = (d["xyxy"] as! [Any]).map(num)
                 return SpatialDetection(cls: d["cls"] as! String, conf: num(d["conf"]),
-                                        box: Box(x1: b[0], y1: b[1], x2: b[2], y2: b[3]), tag: d["tag"] as? String ?? "")
+                                        box: Box(x1: b[0], y1: b[1], x2: b[2], y2: b[3]), tag: d["tag"] as? String ?? "",
+                                        meta: geoMeta(d["meta"]))
             }
             results.append((source, SourceResult(status: .init(rawValue: r["status"] as! String)!, detections: dets,
                                                  tCapture: r["t_capture"].flatMap { $0 is NSNull ? nil : num($0) },
@@ -123,8 +124,26 @@ final class Model3FixtureTests: XCTestCase {
         return bad
     }
 
+    /// Optional detection / hazard metadata (d0bb296): {"height_change_m", "footprint_m": [[x, z]]}.
+    private func geoMeta(_ v: Any?) -> GeoMeta? {
+        guard let m = v as? [String: Any] else { return nil }
+        return GeoMeta(heightChangeM: num(m["height_change_m"]),
+                       footprintM: (m["footprint_m"] as! [[Any]]).map { (num($0[0]), num($0[1])) })
+    }
+
     private func compareHazard(_ e: [String: Any], _ a: Hazard, _ tol: Double, _ at: String) -> [String] {
         var bad: [String] = []
+        // meta: present exactly when expected (fixtures.compare checks the field set), values within tolerance
+        let em = geoMeta(e["meta"])
+        if (em == nil) != (a.meta == nil) {
+            bad.append("\(at).meta present \(a.meta != nil), expected \(em != nil)")
+        } else if let em, let am = a.meta {
+            let ev = [em.heightChangeM] + em.footprintM.flatMap { [$0.0, $0.1] }
+            let av = [am.heightChangeM] + am.footprintM.flatMap { [$0.0, $0.1] }
+            if ev.count != av.count || zip(ev, av).contains(where: { abs($0 - $1) > tol }) {
+                bad.append("\(at).meta \(av) != \(ev)")
+            }
+        }
         let discrete: [(String, Any?, Any?)] = [
             ("source", e["source"], a.source), ("cls", e["cls"], a.cls), ("status", e["status"], a.status),
             ("hits", e["hits"], a.hits), ("kind", e["kind"], a.kind), ("contact", e["contact"], a.contact),

@@ -50,6 +50,7 @@ struct Hazard {
     var certainty: Double, score: Double
     var duplicateOf: String?
     var eligible: Bool, newlyEligible: Bool, notEligible: [String]
+    var meta: GeoMeta?                     // metadata of the last matched detection (Hazard.age_s old), or nil
 }
 
 struct Model3Output {
@@ -231,6 +232,6 @@ final class Model3Perception {
                       distanceRange: obs.distanceRange, far: obs.far, distanceM: metres, ttc: tr.ttc, band: obs.band,
                       side: obs.side, relevance: obs.relevance, relevanceRange: obs.relevanceRange, inPath: tr.inPath,
                       path: it.path, certainty: it.certainty, score: it.score, duplicateOf: duplicateOf,
-                      eligible: failed.isEmpty, newlyEligible: new, notEligible: failed)
+                      eligible: failed.isEmpty, newlyEligible: new, notEligible: failed, meta: tr.det.meta)
     }
 }

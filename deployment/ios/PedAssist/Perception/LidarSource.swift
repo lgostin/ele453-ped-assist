@@ -54,7 +54,8 @@ enum LidarSource {
     static func sourceResult(_ observations: [Observation]?, tCapture: Double? = nil) -> SourceResult {
         guard let observations else { return SourceResult(status: .skipped) }
         let dets = observations.compactMap { o in
-            o.regionPx.map { SpatialDetection(cls: o.kind, conf: o.confidence, box: $0, tag: source) }
+            o.regionPx.map { SpatialDetection(cls: o.kind, conf: o.confidence, box: $0, tag: source,
+                                              meta: GeoMeta(heightChangeM: o.heightChangeM, footprintM: o.footprintM)) }
         }
         return SourceResult(status: .ran, detections: dets, tCapture: tCapture)
     }

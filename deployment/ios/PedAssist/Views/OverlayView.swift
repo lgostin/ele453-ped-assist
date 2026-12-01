@@ -68,7 +68,9 @@ struct OverlayView: View {
             ctx.stroke(Path(r), with: .color(color), style: StrokeStyle(lineWidth: h.eligible ? 4 : 2, dash: fresh ? [] : [6, 4]))
             let d = h.distance.isFinite ? String(format: " %.1fh", h.distance) : ""
             let age = fresh ? "" : String(format: " %@ %.1fs", h.status, h.ageS)
-            let label = (h.eligible ? "! " : "") + h.cls + d + " \(h.path)" + age
+            // LiDAR edges carry their measured height change (metadata of the observation the track last matched)
+            let dh = h.meta.map { String(format: " %+.2fm", $0.heightChangeM) } ?? ""
+            let label = (h.eligible ? "! " : "") + h.cls + dh + d + " \(h.path)" + age
             ctx.draw(Text(label).font(.caption2.bold()).foregroundColor(color),
                      at: CGPoint(x: r.minX + 2, y: r.minY - 2), anchor: .bottomLeading)
         }

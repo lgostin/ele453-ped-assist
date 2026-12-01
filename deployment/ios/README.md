@@ -189,14 +189,14 @@ steps, stair tops) from ARKit scene depth, as flat detections of `elevation_drop
 `TEST_RUNNER_PEDASSIST_DEPTH_FIXTURES=<tests/fixtures/model3_depth>` (24 geometry cases),
 `TEST_RUNNER_PEDASSIST_MODEL3_FIXTURES=<tests/fixtures/model3 at 450bf90>` (adds `lidar_level_change`), and
 `TEST_RUNNER_PEDASSIST_LIDAR_REPLAY=<make_lidar_replay.py outputs> TEST_RUNNER_PEDASSIST_RECORDINGS=<sessions>`.
-Until the Windows branch is merged, the fixtures are a git-ignored extract (`git archive 450bf90 tests/fixtures`).
+Until the Windows branch is merged, the fixtures are a git-ignored extract (`git archive db411a6 tests/fixtures`; the metadata fixtures need `db411a6` or later).
 
 ## Demonstration and on-device benchmark
 
 - **Demo:** the diagnostics panel's "Demo 3A 15 Hz + 3B 5 Hz" button (or launch argument `-demo`) runs the
   provisional deployment pair, `model3a_e7_736x960` every 2nd frame and `model3b_e3_480x640` every 6th, on the Neural
-  Engine, with boxes over the preview, and the LiDAR geometry every 2nd frame (15 Hz, CPU; `-lidar-every n` changes
-  it, 0 = off). Fixed rates for demonstration; the adaptive scheduler is a later milestone. Models load when switched
+  Engine, with boxes over the preview, and the LiDAR geometry on every frame (30 Hz, CPU, provisional team choice; the
+  panel's selector or `-lidar-every 2` gives the 15 Hz fallback, 0 = off). Fixed rates for demonstration; the adaptive scheduler is a later milestone. Models load when switched
   on and unload when switched off; a model switched on by hand uses the same rate as in the demo.
 - **Benchmark:** the "Benchmark" button or `xcrun devicectl device process launch --device <id> <bundle id> -benchmark 1`
   (`-benchmark 0.1` = 10 % length) runs `BenchmarkPlan.standard` (~17 min) on the live camera; copy
