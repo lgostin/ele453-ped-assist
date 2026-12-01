@@ -3,7 +3,7 @@
  "registered": "docs/decisions/2026-12-01-lidar-v3-registration.md (b831dcc)",
  "sessions": "20261130-151440 (day) and 20261130-185958 (night), development data",
  "device": "AMD Ryzen 9 9950X3D, CPU only, one thread per process; no GPU",
- "ios_tooling": "deployment/ios from G:/Projects/ele453-ios-ref (origin/feat/ios-deployment 2da2d07, read-only)",
+ "ios_tooling": "deployment/ios from the iOS reference worktree (origin/feat/ios-deployment 2da2d07, read-only)",
  "inputs_reused": {
   "rgb": "artifacts/hazards/model3_rgb_v1/dets_20261130-151440.jsonl, artifacts/hazards/model3_night_v1/dets_20261130-185958.jsonl",
   "rgb_only_runs": "reference and rate_15_5 copied from artifacts/hazards/model3_depth_v1/runs_lidar_v1 and model3_night_v1/runs",

@@ -3,7 +3,7 @@
  "registered": "docs/decisions/2026-12-01-lidar-v4-registration.md (0078990)",
  "sessions": "20261130-151440 (day) and 20261130-185958 (night), development data",
  "device": "AMD Ryzen 9 9950X3D, CPU only, one thread per process; no GPU",
- "ios_tooling": "deployment/ios from G:/Projects/ele453-ios-ref (origin/feat/ios-deployment 2da2d07, read-only)",
+ "ios_tooling": "deployment/ios from the iOS reference worktree (origin/feat/ios-deployment 2da2d07, read-only)",
  "derived_private": "artifacts/hazards/model3_depth_v4/{iter4,hybrid}/{day,night}/ (git-ignored). The depth caches there are named depth_v3.jsonl because the shared evaluation script expects that name; their header records the detector (v4, or hybrid H)",
  "commands": [
   "python -m pytest tests/models/test_depth_hazards_v4.py",
