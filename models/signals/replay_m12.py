@@ -7,7 +7,11 @@ Per recorded frame the shared schedule (ped_assist/scheduler.py) decides which m
 models/context/context_state.py. A PedAssist session (deployment/ios/replay.py) supplies, per frame: the canonical
 image, its capture timestamp, intrinsics (focal length -> SpatialConfig.focal_ratio), gravity (-> horizon) and the
 ARKit pose, from which Model 3's estimator (models/hazards/spatial/walking.py update_walking, pose converted as in
-deployment/ios/make_walk_replay.py: yaw = atan2(f_x, -f_z), position (x, -z)) gives the walking direction. With a
+deployment/ios/make_walk_replay.py: yaw = atan2(f_x, -f_z), position (x, -z)) gives the walking direction. The pose
+goes through Model 3's rejection layer first (PoseFilter, models/hazards/perception/pose_filter.py on
+feat/model3-rgb-baseline, composed as model3_ios_eval.pose_for mode "degraded"): only ARKit tracking "normal" supplies
+a pose, the filtered position is used, and within the filter's hold after a rejected step the position is withheld
+so the estimator falls back to the camera yaw. The frame's camera yaw also carries the signal heads through pans. With a
 plain video the level-camera prior, a 0.75 focal ratio and an unknown walking direction are used, and t = frame / fps.
 
 Model 1 runs give a CrossingObservation (letterbox probability map, no full-resolution resampling), Model 2 runs a
@@ -20,6 +24,7 @@ with --overlay, <out>/overlay.mp4. Recordings are private: keep the outputs outs
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import math
 import sys
@@ -80,6 +85,25 @@ def frames(source: Path, start: float, end: float | None, loaders: Path):
                "tracking": "unknown", "frame_id": i - 1}
 
 
+def load_pose_filter(path: Path | None):
+    if path is None:
+        return None
+    spec = importlib.util.spec_from_file_location("pose_filter", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.PoseFilter()
+
+
+def pose_for(pf, f):
+    """(yaw, position or None, yaw usable) as model3_ios_eval.pose_for(mode="degraded")."""
+    if f["yaw"] is None or f["tracking"] != "normal":
+        return None, None, False
+    if pf is None:
+        return f["yaw"], f["position"], True
+    corrected, _ = pf.update(f["t"], f["position"])
+    return f["yaw"], (None if pf.degraded(f["t"]) else corrected), True
+
+
 def load_model1(weights: Path, device):
     from torchvision.models.segmentation import lraspp_mobilenet_v3_large
     ck = torch.load(weights, map_location=device)
@@ -116,6 +140,8 @@ def main():
     ap.add_argument("--start", type=float, default=0.0, help="seconds from the start of the recording")
     ap.add_argument("--end", type=float, default=None)
     ap.add_argument("--overlay", action="store_true")
+    ap.add_argument("--pose-filter", type=Path, default=ROOT / "models/hazards/perception/pose_filter.py",
+                    help="Model 3's pose_filter.py (feat/model3-rgb-baseline); 'none' to use the raw ARKit pose")
     ap.add_argument("--loaders", type=Path, default=ROOT / "deployment" / "ios",
                     help="folder with Daniel's replay.py / recording.py (feat/ios-deployment or the session package)")
     a = ap.parse_args()
@@ -124,6 +150,7 @@ def main():
     m1, m1_size = load_model1(a.m1, device)
     m2 = YOLO(str(a.m2))
     a.out.mkdir(parents=True, exist_ok=True)
+    pf = None if str(a.pose_filter).lower() == "none" else load_pose_filter(a.pose_filter)
     sched, ctx, sig, walk_state = Scheduler(), ContextState(), SignalInterpreter(), new_walking()
     log, changes, writer = open(a.out / "timeline.jsonl", "w"), [], None
     last_state, last_mode, cross = None, None, None
@@ -132,8 +159,8 @@ def main():
         H, W = img.shape[:2]
         cfg = SpatialConfig() if f["K"] is None else replace(SpatialConfig(), focal_ratio=float(f["K"][0, 0]) / max(W, H))
         hz = horizon_from_gravity(f["gravity"], W, H, cfg) if f["gravity"] is not None else None
-        tracked = f["tracking"] == "normal"
-        psi, sd, state = update_walking(walk_state, t, f["yaw"] if tracked else None, f["position"] if tracked else None)
+        yaw, position, tracked = pose_for(pf, f)
+        psi, sd, state = update_walking(walk_state, t, yaw, position)
         walking = Walking(psi, sd, state, f["tracking"])
         mode = ctx.at(t).crossing_mode
         due = sched.due(i, mode)
@@ -142,6 +169,7 @@ def main():
                 cross = observe_crossing(run_model1(m1, m1_size, img, device), W, H, t, hz, cfg, walking)
                 ctx.add_model1(cross)
                 log.write(json.dumps({"model": 1, "frame": f["frame_id"], "rel": round(f["rel"], 3),
+                                      "walk": [walking.state, round(math.degrees(psi), 1), round(math.degrees(sd), 1)],
                                       **clean(asdict(cross))}) + "\n")
             except Exception as e:  # noqa: BLE001  a failed run is absent, not empty
                 log.write(json.dumps({"model": 1, "frame": f["frame_id"], "error": repr(e)}) + "\n")
@@ -152,9 +180,11 @@ def main():
                 log.write(json.dumps({"model": 2, "frame": f["frame_id"], "error": repr(e)}) + "\n")
                 dets = None
             if dets is not None:
-                obs = sig.update(dets, t, W, H, hz, ctx.at(t), walking, cfg)
+                obs = sig.update(dets, t, W, H, hz, ctx.at(t), walking, cfg, camera_yaw=yaw if tracked else None)
                 ctx.add_model2(t, obs, dets)
                 log.write(json.dumps({"model": 2, "frame": f["frame_id"], "rel": round(f["rel"], 3),
+                                      "walk": [walking.state, round(math.degrees(psi), 1), round(math.degrees(sd), 1)],
+                                      "mode": ctx.at(t).crossing_mode,
                                       "dets": [(d.cls, round(d.conf, 3), [round(v) for v in d.xyxy]) for d in dets],
                                       "per_head": {str(k): v for k, v in obs.per_head.items()},
                                       **clean({k: v for k, v in asdict(obs).items() if k != "per_head"})}) + "\n")

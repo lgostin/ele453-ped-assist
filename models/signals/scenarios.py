@@ -113,8 +113,37 @@ def both_directions():
 KNOWN_WALK = Walking(psi=math.radians(-20), sd=math.radians(3), state="walking", tracking="normal")
 
 
-def sc(fn, walking=None, crossing_deg=None, queries=()):
-    return lambda: {"runs": fn(), "walking": walking, "crossing_deg": crossing_deg, "queries": list(queries)}
+# Camera pans. pan_deg(t): camera yaw right of the (fixed) walking direction. A head at world bearing b (from the
+# walking direction) is then at camera bearing b - pan, and the walking estimator gives psi = -pan.
+def swing(t):
+    return 20.0 * math.sin(math.pi * t)            # +-20 degrees, 2 s period, up to 63 degrees / s (8 per run)
+
+
+def turn_after_crossing(t):
+    return min(max((t - 1.0) / 0.4, 0.0), 1.0) * 20.0   # 20 degrees right between 1.0 and 1.4 s
+
+
+def panned(pan, heads, rate=7.5, duration=3.0):
+    """heads: [(cls, world bearing)]; the camera pans by pan(t) degrees."""
+    return runs(duration, rate, lambda t: [det(c, x_for_bearing(b - pan(t))) for c, b in heads])
+
+
+def walking_for(pan):
+    return lambda t: Walking(psi=math.radians(-pan(t)), sd=math.radians(3), state="walking", tracking="normal")
+
+
+def yaw_for(pan):
+    return lambda t: math.radians(pan(t))
+
+
+def sc(fn, walking=None, crossing_deg=None, queries=(), camera_yaw=None):
+    """walking and camera_yaw: a value for the whole scenario or a function of the run time."""
+    return lambda: {"runs": fn(), "walking": walking, "crossing_deg": crossing_deg, "queries": list(queries),
+                    "camera_yaw": camera_yaw}
+
+
+def at(v, t):
+    return v(t) if callable(v) else v
 
 
 SCENARIOS = {
@@ -139,6 +168,16 @@ SCENARIOS = {
     "competing_countdown": sc(competing_countdown),
     "both_directions_ahead": sc(both_directions, crossing_deg=0.0),
     "both_directions_crossing_right": sc(both_directions, crossing_deg=25.0),
+    # the head ahead shows go while the phone swings +-20 degrees: with the ARKit yaw the head keeps its id
+    "pan_swing_with_yaw": sc(lambda: panned(swing, [("ped_go", 0.0)]), walking=walking_for(swing),
+                             camera_yaw=yaw_for(swing)),
+    # the same without a yaw (tracking not normal): association restarts, WALK is not reached
+    "pan_swing_without_yaw": sc(lambda: panned(swing, [("ped_go", 0.0)]), walking=walking_for(swing)),
+    # Model 1 saw the crossing straight ahead (0 degrees); the phone then turns 20 degrees right before and during
+    # the Model 2 runs: the head on the crossing (go) stays selected, not the one now on the camera axis (stop)
+    "pan_after_crossing_seen": sc(lambda: panned(turn_after_crossing, [("ped_go", 0.0), ("ped_stop", 20.0)]),
+                                  walking=walking_for(turn_after_crossing), crossing_deg=0.0,
+                                  camera_yaw=yaw_for(turn_after_crossing)),
 }
 
 
@@ -151,5 +190,6 @@ def play(name):
     sc_, si, cross = SCENARIOS[name](), SignalInterpreter(), Crossing()
     if sc_["crossing_deg"] is not None:
         cross.angle_deg = sc_["crossing_deg"]
-    out = [(t, si.update(d, t, W, H, crossing=cross, walking=sc_["walking"])) for t, d in sc_["runs"]]
+    out = [(t, si.update(d, t, W, H, crossing=cross, walking=at(sc_["walking"], t),
+                         camera_yaw=at(sc_["camera_yaw"], t))) for t, d in sc_["runs"]]
     return out, [(q, si.state_at(q)) for q in sc_["queries"]]

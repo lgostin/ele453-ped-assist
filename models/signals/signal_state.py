@@ -21,6 +21,12 @@ closest is chosen (ties: lower head id). Any other head within the ambiguity win
 differs (including unknown and countdown-only heads, e.g. both directions of a crossing in view) makes the result
 unknown. Without a crossing direction the window widens to the walking direction's 1-sigma.
 
+Camera pans between runs: head association is by image distance (heads.py), and a head 40 px wide moves by more
+than its own size when the phone turns ~2 degrees between runs. When the frame's ARKit camera yaw is given, the
+tracked heads are first moved by the yaw change since the previous run (a rotation about the vertical through the
+horizon geometry), so a head keeps its id and history through a pan. Without a yaw (tracking not normal, or a plain
+video) no compensation is applied and a fast pan restarts the heads (they need MIN_GO_SPAN_S again before WALK).
+
 `state_at(t)` is what an alert manager should read between runs: the last observation, downgraded to unknown once
 no Model 2 run has completed for MAX_RUN_AGE_S (a stale WALK is never repeated).
 """
@@ -30,7 +36,8 @@ import math
 from dataclasses import dataclass, field, replace
 
 from models.context.crossing import Walking
-from models.hazards.spatial.geometry import Horizon, SpatialConfig, focal_px, image_to_horizon, pitch, prior_horizon
+from models.hazards.spatial.geometry import (Horizon, SpatialConfig, focal_px, horizon_to_image, image_to_horizon, pitch,
+                                             prior_horizon)
 from models.signals.heads import HeadTracker
 
 DECISION_CONF = 0.40      # PTL (unseen) at 0.40: 96.8 % correct on lit signals, 0/241 non-go called go (clean)
@@ -91,16 +98,38 @@ class SignalInterpreter:
         self.cfg = cfg or SpatialConfig()
         self.tracker = HeadTracker()
         self.last: SignalObservation | None = None
+        self.last_yaw: float | None = None
+
+    def _rotate_heads(self, d_yaw: float, hz: Horizon, W: int, H: int, cfg: SpatialConfig):
+        """Move the tracked heads' boxes as the camera turned right by d_yaw radians since the last run."""
+        hz0 = hz._replace(heading=0.0)
+        k = focal_px(W, H, cfg) / math.cos(pitch(hz, W, H, cfg))
+        for h in self.tracker.heads.values():
+            u, v = image_to_horizon(*h.centre, hz0, W, H)
+            b = math.atan(float(u) / k) - d_yaw
+            if abs(b) >= math.radians(85):
+                continue
+            x, y = horizon_to_image(k * math.tan(b), float(v), hz0, W, H)
+            dx, dy = float(x) - h.centre[0], float(y) - h.centre[1]
+            h.box = (h.box[0] + dx, h.box[1] + dy, h.box[2] + dx, h.box[3] + dy)
 
     def update(self, dets, t: float, W: int, H: int, hz: Horizon | None = None, crossing=None,
-               walking: Walking | None = None, cfg: SpatialConfig | None = None) -> SignalObservation:
+               walking: Walking | None = None, cfg: SpatialConfig | None = None,
+               camera_yaw: float | None = None) -> SignalObservation:
         """One completed Model 2 run. dets: its detections (canonical frame pixels, detector floor 0.25, NMS IoU 0.45;
         the 0.40 decision threshold is applied here). t: capture time of the run's frame. hz: horizon from gravity.
         crossing: the latest CrossingObservation or CrossingContext (its angle_deg, when known, is the target).
-        walking: Model 3's walking-direction estimate. cfg: SpatialConfig with the frame's focal length."""
+        walking: Model 3's walking-direction estimate. cfg: SpatialConfig with the frame's focal length.
+        camera_yaw: the frame's ARKit camera yaw (radians, right positive, same convention as the walking estimator),
+        or None when tracking is not normal; used only to carry head boxes through a pan."""
         cfg = cfg or self.cfg
         walking = walking or Walking()
         hz = hz or prior_horizon(W, H, cfg)
+        if camera_yaw is not None and self.last_yaw is not None:
+            d = (camera_yaw - self.last_yaw + math.pi) % (2 * math.pi) - math.pi
+            if abs(d) > 1e-9:
+                self._rotate_heads(d, hz, W, H, cfg)
+        self.last_yaw = camera_yaw
         heads = self.tracker.update([d for d in dets if d.conf >= DECISION_CONF], t)
         obs = SignalObservation(t, heads=len(heads), walking_state=walking.state)
         crossing_deg = getattr(crossing, "angle_deg", math.nan) if crossing is not None else math.nan

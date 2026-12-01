@@ -172,8 +172,26 @@ def test_head_is_followed_while_the_camera_pans():
     assert seq[-1][1].state == "walk" and len({o.head_id for _, o in seq if o.head_id}) == 1
 
 
+def test_head_keeps_its_history_through_a_fast_pan_with_the_camera_yaw():
+    seq, _ = play("pan_swing_with_yaw")
+    assert {o.head_id for _, o in seq} == {1}
+    assert first_time(seq, "walk") is not None and first_time(seq, "walk") <= 0.6
+    assert all(o.state == "walk" for t, o in seq if t >= 0.6)
+
+
+def test_fast_pan_without_yaw_restarts_the_heads_and_never_walks():
+    seq, _ = play("pan_swing_without_yaw")
+    assert len({o.head_id for _, o in seq}) > 1 and all(o.state != "walk" for _, o in seq)
+
+
+def test_pan_between_model1_and_model2_keeps_the_crossing_head():
+    seq, _ = play("pan_after_crossing_seen")
+    assert all(o.head_id == 1 and abs(o.bearing_deg) < 1 for _, o in seq)
+    assert seq[-1][1].state == "walk" and all(o.state == "walk" for t, o in seq if t >= 0.6)
+
+
 def test_every_scenario_is_defined():
-    assert len(SCENARIOS) == 21
+    assert len(SCENARIOS) == 24
 
 
 # --------------------------------------------------------------------------- crossing context
@@ -182,6 +200,29 @@ def test_crossing_mode_hysteresis():
     assert not ctx.at(0.5).crossing_mode
     ctx.add_model1(observe_crossing(crosswalk_prob(0, 6, 8, 2.5, 0), W, H, 1.0, HZ, CFG, WALK0))
     assert ctx.at(1.0).crossing_mode and ctx.at(3.9).crossing_mode and not ctx.at(4.1).crossing_mode
+
+
+def test_state_at_does_not_refresh_crossing_mode():
+    si, ctx = SignalInterpreter(), ContextState()
+    for i in range(8):                       # WALK from completed runs until 0.93 s
+        t = i / 7.5
+        ctx.add_model2(t, si.update([det("ped_go", x_for_bearing(0))], t, W, H, walking=WALK0))
+    last = 7 / 7.5
+    assert si.state_at(last).state == "walk"
+    for q in (1.0, 1.5, 2.0, 3.0, 3.9):     # an alert loop polling between runs
+        ctx.add_model2(q, si.state_at(q))
+    assert ctx.at(last + 2.9).crossing_mode and not ctx.at(last + 3.1).crossing_mode
+
+
+def test_crossing_direction_is_stable_when_the_camera_pans_between_model1_runs():
+    ctx = ContextState()
+    for i, pan in enumerate([0.0, 7.0, 14.0, 20.0, 20.0]):   # camera turns right; the walking direction does not
+        walking = Walking(math.radians(-pan), math.radians(3), "walking", "normal")
+        o = observe_crossing(crosswalk_prob(0, 6, 8, 2.5, 0, psi_deg=-pan), W, H, i / 3, HZ, CFG, walking)
+        assert abs(o.angle_deg) < 5 and o.aligned
+        ctx.add_model1(o)
+    c = ctx.at(4 / 3)
+    assert abs(c.angle_deg) < 5 and c.angle_r > 0.98 and c.aligned
 
 
 def _obs(t, angle):

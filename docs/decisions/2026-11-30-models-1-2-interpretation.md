@@ -78,8 +78,15 @@ Fixtures: `tests/fixtures/interpretation/` now holds 21 signal scenarios (with `
 6 crossing cases (including a camera turned 15° from the walking direction and an unknown walking direction),
 3 context cases and the 300-frame schedule. Signal speech stays off until integrated validation.
 
-Open questions for the port: (1) the per-head `none` on a missed detection now ends WALK at once, so a single
-missed run makes WALK → unknown → WALK flicker; the alert manager's cooldown should absorb it, or the team picks a
-short grace (e.g. one run). (2) Which tracking states count as `normal` for the walking estimator (the replay passes
-pose only when ARKit tracking is `normal`). (3) Whether `state_at` should also be fed into crossing-mode evidence
-(today only decided `update` results are).
+Interface decisions (Daniel, review of 31cfb2a): WALK ends at the first completed run without go, no grace period;
+only ARKit tracking `normal` supplies new pose measurements, through Model 3's pose rejection and fallback
+(PoseFilter, "degraded" composition); `state_at()` never refreshes crossing-mode evidence, only fresh completed
+observations do (`ContextState.add_model2` ignores an observation older than the run time).
+
+Camera pans between runs: crossing angles and head bearings are measured from the walking direction, so a pan
+between a Model 1 and a Model 2 run does not move the target. Head association is by image distance, and a far head
+(about 40 px) moves more than its own size when the phone turns about 2 degrees between runs, so
+`SignalInterpreter.update` takes the frame's ARKit `camera_yaw` (optional) and moves the tracked heads by the yaw
+change before matching. Without a yaw the heads restart in a fast pan and WALK is not reached (safe, but late).
+Fixtures: `pan_swing_with_yaw` (+-20 degrees, up to 63 degrees/s), `pan_swing_without_yaw`, `pan_after_crossing_seen`;
+the pan scenarios carry walking and camera yaw per run.

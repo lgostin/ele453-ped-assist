@@ -34,7 +34,7 @@ sys.path.insert(0, str(ROOT))
 from models.context.context_state import ContextState  # noqa: E402
 from models.context.crossing import CrossingObservation, Walking, observe_crossing  # noqa: E402
 from models.hazards.spatial.geometry import SpatialConfig, prior_horizon  # noqa: E402
-from models.signals.scenarios import SCENARIOS, H, W, play  # noqa: E402
+from models.signals.scenarios import at, SCENARIOS, H, W, play  # noqa: E402
 from ped_assist.scheduler import Scheduler  # noqa: E402
 from tests.models.test_interpretation import crosswalk_prob  # noqa: E402
 
@@ -68,12 +68,19 @@ def expected(o):
 def signal_fixture(name):
     sc = SCENARIOS[name]()
     seq, queries = play(name)
-    return {"frame": [W, H], "horizon": "prior (level camera)", "walking": walking_json(sc["walking"]),
-            "crossing_deg": sc["crossing_deg"],
-            "runs": [{"t": round(t, 6), "detections": [{"cls": d.cls, "conf": d.conf, "xyxy": list(d.xyxy)}
-                                                      for d in dets], "expected": expected(o)}
-                     for (t, dets), (_, o) in zip(sc["runs"], seq)],
+    per_run = callable(sc["walking"]) or callable(sc["camera_yaw"])
+    out = {"frame": [W, H], "horizon": "prior (level camera)",
+           "walking": None if per_run else walking_json(sc["walking"]), "crossing_deg": sc["crossing_deg"],
+           "runs": [{"t": round(t, 6), "detections": [{"cls": d.cls, "conf": d.conf, "xyxy": list(d.xyxy)}
+                                                     for d in dets], "expected": expected(o)}
+                    for (t, dets), (_, o) in zip(sc["runs"], seq)],
             "queries": [{"t": q, "expected": expected(o)} for q, o in queries]}
+    if per_run:   # walking and camera yaw given per run
+        for r in out["runs"]:
+            y = at(sc["camera_yaw"], r["t"])
+            r["walking"] = walking_json(at(sc["walking"], r["t"]))
+            r["camera_yaw_deg"] = None if y is None else math.degrees(y)
+    return out
 
 
 def crossing_fixture(args, psi_deg, walking):
@@ -130,7 +137,9 @@ def main():
         f"{len(SCENARIOS)} signal scenarios, {len(CROSSING_CASES)} crossing cases, {len(CONTEXT_CASES)} context "
         "cases, 300 scheduled frames. Format and tolerances: see the script's docstring.\n\n"
         "Notes for the port: `walking: null` means the default `Walking()` (psi 0, sd 25 degrees, state unknown); "
-        "axial angles are folded into [-90, 90), so -90 and 90 are the same axis and compare modulo 180.\n")
+        "axial angles are folded into [-90, 90), so -90 and 90 are the same axis and compare modulo 180. "
+        "Pan scenarios carry `walking` and `camera_yaw_deg` per run (top-level `walking` is then null); "
+        "`camera_yaw_deg: null` means no ARKit yaw for that run.\n")
     print("wrote", a.out)
 
 
