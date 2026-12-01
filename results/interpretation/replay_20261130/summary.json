@@ -1,0 +1,307 @@
+[
+ {
+  "session": "20261130-151440",
+  "frames": 25460,
+  "duration_s": 848.4,
+  "model1_runs": 2862,
+  "model1_errors": 0,
+  "model2_runs": 1882,
+  "model2_errors": 0,
+  "model1_ms_median": 26.0,
+  "model2_ms_median": 12.0,
+  "tracking_normal_ticks": 1.0,
+  "walking_state_at_m2": {
+   "unknown": 85,
+   "walking": 1651,
+   "stationary": 84,
+   "assumed": 62
+  },
+  "stale_refreshes": 0,
+  "m2_runs_with_class_ge_0.40": {
+   "veh_unknown": 70,
+   "ped_stop": 57,
+   "veh_red": 48,
+   "aps_button": 100,
+   "ped_go": 1,
+   "ped_countdown": 35,
+   "veh_green": 10,
+   "ped_unknown": 4
+  },
+  "signal_states": {
+   "none": 1550,
+   "unknown": 286,
+   "dont_walk": 46
+  },
+  "unknown_reasons": {
+   "": 183,
+   "no head towards the crossing": 41,
+   "recent DON'T WALK not seen": 24,
+   "competing heads disagree": 38
+  },
+  "walk_episodes": [],
+  "walk_runs": 0,
+  "walk_episodes_under_1s": 0,
+  "dont_walk_episodes": 7,
+  "dont_walk_runs": 46,
+  "walk_confirmation_s": {
+   "n": 0,
+   "median": null,
+   "max": null
+  },
+  "heads_tracked": 41,
+  "head_runs_median": 15.0,
+  "selected_head_switches": 29,
+  "selected_head_switches_same_state": 0,
+  "pan_rate_deg_s": {
+   "median": 5.8,
+   "p95": 34.4,
+   "max": 117.3
+  },
+  "fast_pans_with_a_head": 7,
+  "fast_pans_head_kept": 7,
+  "model1_present_fraction": 0.109,
+  "model1_angle_known_fraction": 0.834,
+  "model1_aligned": {
+   "None": 111,
+   "True": 147,
+   "False": 55
+  },
+  "crossing_mode_episodes": 16,
+  "crossing_mode_fraction": 0.19,
+  "crossing_mode_episode_s": {
+   "median": 4.5,
+   "max": 70.0
+  },
+  "mode_without_fresh_evidence": 0
+ },
+ {
+  "session": "20261130-185958",
+  "frames": 17615,
+  "duration_s": 588.6,
+  "model1_runs": 2118,
+  "model1_errors": 0,
+  "model2_runs": 1756,
+  "model2_errors": 0,
+  "model1_ms_median": 27.0,
+  "model2_ms_median": 11.0,
+  "tracking_normal_ticks": 1.0,
+  "walking_state_at_m2": {
+   "unknown": 26,
+   "walking": 1603,
+   "stationary": 127
+  },
+  "stale_refreshes": 0,
+  "m2_runs_with_class_ge_0.40": {
+   "veh_red": 106,
+   "ped_go": 125,
+   "veh_green": 34,
+   "veh_unknown": 21,
+   "aps_button": 54,
+   "ped_stop": 179,
+   "ped_countdown": 6,
+   "ped_unknown": 4
+  },
+  "signal_states": {
+   "none": 1117,
+   "unknown": 496,
+   "walk": 18,
+   "dont_walk": 125
+  },
+  "unknown_reasons": {
+   "": 272,
+   "competing heads disagree": 144,
+   "no head towards the crossing": 60,
+   "recent DON'T WALK not seen": 20
+  },
+  "walk_episodes": [
+   {
+    "start": 46.299,
+    "end": 46.299,
+    "runs": 1,
+    "head": 1,
+    "head_changes": 0,
+    "go_conf_median": 0.7,
+    "bearing_deg": 5.6,
+    "crossing_mode": true,
+    "walking": "walking",
+    "yaw_range_deg": 0.0,
+    "other_heads": [],
+    "ended_by": "unknown (state)"
+   },
+   {
+    "start": 50.332,
+    "end": 50.332,
+    "runs": 1,
+    "head": 1,
+    "head_changes": 0,
+    "go_conf_median": 0.7,
+    "bearing_deg": 0.4,
+    "crossing_mode": true,
+    "walking": "walking",
+    "yaw_range_deg": 0.0,
+    "other_heads": [],
+    "ended_by": "unknown (state)"
+   },
+   {
+    "start": 50.799,
+    "end": 50.799,
+    "runs": 1,
+    "head": 1,
+    "head_changes": 0,
+    "go_conf_median": 0.6,
+    "bearing_deg": -1.5,
+    "crossing_mode": true,
+    "walking": "walking",
+    "yaw_range_deg": 0.0,
+    "other_heads": [],
+    "ended_by": "unknown (state)"
+   },
+   {
+    "start": 65.432,
+    "end": 65.432,
+    "runs": 1,
+    "head": 8,
+    "head_changes": 0,
+    "go_conf_median": 0.4,
+    "bearing_deg": 9.7,
+    "crossing_mode": true,
+    "walking": "walking",
+    "yaw_range_deg": 0.0,
+    "other_heads": [],
+    "ended_by": "unknown (state)"
+   },
+   {
+    "start": 67.299,
+    "end": 67.432,
+    "runs": 2,
+    "head": 11,
+    "head_changes": 0,
+    "go_conf_median": 0.5,
+    "bearing_deg": 0.5,
+    "crossing_mode": true,
+    "walking": "walking",
+    "yaw_range_deg": 0.2,
+    "other_heads": [],
+    "ended_by": "unknown (state)"
+   },
+   {
+    "start": 67.965,
+    "end": 67.965,
+    "runs": 1,
+    "head": 11,
+    "head_changes": 0,
+    "go_conf_median": 0.6,
+    "bearing_deg": 2.0,
+    "crossing_mode": true,
+    "walking": "walking",
+    "yaw_range_deg": 0.0,
+    "other_heads": [],
+    "ended_by": "unknown (state)"
+   },
+   {
+    "start": 69.299,
+    "end": 69.465,
+    "runs": 2,
+    "head": 12,
+    "head_changes": 0,
+    "go_conf_median": 0.5,
+    "bearing_deg": 15.7,
+    "crossing_mode": true,
+    "walking": "walking",
+    "yaw_range_deg": 2.1,
+    "other_heads": [],
+    "ended_by": "unknown (state)"
+   },
+   {
+    "start": 326.698,
+    "end": 327.098,
+    "runs": 4,
+    "head": 43,
+    "head_changes": 0,
+    "go_conf_median": 0.5,
+    "bearing_deg": 10.5,
+    "crossing_mode": true,
+    "walking": "walking",
+    "yaw_range_deg": 2.9,
+    "other_heads": [],
+    "ended_by": "unknown (state)"
+   },
+   {
+    "start": 349.031,
+    "end": 349.164,
+    "runs": 2,
+    "head": 46,
+    "head_changes": 0,
+    "go_conf_median": 0.8,
+    "bearing_deg": -3.0,
+    "crossing_mode": true,
+    "walking": "walking",
+    "yaw_range_deg": 3.6,
+    "other_heads": [],
+    "ended_by": "unknown (state)"
+   },
+   {
+    "start": 349.431,
+    "end": 349.564,
+    "runs": 2,
+    "head": 46,
+    "head_changes": 0,
+    "go_conf_median": 0.8,
+    "bearing_deg": -7.8,
+    "crossing_mode": true,
+    "walking": "walking",
+    "yaw_range_deg": 2.0,
+    "other_heads": [],
+    "ended_by": "unknown (state)"
+   },
+   {
+    "start": 350.098,
+    "end": 350.098,
+    "runs": 1,
+    "head": 46,
+    "head_changes": 0,
+    "go_conf_median": 0.7,
+    "bearing_deg": -1.6,
+    "crossing_mode": true,
+    "walking": "walking",
+    "yaw_range_deg": 0.0,
+    "other_heads": [],
+    "ended_by": "unknown (state)"
+   }
+  ],
+  "walk_runs": 18,
+  "walk_episodes_under_1s": 11,
+  "dont_walk_episodes": 23,
+  "dont_walk_runs": 125,
+  "walk_confirmation_s": {
+   "n": 18,
+   "median": 0.1,
+   "max": 3.9
+  },
+  "heads_tracked": 77,
+  "head_runs_median": 16.0,
+  "selected_head_switches": 78,
+  "selected_head_switches_same_state": 14,
+  "pan_rate_deg_s": {
+   "median": 8.5,
+   "p95": 39.4,
+   "max": 295.6
+  },
+  "fast_pans_with_a_head": 42,
+  "fast_pans_head_kept": 42,
+  "model1_present_fraction": 0.177,
+  "model1_angle_known_fraction": 0.834,
+  "model1_aligned": {
+   "None": 93,
+   "False": 91,
+   "True": 190
+  },
+  "crossing_mode_episodes": 22,
+  "crossing_mode_fraction": 0.306,
+  "crossing_mode_episode_s": {
+   "median": 3.0,
+   "max": 38.0
+  },
+  "mode_without_fresh_evidence": 0
+ }
+]

@@ -90,3 +90,90 @@ between a Model 1 and a Model 2 run does not move the target. Head association i
 change before matching. Without a yaw the heads restart in a fast pan and WALK is not reached (safe, but late).
 Fixtures: `pan_swing_with_yaw` (+-20 degrees, up to 63 degrees/s), `pan_swing_without_yaw`, `pan_after_crossing_seen`;
 the pan scenarios carry walking and camera yaw per run.
+
+## Validation 2026-12-01: real-recording replay (review of 262a44c)
+
+**What this is and is not.** The two recordings are not annotated. Every number below describes what the pipeline
+did (how often it said WALK, for how long, under which conditions); none of it is an accuracy, precision or recall
+figure. WALK and DON'T WALK episodes are listed for manual review against the frames, which only the team does on its
+own machines (the recordings and frames are private and were not copied anywhere else).
+
+### Conditions
+
+| item | value |
+|---|---|
+| reference code | `feat/interpretation-m12` at 5b62fce (interpretation), replay tooling d576812 |
+| sessions | 20261130-151440 (day, 848.4 s, 25,460 frames), 20261130-185958 (night, 588.6 s, 17,615 frames); Daniel's no-depth package, tar and manifest SHA-256 verified (`46e17383…`, `1202cc44…`), loaders `feat/ios-deployment` 3cd1759 |
+| per-frame inputs | capture timestamps, canonical 1440 × 1920 frames, intrinsics (focal ratio fx / 1920 per frame), gravity horizon, ARKit pose through Model 3's PoseFilter (`pose_filter.py` from `feat/model3-rgb-baseline`, "degraded" composition, tracking `normal` only), camera yaw to the signal interpreter |
+| models | Model 1 `lraspp_mbv3_all_512_v2` (d6bf7675), Model 2 `yolov8s_640_masked_v2` (76159fc4, Ultralytics 8.4.220, imgsz 640, conf 0.25, NMS 0.45); decision threshold 0.40 |
+| schedule | shared scheduler: Model 1 every 10 / 6 frames, Model 2 every 30 / 4 frames (normal / crossing mode), counted from each model's last run |
+| machine | Windows desktop, RTX 5060 Ti, torch 2.11 + CUDA 12.8; timings are not phone timings |
+| command | `replay_m12.py <session> --loaders <package>/tools --pose-filter <pose_filter.py> --snapshots`, then `summarize_replay.py`; full table in `results/interpretation/replay_20261130/summary.md` |
+
+Two full runs of the same code gave identical model outputs (all 5,594 / 4,463 timeline lines), so the replay is
+deterministic on this machine.
+
+### Results
+
+| | day | night |
+|---|---|---|
+| Model 1 / Model 2 completed runs (errors) | 2,862 / 1,882 (0) | 2,118 / 1,756 (0) |
+| ARKit tracking normal; walking state at Model 2 runs | 100 %; walking 88 %, stationary 4 %, assumed 3 %, unknown 5 % | 100 %; walking 91 %, stationary 7 %, unknown 1 % |
+| Model 2 runs with ped_go ≥ 0.40 / ped_stop ≥ 0.40 | 1 / 57 | 125 / 179 |
+| runs with state WALK / DON'T WALK / unknown / none | 0 / 46 / 286 / 1,550 | 18 / 125 / 496 / 1,117 |
+| WALK episodes (longest) | 0 | 11 (4 runs, 0.4 s) |
+| crossing mode: share of time, episodes, median length | 19 %, 16, 4.5 s | 31 %, 22, 3.0 s |
+| state_at() refreshes of crossing-mode evidence (polled every frame) | 0 | 0 |
+| crossing mode at a run without a fresh observation within 3 s | 0 | 0 |
+| fast pans (≥ 30°/s between Model 2 runs) with a tracked head; head kept | 7; 7 | 42; 42 |
+
+**False WALK.** One WALK was wrong by the rules' own intent and is fixed (7ddf096, 5b62fce). Night, 105.2 s: a go
+head 14° from the crossing direction was announced while a head at 4° had been DON'T WALK 0.27 s earlier; that head
+was not detected for one decision window (a flashing or missed stop at night), its state became `none`, and it left
+the rival check. A head that was DON'T WALK within WINDOW_S and is not seen now is now "held": it is never followed,
+but it stays in the rival check as DON'T WALK. In the replays this removes that WALK and changes nothing else except
+`none` → `unknown` runs (24 day, 25 night) while a held head is in view; DON'T WALK counts are unchanged. Regression
+scenarios `stop_head_unseen_rival_go` (WALK at 2.27 s before the fix, never after) and `stop_head_unseen_rival_stop`.
+After the fix, no WALK run has a DON'T WALK head within 1.5 s before it. The remaining 11 night WALK episodes
+(46.3, 50.3, 50.8, 65.4, 67.3–67.4, 68.0, 69.3–69.5, 326.7–327.1, 349.0–349.2, 349.4–349.6, 350.1 s) have go
+confidences 0.4–0.8, bearings −8° to +16° and no rival head; whether each is a real WALK needs the frames
+(`<replay out>/snapshots/*_walk.jpg`), which this review did not inspect.
+
+**Signal-head association and temporal confirmation.** WALK never lasts: every night episode ends at the next run with
+an `unknown` state. Two causes, both upstream of the decision rules (which behave as specified: WALK needs fresh go,
+and one completed run without go ends it):
+1. Detector confidence. At night the go confidence on the same head moves across 0.40 from run to run (e.g. 0.71,
+   0.65, 0.59, 0.36, 0.25, 0.62 at 46–48 s), and the runs below 0.40 count as misses. By day ped_go reaches 0.40 in 1 of
+   1,882 runs (5 more between 0.25 and 0.40); the day recording never yields WALK. Whether WALK phases were in view by
+   day is not known without annotation.
+2. Association breaks from camera pitch. Between consecutive 7.5 Hz runs with one signal detection each (107 pairs at
+   night), the box centre moves more than one head size in 29 % of pairs, mostly vertically (20 %; median vertical
+   shift 0.42 head sizes): the phone pitches with each step, about 1,440 px per radian. The yaw compensation covers
+   pans (every fast pan kept its head) but not pitch, so a head often restarts (77 head ids at night, 41 by day) and
+   has to collect two go runs over 0.3 s again. Outside crossing mode (1 Hz) heads restart almost every run, so DON'T
+   WALK, which needs two stops on one head, mostly appears only in crossing mode.
+Both fail towards unknown, not towards WALK. Possible follow-ups, not done here (they change interfaces or need
+training): compensate the full camera rotation between runs (the pose's R_wc instead of the yaw alone), and a
+detector refresh for lit WALK signals by day.
+
+**Flashing.** At night intermittent detection of a steady hand produces the stop / none alternation that the flashing
+rule looks for, so "flashing" is not reliable at night; it does not change the DON'T WALK state.
+
+**Crossing mode.** Entered 38 times, by the crosswalk (Model 1 present in 11 % / 18 % of runs), by pushbuttons
+(aps_button ≥ 0.40 in 100 / 54 runs, some likely on poles away from a crossing) or by a decided signal; it leaves 3 s
+after the last fresh evidence. Stale observations never refreshed it: the replay feeds `state_at()` back into
+`ContextState` on every frame (43,075 polls) and the evidence time never moved.
+
+**Crosswalk orientation under pans.** The crossing direction is relative to the walking direction; the synthetic pan
+tests hold it within 5° while the camera turns 20°. In the recordings the crossing direction is known in 83 % of present
+Model 1 runs; agreement with the true crossing direction cannot be measured without annotation.
+
+**Tests and fixtures.** Full suite on the desktop (Windows, Python venv): 184 passed. 26 signal scenarios, 6 crossing
+cases, 3 context cases and the 300-frame schedule; `tests/models/test_interpretation_fixtures.py` checks that the set is
+complete and that every fixture regenerates to the committed values (1e-6), on Linux and on Windows. The fixtures'
+README names the commit they were generated on, the only line that changes between regenerations.
+
+**Remaining limitations.** No annotation (no accuracy figures); two development walks only (held-out morning walks
+untouched); desktop GPU timings; WALK continuity limited by detector confidence and pitch-induced association breaks;
+flashing unreliable at night; pushbutton detections can enter crossing mode away from crossings. Pedestrian signal
+speech stays disabled.
