@@ -49,12 +49,11 @@ from models.context.seg_cache import letterbox  # noqa: E402
 from models.hazards.spatial.geometry import SpatialConfig  # noqa: E402
 from models.hazards.spatial.walking import horizon_from_gravity, new_walking, update_walking  # noqa: E402
 from models.signals.signal_state import SignalInterpreter  # noqa: E402
-from models.signals.verify import verify  # noqa: E402
+from models.signals.verify import CrossingContextGate, verify  # noqa: E402
 
 # Experimental verification configurations (exp/m2-verification): geometry, colour, crossing context
 CONFIGS = {"E0": (False, False, False), "E1": (True, False, False), "E2": (False, True, False),
            "E3": (False, False, True), "E4": (True, True, True)}
-CONTEXT_S = 3.0   # WALK needs a present Model 1 observation this recent (= the crossing-mode hold)
 from ped_assist.contracts.types import Detection  # noqa: E402
 from ped_assist.scheduler import Scheduler  # noqa: E402
 
@@ -171,7 +170,8 @@ def main():
     last_state, last_mode, cross = None, None, None
     stale_refreshes, last_snap = 0, -math.inf
     use_geo, use_col, use_ctx = CONFIGS[a.verify]
-    last_crosswalk_t = -math.inf
+    gate_ctx = CrossingContextGate()
+    gated_between_runs = 0
     if a.snapshots:
         (a.out / "snapshots").mkdir(exist_ok=True)
     for i, f in enumerate(frames(a.source, a.start, a.end, a.loaders)):
@@ -189,8 +189,7 @@ def main():
                 t_run = time.perf_counter()
                 cross = observe_crossing(run_model1(m1, m1_size, img, device), W, H, t, hz, cfg, walking)
                 ctx.add_model1(cross)
-                if cross.present:
-                    last_crosswalk_t = t
+                gate_ctx.add_model1(cross)
                 log.write(json.dumps({"model": 1, "frame": f["frame_id"], "rel": round(f["rel"], 3),
                                       "ms": round(1000 * (time.perf_counter() - t_run)),
                                       "walk": [walking.state, round(math.degrees(psi), 1), round(math.degrees(sd), 1)],
@@ -211,17 +210,17 @@ def main():
                 v_ms = round(1000 * (time.perf_counter() - t_v), 2)
                 obs = sig.update(kept, t, W, H, hz, ctx.at(t), walking, cfg, camera_yaw=yaw if tracked else None)
                 gate = ""
-                if use_ctx and obs.state == "walk" and t - last_crosswalk_t > CONTEXT_S:
-                    gate = "no recent Model 1 crosswalk"
-                    obs = replace(obs, state="unknown", reason=gate)
-                    sig.last = obs
+                if use_ctx:
+                    gated = gate_ctx.gate(obs, t)
+                    if gated is not obs:
+                        gate, obs = gated.reason, gated
                 ctx.add_model2(t, None if use_ctx else obs, kept)
                 log.write(json.dumps({"model": 2, "frame": f["frame_id"], "rel": round(f["rel"], 3),
                                       "walk": [walking.state, round(math.degrees(psi), 1), round(math.degrees(sd), 1)],
                                       "mode": ctx.at(t).crossing_mode, "ms": ms, "verify_ms": v_ms,
                                       "config": a.verify, "verify": vlog, "gate": gate,
-                                      "crosswalk_age": None if not math.isfinite(last_crosswalk_t)
-                                      else round(t - last_crosswalk_t, 2),
+                                      "crosswalk_age": None if not math.isfinite(gate_ctx.last_crosswalk_t)
+                                      else round(t - gate_ctx.last_crosswalk_t, 2),
                                       "yaw": None if not tracked else round(math.degrees(yaw), 2),
                                       "evidence_t": round(ctx.last_evidence_t - (t - f["rel"]), 3),
                                       "dets": [(d.cls, round(d.conf, 3), [round(v) for v in d.xyxy]) for d in dets],
@@ -251,8 +250,14 @@ def main():
         if ctx.last_evidence_t != before:
             stale_refreshes += 1
             ctx.last_evidence_t = before
+        s_now = sig.state_at(t)
+        if use_ctx:
+            g = gate_ctx.gate(s_now, t)
+            if g is not s_now and s_now.t < t:
+                gated_between_runs += 1
+            s_now = g
         if i % 30 == 0:
-            s_at = sig.state_at(t)
+            s_at = s_now
             log.write(json.dumps({"model": 0, "frame": f["frame_id"], "rel": round(f["rel"], 3),
                                   "mode": ctx.at(t).crossing_mode, "state_at": s_at.state,
                                   "tracking": f["tracking"], "walk": [walking.state, round(math.degrees(psi), 1)],
@@ -265,13 +270,14 @@ def main():
         if a.overlay:
             if writer is None:
                 writer = cv2.VideoWriter(str(a.out / "overlay.mp4"), cv2.VideoWriter_fourcc(*"mp4v"), 30, (W, H))
-            s = sig.state_at(t)
+            s = s_now
             text = f"t {f['rel']:6.1f}  mode {'X' if mode else '-'}  signal {s.state}  walk {walking.state}"
             if cross is not None and cross.present:
                 text += f"  xwalk {cross.side} {cross.angle_deg:+.0f}deg near {cross.near:.1f}"
             cv2.putText(img, text, (20, 60), cv2.FONT_HERSHEY_SIMPLEX, 1.2, (0, 255, 255), 3)
             writer.write(img)
-    log.write(json.dumps({"model": -1, "frames": i + 1, "stale_refreshes": stale_refreshes}) + "\n")
+    log.write(json.dumps({"model": -1, "frames": i + 1, "stale_refreshes": stale_refreshes,
+                          "walk_gated_between_runs": gated_between_runs}) + "\n")
     log.close()
     if writer is not None:
         writer.release()

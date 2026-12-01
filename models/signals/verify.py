@@ -15,6 +15,9 @@ check returns (ok, reason, features) so a replay can log which mechanism rejecte
 """
 from __future__ import annotations
 
+import math
+from dataclasses import replace
+
 import cv2
 import numpy as np
 
@@ -44,6 +47,33 @@ GREEN_BLUE_H = (35, 135)  # hue band green .. cyan .. blue (70..270 degrees)
 COLOUR_REJECT = 0.60      # reject ped_go when this share of the lit pixels is saturated green/cyan/blue
 # Calibration (training + val ped_go boxes): US lunar-white WALK symbols reach 0.60 in 0.4 % (UCI, n = 814) and 2 %
 # (TLoNY, n = 49) of boxes; the green walking figures of the non-US sources in 44-54 % (rf_pedtl, roboflow_pedlight).
+
+
+# Context: WALK needs a present Model 1 crosswalk observation at most CONTEXT_S before the time it is reported (the
+# agreed crossing-mode hold). Enforced on every read of the signal state, also between Model 2 runs.
+CONTEXT_S = 3.0
+
+
+class CrossingContextGate:
+    """Crosswalk context for WALK. Feed every completed Model 1 observation; apply gate() to the SignalObservation
+    of each completed Model 2 run AND to every SignalInterpreter.state_at(t) read between runs, so a WALK whose
+    crosswalk evidence expired after the run is not repeated."""
+
+    def __init__(self, hold_s: float = CONTEXT_S):
+        self.hold_s = hold_s
+        self.last_crosswalk_t = -math.inf
+
+    def add_model1(self, obs) -> None:
+        if obs.present:
+            self.last_crosswalk_t = max(self.last_crosswalk_t, obs.t)
+
+    def active(self, t: float) -> bool:
+        return t - self.last_crosswalk_t <= self.hold_s
+
+    def gate(self, signal_obs, t: float):
+        if signal_obs.state == "walk" and not self.active(t):
+            return replace(signal_obs, state="unknown", flashing=False, reason="no recent Model 1 crosswalk")
+        return signal_obs
 
 
 def geometry(cls, xyxy, W, H):
