@@ -1,6 +1,6 @@
 # Proposal: LiDAR level-change detector v2, steep continuous slopes vs abrupt drops (2026-11-30)
 
-**Status:** proposal only, not implemented. `lidar_levelchange_dev_v1` stays frozen and unchanged (`depth_hazards.py`, `DEPTH`). No network training.
+**Status:** accepted for experimental implementation (2026-11-30). §6 was recorded **before any v2 code was written**. `lidar_levelchange_dev_v1` stays frozen and unchanged (`depth_hazards.py`, `DEPTH`), and so do the v1 tags and day / night results. v2 is not deployed and no Swift port is requested until the independent controlled evaluation. No network training.
 
 ## 1. The failure
 
@@ -86,3 +86,52 @@ Each with tape or level-app measurements and the camera height.
 3. **Edges on slopes:** a kerb or step at the crest and at the foot of a slope; a ramp beside a kerb.
 4. **Stairs from the top:** descended from straight on and at an angle, with rise and run measured.
 5. **Ramps:** a kerb ramp and an accessible ramp, as negatives.
+
+## 6. Pre-registered parameters and acceptance criteria (recorded before implementation)
+
+**Data rule:** both existing walks are **development data** for v2 (the night walk motivated it). Only tomorrow's controlled recordings can give an independent v2 evaluation.
+
+**Parameters.** `DEPTH_V2` is `DEPTH` plus:
+- `gap_cells` $n_g = 2$, which is 0.2 m;
+- `steep_cells` $w = 3$, which is 0.3 m;
+- `steep_grade` 0.35, equal to `min_grade`.
+
+**The new test.** In the hidden-gap branch only (`lo − a > max_gap`), the relaxed grade is accepted when at least one of these holds:
+1. some run of at least $n_g$ consecutive rows strictly between `a` and `lo` is empty;
+2. for some observed row $i$ with $a \le i$ and $i + w \le lo$, row $i + w$ is also observed and $(h_i - h_{i+w}) / (w\,c) \ge 0.35$.
+
+Everything else is v1. No parameter is changed after this point without being reported as a new iteration.
+
+**S. Synthetic** (camera 1.3 m high, pitched down 35°, as in the fixtures; noisy = the fixtures' degradation):
+
+| | criterion | v1 now |
+|---|---|---|
+| S1 | no `elevation_drop` on downhill slopes of 15, 20, 25 and 30 %, clean and noisy | drops on all of 20–30 % |
+| S2 | on all 23 v1 geometry fixtures, the same components as v1's expected values (kinds, and edges within 1 mm), except `slope_down_20pct`, which must give `[]` | (reference) |
+| S3 | an `elevation_drop` within 0.3 m of the true edge wherever v1 finds one. The cases: a 0.10 m step at the crest of a 20 % downhill; a 0.15 m step at the crest of a 10 % and of a 20 % downhill; a 0.12 m kerb 0.6 m below the foot of a 20 % downhill; stairs down from the top at 1.5 m and at 2.0 m | all found. Not found by v1, so not required: a 0.10 m step on a 10 % crest; stairs from 3 m |
+
+**D. Day walk.** Configurations: every frame, plus fused 3A 15 Hz, 3B 5 Hz, LiDAR 15 and 30 Hz.
+
+| | criterion | v1 |
+|---|---|---|
+| D1 | staircase eligible no later than v1 | 1.83 s before the descent every frame, 1.77 s at 15 Hz |
+| D2 | the second flight and both kerb crossings (713 s, 721 s) keep an event wherever v1 has one | |
+| D3 | no more LiDAR events than v1 on sidewalk, indoors and in the parking lot | 0, 0, 1 |
+
+**N. Night walk.**
+
+| | criterion | v1 |
+|---|---|---|
+| N1 | at least 8 of the 10 false drops at 384–395 s removed (every frame) | 10 |
+| N2 | descending stair eligible no later than v1 | 1.70 s every frame, 1.60 s at 15 Hz |
+| N3 | rises unchanged (the test touches drops only) | |
+| N4 | every crossing with a v1 event keeps one | |
+| N5 | no new LiDAR events elsewhere | |
+
+**Both walks:** 100 % of RGB events kept in every fused run, and no eligibility from stale observations.
+
+**C. Cost:** v2 mean detector time at most 10 % above v1, interleaved on the same frames (desktop, one thread).
+
+**Outcome:**
+- all criteria pass: v2 becomes a candidate for the independent controlled evaluation, still not deployed;
+- any criterion fails: report it as is.

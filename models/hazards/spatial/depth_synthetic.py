@@ -104,3 +104,13 @@ def parked_car(at=2.0, x_from=-0.3, x_to=1.6, length=4.0):
 
 def flat():
     return lambda z, x: np.zeros_like(z)
+
+
+def combine(*terrains):
+    """The sum of several height functions (e.g. a step at the crest of a downhill)."""
+    return lambda z, x: sum(t(z, x) for t in terrains)
+
+
+def slope_until(foot=1.0, grade=-0.20):
+    """A slope from under the camera to its foot, then level ground at the foot's height."""
+    return lambda z, x: grade * np.minimum(z, foot)
