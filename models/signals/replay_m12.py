@@ -49,6 +49,12 @@ from models.context.seg_cache import letterbox  # noqa: E402
 from models.hazards.spatial.geometry import SpatialConfig  # noqa: E402
 from models.hazards.spatial.walking import horizon_from_gravity, new_walking, update_walking  # noqa: E402
 from models.signals.signal_state import SignalInterpreter  # noqa: E402
+from models.signals.verify import verify  # noqa: E402
+
+# Experimental verification configurations (exp/m2-verification): geometry, colour, crossing context
+CONFIGS = {"E0": (False, False, False), "E1": (True, False, False), "E2": (False, True, False),
+           "E3": (False, False, True), "E4": (True, True, True)}
+CONTEXT_S = 3.0   # WALK needs a present Model 1 observation this recent (= the crossing-mode hold)
 from ped_assist.contracts.types import Detection  # noqa: E402
 from ped_assist.scheduler import Scheduler  # noqa: E402
 
@@ -147,6 +153,8 @@ def main():
     ap.add_argument("--end", type=float, default=None)
     ap.add_argument("--overlay", action="store_true")
     ap.add_argument("--snapshots", action="store_true")
+    ap.add_argument("--verify", choices=sorted(CONFIGS), default="E0",
+                    help="experimental verification config; E0 = frozen baseline (verdicts are still logged)")
     ap.add_argument("--pose-filter", type=Path, default=ROOT / "models/hazards/perception/pose_filter.py",
                     help="Model 3's pose_filter.py (feat/model3-rgb-baseline); 'none' to use the raw ARKit pose")
     ap.add_argument("--loaders", type=Path, default=ROOT / "deployment" / "ios",
@@ -162,6 +170,8 @@ def main():
     log, changes, writer = open(a.out / "timeline.jsonl", "w"), [], None
     last_state, last_mode, cross = None, None, None
     stale_refreshes, last_snap = 0, -math.inf
+    use_geo, use_col, use_ctx = CONFIGS[a.verify]
+    last_crosswalk_t = -math.inf
     if a.snapshots:
         (a.out / "snapshots").mkdir(exist_ok=True)
     for i, f in enumerate(frames(a.source, a.start, a.end, a.loaders)):
@@ -179,6 +189,8 @@ def main():
                 t_run = time.perf_counter()
                 cross = observe_crossing(run_model1(m1, m1_size, img, device), W, H, t, hz, cfg, walking)
                 ctx.add_model1(cross)
+                if cross.present:
+                    last_crosswalk_t = t
                 log.write(json.dumps({"model": 1, "frame": f["frame_id"], "rel": round(f["rel"], 3),
                                       "ms": round(1000 * (time.perf_counter() - t_run)),
                                       "walk": [walking.state, round(math.degrees(psi), 1), round(math.degrees(sd), 1)],
@@ -194,11 +206,22 @@ def main():
                 log.write(json.dumps({"model": 2, "frame": f["frame_id"], "error": repr(e)}) + "\n")
                 dets = None
             if dets is not None:
-                obs = sig.update(dets, t, W, H, hz, ctx.at(t), walking, cfg, camera_yaw=yaw if tracked else None)
-                ctx.add_model2(t, obs, dets)
+                t_v = time.perf_counter()
+                kept, vlog = verify(dets, img, W, H, use_geo, use_col)
+                v_ms = round(1000 * (time.perf_counter() - t_v), 2)
+                obs = sig.update(kept, t, W, H, hz, ctx.at(t), walking, cfg, camera_yaw=yaw if tracked else None)
+                gate = ""
+                if use_ctx and obs.state == "walk" and t - last_crosswalk_t > CONTEXT_S:
+                    gate = "no recent Model 1 crosswalk"
+                    obs = replace(obs, state="unknown", reason=gate)
+                    sig.last = obs
+                ctx.add_model2(t, None if use_ctx else obs, kept)
                 log.write(json.dumps({"model": 2, "frame": f["frame_id"], "rel": round(f["rel"], 3),
                                       "walk": [walking.state, round(math.degrees(psi), 1), round(math.degrees(sd), 1)],
-                                      "mode": ctx.at(t).crossing_mode, "ms": ms,
+                                      "mode": ctx.at(t).crossing_mode, "ms": ms, "verify_ms": v_ms,
+                                      "config": a.verify, "verify": vlog, "gate": gate,
+                                      "crosswalk_age": None if not math.isfinite(last_crosswalk_t)
+                                      else round(t - last_crosswalk_t, 2),
                                       "yaw": None if not tracked else round(math.degrees(yaw), 2),
                                       "evidence_t": round(ctx.last_evidence_t - (t - f["rel"]), 3),
                                       "dets": [(d.cls, round(d.conf, 3), [round(v) for v in d.xyxy]) for d in dets],
@@ -223,7 +246,8 @@ def main():
                                    f"walking {walking.state}")
                     last_state = key
         before = ctx.last_evidence_t
-        ctx.add_model2(t, sig.state_at(t))      # the alert loop polling between runs: must not refresh crossing mode
+        if not use_ctx:   # with the context gate, signals never refresh crossing mode at all
+            ctx.add_model2(t, sig.state_at(t))  # the alert loop polling between runs: must not refresh crossing mode
         if ctx.last_evidence_t != before:
             stale_refreshes += 1
             ctx.last_evidence_t = before
