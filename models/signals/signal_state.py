@@ -21,8 +21,9 @@ closest is chosen (ties: lower head id). Any other head within the ambiguity win
 differs (including unknown and countdown-only heads, e.g. both directions of a crossing in view) makes the result
 unknown. Without a crossing direction the window widens to the walking direction's 1-sigma.
 A head that was DON'T WALK within the last WINDOW_S but is not seen at the moment (a missed detection, the dark phase
-of a flashing hand) stays in the selection and the rival check as unknown: another head's go is not announced while a
-head at least as close to the target may still show DON'T WALK (found in the 30 November night replay, 105 s).
+of a flashing hand) is "held": it is not followed, but it stays in the rival check as DON'T WALK, so another head's
+go within the window is not announced while that head may still show DON'T WALK (found in the 30 November night
+replay at 105 s); an agreeing DON'T WALK is unaffected.
 
 Camera pans between runs: head association is by image distance (heads.py), and a head 40 px wide moves by more
 than its own size when the phone turns ~2 degrees between runs. When the frame's ARKit camera yaw is given, the
@@ -140,26 +141,31 @@ class SignalInterpreter:
         target = 0.0 if math.isnan(crossing_deg) else crossing_deg
         window = AMBIGUOUS_DEG if not math.isnan(crossing_deg) else max(AMBIGUOUS_DEG, math.degrees(walking.sd))
         psi_deg = math.degrees(walking.psi)
-        cands = []
+        cands, held = [], []
         for h in heads:
             state, flashing, countdown = head_state(h.history, t)
+            b = camera_bearing_deg(h, hz, W, H, cfg) - psi_deg
             if state == "dont_walk":
                 self.last_dont_walk[h.id] = t
             elif state == "none" and t - self.last_dont_walk.get(h.id, -math.inf) <= WINDOW_S:
-                state = "unknown"     # recently DON'T WALK, unseen now: still a rival
-            b = camera_bearing_deg(h, hz, W, H, cfg) - psi_deg
+                # recently DON'T WALK, not seen now: not followed, but still a DON'T WALK rival
+                obs.per_head[h.id] = ("held", round(b, 1))
+                if abs(b - target) <= MAX_BEARING_DEG:
+                    held.append((abs(b - target), h.id, "dont_walk"))
+                continue
             obs.per_head[h.id] = (state, round(b, 1))
             if state != "none" and abs(b - target) <= MAX_BEARING_DEG:
                 cands.append((abs(b - target), h.id, state, flashing, countdown, b))
         if not cands:
             obs.state = "unknown" if any(v[0] != "none" for v in obs.per_head.values()) else "none"
-            obs.reason = "no head towards the crossing" if obs.state == "unknown" else "no head"
+            obs.reason = ("no head" if obs.state == "none" else
+                          "recent DON'T WALK not seen" if held else "no head towards the crossing")
             self.last = obs
             return obs
         cands.sort()
         d0, hid, state, flashing, countdown, b = cands[0]
         obs.head_id, obs.bearing_deg = hid, b
-        if any(c[0] - d0 <= window and c[2] != state for c in cands[1:]):
+        if any(c[0] - d0 <= window and c[2] != state for c in cands[1:] + held):
             obs.state, obs.reason = "unknown", "competing heads disagree"
         else:
             obs.state, obs.flashing, obs.countdown = state, flashing, countdown

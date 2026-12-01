@@ -193,11 +193,18 @@ def test_pan_between_model1_and_model2_keeps_the_crossing_head():
 def test_unseen_dont_walk_head_blocks_a_rival_go():
     seq, _ = play("stop_head_unseen_rival_go")
     assert all(o.state != "walk" for _, o in seq)
-    assert any(o.per_head.get(1, ("",))[0] == "unknown" for t, o in seq if t > 2.2)
+    assert any(o.per_head.get(1, ("",))[0] == "held" and o.reason == "competing heads disagree"
+               for t, o in seq if t > 2.2)
+
+
+def test_unseen_dont_walk_head_does_not_cancel_an_agreeing_dont_walk():
+    seq, _ = play("stop_head_unseen_rival_stop")
+    held = [(t, o) for t, o in seq if o.per_head.get(1, ("",))[0] == "held"]
+    assert held and all(o.state == "dont_walk" and o.head_id == 2 for _, o in held)
 
 
 def test_every_scenario_is_defined():
-    assert len(SCENARIOS) == 25
+    assert len(SCENARIOS) == 26
 
 
 # --------------------------------------------------------------------------- crossing context

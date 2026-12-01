@@ -496,8 +496,8 @@
     "state": "unknown",
     "flashing": false,
     "countdown": false,
-    "head_id": 1,
-    "bearing_deg": 4.0,
+    "head_id": 2,
+    "bearing_deg": 14.0,
     "reason": "competing heads disagree"
    }
   },
@@ -519,8 +519,8 @@
     "state": "unknown",
     "flashing": false,
     "countdown": false,
-    "head_id": 1,
-    "bearing_deg": 4.0,
+    "head_id": 2,
+    "bearing_deg": 14.0,
     "reason": "competing heads disagree"
    }
   },
@@ -542,8 +542,8 @@
     "state": "unknown",
     "flashing": false,
     "countdown": false,
-    "head_id": 1,
-    "bearing_deg": 4.0,
+    "head_id": 2,
+    "bearing_deg": 14.0,
     "reason": "competing heads disagree"
    }
   },
@@ -565,8 +565,8 @@
     "state": "unknown",
     "flashing": false,
     "countdown": false,
-    "head_id": 1,
-    "bearing_deg": 4.0,
+    "head_id": 2,
+    "bearing_deg": 14.0,
     "reason": "competing heads disagree"
    }
   },
@@ -588,8 +588,8 @@
     "state": "unknown",
     "flashing": false,
     "countdown": false,
-    "head_id": 1,
-    "bearing_deg": 4.0,
+    "head_id": 2,
+    "bearing_deg": 14.0,
     "reason": "competing heads disagree"
    }
   }
