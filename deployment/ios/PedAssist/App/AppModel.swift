@@ -274,7 +274,10 @@ final class AppModel {
         }
     }
 
-    func setModel(_ id: String, enabled: Bool, every: Int = 1) {
+    /// `every` defaults to the model's accepted rate (the demo preset) so a model switched on by hand never runs
+    /// unthrottled: unlimited inference starves ARKit (night walk 20261130-185958: 60 frames missed)
+    func setModel(_ id: String, enabled: Bool, every: Int? = nil) {
+        let every = every ?? Self.demo.first { $0.0 == id }?.1 ?? 1
         statuses[id]?.enabled = enabled
         statuses[id]?.runs = 0
         statuses[id]?.lastFinished = nil
