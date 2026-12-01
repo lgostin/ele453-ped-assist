@@ -1272,6 +1272,794 @@
      "depth_median_mm": 1123
     }
    ]
+  },
+  {
+   "session": "20261201-073928",
+   "status": "complete",
+   "duration_s": 1.23,
+   "bytes": 3433388,
+   "files": 80,
+   "video_format": "1920x1440@30",
+   "resolution": {
+    "sensor_sizes": [
+     "1920x1440"
+    ],
+    "canonical": [
+     "1440x1920"
+    ],
+    "orientation": "video and depth in sensor (landscape) orientation; canonical = rotate 90 deg clockwise"
+   },
+   "frame_rate": {
+    "nominal": 30,
+    "measured": 29.9996918950345,
+    "median_interval_ms": 33.33399999974063,
+    "max_interval_ms": 33.334000007016584
+   },
+   "frames": {
+    "frames": 38,
+    "written": 38,
+    "dropped": 0,
+    "drop_reasons": {},
+    "missed_by_arkit": 0
+   },
+   "correspondence": {
+    "decoded_frames": 38,
+    "matches_rows": true,
+    "decoded_size": "1920x1440",
+    "max_pts_error_ms": 0.012666667559280143
+   },
+   "monotonic": {
+    "ids_increasing": true,
+    "timestamps_increasing": true,
+    "video_index_contiguous": true
+   },
+   "interruptions": 0,
+   "tracking": {
+    "normal": 1.0
+   },
+   "tracking_longest_not_normal_s": 0.0,
+   "intrinsics": {
+    "fx": {
+     "min": 1347.460693,
+     "max": 1362.472168,
+     "std": 4.264261277101852
+    },
+    "fy": {
+     "min": 1347.460693,
+     "max": 1362.472168,
+     "std": 4.264261277101852
+    },
+    "cx": {
+     "min": 960.580139,
+     "max": 962.640259,
+     "std": 0.542579323054813
+    },
+    "cy": {
+     "min": 718.30896,
+     "max": 720.951355,
+     "std": 0.6606527976914767
+    },
+    "principal_point_offset_px": [
+     1.4901429999999891,
+     0.24606300000004921
+    ]
+   },
+   "exposure_ms": {
+    "p05": 16.667,
+    "median": 16.667,
+    "p95": 16.667
+   },
+   "motion": {
+    "samples": 127,
+    "rate_hz": 100.41993064641697,
+    "p99_gap_ms": 9.959000002709217,
+    "max_gap_s": 0.009959000002709217,
+    "gaps_over_50ms": 0,
+    "starts_after_first_frame_ms": 69.73199999629287,
+    "ends_before_last_frame_ms": -91.11699999630218,
+    "covers_video": false
+   },
+   "gravity_arkit_vs_coremotion_deg": {
+    "median": 0.2991842163154142,
+    "p95": 0.7011280027257818,
+    "p99": 4.293472330460919,
+    "max": 5.305266089598988
+   },
+   "gravity_column_vs_pose_max_deg": 0.08427031599507992,
+   "sync": {},
+   "sync_windows": 0,
+   "depth": {
+    "rows_with_depth": 38,
+    "frames_scanned": 38,
+    "unreadable": 0,
+    "sizes": [
+     "256x192"
+    ],
+    "confidence_share": {
+     "low": 0.22236927768640352,
+     "medium": 0.16652960526315788,
+     "high": 0.6111011170504386
+    },
+    "valid_fraction": {
+     "p05": 1.0,
+     "median": 1.0
+    },
+    "frames_without_valid_depth": 0,
+    "median_depth_mm": {
+     "p05": 359.75,
+     "median": 820.5,
+     "p95": 1051.3
+    }
+   },
+   "mount": "hand-held chest",
+   "camera_height_cm": null,
+   "notes": "",
+   "device_model": "iPhone17,1",
+   "os_version": "27.0.1",
+   "recorder": "PedAssist 0.1.0",
+   "profile_30s": [
+    {
+     "start_s": 0.0,
+     "speed_m_s": 0.8,
+     "exposure_ms": 16.67,
+     "tracking_normal": 1.0,
+     "depth_valid": 1.0,
+     "depth_high_conf": 0.611,
+     "depth_median_mm": 820
+    }
+   ]
+  },
+  {
+   "session": "20261201-073929",
+   "status": "complete",
+   "duration_s": 2.5,
+   "bytes": 6798008,
+   "files": 156,
+   "video_format": "1920x1440@30",
+   "resolution": {
+    "sensor_sizes": [
+     "1920x1440"
+    ],
+    "canonical": [
+     "1440x1920"
+    ],
+    "orientation": "video and depth in sensor (landscape) orientation; canonical = rotate 90 deg clockwise"
+   },
+   "frame_rate": {
+    "nominal": 30,
+    "measured": 29.999688003226456,
+    "median_interval_ms": 33.33399999974063,
+    "max_interval_ms": 33.334000007016584
+   },
+   "frames": {
+    "frames": 76,
+    "written": 76,
+    "dropped": 0,
+    "drop_reasons": {},
+    "missed_by_arkit": 0
+   },
+   "correspondence": {
+    "decoded_frames": 76,
+    "matches_rows": true,
+    "decoded_size": "1920x1440",
+    "max_pts_error_ms": 0.02633333545709604
+   },
+   "monotonic": {
+    "ids_increasing": true,
+    "timestamps_increasing": true,
+    "video_index_contiguous": true
+   },
+   "interruptions": 0,
+   "tracking": {
+    "normal": 1.0
+   },
+   "tracking_longest_not_normal_s": 0.0,
+   "intrinsics": {
+    "fx": {
+     "min": 1354.017944,
+     "max": 1406.786377,
+     "std": 14.721399344060108
+    },
+    "fy": {
+     "min": 1354.017944,
+     "max": 1406.786377,
+     "std": 14.721399344060108
+    },
+    "cx": {
+     "min": 959.479248,
+     "max": 962.849487,
+     "std": 0.7636404650841633
+    },
+    "cy": {
+     "min": 717.143799,
+     "max": 722.558044,
+     "std": 1.2668783379386588
+    },
+    "principal_point_offset_px": [
+     0.7127689999999802,
+     -0.8849794999999858
+    ]
+   },
+   "exposure_ms": {
+    "p05": 16.667,
+    "median": 16.667,
+    "p95": 16.667
+   },
+   "motion": {
+    "samples": 254,
+    "rate_hz": 100.41949948219954,
+    "p99_gap_ms": 9.959000002709217,
+    "max_gap_s": 0.009959000002709217,
+    "gaps_over_50ms": 0,
+    "starts_after_first_frame_ms": 56.106000003637746,
+    "ends_before_last_frame_ms": -75.51100000273436,
+    "covers_video": false
+   },
+   "gravity_arkit_vs_coremotion_deg": {
+    "median": 0.45632044364328367,
+    "p95": 0.5400293766515147,
+    "p99": 0.8658314411057852,
+    "max": 1.7856211146675443
+   },
+   "gravity_column_vs_pose_max_deg": 0.08950368270878666,
+   "sync": {
+    "offset_ms": -135.99999999999994,
+    "correlation": 0.12115803941527965,
+    "within_one_frame": false
+   },
+   "sync_windows": 0,
+   "depth": {
+    "rows_with_depth": 76,
+    "frames_scanned": 76,
+    "unreadable": 0,
+    "sizes": [
+     "256x192"
+    ],
+    "confidence_share": {
+     "low": 0.32275230006167765,
+     "medium": 0.22014765153851426,
+     "high": 0.4571000483998081
+    },
+    "valid_fraction": {
+     "p05": 1.0,
+     "median": 1.0
+    },
+    "frames_without_valid_depth": 0,
+    "median_depth_mm": {
+     "p05": 120.5,
+     "median": 306.5,
+     "p95": 1300.0
+    }
+   },
+   "mount": "hand-held chest",
+   "camera_height_cm": null,
+   "notes": "",
+   "device_model": "iPhone17,1",
+   "os_version": "27.0.1",
+   "recorder": "PedAssist 0.1.0",
+   "profile_30s": [
+    {
+     "start_s": 0.0,
+     "speed_m_s": 0.42,
+     "exposure_ms": 16.67,
+     "tracking_normal": 1.0,
+     "depth_valid": 1.0,
+     "depth_high_conf": 0.457,
+     "depth_median_mm": 306
+    }
+   ]
+  },
+  {
+   "session": "20261201-074027",
+   "status": "complete",
+   "duration_s": 479.87,
+   "bytes": 1793783554,
+   "files": 28798,
+   "video_format": "1920x1440@30",
+   "resolution": {
+    "sensor_sizes": [
+     "1920x1440"
+    ],
+    "canonical": [
+     "1440x1920"
+    ],
+    "orientation": "video and depth in sensor (landscape) orientation; canonical = rotate 90 deg clockwise"
+   },
+   "frame_rate": {
+    "nominal": 30,
+    "measured": 29.999807676976026,
+    "median_interval_ms": 33.33399999974063,
+    "max_interval_ms": 33.33500000007916
+   },
+   "frames": {
+    "frames": 14397,
+    "written": 14397,
+    "dropped": 0,
+    "drop_reasons": {},
+    "missed_by_arkit": 0
+   },
+   "correspondence": {
+    "decoded_frames": 14397,
+    "matches_rows": true,
+    "decoded_size": "1920x1440",
+    "max_pts_error_ms": 0.8343333333868941
+   },
+   "monotonic": {
+    "ids_increasing": true,
+    "timestamps_increasing": true,
+    "video_index_contiguous": true
+   },
+   "interruptions": 0,
+   "tracking": {
+    "normal": 1.0
+   },
+   "tracking_longest_not_normal_s": 0.0,
+   "intrinsics": {
+    "fx": {
+     "min": 1329.080933,
+     "max": 1338.25293,
+     "std": 1.2447476503096497
+    },
+    "fy": {
+     "min": 1329.080933,
+     "max": 1338.25293,
+     "std": 1.2447476503096497
+    },
+    "cx": {
+     "min": 959.809753,
+     "max": 964.2547,
+     "std": 0.4358603354794523
+    },
+    "cy": {
+     "min": 718.057617,
+     "max": 723.267273,
+     "std": 0.5502219601725017
+    },
+    "principal_point_offset_px": [
+     2.886718999999971,
+     1.0038449999999557
+    ]
+   },
+   "exposure_ms": {
+    "p05": 5.952,
+    "median": 11.494000000000002,
+    "p95": 16.667
+   },
+   "motion": {
+    "samples": 48184,
+    "rate_hz": 100.40709876166969,
+    "p99_gap_ms": 9.960000003047753,
+    "max_gap_s": 0.009961999996448867,
+    "gaps_over_50ms": 0,
+    "starts_after_first_frame_ms": 58.70900000445545,
+    "ends_before_last_frame_ms": -65.39499999780674,
+    "covers_video": false
+   },
+   "gravity_arkit_vs_coremotion_deg": {
+    "median": 1.6148119605956597,
+    "p95": 1.9049365581493445,
+    "p99": 1.9910908306408448,
+    "max": 2.086197712518312
+   },
+   "gravity_column_vs_pose_max_deg": 0.09191165563541001,
+   "sync": {
+    "offset_ms": 2.0000000000001683,
+    "correlation": 0.9460707367499659,
+    "within_one_frame": true,
+    "drift": {
+     "windows_used": 15,
+     "slope_ms_per_min": 0.07142857142857131,
+     "offset_range_ms": [
+      -1.9999999999998352,
+      4.0000000000001705
+     ]
+    }
+   },
+   "sync_windows": 15,
+   "depth": {
+    "rows_with_depth": 14397,
+    "frames_scanned": 14397,
+    "unreadable": 0,
+    "sizes": [
+     "256x192"
+    ],
+    "confidence_share": {
+     "low": 0.28228856424759713,
+     "medium": 0.19567333391984515,
+     "high": 0.5220381018325577
+    },
+    "valid_fraction": {
+     "p05": 1.0,
+     "median": 1.0
+    },
+    "frames_without_valid_depth": 0,
+    "median_depth_mm": {
+     "p05": 2900.0,
+     "median": 4738.0,
+     "p95": 12660.0
+    }
+   },
+   "mount": "hand-held chest",
+   "camera_height_cm": null,
+   "notes": "",
+   "device_model": "iPhone17,1",
+   "os_version": "27.0.1",
+   "recorder": "PedAssist 0.1.0",
+   "profile_30s": [
+    {
+     "start_s": 0.0,
+     "speed_m_s": 1.09,
+     "exposure_ms": 16.67,
+     "tracking_normal": 1.0,
+     "depth_valid": 1.0,
+     "depth_high_conf": 0.615,
+     "depth_median_mm": 3448
+    },
+    {
+     "start_s": 30.0,
+     "speed_m_s": 1.15,
+     "exposure_ms": 16.67,
+     "tracking_normal": 1.0,
+     "depth_valid": 1.0,
+     "depth_high_conf": 0.486,
+     "depth_median_mm": 4492
+    },
+    {
+     "start_s": 60.0,
+     "speed_m_s": 1.2,
+     "exposure_ms": 10.1,
+     "tracking_normal": 1.0,
+     "depth_valid": 1.0,
+     "depth_high_conf": 0.414,
+     "depth_median_mm": 6608
+    },
+    {
+     "start_s": 90.0,
+     "speed_m_s": 1.28,
+     "exposure_ms": 10.99,
+     "tracking_normal": 1.0,
+     "depth_valid": 1.0,
+     "depth_high_conf": 0.422,
+     "depth_median_mm": 7313
+    },
+    {
+     "start_s": 120.0,
+     "speed_m_s": 1.32,
+     "exposure_ms": 10.99,
+     "tracking_normal": 1.0,
+     "depth_valid": 1.0,
+     "depth_high_conf": 0.412,
+     "depth_median_mm": 7594
+    },
+    {
+     "start_s": 150.0,
+     "speed_m_s": 1.33,
+     "exposure_ms": 7.14,
+     "tracking_normal": 1.0,
+     "depth_valid": 1.0,
+     "depth_high_conf": 0.506,
+     "depth_median_mm": 13025
+    },
+    {
+     "start_s": 180.0,
+     "speed_m_s": 1.15,
+     "exposure_ms": 8.33,
+     "tracking_normal": 1.0,
+     "depth_valid": 1.0,
+     "depth_high_conf": 0.568,
+     "depth_median_mm": 7123
+    },
+    {
+     "start_s": 210.0,
+     "speed_m_s": 1.18,
+     "exposure_ms": 11.49,
+     "tracking_normal": 1.0,
+     "depth_valid": 1.0,
+     "depth_high_conf": 0.551,
+     "depth_median_mm": 4076
+    },
+    {
+     "start_s": 240.0,
+     "speed_m_s": 1.23,
+     "exposure_ms": 13.89,
+     "tracking_normal": 1.0,
+     "depth_valid": 1.0,
+     "depth_high_conf": 0.511,
+     "depth_median_mm": 4062
+    },
+    {
+     "start_s": 270.0,
+     "speed_m_s": 1.2,
+     "exposure_ms": 16.13,
+     "tracking_normal": 1.0,
+     "depth_valid": 1.0,
+     "depth_high_conf": 0.489,
+     "depth_median_mm": 4371
+    },
+    {
+     "start_s": 300.0,
+     "speed_m_s": 1.24,
+     "exposure_ms": 16.67,
+     "tracking_normal": 1.0,
+     "depth_valid": 1.0,
+     "depth_high_conf": 0.542,
+     "depth_median_mm": 3176
+    },
+    {
+     "start_s": 330.0,
+     "speed_m_s": 1.25,
+     "exposure_ms": 10.31,
+     "tracking_normal": 1.0,
+     "depth_valid": 1.0,
+     "depth_high_conf": 0.577,
+     "depth_median_mm": 4852
+    },
+    {
+     "start_s": 360.0,
+     "speed_m_s": 1.23,
+     "exposure_ms": 10.1,
+     "tracking_normal": 1.0,
+     "depth_valid": 1.0,
+     "depth_high_conf": 0.509,
+     "depth_median_mm": 4854
+    },
+    {
+     "start_s": 390.0,
+     "speed_m_s": 0.16,
+     "exposure_ms": 6.29,
+     "tracking_normal": 1.0,
+     "depth_valid": 1.0,
+     "depth_high_conf": 0.616,
+     "depth_median_mm": 4388
+    },
+    {
+     "start_s": 420.0,
+     "speed_m_s": 0.89,
+     "exposure_ms": 8.7,
+     "tracking_normal": 1.0,
+     "depth_valid": 1.0,
+     "depth_high_conf": 0.523,
+     "depth_median_mm": 4700
+    },
+    {
+     "start_s": 450.0,
+     "speed_m_s": 1.2,
+     "exposure_ms": 14.49,
+     "tracking_normal": 1.0,
+     "depth_valid": 1.0,
+     "depth_high_conf": 0.613,
+     "depth_median_mm": 4422
+    }
+   ]
+  },
+  {
+   "session": "20261201-075216",
+   "status": "complete",
+   "duration_s": 288.8,
+   "bytes": 1068367706,
+   "files": 17334,
+   "video_format": "1920x1440@30",
+   "resolution": {
+    "sensor_sizes": [
+     "1920x1440"
+    ],
+    "canonical": [
+     "1440x1920"
+    ],
+    "orientation": "video and depth in sensor (landscape) orientation; canonical = rotate 90 deg clockwise"
+   },
+   "frame_rate": {
+    "nominal": 30,
+    "measured": 29.99983026411792,
+    "median_interval_ms": 33.33399999974063,
+    "max_interval_ms": 33.334000007016584
+   },
+   "frames": {
+    "frames": 8665,
+    "written": 8665,
+    "dropped": 0,
+    "drop_reasons": {},
+    "missed_by_arkit": 0
+   },
+   "correspondence": {
+    "decoded_frames": 8665,
+    "matches_rows": true,
+    "decoded_size": "1920x1440",
+    "max_pts_error_ms": 0.8343333333868941
+   },
+   "monotonic": {
+    "ids_increasing": true,
+    "timestamps_increasing": true,
+    "video_index_contiguous": true
+   },
+   "interruptions": 0,
+   "tracking": {
+    "normal": 1.0
+   },
+   "tracking_longest_not_normal_s": 0.0,
+   "intrinsics": {
+    "fx": {
+     "min": 1329.65271,
+     "max": 1359.896362,
+     "std": 2.8956897105930004
+    },
+    "fy": {
+     "min": 1329.65271,
+     "max": 1359.896362,
+     "std": 2.8956897105930004
+    },
+    "cx": {
+     "min": 961.080383,
+     "max": 963.992371,
+     "std": 0.46998980946369273
+    },
+    "cy": {
+     "min": 717.412354,
+     "max": 723.447571,
+     "std": 0.6187156523212248
+    },
+    "principal_point_offset_px": [
+     2.9154049999999643,
+     1.3148190000000568
+    ]
+   },
+   "exposure_ms": {
+    "p05": 4.566,
+    "median": 7.042,
+    "p95": 16.667
+   },
+   "motion": {
+    "samples": 28999,
+    "rate_hz": 100.40652384792439,
+    "p99_gap_ms": 9.961000003386289,
+    "max_gap_s": 0.009961999996448867,
+    "gaps_over_50ms": 0,
+    "starts_after_first_frame_ms": 59.379999998782296,
+    "ends_before_last_frame_ms": -63.68099999963306,
+    "covers_video": false
+   },
+   "gravity_arkit_vs_coremotion_deg": {
+    "median": 1.6737502618656592,
+    "p95": 2.048946710303934,
+    "p99": 2.101893424707553,
+    "max": 3.8792607212895365
+   },
+   "gravity_column_vs_pose_max_deg": 0.09253973594407985,
+   "sync": {
+    "offset_ms": 1.6653345369377348e-13,
+    "correlation": 0.9330811205595707,
+    "within_one_frame": true,
+    "drift": {
+     "windows_used": 9,
+     "slope_ms_per_min": 0.40000000000000024,
+     "offset_range_ms": [
+      -1.9999999999998352,
+      1.6653345369377348e-13
+     ]
+    }
+   },
+   "sync_windows": 9,
+   "depth": {
+    "rows_with_depth": 8665,
+    "frames_scanned": 8665,
+    "unreadable": 0,
+    "sizes": [
+     "256x192"
+    ],
+    "confidence_share": {
+     "low": 0.2245779945474791,
+     "medium": 0.19766384094672654,
+     "high": 0.5777581645057944
+    },
+    "valid_fraction": {
+     "p05": 1.0,
+     "median": 1.0
+    },
+    "frames_without_valid_depth": 0,
+    "median_depth_mm": {
+     "p05": 1613.0,
+     "median": 4506.0,
+     "p95": 8029.399999999994
+    }
+   },
+   "mount": "hand-held chest",
+   "camera_height_cm": null,
+   "notes": "",
+   "device_model": "iPhone17,1",
+   "os_version": "27.0.1",
+   "recorder": "PedAssist 0.1.0",
+   "profile_30s": [
+    {
+     "start_s": 0.0,
+     "speed_m_s": 0.77,
+     "exposure_ms": 16.67,
+     "tracking_normal": 1.0,
+     "depth_valid": 1.0,
+     "depth_high_conf": 0.567,
+     "depth_median_mm": 2550
+    },
+    {
+     "start_s": 30.0,
+     "speed_m_s": 1.09,
+     "exposure_ms": 6.1,
+     "tracking_normal": 1.0,
+     "depth_valid": 1.0,
+     "depth_high_conf": 0.511,
+     "depth_median_mm": 5940
+    },
+    {
+     "start_s": 60.0,
+     "speed_m_s": 1.27,
+     "exposure_ms": 5.62,
+     "tracking_normal": 1.0,
+     "depth_valid": 1.0,
+     "depth_high_conf": 0.483,
+     "depth_median_mm": 6586
+    },
+    {
+     "start_s": 90.0,
+     "speed_m_s": 1.31,
+     "exposure_ms": 6.17,
+     "tracking_normal": 1.0,
+     "depth_valid": 1.0,
+     "depth_high_conf": 0.586,
+     "depth_median_mm": 5918
+    },
+    {
+     "start_s": 120.0,
+     "speed_m_s": 1.27,
+     "exposure_ms": 6.21,
+     "tracking_normal": 1.0,
+     "depth_valid": 1.0,
+     "depth_high_conf": 0.464,
+     "depth_median_mm": 5701
+    },
+    {
+     "start_s": 150.0,
+     "speed_m_s": 1.3,
+     "exposure_ms": 6.13,
+     "tracking_normal": 1.0,
+     "depth_valid": 1.0,
+     "depth_high_conf": 0.601,
+     "depth_median_mm": 5523
+    },
+    {
+     "start_s": 180.0,
+     "speed_m_s": 1.35,
+     "exposure_ms": 6.45,
+     "tracking_normal": 1.0,
+     "depth_valid": 1.0,
+     "depth_high_conf": 0.639,
+     "depth_median_mm": 4137
+    },
+    {
+     "start_s": 210.0,
+     "speed_m_s": 1.33,
+     "exposure_ms": 11.49,
+     "tracking_normal": 1.0,
+     "depth_valid": 1.0,
+     "depth_high_conf": 0.676,
+     "depth_median_mm": 2730
+    },
+    {
+     "start_s": 240.0,
+     "speed_m_s": 1.23,
+     "exposure_ms": 8.55,
+     "tracking_normal": 1.0,
+     "depth_valid": 1.0,
+     "depth_high_conf": 0.604,
+     "depth_median_mm": 3398
+    },
+    {
+     "start_s": 270.0,
+     "speed_m_s": 0.87,
+     "exposure_ms": 16.67,
+     "tracking_normal": 1.0,
+     "depth_valid": 1.0,
+     "depth_high_conf": 0.685,
+     "depth_median_mm": 1942
+    }
+   ]
   }
  ]
 }

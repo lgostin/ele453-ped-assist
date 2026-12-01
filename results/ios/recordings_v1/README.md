@@ -128,3 +128,30 @@ files, 0 mismatches, 0 missing, 0 unlisted, 2,162,710,870 bytes; files read-only
 manifest, report, anomalies, no inference logged): `docs/decisions/2026-11-30-night-walk-handoff.md`, also beside the
 session on Windows. The models were switched on by hand, which ran them without a rate limit; switching a model on by
 hand now uses its accepted rate.
+
+## Morning walks (20261201-074027, 20261201-075216, added 1 December) — HELD OUT
+
+New route (by the recorder's account: many potholes, damaged pavement, a steep hill; not verified). **Held out for
+evaluating the next LiDAR iteration** (`docs/decisions/2026-12-01-heldout-morning-walks.md`): no hazard detection,
+overlays, frame browsing, tuning or model selection on them before the candidate configuration is frozen. Only the
+integrity checks below were run. Recorder `PedAssist 0.1.0`, hand-held at chest height.
+
+Transfer as before: `devicectl copy from` into staging, checked against the phone's list (**46,368 / 46,368 files,
+2,872,382,656 / 2,872,382,656 bytes** for the four sessions of the morning), moved into `artifacts/recordings/iphone/`,
+files read-only; reports and SHA-256 manifests in `artifacts/recordings/inventory/<session>/`, all four manifests
+verified (0 mismatched, 0 missing, 0 unlisted). The phone still holds the originals.
+
+| check | 20261201-074027 | 20261201-075216 |
+|---|---|---|
+| duration, frames | 479.9 s; 14,397 written / 14,397 received, 0 dropped | 288.8 s; 8,665 / 8,665, 0 dropped |
+| ARKit | 0 missed, no gaps above 1.5 frame periods; tracking `normal` 100 % | same |
+| video ↔ metadata | all frames decoded at 1920 × 1440; presentation times within 0.83 ms | same |
+| image ↔ gyroscope sync | +2 ms (correlation 0.95); 15 windows −2…+4 ms, drift 0.07 ms / min | 0 ms (0.93); 9 windows −2…0 ms, drift 0.40 ms / min |
+| motion | 48,184 samples, 100.4 Hz, no gap above 10 ms; starts 59 ms after the first frame | 28,999 samples, same |
+| depth | 14,397 / 14,397 maps, all readable, none without valid depth; high 52.2 %, medium 19.6 %, low 28.2 % | 8,665 / 8,665; high 57.8 %, medium 19.8 %, low 22.5 % |
+| gravity, ARKit vs CoreMotion | median 1.61°, max 2.09° | median 1.67°, max 3.88° |
+
+`20261201-073928` (1.2 s) and `20261201-073929` (2.5 s) are accidental starts, complete and intact, too short for
+a sync estimate. **Windows transfer prepared, not sent:** `artifacts/recordings/transfer_20261201/` holds both walks
+as uncompressed tars without AppleDouble files (`COPYFILE_DISABLE=1 tar --no-xattrs`), their manifests and reports,
+the tars' SHA-256 and `HANDOFF.md` (destination `$PED_ASSIST_DATA_ROOT/datasets/iphone_spatial/<session>/`).

@@ -38,6 +38,9 @@ acquisition, recorder, Core ML tooling, diagnostics app); weights still to trans
 (SHA-256 verified), anomalies, no inference logged.
 [`2026-11-30-ios-alerts-and-scheduler.md`](2026-11-30-ios-alerts-and-scheduler.md): unified alert manager (agreed
 phrases only, ADR 0008 gating, speech off by default) and the provisional Model 1 / 2 crossing scheduler; proposals.
+[`2026-12-01-heldout-morning-walks.md`](2026-12-01-heldout-morning-walks.md): **held-out** iPhone sessions
+`20261201-074027` and `20261201-075216` for the next LiDAR iteration; no hazard inspection, tuning or selection on
+them before the candidate is frozen.
 
 **Branch reconciliation (2026-11-30):** `feat/hazards-foundation`'s shared evaluation partition ADR was numbered
 0007, like `main`'s Models 1 / 2 v1 ADR. Main's record keeps 0007; the partition ADR is now 0009. Handoffs written

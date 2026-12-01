@@ -1,6 +1,6 @@
 {
   "comment": "Hand-written session annotations (2026-11-30). The technical metadata and integrity results are generated in inventory.json by deployment/ios/recording_report.py. Times are seconds from each session's first frame. Nothing here is frame-level ground truth.",
-  "use": "development data only; not an independent held-out test set; split by session and location, never by frame",
+  "use": "development data, except sessions marked HELD OUT (2026-12-01 morning walks); split by session and location, never by frame",
   "privacy": "public spaces with identifiable pedestrians and vehicles; faces and plates are not blurred: blur before sharing beyond the team, never upload to third-party services (IPHONE_SPATIAL_CAPTURE.md section 6)",
   "sessions": {
     "20261130-145415": {"role": "recorder test at home (desk, static)", "use": "format check only"},
@@ -38,6 +38,10 @@
         "no ground truth (boxes, distances, crossing states) yet"
       ]
     },
-    "20261130-185958": {"role": "walk home at night, hand-held chest, 9 min 49 s; 3A and 3B switched on in the app (live inference not logged)", "use": "development data; night (exposure at the 1/60 s maximum throughout)", "ended": "by sending the app to the background: Stop was off screen with both models on (UI bug, fixed the same evening); the recorder finished cleanly (status complete)"}
+    "20261130-185958": {"role": "walk home at night, hand-held chest, 9 min 49 s; 3A and 3B switched on in the app (live inference not logged)", "use": "development data; night (exposure at the 1/60 s maximum throughout)", "ended": "by sending the app to the background: Stop was off screen with both models on (UI bug, fixed the same evening); the recorder finished cleanly (status complete)"},
+    "20261201-073928": {"role": "accidental start, 1.2 s", "use": "HELD OUT (format checks only; docs/decisions/2026-12-01-heldout-morning-walks.md)"},
+    "20261201-073929": {"role": "accidental start, 2.5 s", "use": "HELD OUT (format checks only; docs/decisions/2026-12-01-heldout-morning-walks.md)"},
+    "20261201-074027": {"role": "morning walk part 1, hand-held chest, new route; recorder's account: many potholes, damaged pavement, a steep hill (not verified)", "use": "HELD OUT for the next LiDAR iteration: no hazard detection, overlays, tuning or selection on it before the candidate is frozen (docs/decisions/2026-12-01-heldout-morning-walks.md)"},
+    "20261201-075216": {"role": "morning walk part 2, hand-held chest, same route as 074027; recorder's account as above (not verified)", "use": "HELD OUT for the next LiDAR iteration: no hazard detection, overlays, tuning or selection on it before the candidate is frozen (docs/decisions/2026-12-01-heldout-morning-walks.md)"}
   }
 }
