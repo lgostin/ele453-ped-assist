@@ -27,6 +27,7 @@ sys.path.insert(0, str(REPO_ROOT))
 from models.hazards.perception import recording as rec  # noqa: E402
 from models.hazards.spatial import depth_hazards as dh  # noqa: E402
 from models.hazards.spatial import depth_hazards_v2 as dh2  # noqa: E402
+from models.hazards.spatial import depth_hazards_v3 as dh3  # noqa: E402
 from models.hazards.spatial.depth_plane import confident_points, fit_plane, gravity_frame  # noqa: E402
 
 
@@ -56,9 +57,9 @@ def main():
     ap.add_argument("--session", type=Path, required=True)
     ap.add_argument("--ios-tools", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
-    ap.add_argument("--detector", choices=("v1", "v2"), default="v1", help="v1: frozen baseline; v2: experimental")
+    ap.add_argument("--detector", choices=("v1", "v2", "v3"), default="v1", help="v1: frozen baseline; v2, v3: experimental")
     args = ap.parse_args()
-    detect, params = (dh.detect, dh.DEPTH) if args.detector == "v1" else (dh2.detect, dh2.DEPTH_V2)
+    detect, params = {"v1": (dh.detect, dh.DEPTH), "v2": (dh2.detect, dh2.DEPTH_V2), "v3": (dh3.detect, dh3.DEPTH_V3)}[args.detector]
     ios_recording, ios_replay = rec.ios_tools(args.ios_tools)
     rows = [r for r in ios_recording.load(args.session)["frames"] if r["video_index"] >= 0]
     t0 = rows[0]["timestamp"]
