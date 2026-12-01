@@ -4,6 +4,9 @@ import Foundation
 /// tracker (3 hits, as ped_assist/tracking requires before anything can alert), Model 1's crosswalk fraction and the
 /// confirmed signals drive the crossing scheduler, and the alert manager turns Model 3's hazards and the infrastructure
 /// into alerts. Model 1 / 2 parts are idle until those models are bundled (Lola's checkpoints).
+/// INTEGRATION SCAFFOLD for Models 1 / 2: the IoU confirmation of Model 2 and the crosswalk-presence test stand in for
+/// Lola's spatial / temporal interpretation of her models and are replaced by a port of her reference implementation
+/// when it arrives; do not extend them here (team decision 2026-11-30).
 final class UnifiedRuntime {
     struct Step {
         var alerts: [Alert] = []

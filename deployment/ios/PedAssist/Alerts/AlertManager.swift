@@ -97,6 +97,9 @@ final class AlertManager {
     }
 
     /// manager.py _signal: a vote per Model 2 run; commit to WALK / DON'T WALK only with a full window and >= 70 %.
+    /// Scaffold pending Lola's reference. Open for joint review: the fixed 15-observation window counts Model 2 runs,
+    /// about 1.5 s in crossing mode (7.5 Hz) but several seconds or more at 1 Hz, so a signal can be announced late
+    /// (docs/decisions/2026-11-30-ios-alerts-and-scheduler.md). Unchanged until reviewed with her.
     private func signal(_ infra: [InfraTrack], _ out: inout [Alert], _ t: Double) {
         let walk = infra.contains { Self.walkClasses.contains($0.cls) && $0.meanConf >= signalMinConf }
         let dont = infra.contains { Self.dontClasses.contains($0.cls) && $0.meanConf >= signalMinConf }

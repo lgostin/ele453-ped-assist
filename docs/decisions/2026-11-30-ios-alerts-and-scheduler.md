@@ -1,7 +1,13 @@
 # iPhone: unified alert manager and Model 1 / 2 scheduling (2026-11-30)
 
-**Status:** implemented in `deployment/ios` against the agreed architecture; **speech off by default**. The items marked
-*proposal* need team agreement. Nothing in `ped_assist/`, the phrases or the priorities changed.
+**Status:** implemented in `deployment/ios` against the agreed architecture; **speech off by default**. The centralised
+alert infrastructure and the provisional adaptive scheduling were accepted by the team (2026-11-30). The items under
+*For team review* need agreement. Nothing in `ped_assist/`, the phrases or the priorities changed.
+
+**Ownership.** Lola owns the spatial and temporal interpretation of Models 1 and 2. The Model 2 IoU confirmation, the
+signal vote over Model 2 runs and the crosswalk-presence test below are an **integration scaffold**: they make the
+pipeline run end to end and are replaced by a port of her reference implementation (with its fixtures, as for
+Model 3) when it arrives. They are not extended on the iPhone side.
 
 ## What is implemented
 
@@ -26,19 +32,44 @@
   30 fps frames: every 4th frame = 7.5 Hz). Model 3 (3A 15 Hz, 3B 5 Hz) and LiDAR (30 Hz) are unchanged. Models 1 / 2
   are in the demo preset at their normal rates and are skipped until bundled.
 
-## Proposals for the team
+## For team review
 
 1. **Crossing mode hysteresis** (ARCHITECTURE §5, open): enter on Model 1 crosswalk fraction ≥ 0.005 (the presence
    threshold of Lola's evaluation) or a confirmed Model 2 signal, pushbutton or crosswalk; leave 3 s after the last
    such evidence.
-2. **No phrase yet for Model 3's other hazards.** Eligible obstacles (pole, bollard, barrier, bin, hydrant, tree,
-   cone), `stairs`, LiDAR `elevation_drop` / `elevation_rise` and surface damage are not spoken; the panel counts them.
-   Candidate phrases to add to `phrases.py` if agreed (all positive observations): "Obstacle ahead", "Stairs ahead",
-   "Step down ahead", "Step up ahead", "Uneven surface ahead". Known false drops on steep downhill sidewalks (night
-   walk) argue for keeping LiDAR drops unspoken until that is addressed.
-3. **Model 2 vote unit:** runs rather than frames. At 7.5 Hz in a crossing a 15-run window is 2 s, close to the
-   baseline's 15 frames at 7–10 fps; at 1 Hz outside a crossing it would be 15 s, so WALK is effectively only
-   committed in crossing mode.
+2. **Candidate hazard phrases** (Model 3 hazards have none today, so eligible obstacles, stairs, level changes and
+   surface damage are not spoken; the panel counts them). Prepared for review, **not** added to the whitelist. Each
+   passes `phrases.py`'s banned-word check (checked against `BANNED_WORDS`), states a positive observation, and uses
+   "Possible" where the evidence is a development model or geometry:
+
+   | candidate phrase | would cover | gate (as for "Person ahead") | proposed status |
+   |---|---|---|---|
+   | "Obstacle ahead" | 3A pole, bollard, cone_barrel, barrier, trash_bin, fire_hydrant, tree | eligible, once per track | enable on agreement |
+   | "Possible uneven pavement ahead" | 3B surface_damage | eligible, once per track | enable on agreement |
+   | "Possible stairs ahead" | 3A stairs | eligible, once per track | enable on agreement |
+   | "Possible raised surface ahead" | LiDAR elevation_rise | eligible, once per track | enable on agreement |
+   | "Possible drop ahead" | LiDAR elevation_drop | eligible, once per track | **speech disabled** (steep-downhill false drops, night walk, Windows `a72a79c`) until the geometry's v2 is evaluated |
+
+   A 3A `stairs` and a LiDAR edge over the same step share the class group `level_change`, so only one of the two
+   tracks is eligible (the other is a duplicate) and one phrase is said. Priorities and cooldowns are to be agreed with
+   the phrases (a suggestion: level changes and stairs at priority 2 with crossing context, obstacles at 3 with
+   people, 4 s cooldown per class group and side as ADR 0008 §7).
+3. **Signal confirmation latency (for joint review with Lola, unchanged).** `manager.py` commits WALK / DON'T WALK
+   only after a full window of 15 observations with ≥ 70 % agreement (≥ 11 agreeing). On the phone an observation is
+   a Model 2 run, so the delay depends on the rate:
+   - Model 1 already put the scheduler in crossing mode (7.5 Hz): about 11 agreeing runs, **≈ 1.5 s**.
+   - Model 1 missed the crossing (1 Hz fallback): the signal must first be confirmed by the IoU tracker (3 runs,
+     ≈ 3 s, and only if its box overlaps from one run to the next 1 s apart) to enter crossing mode, then ≈ 1.5 s:
+     **≈ 4.5 s or more**, with the earlier `none` votes still in the window.
+   - Without crossing mode (if confirmation fails at 1 Hz): 15 runs ≈ **15 s**, spanning scene changes.
+   A signal that changes during these delays is announced late. Options for the review (not implemented): a
+   time-based window, a window per rate, or a lighter confirmation at 1 Hz to enter crossing mode. Unchanged until
+   reviewed with Lola, whose reference implementation decides it.
+
+## LiDAR geometry
+
+The Windows agent is investigating a targeted v2 correction for the downhill false drops. The phone keeps the frozen
+`lidar_levelchange_dev_v1`; v2 is ported only after it has been independently evaluated.
 
 ## Not done
 
