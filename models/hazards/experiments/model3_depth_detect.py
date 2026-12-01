@@ -26,6 +26,7 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO_ROOT))
 from models.hazards.perception import recording as rec  # noqa: E402
 from models.hazards.spatial import depth_hazards as dh  # noqa: E402
+from models.hazards.spatial import depth_hazards_v2 as dh2  # noqa: E402
 from models.hazards.spatial.depth_plane import confident_points, fit_plane, gravity_frame  # noqa: E402
 
 
@@ -55,20 +56,22 @@ def main():
     ap.add_argument("--session", type=Path, required=True)
     ap.add_argument("--ios-tools", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--detector", choices=("v1", "v2"), default="v1", help="v1: frozen baseline; v2: experimental")
     args = ap.parse_args()
+    detect, params = (dh.detect, dh.DEPTH) if args.detector == "v1" else (dh2.detect, dh2.DEPTH_V2)
     ios_recording, ios_replay = rec.ios_tools(args.ios_tools)
     rows = [r for r in ios_recording.load(args.session)["frames"] if r["video_index"] >= 0]
     t0 = rows[0]["timestamp"]
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with open(args.out, "w") as out:
-        out.write(json.dumps({"session": args.session.name, "params": dh.DEPTH}) + "\n")
+        out.write(json.dumps({"session": args.session.name, "detector": args.detector, "params": params}) + "\n")
         for i, r in enumerate(rows):
             line = {"frame_id": r["frame_id"], "t": round(r["timestamp"] - t0, 4), "depth": r["depth"] == "ok"}
             if line["depth"]:
                 d, c, Kd = ios_replay.depth_canonical(args.session, r)
                 depth_m = d / 1000.0
                 a = time.perf_counter()
-                found = dh.detect(depth_m, c, Kd, r["gravity"])
+                found = detect(depth_m, c, Kd, r["gravity"])
                 line["ms"] = round(1000 * (time.perf_counter() - a), 3)
                 line["ref"] = found is not None
                 K = ios_recording.canonical_intrinsics(r)
