@@ -58,8 +58,11 @@ final class InferenceRunner {
     var onState: ((String, ModelState) -> Void)?
     var onResult: ((ModelResult) -> Void)?
     var onLoaded: ((String, Double) -> Void)?   // model id, load (and compile-cache) time in ms
-    /// After each processed frame (inference queue): the models that ran on it and their outputs.
-    var onFrame: ((CameraFrame, [String: ModelOutput]) -> Void)?
+    /// After each processed frame (inference queue): the models that ran on it and their outputs, and the LiDAR source
+    /// (nil while LiDAR is off; skipped on a frame where it was not due).
+    var onFrame: ((CameraFrame, [String: ModelOutput], SourceResult?) -> Void)?
+    /// Each LiDAR run (inference queue): frame id, capture time, geometry ms, result, observations (nil = no evidence).
+    var onLidar: ((UInt64, TimeInterval, Double, SourceResult, [LidarSource.Observation]?) -> Void)?
 
     private let queue = DispatchQueue(label: "inference", qos: .userInitiated)
     private let mailbox = FrameMailbox()
@@ -67,6 +70,8 @@ final class InferenceRunner {
     private var enabled: Set<String> = []
     private var every: [String: Int] = [:]
     private var lastRunFrame: [String: UInt64] = [:]   // touched only on `queue`
+    private var lidarEvery = 0                         // LiDAR level changes every n-th frame; 0 = off (`lock`)
+    private var lastLidarFrame: UInt64?                // touched only on `queue`
     private var models: [String: FrameModel] = [:]     // touched only on `queue`
     private let context = CIContext(options: [.workingColorSpace: NSNull(), .outputColorSpace: NSNull()])
 
@@ -118,13 +123,22 @@ final class InferenceRunner {
         }
     }
 
+    /// LiDAR level changes (LidarSource, CPU geometry) at most every n-th camera frame, on the frames this worker
+    /// processes, after the detectors (their latency is unchanged); 0 = off. A result belongs to the frame it ran on.
+    func setLidar(every: Int) {
+        lock.lock()
+        lidarEvery = max(every, 0)
+        lock.unlock()
+        queue.async { self.lastLidarFrame = nil }
+    }
+
     /// Runs `body` on the inference queue (for state that lives there, e.g. resetting Model 3's tracks).
     func onQueue(_ body: @escaping () -> Void) { queue.async(execute: body) }
 
     /// Camera queue: hand over the newest frame and return immediately.
     func submit(_ frame: CameraFrame) {
         lock.lock()
-        let active = !enabled.isEmpty
+        let active = !enabled.isEmpty || lidarEvery > 0
         lock.unlock()
         if active && mailbox.put(frame) {
             queue.async { self.drain() }
@@ -134,7 +148,7 @@ final class InferenceRunner {
     private func drain() {
         while let frame = mailbox.take() {
             lock.lock()
-            let rates = every
+            let rates = every, lidarRate = lidarEvery
             let ids = specs.map(\.id).filter(enabled.contains)
             lock.unlock()
             let image = frame.canonicalImage()
@@ -155,7 +169,18 @@ final class InferenceRunner {
                     onState?(id, .failed("inference: \(error.localizedDescription)"))
                 }
             }
-            if !ran.isEmpty { onFrame?(frame, ran) }
+            var lidar: SourceResult?
+            if lidarRate > 0 {
+                lidar = SourceResult(status: .skipped)
+                if lastLidarFrame == nil || frame.id - lastLidarFrame! >= UInt64(lidarRate) {
+                    lastLidarFrame = frame.id
+                    let start = CACurrentMediaTime()
+                    let (result, observations) = LidarSource.run(frame)
+                    lidar = result
+                    onLidar?(frame.id, frame.timestamp, (CACurrentMediaTime() - start) * 1000, result, observations)
+                }
+            }
+            if !ran.isEmpty || lastLidarFrame == frame.id { onFrame?(frame, ran, lidar) }
         }
     }
 }

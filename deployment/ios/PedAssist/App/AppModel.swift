@@ -50,6 +50,7 @@ final class AppModel {
     var model3: Model3Output?                  // latest spatial / temporal Model 3 result (demo)
     var model3Ms = 0.0                         // its processing time (moving average)
     var poseStatus = Model3Live.PoseStatus()    // pose rejection (Phase 6C.1) on the live walking estimate
+    var lidar = LidarStatus()                  // LiDAR level-change source (frozen lidar_levelchange_dev_v1)
 
     // The recorder is shared by the camera and motion queues (guarded by `lock`); the rest is camera-queue only
     @ObservationIgnored private let lock = NSLock()
@@ -75,17 +76,23 @@ final class AppModel {
         motion.onSample = { [weak self] sample in self?.activeRecorder()?.append(motion: sample) }
         inference.onState = { id, state in DispatchQueue.main.async { self.statuses[id]?.state = state } }
         inference.onLoaded = { id, ms in DispatchQueue.main.async { self.loadTimesMs[id] = ms } }
-        // Model 3 spatial / temporal step on every frame where 3A or 3B ran (inference queue)
-        inference.onFrame = { [weak self] frame, outputs in
-            guard let self, outputs.keys.contains(where: { self.model3Live.sources[$0] != nil }) else { return }
+        // Model 3 spatial / temporal step on every frame where 3A, 3B or the LiDAR geometry ran (inference queue)
+        inference.onFrame = { [weak self] frame, outputs, lidar in
+            guard let self, lidar != nil || outputs.keys.contains(where: { self.model3Live.sources[$0] != nil }) else { return }
             let start = CACurrentMediaTime()
-            let (out, pose) = self.model3Live.process(frame, outputs: outputs)
+            let (out, pose) = self.model3Live.process(frame, outputs: outputs, lidar: lidar)
             let ms = (CACurrentMediaTime() - start) * 1000
             DispatchQueue.main.async {
                 self.now = CACurrentMediaTime()
                 self.model3 = out
                 self.poseStatus = pose
                 self.model3Ms += 0.1 * (ms - self.model3Ms)
+            }
+        }
+        inference.onLidar = { [weak self] _, capture, ms, _, observations in
+            DispatchQueue.main.async {
+                self?.lidar.add(ms: ms, capture: capture, observations: observations)
+                self?.now = CACurrentMediaTime()
             }
         }
         inference.onResult = { result in
@@ -170,6 +177,7 @@ final class AppModel {
             return
         }
         for spec in specs { setModel(spec.id, enabled: false) }
+        setLidar(every: 0)
         UIApplication.shared.isIdleTimerDisabled = true
         lock.lock()
         benchmark = Benchmark(plan: plan)
@@ -229,6 +237,12 @@ final class AppModel {
     /// Demonstration preset: the provisional deployment pair at fixed rates (3A 15 Hz, 3B 5 Hz on the 30 fps camera),
     /// everything else off. Fixed rates only; the adaptive scheduler is a later, team-agreed milestone.
     static let demo = [("model3a_e7_736x960", 2), ("model3b_e3_480x640", 6)]
+    /// LiDAR level changes in the demo: every 2nd frame (15 Hz); launch argument "-lidar-every n" overrides it
+    /// (0 = off; 6, 3, 2, 1 = 5, 10, 15, 30 Hz) for the rate comparison.
+    static let demoLidarEvery: Int = {
+        let args = ProcessInfo.processInfo.arguments
+        return args.firstIndex(of: "-lidar-every").flatMap { args.indices.contains($0 + 1) ? Int(args[$0 + 1]) : nil } ?? 2
+    }()
 
     @ObservationIgnored private var demoStarted: TimeInterval?
 
@@ -238,6 +252,12 @@ final class AppModel {
         // Model 3's tracks start fresh with the demo pair
         inference.onQueue { [model3Live] in model3Live.reset() }
         for (id, every) in Self.demo where statuses[id]?.state != .missing { setModel(id, enabled: true, every: every) }
+        setLidar(every: Self.demoLidarEvery)
+    }
+
+    func setLidar(every: Int) {
+        lidar = LidarStatus(every: every)
+        inference.setLidar(every: every)
     }
 
     /// Documents/Diagnostics/demo_status.json every refresh while the demo runs, so a connected Mac can check the live
@@ -266,9 +286,12 @@ final class AppModel {
         let status: [String: Any] = ["seconds_since_start": now - (demoStarted ?? now), "camera": cameraStatus,
                                      "camera_fps": cameraFPS, "capture_latency_ms": captureLatencyMs,
                                      "tracking": tracking, "thermal": thermal,
-                                     "footprint_mb": footprintMB, "models": models]
+                                     "footprint_mb": footprintMB, "frames_missed_by_arkit": framesMissedByARKit,
+                                     "inference_skipped": inferenceSkipped, "lidar": lidar.summary, "models": models]
         let dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("Diagnostics")
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        // JSONSerialization raises an Objective-C exception (not a Swift error) on NaN or infinity: check first
+        guard JSONSerialization.isValidJSONObject(status) else { return }
         if let data = try? JSONSerialization.data(withJSONObject: status, options: [.prettyPrinted, .sortedKeys]) {
             try? data.write(to: dir.appendingPathComponent("demo_status.json"))
         }

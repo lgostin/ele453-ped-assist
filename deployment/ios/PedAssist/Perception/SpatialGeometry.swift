@@ -54,6 +54,11 @@ enum SpatialClasses {
         "truck": ClassProfile(mobile: true, group: "car"), "motorcycle": ClassProfile(mobile: true, group: "cycle"),
         "bicycle": ClassProfile(mobile: true, group: "cycle"), "traffic light": ClassProfile(kind: "elevated"),
         "stop sign": ClassProfile(kind: "elevated"), "parking meter": ClassProfile(kind: "elevated"),
+        // LiDAR level changes (LidarSource): the near edge lies on the ground. 3A's stairs share their group, so a
+        // staircase seen by both is one hazard (the other track is reported as a duplicate), as classes.py at 450bf90
+        "elevation_drop": ClassProfile(kind: "flat", group: "level_change"),
+        "elevation_rise": ClassProfile(kind: "flat", group: "level_change"),
+        "stairs": ClassProfile(group: "level_change"),
     ]
 
     /// An unknown class is a static upright object, marked unknown.

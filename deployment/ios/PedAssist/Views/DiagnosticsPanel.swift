@@ -36,6 +36,7 @@ struct DiagnosticsPanel: View {
                     .foregroundStyle(model.poseStatus.degraded ? .orange : .white)
             }
             Divider()
+            lidarRow
             ForEach(model.specs) { spec in
                 row(spec, model.statuses[spec.id] ?? ModelStatus())
             }
@@ -44,6 +45,21 @@ struct DiagnosticsPanel: View {
         .padding(10)
         .background(.black.opacity(0.7), in: RoundedRectangle(cornerRadius: 10))
         .foregroundStyle(.white)
+    }
+
+    /// LiDAR level changes: off, waiting, or rate, geometry time, share of runs with a ground reference (the rest
+    /// are skipped: no evidence) and the latest edges.
+    private var lidarRow: some View {
+        let l = model.lidar
+        return VStack(alignment: .leading, spacing: 2) {
+            Toggle(isOn: Binding(get: { l.enabled }, set: { model.setLidar(every: $0 ? AppModel.demoLidarEvery : 0) })) {
+                Text("LiDAR level changes [lidar]").bold()
+            }
+            Text(!l.enabled ? "off (lidar_levelchange_dev_v1, frozen)" : l.runs == 0 ? "on, no result yet" :
+                    String(format: "%.1f Hz · geometry %.1f ms (p95 %.1f) · ground ref %.0f%% · edges: %@", l.rateHz,
+                           l.msPercentile(0.5), l.msPercentile(0.95), 100 * Double(l.withEvidence) / Double(l.runs), l.describe))
+                .foregroundStyle(.white.opacity(0.8))
+        }
     }
 
     @ViewBuilder

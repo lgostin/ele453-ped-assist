@@ -2,7 +2,8 @@ import XCTest
 @testable import PedAssist
 
 /// The Swift Model 3 component against the 11 portable Python fixtures (tests/fixtures/model3 on the shared side,
-/// reference commit eb61ee0). Same comparison as models/hazards/perception/fixtures.py: hazards matched by track id,
+/// reference commit eb61ee0), plus lidar_level_change (450bf90: the LiDAR source and class group level_change) when
+/// the folder has it. Same comparison as models/hazards/perception/fixtures.py: hazards matched by track id,
 /// discrete fields equal, numbers within tolerance.abs (boxes and the horizon row within 100 x that). Runs when
 ///   TEST_RUNNER_PEDASSIST_MODEL3_FIXTURES=<folder with the JSON files> xcodebuild test ...
 final class Model3FixtureTests: XCTestCase {
@@ -15,23 +16,38 @@ final class Model3FixtureTests: XCTestCase {
             throw XCTSkip("TEST_RUNNER_PEDASSIST_MODEL3_FIXTURES not set")
         }
         var failures: [String] = []
-        for name in Self.names {
+        let lidar = FileManager.default.fileExists(atPath: dir + "/lidar_level_change.json")
+        for name in Self.names + (lidar ? ["lidar_level_change"] : []) {
             let url = URL(fileURLWithPath: dir).appendingPathComponent("\(name).json")
-            let data = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
-            let bad = try replay(data)
+            let text = try String(contentsOf: url, encoding: .utf8)
+            let data = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(text.utf8)) as? [String: Any])
+            let bad = try replay(data, sourceOrders(text))
             print("FIXTURE \(name): \(bad.isEmpty ? "ok" : "\(bad.count) mismatches")")
             failures += bad.prefix(15).map { "\(name) \($0)" }
         }
         XCTAssert(failures.isEmpty, failures.prefix(60).joined(separator: "\n"))
     }
 
-    private func replay(_ data: [String: Any]) throws -> [String] {
+    /// Python processes a frame's sources in insertion order (frame.results.items()), which JSONSerialization loses:
+    /// the order of the keys after each "results": {, frame by frame.
+    private func sourceOrders(_ text: String) -> [[String]] {
+        text.components(separatedBy: "\"results\": {").dropFirst().map { part in
+            let body = part.components(separatedBy: "\"expected\"")[0]
+            return ["3a", "3b", "lidar"].compactMap { key -> (String, String.Index)? in
+                body.range(of: "\"\(key)\": {").map { (key, $0.lowerBound) }
+            }.sorted { $0.1 < $1.1 }.map(\.0)
+        }
+    }
+
+    private func replay(_ data: [String: Any], _ orders: [[String]]) throws -> [String] {
         let config = data["config"] as! [String: Any]
         let tol = (data["tolerance"] as! [String: Any])["abs"] as! Double
         let comp = Model3Perception(width: num(config["width"]), height: num(config["height"]))
         var bad: [String] = []
-        for f in data["frames"] as! [[String: Any]] {
-            let out = comp.process(input(f))
+        let frames = data["frames"] as! [[String: Any]]
+        XCTAssertEqual(orders.count, frames.count, "one results object per frame")
+        for (f, order) in zip(frames, orders) {
+            let out = comp.process(input(f, order))
             bad += compare(f["expected"] as! [String: Any], out, tol, "frame \(f["frame_id"]!)")
         }
         return bad
@@ -42,10 +58,10 @@ final class Model3FixtureTests: XCTestCase {
         return (v as! NSNumber).doubleValue
     }
 
-    private func input(_ f: [String: Any]) -> Model3Input {
+    private func input(_ f: [String: Any], _ order: [String]) -> Model3Input {
         var results: [(String, SourceResult)] = []
         let raw = f["results"] as! [String: Any]
-        for source in ["3a", "3b"] {
+        for source in order {
             guard let r = raw[source] as? [String: Any] else { continue }
             let dets = (r["detections"] as? [[String: Any]] ?? []).map { d -> SpatialDetection in
                 let b = (d["xyxy"] as! [Any]).map(num)

@@ -38,8 +38,9 @@ final class Model3Live {
         poseFilter = PoseFilter()
     }
 
-    /// outputs: the models that ran on this frame (a model that did not run is "skipped", never an empty result).
-    func process(_ frame: CameraFrame, outputs: [String: ModelOutput]) -> (Model3Output, PoseStatus) {
+    /// outputs: the models that ran on this frame (a model that did not run is "skipped", never an empty result);
+    /// lidar: the LiDAR source on this frame, nil while LiDAR is off (then the source is absent, as in the reference).
+    func process(_ frame: CameraFrame, outputs: [String: ModelOutput], lidar: SourceResult? = nil) -> (Model3Output, PoseStatus) {
         let W = frame.canonicalWidth, H = frame.canonicalHeight
         if component == nil || lastSize != (W, H) {
             component = Model3Perception(width: Double(W), height: Double(H))
@@ -59,6 +60,8 @@ final class Model3Live {
                 results.append((source, SourceResult(status: .skipped)))
             }
         }
+        // Source order 3a, 3b, lidar, as model3_ios_eval.py builds it
+        if let lidar { results.append((LidarSource.source, lidar)) }
         let k = frame.canonicalIntrinsics
         let available = frame.tracking != "not_available"
         let rotation = Self.canonicalRotation(frame.cameraTransform)
