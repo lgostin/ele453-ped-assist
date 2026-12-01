@@ -70,7 +70,12 @@ Training view `signals_aps_v2`: 7,309 images (train 5,684 / val 993 / test 632),
 | box conventions differ | ped_go aspect medians: rf_pedtl 2.13 (box includes the housing / countdown), UCI 1.44, TLoNY 1.05; ped_countdown labelled only in rf_pedtl; a bicycle symbol labelled ped_go. |
 | leakage | 20 cross-split near-duplicate pairs (64-bit dHash, Hamming ≤ 4): test–train 16, train–val 3, test–val 1; consecutive video frames split across train / test (rf_pedtl), and the same photo in two sources (roboflow_pedlight test vs rf_pedtl train). Small, but test scores of those two sources are slightly optimistic. |
 
-## 3. Targeted fine-tune (prepared, not launched)
+## 3. Targeted fine-tune (prepared; only a 2-epoch smoke test run)
+
+The only training run so far is `ft_smoke_f1` (2 epochs, 2 min, val mAP50 0.501), to test the scripts; it is not a
+candidate and is preserved separately. Its 398 mined frames come from both 30 November walks (night 221, day 177), so
+those walks cannot validate any model trained on them. No further training until the new recordings are split into
+development and held-out sets.
 
 Tools: `mine_hard_negatives.py` (frames whose only signal boxes are rejected by the checks, plus sparse background
 frames; frames with a box that passes the checks go to a review folder, never into training unlabelled),
