@@ -19,8 +19,10 @@ the phone first (`deployment/ios/README.md`, Recording).
 ## Before
 
 - Phone charged, unplugged (charging heats it). Close other apps. Settings > Display: brightness high for outdoors.
-- Start the demo: open PedAssist and tap **Demo 3A 15 Hz + 3B 5 Hz** in the panel (or launch with `-demo` from the Mac).
-  Wait until both models show `on` with a rate (about 2 s to load).
+- Start the demo: open PedAssist and tap **Demo: Models 1, 2, 3A, 3B + LiDAR** in the panel (or launch with `-demo`
+  from the Mac). Models are off after every launch until then. Wait until the four "Current models" rows show timings
+  and a rate (about 2 s to load). The demo keeps the screen awake. Do not tap **Benchmark** (bottom of the panel): it
+  stops the demo for a ~17 min measurement.
 - To keep evidence, also press **Record** (sessions export as in `docs/datasets/IPHONE_RECORDING_FORMAT.md`); start
   with three sharp left-right turns for the clock check. Recording and the demo run together (benchmark: 15 / 5 Hz
   held, nothing dropped). While recording, a red `REC m:ss` stays at the top; Record / Stop and the

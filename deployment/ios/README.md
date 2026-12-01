@@ -235,11 +235,15 @@ PedAssist.app/embedded.mobileprovision` shows the devices and `ExpirationDate`).
 
 ## Demonstration and on-device benchmark
 
-- **Demo:** the diagnostics panel's "Demo 3A 15 Hz + 3B 5 Hz" button (or launch argument `-demo`) runs the
-  provisional deployment pair, `model3a_e7_736x960` every 2nd frame and `model3b_e3_480x640` every 6th, on the Neural
-  Engine, with boxes over the preview, and the LiDAR geometry on every frame (30 Hz, CPU, provisional team choice; the
-  panel's selector or `-lidar-every 2` gives the 15 Hz fallback, 0 = off). Fixed rates for demonstration; the adaptive scheduler is a later milestone. Models load when switched
-  on and unload when switched off; a model switched on by hand uses the same rate as in the demo.
+- **Demo:** the diagnostics panel's "Demo: Models 1, 2, 3A, 3B + LiDAR" button (or launch argument `-demo`) runs the
+  current models (`AppModel.demo`): `model3a_e7_736x960` every 2nd frame, `model3b_e3_480x640` every 6th, Model 1
+  `model1_lraspp_512` and Model 2 `model2_yolov8s_480x640` at the crossing scheduler's rates, on the Neural Engine,
+  with boxes over the preview, and the LiDAR geometry on every frame (30 Hz, CPU; the panel's selector or
+  `-lidar-every 2` gives the 15 Hz fallback, 0 = off). The demo keeps the screen awake. Models load when switched on
+  and unload when switched off; nothing is remembered across launches; a model switched on by hand uses its role's
+  demo rate. The panel groups the models: **Current** (the demo preset), **Legacy and alternative** (earlier or
+  square-input variants, collapsed) and **Test fixtures** (tooling, collapsed); catalog models left out of a build are
+  counted in one line.
 - **Benchmark:** the "Benchmark" button or `xcrun devicectl device process launch --device <id> <bundle id> -benchmark 1`
   (`-benchmark 0.1` = 10 % length) runs `BenchmarkPlan.standard` (~17 min) on the live camera; copy
   `Documents/Benchmarks/<time>` off the phone and run `benchmark_report.py`. Results: `results/ios/device_benchmark_v1/`.

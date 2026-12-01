@@ -229,6 +229,7 @@ final class AppModel {
         }
         for spec in specs { setModel(spec.id, enabled: false) }
         setLidar(every: 0)
+        demoStarted = nil
         UIApplication.shared.isIdleTimerDisabled = true
         lock.lock()
         benchmark = Benchmark(plan: plan)
@@ -271,7 +272,7 @@ final class AppModel {
             lock.unlock()
             if isRecording { stopRecording() }
             if !depthOn { depthOn = true; camera.setDepth(true) }
-            UIApplication.shared.isIdleTimerDisabled = false
+            UIApplication.shared.isIdleTimerDisabled = demoStarted != nil
             let info: [String: Any] = ["device_model": DeviceDiagnostics.modelIdentifier, "os_version": device.systemVersion,
                                        "camera_video_format": videoFormat,
                                        "app_version": Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") ?? "?",
@@ -319,6 +320,8 @@ final class AppModel {
 
     func startDemo() {
         demoStarted = now
+        // Auto-Lock would send the app to the background, which stops the camera and every model
+        UIApplication.shared.isIdleTimerDisabled = true
         for spec in specs { setModel(spec.id, enabled: false) }
         // Model 3's tracks start fresh with the demo pair
         inference.onQueue { [model3Live] in model3Live.reset() }
@@ -459,7 +462,8 @@ final class AppModel {
             guard let r else { return }
             r.finish(stopUptime: CACurrentMediaTime(), extraCounts: ["frames_missed_by_arkit": missed]) { info in
                 DispatchQueue.main.async {
-                    UIApplication.shared.isIdleTimerDisabled = false
+                    // A demo still running keeps the screen awake after the recording ends
+                    UIApplication.shared.isIdleTimerDisabled = self.demoStarted != nil
                     self.isRecording = false
                     self.recordingStarted = nil
                     let c = info.counts

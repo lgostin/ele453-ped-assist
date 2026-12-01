@@ -15,11 +15,7 @@ struct DiagnosticsPanel: View {
             Text("Format \(model.videoFormat) · canonical \(Int(model.frameSize.width))x\(Int(model.frameSize.height)) · tracking \(model.tracking)")
             Text("Depth \(model.depthAvailable ? "yes" : "no") · thermal \(model.thermal)")
             Text(String(format: "Memory %.0f MB used · %.0f MB available", model.footprintMB, model.availableMB))
-            HStack {
-                Button("Demo 3A 15 Hz + 3B 5 Hz") { model.startDemo() }.buttonStyle(.bordered).tint(.white)
-                Button("Benchmark") { model.startBenchmark() }.buttonStyle(.bordered).tint(.white)
-                Text(model.benchmarkStatus).lineLimit(2)
-            }
+            Button("Demo: Models 1, 2, 3A, 3B + LiDAR") { model.startDemo() }.buttonStyle(.bordered).tint(.white)
             if let m3 = model.model3 {
                 let eligible = m3.hazards.filter(\.eligible).count
                 Text(String(format: "Model 3: %d hazards (%d in path, %d eligible), %d expired · %.1f ms · age %.2f s",
@@ -38,8 +34,29 @@ struct DiagnosticsPanel: View {
             alertsSection
             Divider()
             lidarRow
-            ForEach(model.specs) { spec in
-                row(spec, model.statuses[spec.id] ?? ModelStatus())
+            // Only the models in this build, grouped: current (the demo preset), legacy / alternative, test fixtures.
+            // Catalog entries left out of the build are counted in one line instead of listed as "not bundled".
+            Text("Current models (the demo runs these)").bold()
+            rows(model.specs.filter { Self.isCurrent($0) })
+            let legacy = model.specs.filter { !Self.isCurrent($0) && $0.role != "fixture" && bundled($0) }
+            if !legacy.isEmpty {
+                DisclosureGroup("Legacy and alternative models (\(legacy.count), not in the demo)") { rows(legacy) }
+                    .tint(.white)
+            }
+            let fixtures = model.specs.filter { $0.role == "fixture" && bundled($0) }
+            if !fixtures.isEmpty {
+                DisclosureGroup("Test fixtures (\(fixtures.count), tooling only, not project models)") { rows(fixtures) }
+                    .tint(.white)
+            }
+            let notBundled = model.specs.filter { !bundled($0) && !Self.isCurrent($0) }.count
+            if notBundled > 0 {
+                Text("\(notBundled) other catalog models are not in this build").foregroundStyle(.white.opacity(0.6))
+            }
+            Divider()
+            // Kept away from the Demo button: it switches every model off and runs a ~17 min plan
+            HStack {
+                Button("Benchmark (stops the demo, ~17 min)") { model.startBenchmark() }.buttonStyle(.bordered).tint(.gray)
+                Text(model.benchmarkStatus).lineLimit(2)
             }
         }
         .font(.caption.monospacedDigit())
@@ -83,6 +100,15 @@ struct DiagnosticsPanel: View {
                            l.msPercentile(0.5), l.msPercentile(0.95), 100 * Double(l.withEvidence) / Double(l.runs), l.describe))
                 .foregroundStyle(.white.opacity(0.8))
         }
+    }
+
+    /// Current = in the demo preset (the agreed deployment models); a current model that is missing stays listed.
+    private static func isCurrent(_ spec: ModelSpec) -> Bool { AppModel.demo.contains { $0.0 == spec.id } }
+
+    private func bundled(_ spec: ModelSpec) -> Bool { model.statuses[spec.id]?.state != .missing }
+
+    private func rows(_ specs: [ModelSpec]) -> some View {
+        ForEach(specs) { spec in row(spec, model.statuses[spec.id] ?? ModelStatus()) }
     }
 
     @ViewBuilder
