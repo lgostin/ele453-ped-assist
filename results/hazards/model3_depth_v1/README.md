@@ -99,9 +99,19 @@ The detector is unchanged; only the rate of the geometry changes. Three matches 
 | 10 Hz | 1.57 s (0.9 m) | yes | no | no | no |
 | 5 Hz (proposed for the phone) | 1.43 s (0.8 m) | no | no | no | no |
 
+**Mobile configuration (team decision 2026-11-30):** fused at 3A 15 Hz, 3B 5 Hz and LiDAR 15 Hz (`fused_15_5_lidar15`).
+- **Staircase:** eligible 1.77 s before the descent, with the edge 1.0 m ahead.
+- **Other level-change events:** second flight yes, kerb drop at 713 s yes, kerb rise at 721 s no, and the parking-lot event still occurs.
+- **RGB:** it keeps 339 / 339 of the RGB-only events at those rates.
+- **Stale observations:** none became eligible.
+
 Fused at 3A 15 Hz, 3B 5 Hz and LiDAR 5 Hz gives the same level-change events as LiDAR at 5 Hz. It keeps 339 / 339 of the RGB-only events at those rates.
 - **Cause:** near the user, a flat edge box moves far in the image between runs 0.2 s apart, so kerbs seen for 0.3–1 s rarely reach three matches.
 - **Options for the team:** a higher rate, or association in metric coordinates with the ARKit pose. Neither is implemented, because that would be tuning before new data.
+
+**Reproduction check (after the session-table and metadata changes, `6b9d881`, `d0bb296`).** The development walk was replayed again.
+- **Replays:** all 13 RGB and all 6 earlier LiDAR / fused replays are identical frame for frame (timing fields excepted).
+- **Recomputed results:** `baseline.json` (6C.1) is identical apart from the wall-clock component time. `walking.json` is identical. `recording_check.json` is identical apart from one added field (busiest discontinuity window: 390 s). The every-frame and 5 / 10 / 15 Hz entries of `evaluation.json` are identical.
 
 ## 5. Cost at the proposed 5 Hz (`cost_5hz.json`) [desktop CPU, not iPhone]
 

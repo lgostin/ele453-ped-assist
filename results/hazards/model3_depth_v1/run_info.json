@@ -13,7 +13,7 @@
   "derived_private": "artifacts/hazards/model3_depth_v1/ (depth detections and characterisation per frame, replay outputs; git-ignored); event contact sheets in a temporary folder only",
   "commands": [
     "python models/hazards/experiments/model3_depth_detect.py --session <session> --ios-tools <deployment/ios> --out artifacts/hazards/model3_depth_v1/depth_20261130-151440.jsonl",
-    "python models/hazards/experiments/model3_ios_eval.py --session <session> --ios-tools <deployment/ios> --cache <6C.1 dets.jsonl> --depth-cache <depth.jsonl> --out artifacts/hazards/model3_depth_v1/runs_lidar_v1 --config lidar_only,fused,lidar_only_5hz,fused_15_5_lidar5,lidar_only_10hz,lidar_only_15hz (reference and rate_15_5 copied from model3_rgb_v1)",
+    "python models/hazards/experiments/model3_ios_eval.py --session <session> --ios-tools <deployment/ios> --cache <6C.1 dets.jsonl> --depth-cache <depth.jsonl> --out artifacts/hazards/model3_depth_v1/runs_lidar_v1 --config lidar_only,fused,lidar_only_5hz,fused_15_5_lidar5,lidar_only_10hz,lidar_only_15hz,fused_15_5_lidar15 (reference and rate_15_5 copied from model3_rgb_v1)",
     "python models/hazards/experiments/model3_depth_eval.py --session <session> --ios-tools <deployment/ios> --runs artifacts/hazards/model3_depth_v1/runs_lidar_v1 --depth-cache <depth.jsonl> --out results/hazards/model3_depth_v1/evaluation.json",
     "python models/hazards/experiments/model3_depth_cost.py --session <session> --ios-tools <deployment/ios> --out results/hazards/model3_depth_v1/cost_5hz.json",
     "python models/hazards/experiments/model3_depth_fixtures.py --out tests/fixtures/model3_depth --sequence-out tests/fixtures/model3"
