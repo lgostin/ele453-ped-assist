@@ -1,0 +1,41 @@
+{
+  "session": "20261201-075216",
+  "manifest": {
+    "listed": 17334,
+    "verified": 17334,
+    "mismatched": [],
+    "missing": [],
+    "unlisted": [],
+    "bytes": 1068367706
+  },
+  "conventions": {
+    "frames": 41,
+    "image_shape": [
+      "1440x1920"
+    ],
+    "K_diff_px": 0.0,
+    "gravity_diff_deg": 0.06398116127138338,
+    "yaw_diff_deg": 0.0,
+    "position_diff_m": 0.0,
+    "horizon_row_fraction_q05_50_95": [
+      0.114,
+      0.332,
+      0.431
+    ]
+  },
+  "poses": {
+    "frames": 8665,
+    "discontinuities": 0,
+    "spikes": 0,
+    "by_30s_window": {},
+    "step_m_max": 0.157,
+    "rotation_deg_max_at_jump": 0,
+    "rotation_deg_p99_all": 3.815,
+    "path_length_m": 343.7,
+    "path_length_without_jumps_m": 343.7,
+    "tracking_not_normal": 0,
+    "first_events": [],
+    "events_390_420": [],
+    "busiest_30s_window": null
+  }
+}
