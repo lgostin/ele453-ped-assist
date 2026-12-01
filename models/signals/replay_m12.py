@@ -18,8 +18,13 @@ Model 1 runs give a CrossingObservation (letterbox probability map, no full-reso
 SignalObservation (detector floor 0.25, NMS IoU 0.45, rectangular 480 x 640 letterbox for a portrait 3:4 frame).
 A run that raises is logged and treated as absent, never as an empty run.
 
-Writes <out>/timeline.jsonl (one line per model run), <out>/changes.txt (signal and crossing-mode changes) and,
-with --overlay, <out>/overlay.mp4. Recordings are private: keep the outputs outside git and on the team's machines.
+Every frame also plays the alert loop: SignalInterpreter.state_at(t) is fed back to ContextState.add_model2 and any
+change of the crossing-mode evidence time that this causes is counted (`stale_refreshes`, expected 0).
+
+Writes <out>/timeline.jsonl (one line per model run, plus a `model: 0` line per second with the alert-loop state),
+<out>/changes.txt (signal and crossing-mode changes), with --overlay <out>/overlay.mp4 and with --snapshots
+<out>/snapshots/*.jpg (downscaled frames with the Model 2 boxes at every signal change and every 2 s of WALK, for
+manual review on the team's machines). models/signals/summarize_replay.py summarises a timeline. Recordings are private: keep the outputs outside git and on the team's machines.
 """
 from __future__ import annotations
 
@@ -27,6 +32,7 @@ import argparse
 import importlib.util
 import json
 import math
+import time
 import sys
 from dataclasses import asdict, replace
 from pathlib import Path
@@ -140,6 +146,7 @@ def main():
     ap.add_argument("--start", type=float, default=0.0, help="seconds from the start of the recording")
     ap.add_argument("--end", type=float, default=None)
     ap.add_argument("--overlay", action="store_true")
+    ap.add_argument("--snapshots", action="store_true")
     ap.add_argument("--pose-filter", type=Path, default=ROOT / "models/hazards/perception/pose_filter.py",
                     help="Model 3's pose_filter.py (feat/model3-rgb-baseline); 'none' to use the raw ARKit pose")
     ap.add_argument("--loaders", type=Path, default=ROOT / "deployment" / "ios",
@@ -154,6 +161,9 @@ def main():
     sched, ctx, sig, walk_state = Scheduler(), ContextState(), SignalInterpreter(), new_walking()
     log, changes, writer = open(a.out / "timeline.jsonl", "w"), [], None
     last_state, last_mode, cross = None, None, None
+    stale_refreshes, last_snap = 0, -math.inf
+    if a.snapshots:
+        (a.out / "snapshots").mkdir(exist_ok=True)
     for i, f in enumerate(frames(a.source, a.start, a.end, a.loaders)):
         img, t = f["image"], f["t"]
         H, W = img.shape[:2]
@@ -166,16 +176,20 @@ def main():
         due = sched.due(i, mode)
         if "model1" in due:
             try:
+                t_run = time.perf_counter()
                 cross = observe_crossing(run_model1(m1, m1_size, img, device), W, H, t, hz, cfg, walking)
                 ctx.add_model1(cross)
                 log.write(json.dumps({"model": 1, "frame": f["frame_id"], "rel": round(f["rel"], 3),
+                                      "ms": round(1000 * (time.perf_counter() - t_run)),
                                       "walk": [walking.state, round(math.degrees(psi), 1), round(math.degrees(sd), 1)],
                                       **clean(asdict(cross))}) + "\n")
             except Exception as e:  # noqa: BLE001  a failed run is absent, not empty
                 log.write(json.dumps({"model": 1, "frame": f["frame_id"], "error": repr(e)}) + "\n")
         if "model2" in due:
             try:
+                t_run = time.perf_counter()
                 dets = run_model2(m2, img, a.m2_size)
+                ms = round(1000 * (time.perf_counter() - t_run))
             except Exception as e:  # noqa: BLE001
                 log.write(json.dumps({"model": 2, "frame": f["frame_id"], "error": repr(e)}) + "\n")
                 dets = None
@@ -184,16 +198,41 @@ def main():
                 ctx.add_model2(t, obs, dets)
                 log.write(json.dumps({"model": 2, "frame": f["frame_id"], "rel": round(f["rel"], 3),
                                       "walk": [walking.state, round(math.degrees(psi), 1), round(math.degrees(sd), 1)],
-                                      "mode": ctx.at(t).crossing_mode,
+                                      "mode": ctx.at(t).crossing_mode, "ms": ms,
+                                      "yaw": None if not tracked else round(math.degrees(yaw), 2),
+                                      "evidence_t": round(ctx.last_evidence_t - (t - f["rel"]), 3),
                                       "dets": [(d.cls, round(d.conf, 3), [round(v) for v in d.xyxy]) for d in dets],
                                       "per_head": {str(k): v for k, v in obs.per_head.items()},
                                       **clean({k: v for k, v in asdict(obs).items() if k != "per_head"})}) + "\n")
                 key = (obs.state, obs.flashing)
+                if a.snapshots and (key != last_state or (obs.state == "walk" and t - last_snap >= 2.0)):
+                    small = cv2.resize(img, (W // 2, H // 2))
+                    for d in dets:
+                        x1, y1, x2, y2 = (int(v / 2) for v in d.xyxy)
+                        col = {"ped_go": (0, 255, 0), "ped_stop": (0, 0, 255)}.get(d.cls, (255, 255, 0))
+                        cv2.rectangle(small, (x1, y1), (x2, y2), col, 2)
+                        cv2.putText(small, f"{d.cls} {d.conf:.2f}", (x1, max(y1 - 4, 12)), cv2.FONT_HERSHEY_SIMPLEX,
+                                    0.5, col, 1)
+                    cv2.putText(small, f"{f['rel']:.1f}s {obs.state} head {obs.head_id} b {obs.bearing_deg:+.0f}",
+                                (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.9, (0, 255, 255), 2)
+                    cv2.imwrite(str(a.out / "snapshots" / f"{f['rel']:08.2f}_{obs.state}.jpg"), small)
+                    last_snap = t
                 if key != last_state:
                     changes.append(f"{f['rel']:8.2f}s  frame {f['frame_id']:6}  signal {obs.state}"
                                    f"{' (flashing)' if obs.flashing else ''}  head {obs.head_id}  {obs.reason}  "
                                    f"walking {walking.state}")
                     last_state = key
+        before = ctx.last_evidence_t
+        ctx.add_model2(t, sig.state_at(t))      # the alert loop polling between runs: must not refresh crossing mode
+        if ctx.last_evidence_t != before:
+            stale_refreshes += 1
+            ctx.last_evidence_t = before
+        if i % 30 == 0:
+            s_at = sig.state_at(t)
+            log.write(json.dumps({"model": 0, "frame": f["frame_id"], "rel": round(f["rel"], 3),
+                                  "mode": ctx.at(t).crossing_mode, "state_at": s_at.state,
+                                  "tracking": f["tracking"], "walk": [walking.state, round(math.degrees(psi), 1)],
+                                  "stale_refreshes": stale_refreshes}) + "\n")
         mode = ctx.at(t).crossing_mode
         if mode != last_mode:
             changes.append(f"{f['rel']:8.2f}s  frame {f['frame_id']:6}  crossing mode {'on' if mode else 'off'}"
@@ -208,6 +247,7 @@ def main():
                 text += f"  xwalk {cross.side} {cross.angle_deg:+.0f}deg near {cross.near:.1f}"
             cv2.putText(img, text, (20, 60), cv2.FONT_HERSHEY_SIMPLEX, 1.2, (0, 255, 255), 3)
             writer.write(img)
+    log.write(json.dumps({"model": -1, "frames": i + 1, "stale_refreshes": stale_refreshes}) + "\n")
     log.close()
     if writer is not None:
         writer.release()
