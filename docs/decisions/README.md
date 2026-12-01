@@ -38,6 +38,9 @@ drops on steep continuous slopes (seen synthetically and on the night walk); not
 [`2026-12-01-lidar-v3-registration.md`](2026-12-01-lidar-v3-registration.md): LiDAR v3 (iteration 3, falls measured
 against the local surface gradient): formulation, parameters, acceptance criteria and held-out protocol, registered
 before implementation.
+[`2026-12-01-lidar-v4-registration.md`](2026-12-01-lidar-v4-registration.md): diagnosis of iteration 3 (stair delay,
+S2, S4) and LiDAR v4 (reference-anchored gradient, shadow-only gaps), registered before implementation; criteria
+unchanged.
 
 **Branch reconciliation (2026-11-30):** `feat/hazards-foundation`'s shared evaluation partition ADR was numbered
 0007, like `main`'s Models 1 / 2 v1 ADR. Main's record keeps 0007; the partition ADR is now 0009. Handoffs written
