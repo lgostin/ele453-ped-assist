@@ -1,0 +1,79 @@
+[
+ {
+  "session": "20261201-152305",
+  "tar_files": 16702,
+  "matched": 16702,
+  "mismatched": 0,
+  "missing": 0,
+  "unlisted": 0,
+  "writable_files": 16702,
+  "bytes": 1024262682,
+  "tar_sha256_ok": true
+ },
+ {
+  "session": "20261201-171451",
+  "tar_files": 35576,
+  "matched": 35576,
+  "mismatched": 0,
+  "missing": 0,
+  "unlisted": 0,
+  "writable_files": 35576,
+  "bytes": 2218899662,
+  "tar_sha256_ok": true
+ },
+ {
+  "session": "20261201-173102",
+  "tar_files": 178,
+  "matched": 178,
+  "mismatched": 0,
+  "missing": 0,
+  "unlisted": 0,
+  "writable_files": 178,
+  "bytes": 10661479,
+  "tar_sha256_ok": true
+ },
+ {
+  "session": "20261201-173118",
+  "tar_files": 186,
+  "matched": 186,
+  "mismatched": 0,
+  "missing": 0,
+  "unlisted": 0,
+  "writable_files": 186,
+  "bytes": 11889499,
+  "tar_sha256_ok": true
+ },
+ {
+  "session": "20261201-173734",
+  "tar_files": 312,
+  "matched": 312,
+  "mismatched": 0,
+  "missing": 0,
+  "unlisted": 0,
+  "writable_files": 312,
+  "bytes": 18086936,
+  "tar_sha256_ok": true
+ },
+ {
+  "session": "20261201-173740",
+  "tar_files": 13566,
+  "matched": 13566,
+  "mismatched": 0,
+  "missing": 0,
+  "unlisted": 0,
+  "writable_files": 13566,
+  "bytes": 839026192,
+  "tar_sha256_ok": true
+ },
+ {
+  "session": "20261201-173215",
+  "tar_files": 11008,
+  "matched": 11008,
+  "mismatched": 0,
+  "missing": 0,
+  "unlisted": 0,
+  "writable_files": 0,
+  "bytes": 678144098,
+  "tar_sha256_ok": true
+ }
+]

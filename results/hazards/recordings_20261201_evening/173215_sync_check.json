@@ -1,0 +1,12 @@
+{
+ "decoded_video_frames": 5460,
+ "written_rows": 5504,
+ "rows_with_video": 5460,
+ "video_index_contiguous": true,
+ "pts_minus_row_time_ms_max_abs": 67.501,
+ "pts_minus_row_time_ms_p99": 67.495,
+ "rows_with_video_but_depth_png_missing": 1,
+ "tracking_not_normal_in_range": 0,
+  "note": "from ~decoded frame 62 on, decoded frame k matches row k+2 (66.7 ms); see docs/decisions/2026-12-01-evening-recordings-split.md",
+ "recoverable_range": "video_index 0-5459 (frame_id 21570-27029, 181.97 s)"
+}
