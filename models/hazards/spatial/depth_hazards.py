@@ -3,7 +3,7 @@
 1. Points: pixels with high sensor confidence, back-projected (depth_plane.confident_points) and rotated into the
    gravity-aligned frame (depth_plane.gravity_frame): lateral X, height Y above the camera, forward Z, in metres.
 2. Ground reference: the lower envelope (25th percentile) of the heights of the nearest ground ahead in the corridor
-   (|X| < 0.6 m, within 0.6 m of the nearest visible point between Z 0.4 and 2.5 m, so on a staircase it is the
+   (|X| < 0.6 m, within 0.3 m of the nearest visible point, its 2nd percentile of Z, between Z 0.4 and 2.5 m, so on a staircase it is the
    step being stood on, not the steps below), accepted only for a plausible camera height (0.8-2.0 m for a hand-held phone;
    otherwise something else filled the view); points more than max_above above it are obstacles (people, poles,
    walls) and are left out. Chosen on the first walk (development data): the 0.4-1.5 m window and the median left

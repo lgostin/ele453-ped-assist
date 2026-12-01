@@ -18,6 +18,7 @@ iPhone side.
 | `duplicate_detections` | approach | second boxes (suppressed before tracking), bollard ↔ cone flips (one track, class vote), an inner box that grows its own track and is then reported in `duplicates` |
 | `surface_damage` | 3B every third frame | flat objects (near and far edge) |
 | `tracking_unavailable` | approach | visual-inertial tracking limited (`assumed`), then no pose and no gravity (`unknown`, prior horizon) |
+| `lidar_level_change` | LiDAR 5 Hz (+1 frame), 3A from 2 s | the `lidar` source on a step down (1440 × 1920, written by `model3_depth_fixtures.py`): skipped and empty runs, late results, fragmentation, a cross-source duplicate in group `level_change`; see `tests/fixtures/model3_depth/README.md` |
 
 Synthetic scenes: 640 × 360 frames at 15 fps, 3 s per case. The simulated detector has no random misses, 1 % box
 jitter and no false positives; the edits listed above are added on top.

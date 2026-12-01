@@ -18,7 +18,7 @@ def test_every_case_is_present():
     names = {p.stem for p in FIXTURES}
     assert names >= {"stationary_obstacles", "moving_obstacles", "camera_rotation", "walking_direction_change",
                      "skipped_runs", "delayed_results", "temporary_occlusion", "track_expiry",
-                     "duplicate_detections", "surface_damage", "tracking_unavailable"}
+                     "duplicate_detections", "surface_damage", "tracking_unavailable", "lidar_level_change"}
 
 
 @pytest.mark.parametrize("path", FIXTURES, ids=lambda p: p.stem)

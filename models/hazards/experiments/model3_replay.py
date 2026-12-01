@@ -8,6 +8,8 @@ evidence). skip_as_empty reproduces the wrong handling, a skipped run reported a
   {"every": n}                         run on every n-th frame (frame based)
   {"rate": hz}                         run when the timestamp reaches the next slot of a hz clock (time based)
   {"latency_s": s, "fail": p}          result delay, failure probability (failed = no evidence, like skipped)
+A source whose detections on its start frame are None had no input there (LiDAR without depth or ground reference):
+that run delivers skipped, never an empty list.
 """
 from __future__ import annotations
 
@@ -25,6 +27,10 @@ SCHEDULES = {
     "rate_10_3_late": {"3a": {"rate": 10, "latency_s": 0.07}, "3b": {"rate": 3, "latency_s": 0.12}},
     "rate_10_3_late_fail10": {"3a": {"rate": 10, "latency_s": 0.07, "fail": 0.1},
                               "3b": {"rate": 3, "latency_s": 0.12, "fail": 0.1}},
+    # The rates of the integrated iPhone build (3A 15 Hz, 3B 5 Hz), the LiDAR geometry at the proposed 5 Hz
+    "rate_15_5_lidar5": {"3a": {"rate": 15}, "3b": {"rate": 5}, "lidar": {"rate": 5}},
+    "rate_15_5_lidar10": {"3a": {"rate": 15}, "3b": {"rate": 5}, "lidar": {"rate": 10}},
+    "rate_15_5_lidar15": {"3a": {"rate": 15}, "3b": {"rate": 5}, "lidar": {"rate": 15}},
 }
 
 
@@ -55,8 +61,10 @@ class Scheduler:
             if self._starts(source, i, t):
                 self.runs[source] += 1
                 failed = self.rng.random() < rule.get("fail", 0.0)
+                dets = dets_by_source.get(source, [])
+                # None: the source had no input on that frame (LiDAR: no depth or no ground reference), no evidence
                 r = SourceResult(FAILED, [], t, frame_id, "simulated failure") if failed else \
-                    SourceResult(RAN, list(dets_by_source.get(source) or []), t, frame_id)
+                    SourceResult(SKIPPED) if dets is None else SourceResult(RAN, list(dets), t, frame_id)
                 self.pending[source] = (t + rule.get("latency_s", 0.0), r)
             if source in self.pending and t + 1e-9 >= self.pending[source][0]:
                 out[source] = self.pending.pop(source)[1]

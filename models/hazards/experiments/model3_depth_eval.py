@@ -114,7 +114,10 @@ def main():
     runs, minutes = {}, defaultdict(float)
     for l in depth_lines:
         minutes[segment_of(l["t"])] += 1 / 30 / 60
-    for name in ("reference", "lidar_only", "fused"):
+    names = [n for n in ("reference", "lidar_only", "fused", "rate_15_5", "lidar_only_5hz", "fused_15_5_lidar5",
+                         "lidar_only_10hz", "lidar_only_15hz")
+             if (args.runs / f"{n}.jsonl").exists()]
+    for name in names:
         _, fr = frames(args.runs / f"{name}.jsonl")
         runs[name] = ev = events_of(fr)
         out["stairs_descent_01"][name] = stairs_case(fr, depth_by_t, t_reach, case)
@@ -128,7 +131,9 @@ def main():
         out["events"][name]["stale_eligible"] = sum(e["stale"] for e in ev)
     other = lambda name: [e for e in runs[name] if e["g"] != LEVEL]
     out["rgb_kept_in_fused"] = match(other("reference"), other("fused"))
-    print(json.dumps({k: out[k] for k in ("stairs_descent_01", "rgb_kept_in_fused")}, indent=1))
+    if "fused_15_5_lidar5" in runs:         # the same check at the iPhone build's rates (RGB-only run from 6C.1)
+        out["rgb_kept_in_fused_15_5_lidar5"] = match(other("rate_15_5"), other("fused_15_5_lidar5"))
+    print(json.dumps({k: v for k, v in out.items() if k.startswith(("stairs", "rgb_kept"))}, indent=1))
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(out, indent=2))
 

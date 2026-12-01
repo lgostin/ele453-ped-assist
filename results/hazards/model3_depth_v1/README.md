@@ -6,6 +6,11 @@
 
 **No independent ground truth exists yet.** Detections were judged by my own visual inspection of the event frames, and none of the figures below is an accuracy figure. Imagery stays private, outside git.
 
+**Frozen** as the development baseline `lidar_levelchange_dev_v1` (`frozen_baseline.json`). It will not be tuned until another recording has been evaluated.
+- **Specification:** `models/hazards/spatial/DEPTH_HAZARDS_SPEC.md`.
+- **Handoff and interface:** `docs/decisions/2026-11-30-lidar-level-change-handoff.md`.
+- **Source name:** since the freeze it is `lidar` (it was `depth` at `72edda8`). The replays were recomputed and are identical on all 25,460 frames apart from the name.
+
 ## 1. Result in one paragraph
 
 RGB alone never reports the descending staircase: E7's `stairs` class fires on 1 of 450 frames (`model3_rgb_v1`).
@@ -51,6 +56,7 @@ How to read these figures:
    - **Classes:** `elevation_drop` and `elevation_rise` share the class group `level_change` with 3A's `stairs`, so a staircase seen by both models becomes one hazard.
    - **Confidence:** 0.3 + width/2, a heuristic.
    - **No evidence:** a frame without depth, or without a ground reference, is `skipped`, not an empty result.
+   - **Interface:** `models/hazards/perception/lidar.py` gives each component the fields agreed with the iPhone runtime: `distance_m`, `height_change_m`, `width_m`, `footprint_m` (the edge band), `region_px` and `confidence`.
 
 **What changed during development**, each change checked on this walk:
 
@@ -82,29 +88,64 @@ My inspection of all LiDAR events, at three development stages, judged them as f
 - **Real level changes:** both stair flights; the kerb drop at a crosswalk (498 s, seen at an earlier stage); the kerb drop at 713 s; the kerb rise at 721 s.
 - **Likely false:** at parked cars (now one moment, 26 s); the base of a sign stand indoors (removed by the continuity rule).
 
-## 5. Latency and resources [desktop, not iPhone]
+### Behaviour at the iPhone build's rates (`evaluation.json`, configurations `lidar_only_{15,10,5}hz`, `fused_15_5_lidar5`)
 
-| | |
-|---|---|
-| geometric detector (Python and NumPy, one CPU thread, 192 × 256 depth map) | 9.5 ms mean, 12.9 ms p95 (the per-column loop dominates; it would vectorise or port easily) |
-| the whole depth pass (reading two PNGs per frame and characterising) | about 5 minutes for 25,460 frames |
-| memory | a few MB per frame |
+The detector is unchanged; only the rate of the geometry changes. Three matches are still needed to confirm a track.
 
-No GPU is used. The work is a few thousand points per frame, a 46 × 24 grid and one connected-components call, which suits a Swift port.
+| LiDAR rate | staircase eligible before the descent (edge) | second flight | kerb drop 713 s | kerb rise 721 s | parking-lot event 26 s (likely false) |
+|---|---|---|---|---|---|
+| every frame (30 Hz) | 1.83 s (0.9 m) | yes | yes | yes | yes |
+| 15 Hz | 1.77 s (1.0 m) | yes | yes | no | yes |
+| 10 Hz | 1.57 s (0.9 m) | yes | no | no | no |
+| 5 Hz (proposed for the phone) | 1.43 s (0.8 m) | no | no | no | no |
 
-## 6. Swift fixtures (`tests/fixtures/model3_depth/`)
+Fused at 3A 15 Hz, 3B 5 Hz and LiDAR 5 Hz gives the same level-change events as LiDAR at 5 Hz. It keeps 339 / 339 of the RGB-only events at those rates.
+- **Cause:** near the user, a flat edge box moves far in the image between runs 0.2 s apart, so kerbs seen for 0.3–1 s rarely reach three matches.
+- **Options for the team:** a higher rate, or association in metric coordinates with the ARKit pose. Neither is implemented, because that would be tuning before new data.
 
-There are 7 synthetic cases: flat ground, a 15 % downhill slope, a 0.15 m step down at 2 m, stairs at 1.5 m, a 0.12 m kerb up, a low box, and no confident depth. Each has:
-- a 16-bit PNG depth map (mm) and a confidence PNG, readable by ImageIO;
-- JSON with the intrinsics, gravity, the parameters and the expected components (tolerance 1 mm).
+## 5. Cost at the proposed 5 Hz (`cost_5hz.json`) [desktop CPU, not iPhone]
 
-`tests/models/test_depth_hazards.py` replays them. They are preliminary: regenerate them when `DEPTH` changes.
+Measured with `model3_depth_cost.py`: every sixth frame of the walk (4,212 depth frames), Python and NumPy on one thread of the Ryzen 9 9950X3D. Each stage is checked against `detect()`.
+
+| | mean | p95 | max |
+|---|---|---|---|
+| geometry per frame | 9.6 ms | 14.1 ms | 20.1 ms |
+| of which the height grid (per-cell percentile, a Python loop) | 7.4 ms | 10.2 ms | 15.1 ms |
+| of which the column search (a Python loop) | 2.6 ms | 3.9 ms | 5.8 ms |
+| CPU share of one core at 5 Hz | 4.8 % | 7.0 % | |
+| peak memory allocated per frame | 0.6 MB | 0.76 MB | 0.93 MB |
+| reading the two PNGs (not needed on the phone) | 1.2 ms | 1.5 ms | 4.2 ms |
+
+**Work per frame:** about 6,300 confident points (max 11,200), about 425 non-empty cells (max 608), about 400 column steps (max 584) and one 46 × 24 connected-components pass. No GPU is used.
+
+Almost all of the Python time is interpreter loops over a few hundred cells. Compiled Swift should be much cheaper, but that is an expectation, not a measurement: the cost must be measured on the iPhone.
+
+## 6. Swift fixtures (`tests/fixtures/model3_depth/`, format v2; README there)
+
+There are 23 synthetic cases:
+- flat ground; ramps of ±8 %; slopes of −15, −20 and +20 %;
+- steps and kerbs, down and up, including oblique ones at 30°;
+- stairs down at 1.5 m and at 3 m; stairs up;
+- a low box; two parked-car shapes;
+- noisy depth: 1 % noise, 10 % holes, medium-confidence pixels;
+- missing near ground, only far ground visible, no confident depth, and an implausible camera height.
+
+Each has a 16-bit depth PNG (mm), a confidence PNG, and JSON with the expected result of every stage: point count, reference, grid, edge cells, components and observations.
+
+`tests/fixtures/model3/lidar_level_change.json` adds the `lidar` source inside the Model 3 component, in the format of the existing 11 cases.
+
+`tests/models/test_depth_hazards.py` and `test_model3_fixtures.py` replay them. The fixtures check equivalence: each case states what the frozen detector does, failures included.
 
 ## 7. Limitations
 
 - **Development data only:** one walk, one staircase (two flights), two kerb crossings. The thresholds were tuned here.
 - **No ground truth.** The judgements are mine, from the event frames. Edge distances and heights are not verified against physical measurements.
 - **Short warning distance.** The stair top is only found about 0.6–1 m before the edge, about 1.8 s at this walker's pace at the top. Detecting a drop from farther needs an occlusion cue: rays beyond the last visible ground that hit far surfaces. That is not built yet.
+- **Known synthetic failures** (from the fixtures):
+  - a false drop on a 20 % downhill slope, where the hidden-gap grade equals the slope;
+  - stairs not found from 3 m;
+  - oblique and noisy kerbs split into two components.
+- **Rate:** at the proposed 5 Hz, kerbs and the second flight are not confirmed (section 4).
 - **No measured detection limit.** On synthetic terrain a 0.15 m step is found at 3 m and not at 4 m. Centimetre-scale hazards (raised slabs under 6 cm, shallow depressions) are below the thresholds, so no detection claim is made for them.
 - **Fragmentation.** One flight gives 2–3 events. The cooldown merges them (8 per minute become 8 after cooldown on the stairs segment, 20 before), but the tracker sees several tracks.
 - **Reference gaps.** Indoors 28 % of frames have no reference; reflective floors and close walls are suspected but not verified.

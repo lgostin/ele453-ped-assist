@@ -12,6 +12,7 @@ The types in `interface.py` are a local adapter; ADR 0008 (Revision 3) lists wha
 | `interface.py` | `SourceResult`, `Intrinsics`, `Pose`, `FrameInput`, `Hazard`, `FrameOutput` |
 | `recording.py`, `pose_filter.py` | iPhone replay frames → `FrameInput`; causal rejection of ARKit position jumps (see "iPhone recordings") |
 | `fixtures.py` | the JSON form of inputs and outputs, and the comparison used by the Swift equivalence fixtures |
+| `lidar.py` | the LiDAR source: level-change observations of one depth map and their `SourceResult` |
 
 Detector execution and observation processing are separate. Cached or recorded detections replay through
 `process()` without running any network (`models/hazards/experiments/model3_replay.py`).
@@ -112,13 +113,18 @@ Used on the first walk in `results/hazards/model3_rgb_v1/`.
 
 ## LiDAR source
 
-`models/hazards/spatial/depth_hazards.py` turns one depth map into level-change observations, `elevation_drop` and
-`elevation_rise`. They are passed as the source `"depth"`: a frame without depth, or without a ground reference, is
-`skipped`, never an empty result. They share the class group `level_change` with 3A's `stairs`. Results:
-`results/hazards/model3_depth_v1/`. Fixtures: `tests/fixtures/model3_depth/`.
+`lidar.py` (geometry: `models/hazards/spatial/depth_hazards.py`, specification `DEPTH_HAZARDS_SPEC.md` there, frozen
+development baseline `lidar_levelchange_dev_v1`) turns one depth map into level-change observations, `elevation_drop`
+and `elevation_rise`, with the fields agreed with the iPhone runtime (`kind`, `distance_m`, `height_change_m`,
+`width_m`, `footprint_m`, `region_px`, `confidence`). `lidar.source_result` passes them as the source `"lidar"`:
+- a frame without depth, or without a ground reference, is `skipped`, never an empty result;
+- they share the class group `level_change` with 3A's `stairs`.
+
+Results: `results/hazards/model3_depth_v1/`. Fixtures: `tests/fixtures/model3_depth/` and
+`tests/fixtures/model3/lidar_level_change.json`. Handoff: `docs/decisions/2026-11-30-lidar-level-change-handoff.md`.
 
 ## For the Swift port
 
-`tests/fixtures/model3/` holds 11 JSON cases (see its README). Each has inputs as above (no images), the configuration, and the expected
+`tests/fixtures/model3/` holds 12 JSON cases (see its README; the 12th, `lidar_level_change`, adds the LiDAR source). Each has inputs as above (no images), the configuration, and the expected
 hazards, duplicates, expired tracks, horizon and walking state per frame. Image-dependent stages are not covered
 by the fixtures and need their own image-based check: phase correlation, the ground region and contact profile, and the vanishing-point horizon.

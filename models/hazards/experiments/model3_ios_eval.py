@@ -22,8 +22,9 @@ import cv2
 REPO_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO_ROOT))
 from models.hazards.experiments.model3_replay import SCHEDULES, Scheduler  # noqa: E402
+from models.hazards.perception import lidar  # noqa: E402
 from models.hazards.perception import recording as rec  # noqa: E402
-from models.hazards.perception.interface import SKIPPED, SourceResult, detection  # noqa: E402
+from models.hazards.perception.interface import detection  # noqa: E402
 from models.hazards.perception.model3 import Model3Perception  # noqa: E402
 from models.hazards.perception.pose_filter import PoseFilter  # noqa: E402
 
@@ -36,17 +37,21 @@ CONFIGS = {"reference": {}, "reference_profile": {"images": True}, "pose_raw": {
            "floor_0.35": {"track_conf": 0.35}, "announce_0.25": {"announce_conf": 0.25},
            **{s: {"schedule": s} for s in ("3b_every3", "rate_15_5", "rate_10_3", "rate_10_3_late", "rate_10_3_late_fail10")},
            "rate_10_3_late_hits2": {"schedule": "rate_10_3_late", "min_hits": {"3a": 2, "3b": 2}},
-           # Phase 6C: LiDAR level-change observations (model3_depth_detect.py) as an independent source "depth"
-           "lidar_only": {"sources": ["depth"]}, "fused": {"sources": ["3a", "3b", "depth"]}}
+           # Phase 6C: LiDAR level-change observations (model3_depth_detect.py) as the independent source "lidar",
+           # on every frame, and at the integrated iPhone build's rates (3A 15 Hz, 3B 5 Hz, LiDAR geometry 5 Hz)
+           "lidar_only": {"sources": ["lidar"]}, "fused": {"sources": ["3a", "3b", "lidar"]},
+           "lidar_only_5hz": {"schedule": "rate_15_5_lidar5", "sources": ["lidar"]},
+           "fused_15_5_lidar5": {"schedule": "rate_15_5_lidar5", "sources": ["3a", "3b", "lidar"]},
+           # Rate sensitivity only (the detector is unchanged): LiDAR geometry at 10 and 15 Hz
+           **{f"lidar_only_{r}hz": {"schedule": f"rate_15_5_lidar{r}", "sources": ["lidar"]} for r in (10, 15)}}
 
 
 def depth_detections(line):
-    """The depth source on one frame: None (no depth map, or no ground to compare: no evidence, i.e. skipped) or the
-    level-change observations as flat detections. Confidence grows with the edge's width (0.3 m -> 0.45, >= 1.4 m
-    -> 1.0), a heuristic, not a probability."""
+    """The LiDAR source on one frame from the depth cache: None (no depth map, or no ground to compare: no evidence,
+    i.e. skipped) or the level-change observations as flat detections, as lidar.source_result builds them."""
     if line is None or not line.get("depth") or not line.get("ref"):
         return None
-    return [detection(h["kind"], min(1.0, 0.3 + h["width_m"] / 2), h["box"], "depth")
+    return [detection(h["kind"], lidar.confidence(h["width_m"]), h["box"], lidar.SOURCE)
             for h in line["hazards"] if h["box"] is not None]
 
 
@@ -77,8 +82,8 @@ def run(name, session, ios, cache, out_dir, depth_cache=None):
                             ground=opt["images"], footprint="profile" if opt["images"] else "box",
                             pre_merge=opt["pre_merge"])
     schedule = {s: r for s, r in SCHEDULES[opt["schedule"]].items() if s in opt["sources"]}
-    if "depth" in opt["sources"]:
-        schedule["depth"] = {}
+    if "lidar" in opt["sources"]:
+        schedule.setdefault("lidar", {})
         _, depth_lines = read_cache(depth_cache)
         assert [l["frame_id"] for l in depth_lines] == [r["frame_id"] for r in rows], "depth cache and session differ"
     sched, pf = Scheduler(schedule, seed=0), PoseFilter()
@@ -92,11 +97,9 @@ def run(name, session, ios, cache, out_dir, depth_cache=None):
                  "gravity": row["gravity"], "R_wc": R_wc, "position": position, "tracking": row["tracking"],
                  "image": next(images) if images else None, "width": 1440, "height": 1920}
             dets = {s: [detection(c, conf, box, s) for c, conf, *box in line[s]] for s in ("3a", "3b")}
-            if "depth" in opt["sources"]:
-                dets["depth"] = depth_detections(depth_lines[i])
+            if "lidar" in opt["sources"]:
+                dets["lidar"] = depth_detections(depth_lines[i])
             results = sched.results(i, f["t"], f["frame_id"], dets)
-            if "depth" in opt["sources"] and dets["depth"] is None:
-                results["depth"] = SourceResult(SKIPPED)
             fi = rec.frame_input(f, results, pose=pose_for(pf, f, opt["pose"]))
             fi.image_shift = tuple(line["shift"])
             o = comp.process(fi)

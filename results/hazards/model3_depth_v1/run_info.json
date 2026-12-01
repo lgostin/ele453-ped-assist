@@ -1,17 +1,23 @@
 {
-  "branch": "feat/model3-rgb-baseline after phase6c1-checkpoint (7710b4e); code as committed with these results",
+  "branch": "feat/model3-rgb-baseline: detector and results at 72edda8 (phase6c-lidar-v1); freeze, lidar source name, rates, cost and fixtures v2 in the next commit",
   "session": "20261130-151440 (development data only; thresholds set on it)",
   "ios_tooling": "deployment/ios recording.py / replay.py from origin/feat/ios-deployment 2da2d07 (read-only worktree)",
   "device": "AMD Ryzen 9 9950X3D, CPU only for every depth step (one process per run, at most 2 at once); no GPU, no network",
-  "libraries": {"python": "3.11.9", "opencv": "5.1.0", "numpy": "2.4.6"},
+  "libraries": {
+    "python": "3.11.9",
+    "opencv": "5.1.0",
+    "numpy": "2.4.6"
+  },
   "parameters": "models/hazards/spatial/depth_hazards.py DEPTH (also stored in every fixture)",
   "rgb_detections": "the 6C.1 cache of frozen E7 / E3 (artifacts/hazards/model3_rgb_v1/dets_20261130-151440.jsonl)",
   "derived_private": "artifacts/hazards/model3_depth_v1/ (depth detections and characterisation per frame, replay outputs; git-ignored); event contact sheets in a temporary folder only",
   "commands": [
     "python models/hazards/experiments/model3_depth_detect.py --session <session> --ios-tools <deployment/ios> --out artifacts/hazards/model3_depth_v1/depth_20261130-151440.jsonl",
-    "python models/hazards/experiments/model3_ios_eval.py --session <session> --ios-tools <deployment/ios> --cache <6C.1 dets.jsonl> --depth-cache <depth.jsonl> --out artifacts/hazards/model3_depth_v1/runs --config lidar_only (and fused; reference copied from model3_rgb_v1)",
-    "python models/hazards/experiments/model3_depth_eval.py --session <session> --ios-tools <deployment/ios> --runs artifacts/hazards/model3_depth_v1/runs --depth-cache <depth.jsonl> --out results/hazards/model3_depth_v1/evaluation.json",
-    "python models/hazards/experiments/model3_depth_fixtures.py --out tests/fixtures/model3_depth"
+    "python models/hazards/experiments/model3_ios_eval.py --session <session> --ios-tools <deployment/ios> --cache <6C.1 dets.jsonl> --depth-cache <depth.jsonl> --out artifacts/hazards/model3_depth_v1/runs_lidar_v1 --config lidar_only,fused,lidar_only_5hz,fused_15_5_lidar5,lidar_only_10hz,lidar_only_15hz (reference and rate_15_5 copied from model3_rgb_v1)",
+    "python models/hazards/experiments/model3_depth_eval.py --session <session> --ios-tools <deployment/ios> --runs artifacts/hazards/model3_depth_v1/runs_lidar_v1 --depth-cache <depth.jsonl> --out results/hazards/model3_depth_v1/evaluation.json",
+    "python models/hazards/experiments/model3_depth_cost.py --session <session> --ios-tools <deployment/ios> --out results/hazards/model3_depth_v1/cost_5hz.json",
+    "python models/hazards/experiments/model3_depth_fixtures.py --out tests/fixtures/model3_depth --sequence-out tests/fixtures/model3"
   ],
-  "not_done": "no training, no held-out data, no ground truth, no change to ped_assist/, deployment/ios or the frozen detectors"
+  "not_done": "no training, no held-out data, no ground truth, no change to ped_assist/, deployment/ios or the frozen detectors",
+  "frozen_baseline": "lidar_levelchange_dev_v1 (frozen_baseline.json)"
 }

@@ -71,8 +71,9 @@ Tracking, geometry and alerts are **shared runtime**. Agree changes to them with
 | `perception/detectors.py` | the frozen 3A / 3B detectors from the manifest (SHA-256 and class names checked; E1 / E4 as alternatives) |
 | `perception/model3.py`, `perception/interface.py` | the Model 3 component: `FrameInput` (per-source run states, sensors) -> tracked hazards with status, path state, eligibility; its interface in `perception/README.md` |
 | `perception/recording.py`, `perception/fixtures.py` | ARKit metadata -> `FrameInput`; JSON form of the Swift equivalence fixtures (`tests/fixtures/model3/`) |
-| `spatial/depth_hazards.py`, `spatial/depth_synthetic.py` | LiDAR level changes (descending edges, stairs, kerbs) by classical geometry, as the independent source `depth`; synthetic terrains for tests and fixtures |
-| `experiments/model3_depth_detect.py`, `model3_depth_eval.py`, `model3_depth_fixtures.py` | depth characterisation and detections over a session, RGB / LiDAR / fused comparison, Swift fixtures |
+| `spatial/depth_hazards.py`, `spatial/depth_synthetic.py`, `spatial/DEPTH_HAZARDS_SPEC.md` | LiDAR level changes (descending edges, stairs, kerbs) by classical geometry, frozen development baseline `lidar_levelchange_dev_v1`; synthetic terrains for tests and fixtures; the specification for the Swift port |
+| `perception/lidar.py` | the observation interface of the independent source `lidar` (agreed field names, skipped without evidence) |
+| `experiments/model3_depth_detect.py`, `model3_depth_eval.py`, `model3_depth_cost.py`, `model3_depth_fixtures.py`, `model3_depth_sequence.py` | depth characterisation and detections over a session, RGB / LiDAR / fused comparison (every frame and the iPhone rates), cost at 5 Hz, Swift fixtures |
 | `perception/pose_filter.py` | causal rejection of ARKit position discontinuities before the walking direction uses them |
 | `experiments/model3_recording_check.py`, `model3_walking_check.py`, `model3_pose_check.py` | iPhone session checks: manifest, conventions, pose discontinuities, walking direction against ARKit's trajectory, rejection side effects |
 | `experiments/model3_ios_detect.py`, `model3_ios_eval.py`, `model3_ios_metrics.py` | frozen detectors over a whole session (cached), replay of 13 configurations, consistency / eligibility / latency summaries |

@@ -1,4 +1,5 @@
-"""LiDAR level-change detection (depth_hazards.py) on synthetic terrains, and its portable fixtures. No recording."""
+"""LiDAR level-change detection (depth_hazards.py, lidar.py) on synthetic terrains, its portable fixtures (every
+stage) and the frozen development baseline. No recording."""
 import json
 from pathlib import Path
 
@@ -6,10 +7,15 @@ import cv2
 import numpy as np
 import pytest
 
+from models.hazards.experiments import model3_depth_fixtures as fixtures
+from models.hazards.experiments.model3_replay import Scheduler
+from models.hazards.perception import lidar
+from models.hazards.perception.interface import RAN, SKIPPED
 from models.hazards.spatial import depth_hazards as dh
 from models.hazards.spatial import depth_synthetic as ds
 
-FIXTURES = sorted((Path(__file__).resolve().parents[1] / "fixtures" / "model3_depth").glob("*.json"))
+REPO = Path(__file__).resolve().parents[2]
+FIXTURES = sorted((REPO / "tests" / "fixtures" / "model3_depth").glob("*.json"))
 
 
 def run(terrain, **kw):
@@ -48,16 +54,55 @@ def test_the_edge_projects_into_the_image_below_the_horizon():
 
 
 @pytest.mark.parametrize("path", FIXTURES, ids=lambda p: p.stem)
-def test_depth_fixture_reproduces(path):
-    data = json.loads(path.read_text())
+def test_depth_fixture_reproduces_every_stage(path):
+    data = json.loads(path.read_text(encoding="utf-8"))
     depth = cv2.imread(str(path.with_name(f"{path.stem}_depth.png")), cv2.IMREAD_UNCHANGED).astype(float) / 1000.0
     conf = cv2.imread(str(path.with_name(f"{path.stem}_confidence.png")), cv2.IMREAD_UNCHANGED)
     assert data["params"] == json.loads(json.dumps(dh.DEPTH)), "detector parameters changed: regenerate fixtures"
-    found = dh.detect(depth, conf, np.array(data["K_depth"]), np.array(data["gravity"]))
-    if data["expected"] is None:
-        assert found is None
+    assert data["baseline"] == lidar.VERSION and data["depth_ahead_m"] == lidar.DEPTH_AHEAD_M
+    K, g = np.array(data["K_rgb"]), np.array(data["gravity"])
+    actual = json.loads(json.dumps(fixtures.trace(depth, conf, np.array(data["K_depth"]), g, K)))
+    expected, tol = data["expected"], data["tolerance"]
+    assert actual["confident_points"] == expected["confident_points"]
+    if expected["components"] is None:
+        assert actual["components"] is None
         return
-    assert [h["kind"] for h in found] == [h["kind"] for h in data["expected"]]
-    for h, e in zip(found, data["expected"]):
+    assert actual["edge_cells"] == expected["edge_cells"]
+    assert actual["reference_ground_y"] == pytest.approx(expected["reference_ground_y"], abs=tol["m"])
+    assert [[v is None for v in row] for row in actual["grid"]] == [[v is None for v in row] for row in expected["grid"]]
+    assert np.allclose(np.array(actual["grid"], float), np.array(expected["grid"], float), atol=tol["m"], equal_nan=True)
+    # The order of components within a kind is OpenCV's label order, which the specification leaves open
+    order = lambda hs: sorted(hs, key=lambda h: (h["kind"], round(h["z_near"], 2), round(h["x_left"], 2)))
+    assert [h["kind"] for h in actual["components"]] == [h["kind"] for h in expected["components"]]
+    for h, e in zip(order(actual["components"]), order(expected["components"])):
         for k in ("z_near", "z_far", "x_left", "x_right", "dh", "width_m", "ground_y"):
-            assert h[k] == pytest.approx(e[k], abs=data["tolerance_m"])
+            assert h[k] == pytest.approx(e[k], abs=tol["m"])
+    by_edge = lambda os: sorted(os, key=lambda o: (o["kind"], round(o["distance_m"], 2), round(o["footprint_m"][0][0], 2)))
+    for o, e in zip(by_edge(actual["observations"]), by_edge(expected["observations"])):
+        assert o["kind"] == e["kind"] and o["confidence"] == pytest.approx(e["confidence"], abs=1e-3)
+        assert np.allclose(o["footprint_m"], e["footprint_m"], atol=tol["m"])
+        assert (o["region_px"] is None) == (e["region_px"] is None)
+        assert o["region_px"] is None or np.allclose(o["region_px"], e["region_px"], atol=tol["px"])
+
+
+def test_the_lidar_source_is_skipped_without_evidence_and_ran_otherwise():
+    assert lidar.source_result(None).status == SKIPPED
+    depth, conf = ds.render(ds.step_down(2.0, 0.15))
+    K = np.diag([7.5, 7.5, 1.0]) @ ds.intrinsics()
+    obs = lidar.observe(depth, conf, ds.intrinsics(), ds.gravity(35.0), K, 1440, 1920)
+    r = lidar.source_result(obs, 1.0, 7)
+    assert r.status == RAN and [d.cls for d in r.detections] == ["elevation_drop"] and r.t_capture == 1.0
+    assert lidar.source_result([], 1.0, 7).status == RAN       # depth with ground and nothing found: an empty run
+
+
+def test_a_scheduled_run_without_input_delivers_skipped_not_an_empty_list():
+    sched = Scheduler({"lidar": {"rate": 5, "latency_s": 0.05}})
+    first = sched.results(0, 0.0, 0, {"lidar": None})
+    later = sched.results(2, 0.067, 2, {"lidar": []})
+    assert first["lidar"].status == SKIPPED and later["lidar"].status == SKIPPED
+
+
+def test_the_frozen_baseline_matches_the_code():
+    frozen = json.loads((REPO / "results" / "hazards" / "model3_depth_v1" / "frozen_baseline.json").read_text())
+    assert frozen["name"] == lidar.VERSION and frozen["params"] == json.loads(json.dumps(dh.DEPTH))
+    assert frozen["observation"]["depth_ahead_m"] == lidar.DEPTH_AHEAD_M and frozen["observation"]["source"] == lidar.SOURCE
