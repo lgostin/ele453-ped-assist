@@ -1,15 +1,21 @@
 #!/usr/bin/env python3
-"""Replay Models 1 and 2 with their interpretation over an iPhone recording or a video, as the phone would run them.
+"""Replay Models 1 and 2 with their interpretation over an iPhone recording, as the phone would run them.
 
     python models/signals/replay_m12.py <session folder or video> --out <dir> [--start 120 --end 180] [--overlay]
 
-Per camera frame the shared schedule (ped_assist/scheduler.py) decides which model runs, with crossing mode from
-models/context/context_state.py. Model 1 runs give a CrossingObservation (models/context/crossing.py), Model 2
-runs a SignalObservation (models/signals/signal_state.py). With a PedAssist session the horizon comes from the
-recorded gravity (deployment/ios/replay.py); with a plain video the level-camera prior is used.
+Per recorded frame the shared schedule (ped_assist/scheduler.py) decides which model runs, with crossing mode from
+models/context/context_state.py. A PedAssist session (deployment/ios/replay.py) supplies, per frame: the canonical
+image, its capture timestamp, intrinsics (focal length -> SpatialConfig.focal_ratio), gravity (-> horizon) and the
+ARKit pose, from which Model 3's estimator (models/hazards/spatial/walking.py update_walking, pose converted as in
+deployment/ios/make_walk_replay.py: yaw = atan2(f_x, -f_z), position (x, -z)) gives the walking direction. With a
+plain video the level-camera prior, a 0.75 focal ratio and an unknown walking direction are used, and t = frame / fps.
+
+Model 1 runs give a CrossingObservation (letterbox probability map, no full-resolution resampling), Model 2 runs a
+SignalObservation (detector floor 0.25, NMS IoU 0.45, rectangular 480 x 640 letterbox for a portrait 3:4 frame).
+A run that raises is logged and treated as absent, never as an empty run.
 
 Writes <out>/timeline.jsonl (one line per model run), <out>/changes.txt (signal and crossing-mode changes) and,
-with --overlay, <out>/overlay.mp4. Recordings are private: keep the outputs on the team's machines.
+with --overlay, <out>/overlay.mp4. Recordings are private: keep the outputs outside git and on the team's machines.
 """
 from __future__ import annotations
 
@@ -17,7 +23,7 @@ import argparse
 import json
 import math
 import sys
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from pathlib import Path
 
 import cv2
@@ -27,10 +33,10 @@ import torch
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from models.context.context_state import ContextState  # noqa: E402
-from models.context.crossing import observe_crossing  # noqa: E402
+from models.context.crossing import Walking, observe_crossing  # noqa: E402
 from models.context.seg_cache import letterbox  # noqa: E402
 from models.hazards.spatial.geometry import SpatialConfig  # noqa: E402
-from models.hazards.spatial.walking import horizon_from_gravity  # noqa: E402
+from models.hazards.spatial.walking import horizon_from_gravity, new_walking, update_walking  # noqa: E402
 from models.signals.signal_state import SignalInterpreter  # noqa: E402
 from ped_assist.contracts.types import Detection  # noqa: E402
 from ped_assist.scheduler import Scheduler  # noqa: E402
@@ -39,13 +45,23 @@ MEAN = np.array([0.485, 0.456, 0.406], np.float32)
 STD = np.array([0.229, 0.224, 0.225], np.float32)
 
 
-def frames(source: Path, start: float, end: float | None):
-    """(t, BGR image, gravity or None) at the camera rate."""
+def frames(source: Path, start: float, end: float | None, loaders: Path):
+    """Dicts with t, image and, for sessions, K, gravity, yaw, position, tracking."""
     if source.is_dir():
-        sys.path.insert(0, str(ROOT / "deployment" / "ios"))
+        sys.path.insert(0, str(loaders))
         from replay import replay
-        for f in replay(source, start=start, end=end, step=1, depth=False):
-            yield f["t"], f["image"], f["gravity"]
+        t0 = None
+        for f in replay(source, step=1, depth=False):
+            t0 = f["t"] if t0 is None else t0
+            rel = f["t"] - t0
+            if rel < start:
+                continue
+            if end is not None and rel > end:
+                break
+            R, p = f["R_wc"], f["position"]
+            yield {"t": f["t"], "rel": rel, "image": f["image"], "K": f["K"], "gravity": f["gravity"],
+                   "yaw": math.atan2(R[0, 2], -R[2, 2]), "position": (float(p[0]), float(-p[2])),
+                   "tracking": f["tracking"], "frame_id": f["frame_id"]}
         return
     cap = cv2.VideoCapture(str(source))
     fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
@@ -60,7 +76,8 @@ def frames(source: Path, start: float, end: float | None):
             continue
         if end is not None and t > end:
             break
-        yield t, img, None
+        yield {"t": t, "rel": t, "image": img, "K": None, "gravity": None, "yaw": None, "position": None,
+               "tracking": "unknown", "frame_id": i - 1}
 
 
 def load_model1(weights: Path, device):
@@ -96,49 +113,70 @@ def main():
     ap.add_argument("--m1", type=Path, default=ROOT / "artifacts/weights/context/lraspp_mbv3_all_512_v2/best.pt")
     ap.add_argument("--m2", type=Path, default=ROOT / "artifacts/weights/signals/yolov8s_640_masked_v2/best.pt")
     ap.add_argument("--m2-size", type=int, default=640)
-    ap.add_argument("--start", type=float, default=0.0)
+    ap.add_argument("--start", type=float, default=0.0, help="seconds from the start of the recording")
     ap.add_argument("--end", type=float, default=None)
     ap.add_argument("--overlay", action="store_true")
+    ap.add_argument("--loaders", type=Path, default=ROOT / "deployment" / "ios",
+                    help="folder with Daniel's replay.py / recording.py (feat/ios-deployment or the session package)")
     a = ap.parse_args()
     from ultralytics import YOLO
     device = "cuda" if torch.cuda.is_available() else "cpu"
     m1, m1_size = load_model1(a.m1, device)
     m2 = YOLO(str(a.m2))
     a.out.mkdir(parents=True, exist_ok=True)
-    cfg, sched, ctx, sig = SpatialConfig(), Scheduler(), ContextState(), SignalInterpreter()
+    sched, ctx, sig, walk_state = Scheduler(), ContextState(), SignalInterpreter(), new_walking()
     log, changes, writer = open(a.out / "timeline.jsonl", "w"), [], None
-    last_state, last_mode, sig_obs, cross = None, None, None, None
-    for i, (t, img, gravity) in enumerate(frames(a.source, a.start, a.end)):
+    last_state, last_mode, cross = None, None, None
+    for i, f in enumerate(frames(a.source, a.start, a.end, a.loaders)):
+        img, t = f["image"], f["t"]
         H, W = img.shape[:2]
-        hz = horizon_from_gravity(gravity, W, H, cfg) if gravity is not None else None
+        cfg = SpatialConfig() if f["K"] is None else replace(SpatialConfig(), focal_ratio=float(f["K"][0, 0]) / max(W, H))
+        hz = horizon_from_gravity(f["gravity"], W, H, cfg) if f["gravity"] is not None else None
+        tracked = f["tracking"] == "normal"
+        psi, sd, state = update_walking(walk_state, t, f["yaw"] if tracked else None, f["position"] if tracked else None)
+        walking = Walking(psi, sd, state, f["tracking"])
         mode = ctx.at(t).crossing_mode
         due = sched.due(i, mode)
         if "model1" in due:
-            cross = observe_crossing(run_model1(m1, m1_size, img, device), W, H, t, hz, cfg)
-            ctx.add_model1(cross)
-            log.write(json.dumps({"model": 1, "frame": i, **clean(asdict(cross))}) + "\n")
+            try:
+                cross = observe_crossing(run_model1(m1, m1_size, img, device), W, H, t, hz, cfg, walking)
+                ctx.add_model1(cross)
+                log.write(json.dumps({"model": 1, "frame": f["frame_id"], "rel": round(f["rel"], 3),
+                                      **clean(asdict(cross))}) + "\n")
+            except Exception as e:  # noqa: BLE001  a failed run is absent, not empty
+                log.write(json.dumps({"model": 1, "frame": f["frame_id"], "error": repr(e)}) + "\n")
         if "model2" in due:
-            dets = run_model2(m2, img, a.m2_size)
-            sig_obs = sig.update(dets, t, W, H, hz, ctx.at(t))
-            ctx.add_model2(t, sig_obs, dets)
-            log.write(json.dumps({"model": 2, "frame": i, "dets": [(d.cls, round(d.conf, 3)) for d in dets],
-                                  **clean({k: v for k, v in asdict(sig_obs).items() if k != "per_head"})}) + "\n")
-            key = (sig_obs.state, sig_obs.flashing)
-            if key != last_state:
-                changes.append(f"{t:8.2f}s  signal {sig_obs.state}{' (flashing)' if sig_obs.flashing else ''}"
-                               f"  head {sig_obs.head_id}  {sig_obs.reason}")
-                last_state = key
+            try:
+                dets = run_model2(m2, img, a.m2_size)
+            except Exception as e:  # noqa: BLE001
+                log.write(json.dumps({"model": 2, "frame": f["frame_id"], "error": repr(e)}) + "\n")
+                dets = None
+            if dets is not None:
+                obs = sig.update(dets, t, W, H, hz, ctx.at(t), walking, cfg)
+                ctx.add_model2(t, obs, dets)
+                log.write(json.dumps({"model": 2, "frame": f["frame_id"], "rel": round(f["rel"], 3),
+                                      "dets": [(d.cls, round(d.conf, 3), [round(v) for v in d.xyxy]) for d in dets],
+                                      "per_head": {str(k): v for k, v in obs.per_head.items()},
+                                      **clean({k: v for k, v in asdict(obs).items() if k != "per_head"})}) + "\n")
+                key = (obs.state, obs.flashing)
+                if key != last_state:
+                    changes.append(f"{f['rel']:8.2f}s  frame {f['frame_id']:6}  signal {obs.state}"
+                                   f"{' (flashing)' if obs.flashing else ''}  head {obs.head_id}  {obs.reason}  "
+                                   f"walking {walking.state}")
+                    last_state = key
         mode = ctx.at(t).crossing_mode
         if mode != last_mode:
-            changes.append(f"{t:8.2f}s  crossing mode {'on' if mode else 'off'} ({ctx.at(t).reason})")
+            changes.append(f"{f['rel']:8.2f}s  frame {f['frame_id']:6}  crossing mode {'on' if mode else 'off'}"
+                           f" ({ctx.at(t).reason})")
             last_mode = mode
         if a.overlay:
             if writer is None:
                 writer = cv2.VideoWriter(str(a.out / "overlay.mp4"), cv2.VideoWriter_fourcc(*"mp4v"), 30, (W, H))
-            text = f"t {t:6.1f}  mode {'X' if mode else '-'}  signal {sig_obs.state if sig_obs else '-'}"
+            s = sig.state_at(t)
+            text = f"t {f['rel']:6.1f}  mode {'X' if mode else '-'}  signal {s.state}  walk {walking.state}"
             if cross is not None and cross.present:
-                text += f"  crosswalk {cross.side} {cross.angle_deg:+.0f}deg near {cross.near:.1f}"
-            cv2.putText(img, text, (20, 60), cv2.FONT_HERSHEY_SIMPLEX, 1.4, (0, 255, 255), 3)
+                text += f"  xwalk {cross.side} {cross.angle_deg:+.0f}deg near {cross.near:.1f}"
+            cv2.putText(img, text, (20, 60), cv2.FONT_HERSHEY_SIMPLEX, 1.2, (0, 255, 255), 3)
             writer.write(img)
     log.close()
     if writer is not None:

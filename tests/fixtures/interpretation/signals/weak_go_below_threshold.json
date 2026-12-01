@@ -4,6 +4,8 @@
   1920
  ],
  "horizon": "prior (level camera)",
+ "walking": null,
+ "crossing_deg": null,
  "runs": [
   {
    "t": 0.0,
@@ -24,6 +26,7 @@
     "flashing": false,
     "countdown": false,
     "head_id": null,
+    "bearing_deg": null,
     "reason": "no head"
    }
   },
@@ -46,6 +49,7 @@
     "flashing": false,
     "countdown": false,
     "head_id": null,
+    "bearing_deg": null,
     "reason": "no head"
    }
   },
@@ -68,6 +72,7 @@
     "flashing": false,
     "countdown": false,
     "head_id": null,
+    "bearing_deg": null,
     "reason": "no head"
    }
   },
@@ -90,6 +95,7 @@
     "flashing": false,
     "countdown": false,
     "head_id": null,
+    "bearing_deg": null,
     "reason": "no head"
    }
   },
@@ -112,6 +118,7 @@
     "flashing": false,
     "countdown": false,
     "head_id": null,
+    "bearing_deg": null,
     "reason": "no head"
    }
   },
@@ -134,6 +141,7 @@
     "flashing": false,
     "countdown": false,
     "head_id": null,
+    "bearing_deg": null,
     "reason": "no head"
    }
   },
@@ -156,6 +164,7 @@
     "flashing": false,
     "countdown": false,
     "head_id": null,
+    "bearing_deg": null,
     "reason": "no head"
    }
   },
@@ -178,6 +187,7 @@
     "flashing": false,
     "countdown": false,
     "head_id": null,
+    "bearing_deg": null,
     "reason": "no head"
    }
   },
@@ -200,6 +210,7 @@
     "flashing": false,
     "countdown": false,
     "head_id": null,
+    "bearing_deg": null,
     "reason": "no head"
    }
   },
@@ -222,6 +233,7 @@
     "flashing": false,
     "countdown": false,
     "head_id": null,
+    "bearing_deg": null,
     "reason": "no head"
    }
   },
@@ -244,6 +256,7 @@
     "flashing": false,
     "countdown": false,
     "head_id": null,
+    "bearing_deg": null,
     "reason": "no head"
    }
   },
@@ -266,6 +279,7 @@
     "flashing": false,
     "countdown": false,
     "head_id": null,
+    "bearing_deg": null,
     "reason": "no head"
    }
   },
@@ -288,6 +302,7 @@
     "flashing": false,
     "countdown": false,
     "head_id": null,
+    "bearing_deg": null,
     "reason": "no head"
    }
   },
@@ -310,6 +325,7 @@
     "flashing": false,
     "countdown": false,
     "head_id": null,
+    "bearing_deg": null,
     "reason": "no head"
    }
   },
@@ -332,6 +348,7 @@
     "flashing": false,
     "countdown": false,
     "head_id": null,
+    "bearing_deg": null,
     "reason": "no head"
    }
   },
@@ -354,6 +371,7 @@
     "flashing": false,
     "countdown": false,
     "head_id": null,
+    "bearing_deg": null,
     "reason": "no head"
    }
   },
@@ -376,6 +394,7 @@
     "flashing": false,
     "countdown": false,
     "head_id": null,
+    "bearing_deg": null,
     "reason": "no head"
    }
   },
@@ -398,6 +417,7 @@
     "flashing": false,
     "countdown": false,
     "head_id": null,
+    "bearing_deg": null,
     "reason": "no head"
    }
   },
@@ -420,6 +440,7 @@
     "flashing": false,
     "countdown": false,
     "head_id": null,
+    "bearing_deg": null,
     "reason": "no head"
    }
   },
@@ -442,6 +463,7 @@
     "flashing": false,
     "countdown": false,
     "head_id": null,
+    "bearing_deg": null,
     "reason": "no head"
    }
   },
@@ -464,6 +486,7 @@
     "flashing": false,
     "countdown": false,
     "head_id": null,
+    "bearing_deg": null,
     "reason": "no head"
    }
   },
@@ -486,8 +509,10 @@
     "flashing": false,
     "countdown": false,
     "head_id": null,
+    "bearing_deg": null,
     "reason": "no head"
    }
   }
- ]
+ ],
+ "queries": []
 }

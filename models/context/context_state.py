@@ -7,8 +7,14 @@ Crossing mode (ARCHITECTURE section 5; the rule provisionally agreed for the iPh
 Entering is cheap (it only raises the Model 2 rate), so one run is enough; leaving waits, because Model 1 runs at
 3-5 Hz and a crosswalk under the user's feet drops out of view on the last steps before the kerb.
 
-Geometry is smoothed over the present runs of the last GEOMETRY_WINDOW_S: the median of each value, since one
-run with a badly cut footprint (camera tilt, a car over the stripes) should not swing the crossing direction.
+Geometry is smoothed over the present runs of the last GEOMETRY_WINDOW_S, so one run with a badly cut footprint
+(camera tilt, a car over the stripes) does not swing it. Distances use the median. The crossing direction is an axis
+(a line has no sign: 89 and -89 degrees are 2 degrees apart), so it is averaged with the double-angle (axial) mean
+
+    C = mean cos 2a,  S = mean sin 2a,  a_mean = atan2(S, C) / 2,  R = sqrt(C^2 + S^2)
+
+R is 1 when all runs agree and near 0 when they point every way; below MIN_AXIAL_R the direction is unknown.
+Times are camera capture timestamps.
 """
 from __future__ import annotations
 
@@ -20,6 +26,15 @@ import numpy as np
 LEAVE_AFTER_S = 3.0
 GEOMETRY_WINDOW_S = 1.5
 BUTTON_CONF = 0.40
+MIN_AXIAL_R = 0.5          # mean resultant length of the doubled angles needed to report a direction
+ALIGNED_DEG = 20.0
+
+
+def axial_mean(angles_deg):
+    """Axial mean in -90..90 degrees and the mean resultant length R of the doubled angles."""
+    a = np.radians(2 * np.asarray(angles_deg, float))
+    c, s = float(np.mean(np.cos(a))), float(np.mean(np.sin(a)))
+    return (math.degrees(math.atan2(s, c)) / 2 + 90) % 180 - 90, math.hypot(c, s)
 
 
 @dataclass
@@ -31,6 +46,7 @@ class CrossingContext:
     angle_deg: float = math.nan
     side: str = "unknown"
     aligned: bool | None = None
+    angle_r: float = math.nan    # agreement of the runs' directions (1 = identical)
     truncated: bool = False
 
 
@@ -63,8 +79,11 @@ class ContextState:
         ctx.near = float(np.nanmedian([o.near for o in self.recent]))
         angles = [o.angle_deg for o in self.recent if not math.isnan(o.angle_deg)]
         if angles:
-            ctx.angle_deg = float(np.median(angles))
-            ctx.aligned = abs(ctx.angle_deg) <= 20.0
+            mean, ctx.angle_r = axial_mean(angles)
+            if ctx.angle_r >= MIN_AXIAL_R:
+                ctx.angle_deg = mean
+                known = [o.aligned for o in self.recent if o.aligned is not None]
+                ctx.aligned = abs(mean) <= ALIGNED_DEG if known else None
         sides = [o.side for o in self.recent]
         ctx.side = max(set(sides), key=sides.count)
         ctx.truncated = self.recent[-1].truncated

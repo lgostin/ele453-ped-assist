@@ -1,12 +1,16 @@
 """Synthetic Model 2 run sequences for the interpretation tests and the Swift-port fixtures.
 
-Each scenario is a list of runs (t, [Detection]) on a 1440 x 1920 portrait frame with a level camera (prior
-horizon at mid-height), so a head at x = 720 is straight ahead and the bearing grows to the sides.
+Each scenario is a list of completed Model 2 runs (t, [Detection]) on a 1440 x 1920 portrait frame with a level
+camera (prior horizon at mid-height), so a head at x = 720 is on the camera axis and the bearing grows to the sides.
+`SCENARIOS[name]()` returns a dict: runs, walking (Walking or None), crossing_deg (Model 1 crossing direction or None)
+and queries (times at which `state_at` is checked between or after runs). Times are capture timestamps; a gap
+between runs is an absent observation (no run), never a negative one.
 """
 from __future__ import annotations
 
 import math
 
+from models.context.crossing import Walking
 from ped_assist.contracts.types import Detection
 
 W, H = 1440, 1920
@@ -72,17 +76,80 @@ def weak_go(rate=7.5, duration=3.0):
     return runs(duration, rate, lambda t: [det("ped_go", x_for_bearing(0), conf=0.3)])
 
 
+def stale_walk_misses(rate=7.5):
+    # WALK for 2 s, then completed runs that no longer see the head: WALK must end at the first such run
+    x = x_for_bearing(0)
+    return runs(3.0, rate, lambda t: [det("ped_go", x)] if t < 2.0 - 1e-6 else [])
+
+
+def stop_then_go(rate=7.5):
+    # two stops, then go: DON'T WALK holds while both stops are in the 1.2 s window, although go is fresh
+    x = x_for_bearing(0)
+    return runs(3.0, rate, lambda t: [det("ped_stop" if t < 0.2 else "ped_go", x)])
+
+
+def irregular_runs():
+    # completed runs at uneven capture times (scheduler skips, a delayed run): gaps add nothing
+    x = x_for_bearing(0)
+    return [(t, [det("ped_go", x)]) for t in (0.0, 0.15, 0.5, 0.55, 1.4, 1.45, 2.6)]
+
+
+def walking_offset():
+    # the camera points 20 degrees right of where the user walks: the head on the walking direction shows go,
+    # the head on the camera axis (20 degrees right of the walking direction) shows stop
+    return runs(3.0, 7.5, lambda t: [det("ped_go", x_for_bearing(-20)), det("ped_stop", x_for_bearing(0))])
+
+
+def competing_countdown():
+    # a go head and a countdown-only display 5 degrees apart: which one is the user's is not decidable
+    return runs(3.0, 7.5, lambda t: [det("ped_go", x_for_bearing(0)), det("ped_countdown", x_for_bearing(5), s=60)])
+
+
+def both_directions():
+    # the user's head ahead shows go; the perpendicular crossing's head 30 degrees right shows stop
+    return runs(3.0, 7.5, lambda t: [det("ped_go", x_for_bearing(0)), det("ped_stop", x_for_bearing(30))])
+
+
+KNOWN_WALK = Walking(psi=math.radians(-20), sd=math.radians(3), state="walking", tracking="normal")
+
+
+def sc(fn, walking=None, crossing_deg=None, queries=()):
+    return lambda: {"runs": fn(), "walking": walking, "crossing_deg": crossing_deg, "queries": list(queries)}
+
+
 SCENARIOS = {
-    "walk_steady_7.5hz": lambda: steady("ped_go"),
-    "walk_steady_1hz": lambda: steady("ped_go", rate=1.0, duration=5.0),
-    "dont_walk_steady": lambda: steady("ped_stop"),
-    "dont_walk_to_walk": lambda: change("ped_stop", "ped_go"),
-    "walk_to_dont_walk": lambda: change("ped_go", "ped_stop"),
-    "flashing_hand": flashing_hand,
-    "two_heads_follow_ahead": two_heads,
-    "close_rivals": close_rivals,
-    "countdown_only": countdown_only,
-    "single_go_spike": single_spike,
-    "panning_head": panning,
-    "weak_go_below_threshold": weak_go,
+    "walk_steady_7.5hz": sc(lambda: steady("ped_go")),
+    "walk_steady_1hz": sc(lambda: steady("ped_go", rate=1.0, duration=5.0)),
+    "dont_walk_steady": sc(lambda: steady("ped_stop")),
+    "dont_walk_to_walk": sc(lambda: change("ped_stop", "ped_go")),
+    "walk_to_dont_walk": sc(lambda: change("ped_go", "ped_stop")),
+    "flashing_hand": sc(flashing_hand),
+    "two_heads_follow_ahead": sc(two_heads),
+    "close_rivals": sc(close_rivals),
+    "countdown_only": sc(countdown_only),
+    "single_go_spike": sc(single_spike),
+    "panning_head": sc(panning),
+    "weak_go_below_threshold": sc(weak_go),
+    "stale_walk_misses": sc(stale_walk_misses),
+    "stale_walk_no_runs": sc(lambda: steady("ped_go", duration=2.0), queries=(2.5, 3.4, 3.6, 5.0)),
+    "stop_precedence": sc(stop_then_go),
+    "irregular_runs": sc(irregular_runs, queries=(1.0, 2.0, 2.6, 4.2)),
+    "walking_offset_known": sc(walking_offset, walking=KNOWN_WALK),
+    "walking_offset_unknown": sc(walking_offset),
+    "competing_countdown": sc(competing_countdown),
+    "both_directions_ahead": sc(both_directions, crossing_deg=0.0),
+    "both_directions_crossing_right": sc(both_directions, crossing_deg=25.0),
 }
+
+
+def play(name):
+    """Run a scenario through a fresh SignalInterpreter: ([(t, observation)], [(t, state_at)])."""
+    from models.signals.signal_state import SignalInterpreter
+
+    class Crossing:
+        angle_deg = math.nan
+    sc_, si, cross = SCENARIOS[name](), SignalInterpreter(), Crossing()
+    if sc_["crossing_deg"] is not None:
+        cross.angle_deg = sc_["crossing_deg"]
+    out = [(t, si.update(d, t, W, H, crossing=cross, walking=sc_["walking"])) for t, d in sc_["runs"]]
+    return out, [(q, si.state_at(q)) for q in sc_["queries"]]

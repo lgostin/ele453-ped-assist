@@ -1,23 +1,35 @@
 """Model 2 interpretation over time: the state of each signal head, and which head the user should follow.
 
-State of one head, from its observations in a time window (not a fixed number of runs, so the delay is the same
-at 7.5 Hz in crossing mode and at the 1 Hz fallback):
-  dont_walk   at least 2 stop observations in the window, or a flashing hand (stop alternating with none)
-  walk        go observations spanning at least MIN_GO_SPAN_S, at least 70 % of the head's sightings, and no stop,
-              conflict or countdown-only observation in the last WALK_CLEAR_S
-  unknown     seen, but neither rule holds (too few runs, disagreement, conflict)
-Safety asymmetry: DON'T WALK needs little evidence and wins any disagreement; WALK needs agreeing evidence over
-time and is never inferred from a countdown alone. ped_go means the signal shows WALK, not that crossing is safe.
+Inputs are completed Model 2 runs only, in camera capture time. A run that was skipped by the scheduler, failed or
+was dropped adds nothing: it is an absent observation, not a negative one. A completed run in which a known head was
+not detected adds `none` to that head (models/signals/heads.py), which is evidence (a miss, or the dark phase of a
+flashing hand).
 
-Relevant head: the one whose bearing is closest to the crossing direction from Model 1 (or to the walking
-direction without it), within MAX_BEARING_DEG. When another head with a different state is about as well aligned
-(within AMBIGUOUS_DEG), the result is unknown rather than a guess.
+State of one head, from its observations in the last WINDOW_S seconds (time, not a run count, so the delay is the
+same at 7.5 Hz in crossing mode and at the 1 Hz fallback), tested in this order:
+  dont_walk   at least 2 stop observations in the window, or a flashing hand (stop and none alternating)
+  walk        the head's newest observation is go, and the go observations since the last stop / conflict /
+              countdown-only observation span at least MIN_GO_SPAN_S over at least MIN_GO_RUNS runs, are at least
+              70 % of the sightings since then, and that last blocking observation is older than WALK_CLEAR_S
+  unknown     seen in the window, but neither rule holds
+DON'T WALK is tested first and needs little evidence; WALK needs fresh, agreeing evidence and is never inferred from
+a countdown alone. ped_go means the signal shows WALK, not that crossing is safe.
+
+Relevant head: bearings are measured from the walking direction (Model 3's estimator). The target is Model 1's
+crossing direction when known, else the walking direction. Among heads within MAX_BEARING_DEG of the target the
+closest is chosen (ties: lower head id). Any other head within the ambiguity window of the chosen one whose state
+differs (including unknown and countdown-only heads, e.g. both directions of a crossing in view) makes the result
+unknown. Without a crossing direction the window widens to the walking direction's 1-sigma.
+
+`state_at(t)` is what an alert manager should read between runs: the last observation, downgraded to unknown once
+no Model 2 run has completed for MAX_RUN_AGE_S (a stale WALK is never repeated).
 """
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
+from models.context.crossing import Walking
 from models.hazards.spatial.geometry import Horizon, SpatialConfig, focal_px, image_to_horizon, pitch, prior_horizon
 from models.signals.heads import HeadTracker
 
@@ -29,11 +41,12 @@ WALK_CLEAR_S = 0.6
 FLASH_WINDOW_S = 2.5
 MAX_BEARING_DEG = 35.0
 AMBIGUOUS_DEG = 10.0
+MAX_RUN_AGE_S = 1.5       # 1.5 x the slowest agreed Model 2 interval (1 Hz)
 
 
 @dataclass
 class SignalObservation:
-    t: float
+    t: float                     # capture time of the frame of the latest completed Model 2 run
     state: str = "none"          # walk | dont_walk | unknown | none (no head in view)
     flashing: bool = False
     countdown: bool = False
@@ -41,11 +54,12 @@ class SignalObservation:
     bearing_deg: float = math.nan  # relevant head, relative to the walking direction (right positive)
     heads: int = 0
     reason: str = ""
+    walking_state: str = "unknown"
     per_head: dict = field(default_factory=dict)   # head id -> (state, bearing) for logging and fixtures
 
 
 def head_state(history, t: float):
-    """(state, flashing, countdown) of one head at time t."""
+    """(state, flashing, countdown) of one head at time t (the time of the latest completed run)."""
     win = [h for h in history if t - h[0] <= WINDOW_S]
     seen = [h for h in win if h[1] != "none"]
     countdown = any(h[3] for h in win)
@@ -55,20 +69,20 @@ def head_state(history, t: float):
     flash = [h[1] for h in history if t - h[0] <= FLASH_WINDOW_S and h[1] in ("stop", "none")]
     changes = sum(a != b for a, b in zip(flash, flash[1:]))
     flashing = flash.count("stop") >= 2 and changes >= 3 and t - last_block <= 1.0
-    # WALK only from go evidence newer than the last stop / conflict / countdown-only observation
-    gos = [h for h in seen if h[1] == "go" and h[0] > last_block]
-    after = [h for h in seen if h[0] > last_block]
-    if (not flashing and t - last_block > WALK_CLEAR_S and len(gos) >= MIN_GO_RUNS
-            and gos[-1][0] - gos[0][0] >= MIN_GO_SPAN_S and len(gos) >= 0.7 * len(after)):
-        return "walk", False, countdown
     if sum(h[1] == "stop" for h in win) >= 2 or flashing:
         return "dont_walk", flashing, countdown
+    gos = [h for h in seen if h[1] == "go" and h[0] > last_block]
+    after = [h for h in seen if h[0] > last_block]
+    fresh = bool(history) and history[-1][1] == "go"
+    if (fresh and t - last_block > WALK_CLEAR_S and len(gos) >= MIN_GO_RUNS
+            and gos[-1][0] - gos[0][0] >= MIN_GO_SPAN_S and len(gos) >= 0.7 * len(after)):
+        return "walk", False, countdown
     return ("unknown" if seen else "none"), False, countdown
 
 
-def bearing_deg(head, hz: Horizon, W, H, cfg: SpatialConfig) -> float:
-    # A direction at angle psi has its vanishing point at u = f tan(psi) / cos(theta) along the horizon
-    u, _ = image_to_horizon(*head.centre, hz, W, H)
+def camera_bearing_deg(head, hz: Horizon, W, H, cfg: SpatialConfig) -> float:
+    # A direction at angle psi from the camera axis has its vanishing point at u = f tan(psi) / cos(theta)
+    u, _ = image_to_horizon(*head.centre, hz._replace(heading=0.0), W, H)
     return math.degrees(math.atan(float(u) * math.cos(pitch(hz, W, H, cfg)) / focal_px(W, H, cfg)))
 
 
@@ -76,33 +90,49 @@ class SignalInterpreter:
     def __init__(self, cfg: SpatialConfig | None = None):
         self.cfg = cfg or SpatialConfig()
         self.tracker = HeadTracker()
+        self.last: SignalObservation | None = None
 
-    def update(self, dets, t: float, W: int, H: int, hz: Horizon | None = None, crossing=None) -> SignalObservation:
-        """dets: Model 2 detections of one run (Detection, any confidence). crossing: the latest Model 1
-        CrossingObservation or the smoothed CrossingContext; its angle_deg, when known, is the target direction."""
-        hz = hz or prior_horizon(W, H, self.cfg)
+    def update(self, dets, t: float, W: int, H: int, hz: Horizon | None = None, crossing=None,
+               walking: Walking | None = None, cfg: SpatialConfig | None = None) -> SignalObservation:
+        """One completed Model 2 run. dets: its detections (canonical frame pixels, detector floor 0.25, NMS IoU 0.45;
+        the 0.40 decision threshold is applied here). t: capture time of the run's frame. hz: horizon from gravity.
+        crossing: the latest CrossingObservation or CrossingContext (its angle_deg, when known, is the target).
+        walking: Model 3's walking-direction estimate. cfg: SpatialConfig with the frame's focal length."""
+        cfg = cfg or self.cfg
+        walking = walking or Walking()
+        hz = hz or prior_horizon(W, H, cfg)
         heads = self.tracker.update([d for d in dets if d.conf >= DECISION_CONF], t)
-        obs = SignalObservation(t, heads=len(heads))
-        target = 0.0
-        if crossing is not None and not math.isnan(getattr(crossing, "angle_deg", math.nan)):
-            target = crossing.angle_deg
-        scored = []
+        obs = SignalObservation(t, heads=len(heads), walking_state=walking.state)
+        crossing_deg = getattr(crossing, "angle_deg", math.nan) if crossing is not None else math.nan
+        target = 0.0 if math.isnan(crossing_deg) else crossing_deg
+        window = AMBIGUOUS_DEG if not math.isnan(crossing_deg) else max(AMBIGUOUS_DEG, math.degrees(walking.sd))
+        psi_deg = math.degrees(walking.psi)
+        cands = []
         for h in heads:
             state, flashing, countdown = head_state(h.history, t)
-            b = bearing_deg(h, hz, W, H, self.cfg)
+            b = camera_bearing_deg(h, hz, W, H, cfg) - psi_deg
             obs.per_head[h.id] = (state, round(b, 1))
             if state != "none" and abs(b - target) <= MAX_BEARING_DEG:
-                scored.append((abs(b - target), h, state, flashing, countdown, b))
-        if not scored:
+                cands.append((abs(b - target), h.id, state, flashing, countdown, b))
+        if not cands:
             obs.state = "unknown" if any(v[0] != "none" for v in obs.per_head.values()) else "none"
             obs.reason = "no head towards the crossing" if obs.state == "unknown" else "no head"
+            self.last = obs
             return obs
-        scored.sort(key=lambda s: (s[0], -len(s[1].history)))
-        d0, h, state, flashing, countdown, b = scored[0]
-        rivals = [s for s in scored[1:] if s[0] - d0 <= AMBIGUOUS_DEG and s[2] != state and s[2] != "unknown"]
-        obs.head_id, obs.bearing_deg = h.id, b
-        if rivals:
-            obs.state, obs.reason = "unknown", "two heads disagree"
-            return obs
-        obs.state, obs.flashing, obs.countdown = state, flashing, countdown
+        cands.sort()
+        d0, hid, state, flashing, countdown, b = cands[0]
+        obs.head_id, obs.bearing_deg = hid, b
+        if any(c[0] - d0 <= window and c[2] != state for c in cands[1:]):
+            obs.state, obs.reason = "unknown", "competing heads disagree"
+        else:
+            obs.state, obs.flashing, obs.countdown = state, flashing, countdown
+        self.last = obs
         return obs
+
+    def state_at(self, t: float) -> SignalObservation:
+        """The latest observation as of time t; unknown once no Model 2 run has completed for MAX_RUN_AGE_S."""
+        if self.last is None:
+            return SignalObservation(t, reason="no Model 2 run yet")
+        if t - self.last.t > MAX_RUN_AGE_S and self.last.state != "none":
+            return replace(self.last, state="unknown", flashing=False, reason="stale: no recent Model 2 run")
+        return self.last

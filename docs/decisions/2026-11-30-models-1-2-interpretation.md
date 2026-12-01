@@ -1,6 +1,6 @@
 # Models 1 / 2 interpretation: Python reference for the iPhone port (2026-11-30)
 
-**Status:** Proposed (Lola). Reference implementation for the parts the iPhone scaffold marks as Lola's
+**Status:** Accepted with corrections (Daniel, 2026-12-01; revision below). Originally proposed by Lola. Reference implementation for the parts the iPhone scaffold marks as Lola's
 (`2026-11-30-ios-alerts-and-scheduler.md`): Model 1 crossing geometry, Model 2 signal state over time, crossing-mode
 hysteresis, and a deterministic schedule for replay. Tested on synthetic inputs only; **not yet run on iPhone
 recordings**. Shared code (`ped_assist/scheduler.py`) and the output types below need team agreement.
@@ -60,3 +60,26 @@ direction), within 35°; another differently-stated head within 10° of it makes
 - Model 2's training used the source-level class-loss mask with mosaic, which the 2026-11-29 note shows is wrong for
   mixed-source mosaics; the selected YOLOv8s 640 is affected like the earlier runs. A retrain with the corrected
   loss (`models/hazards/masked_loss.py`, mosaic off) is Lola's decision.
+
+## Revision 2026-12-01 (review: `2026-12-01-pr7-swift-integration-plan.md` and the team's interface decisions)
+
+| item | change in the reference |
+|---|---|
+| Fresh evidence for WALK | WALK needs the head's newest observation to be go; one completed run without go ends it (`stale_walk_misses`). `SignalInterpreter.state_at(t)` downgrades the last state to unknown once no Model 2 run has completed for 1.5 s (`stale_walk_no_runs`). |
+| DON'T WALK precedence | `head_state` tests DON'T WALK first: 2 stops in the 1.2 s window win over fresh go (`stop_precedence`; the stop-to-go change now announces WALK ≈ 1.2 s after the last stop instead of 0.6 s). |
+| Walking direction | `Walking(psi, sd, state, tracking)` from Model 3's estimator (`models/hazards/spatial/walking.py`) is an explicit input of `observe_crossing` and `SignalInterpreter.update`. Crossing angles and head bearings are measured from the walking direction (`with_walking` horizon); `aligned` is unknown unless the walking direction is known to better than 20°. |
+| Competing heads | The closest head to the target wins (ties: lower id); any other head within 10° of it (or within the walking direction's 1-sigma when no crossing direction is known) whose state differs, including unknown and countdown-only heads, makes the result unknown (`competing_countdown`, `walking_offset_unknown`, `both_directions_*`). |
+| Axial angle smoothing | `CrossingContext.angle_deg` is the double-angle mean over 1.5 s, unknown when the mean resultant length R < 0.5 (`axial_wrap_at_90`, `axial_disagreement`). |
+| Presence and grid sampling | Presence is the fraction of the letterbox's valid pixels; the ground grid samples the letterbox map bilinearly (`cv2.remap`), no full-resolution map. `prob_from_logits` accepts the Core ML `logits`. |
+| Detections, intrinsics, time | Canonical frame pixels at the 0.25 floor / NMS 0.45; 0.40 applied in the interpreter. `cfg.focal_ratio` = fx / max(W, H) per frame. Times are capture timestamps. |
+| Absent vs empty runs | Only completed runs call `update`; skipped, failed or delayed runs add nothing (`irregular_runs`). A completed run without a known head adds `none` to that head. |
+
+Fixtures: `tests/fixtures/interpretation/` now holds 21 signal scenarios (with `state_at` queries and walking input),
+6 crossing cases (including a camera turned 15° from the walking direction and an unknown walking direction),
+3 context cases and the 300-frame schedule. Signal speech stays off until integrated validation.
+
+Open questions for the port: (1) the per-head `none` on a missed detection now ends WALK at once, so a single
+missed run makes WALK → unknown → WALK flicker; the alert manager's cooldown should absorb it, or the team picks a
+short grace (e.g. one run). (2) Which tracking states count as `normal` for the walking estimator (the replay passes
+pose only when ARKit tracking is `normal`). (3) Whether `state_at` should also be fed into crossing-mode evidence
+(today only decided `update` results are).

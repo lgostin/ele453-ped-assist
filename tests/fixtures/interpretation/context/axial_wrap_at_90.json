@@ -1,0 +1,116 @@
+{
+ "observations": [
+  {
+   "t": 0.0,
+   "present": true,
+   "fraction": 0.01,
+   "confidence": 0.0,
+   "components": 0,
+   "near": 3.0,
+   "far": null,
+   "lateral": null,
+   "side": "ahead",
+   "on_path": false,
+   "angle_deg": 88.0,
+   "elongation": null,
+   "aligned": false,
+   "truncated": false,
+   "walking_state": "unknown"
+  },
+  {
+   "t": 0.2,
+   "present": true,
+   "fraction": 0.01,
+   "confidence": 0.0,
+   "components": 0,
+   "near": 3.0,
+   "far": null,
+   "lateral": null,
+   "side": "ahead",
+   "on_path": false,
+   "angle_deg": -89.0,
+   "elongation": null,
+   "aligned": false,
+   "truncated": false,
+   "walking_state": "unknown"
+  },
+  {
+   "t": 0.4,
+   "present": true,
+   "fraction": 0.01,
+   "confidence": 0.0,
+   "components": 0,
+   "near": 3.0,
+   "far": null,
+   "lateral": null,
+   "side": "ahead",
+   "on_path": false,
+   "angle_deg": 89.0,
+   "elongation": null,
+   "aligned": false,
+   "truncated": false,
+   "walking_state": "unknown"
+  },
+  {
+   "t": 0.6,
+   "present": true,
+   "fraction": 0.01,
+   "confidence": 0.0,
+   "components": 0,
+   "near": 3.0,
+   "far": null,
+   "lateral": null,
+   "side": "ahead",
+   "on_path": false,
+   "angle_deg": -88.0,
+   "elongation": null,
+   "aligned": false,
+   "truncated": false,
+   "walking_state": "unknown"
+  }
+ ],
+ "queries": [
+  {
+   "t": 0.6,
+   "expected": {
+    "t": 0.6,
+    "crossing_mode": true,
+    "reason": "crosswalk",
+    "near": 3.0,
+    "angle_deg": 89.3332,
+    "side": "ahead",
+    "aligned": false,
+    "angle_r": 0.9991,
+    "truncated": false
+   }
+  },
+  {
+   "t": 1.0,
+   "expected": {
+    "t": 1.0,
+    "crossing_mode": true,
+    "reason": "crosswalk",
+    "near": 3.0,
+    "angle_deg": -90.0,
+    "side": "ahead",
+    "aligned": false,
+    "angle_r": 0.9985,
+    "truncated": false
+   }
+  },
+  {
+   "t": 3.7,
+   "expected": {
+    "t": 3.7,
+    "crossing_mode": false,
+    "reason": "",
+    "near": null,
+    "angle_deg": null,
+    "side": "unknown",
+    "aligned": null,
+    "angle_r": null,
+    "truncated": false
+   }
+  }
+ ]
+}

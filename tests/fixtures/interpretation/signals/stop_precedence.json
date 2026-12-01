@@ -1,0 +1,518 @@
+{
+ "frame": [
+  1440,
+  1920
+ ],
+ "horizon": "prior (level camera)",
+ "walking": null,
+ "crossing_deg": null,
+ "runs": [
+  {
+   "t": 0.0,
+   "detections": [
+    {
+     "cls": "ped_stop",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "unknown",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 1,
+    "bearing_deg": 0.0,
+    "reason": ""
+   }
+  },
+  {
+   "t": 0.133333,
+   "detections": [
+    {
+     "cls": "ped_stop",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "dont_walk",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 1,
+    "bearing_deg": 0.0,
+    "reason": ""
+   }
+  },
+  {
+   "t": 0.266667,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "dont_walk",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 1,
+    "bearing_deg": 0.0,
+    "reason": ""
+   }
+  },
+  {
+   "t": 0.4,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "dont_walk",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 1,
+    "bearing_deg": 0.0,
+    "reason": ""
+   }
+  },
+  {
+   "t": 0.533333,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "dont_walk",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 1,
+    "bearing_deg": 0.0,
+    "reason": ""
+   }
+  },
+  {
+   "t": 0.666667,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "dont_walk",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 1,
+    "bearing_deg": 0.0,
+    "reason": ""
+   }
+  },
+  {
+   "t": 0.8,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "dont_walk",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 1,
+    "bearing_deg": 0.0,
+    "reason": ""
+   }
+  },
+  {
+   "t": 0.933333,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "dont_walk",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 1,
+    "bearing_deg": 0.0,
+    "reason": ""
+   }
+  },
+  {
+   "t": 1.066667,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "dont_walk",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 1,
+    "bearing_deg": 0.0,
+    "reason": ""
+   }
+  },
+  {
+   "t": 1.2,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "dont_walk",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 1,
+    "bearing_deg": 0.0,
+    "reason": ""
+   }
+  },
+  {
+   "t": 1.333333,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "walk",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 1,
+    "bearing_deg": 0.0,
+    "reason": ""
+   }
+  },
+  {
+   "t": 1.466667,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "walk",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 1,
+    "bearing_deg": 0.0,
+    "reason": ""
+   }
+  },
+  {
+   "t": 1.6,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "walk",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 1,
+    "bearing_deg": 0.0,
+    "reason": ""
+   }
+  },
+  {
+   "t": 1.733333,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "walk",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 1,
+    "bearing_deg": 0.0,
+    "reason": ""
+   }
+  },
+  {
+   "t": 1.866667,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "walk",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 1,
+    "bearing_deg": 0.0,
+    "reason": ""
+   }
+  },
+  {
+   "t": 2.0,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "walk",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 1,
+    "bearing_deg": 0.0,
+    "reason": ""
+   }
+  },
+  {
+   "t": 2.133333,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "walk",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 1,
+    "bearing_deg": 0.0,
+    "reason": ""
+   }
+  },
+  {
+   "t": 2.266667,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "walk",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 1,
+    "bearing_deg": 0.0,
+    "reason": ""
+   }
+  },
+  {
+   "t": 2.4,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "walk",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 1,
+    "bearing_deg": 0.0,
+    "reason": ""
+   }
+  },
+  {
+   "t": 2.533333,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "walk",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 1,
+    "bearing_deg": 0.0,
+    "reason": ""
+   }
+  },
+  {
+   "t": 2.666667,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "walk",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 1,
+    "bearing_deg": 0.0,
+    "reason": ""
+   }
+  },
+  {
+   "t": 2.8,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "walk",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 1,
+    "bearing_deg": 0.0,
+    "reason": ""
+   }
+  }
+ ],
+ "queries": []
+}

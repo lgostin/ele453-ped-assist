@@ -4,6 +4,8 @@
   1920
  ],
  "horizon": "prior (level camera)",
+ "walking": null,
+ "crossing_deg": null,
  "runs": [
   {
    "t": 0.0,
@@ -24,6 +26,7 @@
     "flashing": false,
     "countdown": false,
     "head_id": 1,
+    "bearing_deg": 0.0,
     "reason": ""
    }
   },
@@ -46,6 +49,7 @@
     "flashing": false,
     "countdown": false,
     "head_id": 1,
+    "bearing_deg": 0.0,
     "reason": ""
    }
   },
@@ -68,6 +72,7 @@
     "flashing": false,
     "countdown": false,
     "head_id": 1,
+    "bearing_deg": 0.0,
     "reason": ""
    }
   },
@@ -90,6 +95,7 @@
     "flashing": false,
     "countdown": false,
     "head_id": 1,
+    "bearing_deg": 0.0,
     "reason": ""
    }
   },
@@ -101,6 +107,7 @@
     "flashing": false,
     "countdown": false,
     "head_id": 1,
+    "bearing_deg": 0.0,
     "reason": ""
    }
   },
@@ -112,6 +119,7 @@
     "flashing": false,
     "countdown": false,
     "head_id": 1,
+    "bearing_deg": 0.0,
     "reason": ""
    }
   },
@@ -123,6 +131,7 @@
     "flashing": false,
     "countdown": false,
     "head_id": 1,
+    "bearing_deg": 0.0,
     "reason": ""
    }
   },
@@ -134,6 +143,7 @@
     "flashing": false,
     "countdown": false,
     "head_id": 1,
+    "bearing_deg": 0.0,
     "reason": ""
    }
   },
@@ -156,6 +166,7 @@
     "flashing": false,
     "countdown": false,
     "head_id": 1,
+    "bearing_deg": 0.0,
     "reason": ""
    }
   },
@@ -178,6 +189,7 @@
     "flashing": false,
     "countdown": false,
     "head_id": 1,
+    "bearing_deg": 0.0,
     "reason": ""
    }
   },
@@ -200,6 +212,7 @@
     "flashing": false,
     "countdown": false,
     "head_id": 1,
+    "bearing_deg": 0.0,
     "reason": ""
    }
   },
@@ -222,6 +235,7 @@
     "flashing": false,
     "countdown": false,
     "head_id": 1,
+    "bearing_deg": 0.0,
     "reason": ""
    }
   },
@@ -233,6 +247,7 @@
     "flashing": true,
     "countdown": false,
     "head_id": 1,
+    "bearing_deg": 0.0,
     "reason": ""
    }
   },
@@ -244,6 +259,7 @@
     "flashing": true,
     "countdown": false,
     "head_id": 1,
+    "bearing_deg": 0.0,
     "reason": ""
    }
   },
@@ -255,6 +271,7 @@
     "flashing": true,
     "countdown": false,
     "head_id": 1,
+    "bearing_deg": 0.0,
     "reason": ""
    }
   },
@@ -277,6 +294,7 @@
     "flashing": true,
     "countdown": false,
     "head_id": 1,
+    "bearing_deg": 0.0,
     "reason": ""
    }
   },
@@ -299,6 +317,7 @@
     "flashing": true,
     "countdown": false,
     "head_id": 1,
+    "bearing_deg": 0.0,
     "reason": ""
    }
   },
@@ -321,6 +340,7 @@
     "flashing": true,
     "countdown": false,
     "head_id": 1,
+    "bearing_deg": 0.0,
     "reason": ""
    }
   },
@@ -343,6 +363,7 @@
     "flashing": true,
     "countdown": false,
     "head_id": 1,
+    "bearing_deg": 0.0,
     "reason": ""
    }
   },
@@ -354,6 +375,7 @@
     "flashing": true,
     "countdown": false,
     "head_id": 1,
+    "bearing_deg": 0.0,
     "reason": ""
    }
   },
@@ -365,6 +387,7 @@
     "flashing": true,
     "countdown": false,
     "head_id": 1,
+    "bearing_deg": 0.0,
     "reason": ""
    }
   },
@@ -376,6 +399,7 @@
     "flashing": true,
     "countdown": false,
     "head_id": 1,
+    "bearing_deg": 0.0,
     "reason": ""
    }
   },
@@ -387,6 +411,7 @@
     "flashing": true,
     "countdown": false,
     "head_id": 1,
+    "bearing_deg": 0.0,
     "reason": ""
    }
   },
@@ -409,6 +434,7 @@
     "flashing": true,
     "countdown": false,
     "head_id": 1,
+    "bearing_deg": 0.0,
     "reason": ""
    }
   },
@@ -431,6 +457,7 @@
     "flashing": true,
     "countdown": false,
     "head_id": 1,
+    "bearing_deg": 0.0,
     "reason": ""
    }
   },
@@ -453,6 +480,7 @@
     "flashing": true,
     "countdown": false,
     "head_id": 1,
+    "bearing_deg": 0.0,
     "reason": ""
    }
   },
@@ -475,6 +503,7 @@
     "flashing": true,
     "countdown": false,
     "head_id": 1,
+    "bearing_deg": 0.0,
     "reason": ""
    }
   },
@@ -486,6 +515,7 @@
     "flashing": true,
     "countdown": false,
     "head_id": 1,
+    "bearing_deg": 0.0,
     "reason": ""
    }
   },
@@ -497,6 +527,7 @@
     "flashing": true,
     "countdown": false,
     "head_id": 1,
+    "bearing_deg": 0.0,
     "reason": ""
    }
   },
@@ -508,8 +539,10 @@
     "flashing": true,
     "countdown": false,
     "head_id": 1,
+    "bearing_deg": 0.0,
     "reason": ""
    }
   }
- ]
+ ],
+ "queries": []
 }

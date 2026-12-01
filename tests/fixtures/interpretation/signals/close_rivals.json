@@ -4,6 +4,8 @@
   1920
  ],
  "horizon": "prior (level camera)",
+ "walking": null,
+ "crossing_deg": null,
  "runs": [
   {
    "t": 0.0,
@@ -34,6 +36,7 @@
     "flashing": false,
     "countdown": false,
     "head_id": 1,
+    "bearing_deg": -3.0,
     "reason": ""
    }
   },
@@ -66,7 +69,8 @@
     "flashing": false,
     "countdown": false,
     "head_id": 1,
-    "reason": "two heads disagree"
+    "bearing_deg": -3.0,
+    "reason": "competing heads disagree"
    }
   },
   {
@@ -98,7 +102,8 @@
     "flashing": false,
     "countdown": false,
     "head_id": 1,
-    "reason": "two heads disagree"
+    "bearing_deg": -3.0,
+    "reason": "competing heads disagree"
    }
   },
   {
@@ -130,7 +135,8 @@
     "flashing": false,
     "countdown": false,
     "head_id": 1,
-    "reason": "two heads disagree"
+    "bearing_deg": -3.0,
+    "reason": "competing heads disagree"
    }
   },
   {
@@ -162,7 +168,8 @@
     "flashing": false,
     "countdown": false,
     "head_id": 1,
-    "reason": "two heads disagree"
+    "bearing_deg": -3.0,
+    "reason": "competing heads disagree"
    }
   },
   {
@@ -194,7 +201,8 @@
     "flashing": false,
     "countdown": false,
     "head_id": 1,
-    "reason": "two heads disagree"
+    "bearing_deg": -3.0,
+    "reason": "competing heads disagree"
    }
   },
   {
@@ -226,7 +234,8 @@
     "flashing": false,
     "countdown": false,
     "head_id": 1,
-    "reason": "two heads disagree"
+    "bearing_deg": -3.0,
+    "reason": "competing heads disagree"
    }
   },
   {
@@ -258,7 +267,8 @@
     "flashing": false,
     "countdown": false,
     "head_id": 1,
-    "reason": "two heads disagree"
+    "bearing_deg": -3.0,
+    "reason": "competing heads disagree"
    }
   },
   {
@@ -290,7 +300,8 @@
     "flashing": false,
     "countdown": false,
     "head_id": 1,
-    "reason": "two heads disagree"
+    "bearing_deg": -3.0,
+    "reason": "competing heads disagree"
    }
   },
   {
@@ -322,7 +333,8 @@
     "flashing": false,
     "countdown": false,
     "head_id": 1,
-    "reason": "two heads disagree"
+    "bearing_deg": -3.0,
+    "reason": "competing heads disagree"
    }
   },
   {
@@ -354,7 +366,8 @@
     "flashing": false,
     "countdown": false,
     "head_id": 1,
-    "reason": "two heads disagree"
+    "bearing_deg": -3.0,
+    "reason": "competing heads disagree"
    }
   },
   {
@@ -386,7 +399,8 @@
     "flashing": false,
     "countdown": false,
     "head_id": 1,
-    "reason": "two heads disagree"
+    "bearing_deg": -3.0,
+    "reason": "competing heads disagree"
    }
   },
   {
@@ -418,7 +432,8 @@
     "flashing": false,
     "countdown": false,
     "head_id": 1,
-    "reason": "two heads disagree"
+    "bearing_deg": -3.0,
+    "reason": "competing heads disagree"
    }
   },
   {
@@ -450,7 +465,8 @@
     "flashing": false,
     "countdown": false,
     "head_id": 1,
-    "reason": "two heads disagree"
+    "bearing_deg": -3.0,
+    "reason": "competing heads disagree"
    }
   },
   {
@@ -482,7 +498,8 @@
     "flashing": false,
     "countdown": false,
     "head_id": 1,
-    "reason": "two heads disagree"
+    "bearing_deg": -3.0,
+    "reason": "competing heads disagree"
    }
   },
   {
@@ -514,7 +531,8 @@
     "flashing": false,
     "countdown": false,
     "head_id": 1,
-    "reason": "two heads disagree"
+    "bearing_deg": -3.0,
+    "reason": "competing heads disagree"
    }
   },
   {
@@ -546,7 +564,8 @@
     "flashing": false,
     "countdown": false,
     "head_id": 1,
-    "reason": "two heads disagree"
+    "bearing_deg": -3.0,
+    "reason": "competing heads disagree"
    }
   },
   {
@@ -578,7 +597,8 @@
     "flashing": false,
     "countdown": false,
     "head_id": 1,
-    "reason": "two heads disagree"
+    "bearing_deg": -3.0,
+    "reason": "competing heads disagree"
    }
   },
   {
@@ -610,7 +630,8 @@
     "flashing": false,
     "countdown": false,
     "head_id": 1,
-    "reason": "two heads disagree"
+    "bearing_deg": -3.0,
+    "reason": "competing heads disagree"
    }
   },
   {
@@ -642,7 +663,8 @@
     "flashing": false,
     "countdown": false,
     "head_id": 1,
-    "reason": "two heads disagree"
+    "bearing_deg": -3.0,
+    "reason": "competing heads disagree"
    }
   },
   {
@@ -674,7 +696,8 @@
     "flashing": false,
     "countdown": false,
     "head_id": 1,
-    "reason": "two heads disagree"
+    "bearing_deg": -3.0,
+    "reason": "competing heads disagree"
    }
   },
   {
@@ -706,8 +729,10 @@
     "flashing": false,
     "countdown": false,
     "head_id": 1,
-    "reason": "two heads disagree"
+    "bearing_deg": -3.0,
+    "reason": "competing heads disagree"
    }
   }
- ]
+ ],
+ "queries": []
 }
