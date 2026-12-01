@@ -97,6 +97,7 @@ class Hazard:
     newly_eligible: bool = False           # first frame this track meets them
     not_eligible: tuple = ()               # the failed criteria
     detection_tag: str = ""                # Detection.model of the last match (replay and evaluation)
+    meta: Optional[dict] = None            # geometric metadata of the last matched observation (GeoDetection), or None
 
 
 @dataclass
@@ -115,5 +116,15 @@ class FrameOutput:
     diagnostics: dict = field(default_factory=dict)
 
 
-def detection(cls, conf, xyxy, tag=""):
-    return Detection(cls, float(conf), tuple(float(v) for v in xyxy), tag)
+@dataclass
+class GeoDetection(Detection):
+    """A Detection that carries the geometric metadata of the observation it came from (the LiDAR source:
+    height_change_m, footprint_m). Tracking copies detections with dataclasses.replace, which keeps the subclass, so
+    the metadata travels with its own detection to the track and to Hazard.meta, never by box overlap."""
+    meta: Optional[dict] = None
+
+
+def detection(cls, conf, xyxy, tag="", meta=None):
+    """A Detection; with meta, a GeoDetection (detections without metadata are plain Detections, as before)."""
+    box = tuple(float(v) for v in xyxy)
+    return Detection(cls, float(conf), box, tag) if meta is None else GeoDetection(cls, float(conf), box, tag, meta)

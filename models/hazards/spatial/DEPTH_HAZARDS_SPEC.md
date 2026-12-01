@@ -156,6 +156,10 @@ The component then tracks `lidar` like any detector source:
 - 3 matches to confirm;
 - path state and eligibility.
 
+Each LiDAR detection also carries `meta = {height_change_m, footprint_m}` of its own observation
+(`interface.GeoDetection`). The component keeps it on the track's last matched detection and reports it as
+`Hazard.meta`, never by matching boxes to observations (handoff record §3b).
+
 `elevation_drop`, `elevation_rise` and 3A's `stairs` share the class group `level_change` (`classes.py`). Their tracks stay separate, and an overlapping one is reported in `duplicates`.
 
 ## 9. Numerics for a port

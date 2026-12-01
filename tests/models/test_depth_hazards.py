@@ -10,7 +10,8 @@ import pytest
 from models.hazards.experiments import model3_depth_fixtures as fixtures
 from models.hazards.experiments.model3_replay import Scheduler
 from models.hazards.perception import lidar
-from models.hazards.perception.interface import RAN, SKIPPED
+from models.hazards.perception.interface import RAN, SKIPPED, FrameInput, SourceResult, detection
+from models.hazards.perception.model3 import Model3Perception
 from models.hazards.spatial import depth_hazards as dh
 from models.hazards.spatial import depth_synthetic as ds
 
@@ -106,3 +107,22 @@ def test_the_frozen_baseline_matches_the_code():
     frozen = json.loads((REPO / "results" / "hazards" / "model3_depth_v1" / "frozen_baseline.json").read_text())
     assert frozen["name"] == lidar.VERSION and frozen["params"] == json.loads(json.dumps(dh.DEPTH))
     assert frozen["observation"]["depth_ahead_m"] == lidar.DEPTH_AHEAD_M and frozen["observation"]["source"] == lidar.SOURCE
+
+
+def test_geometric_metadata_follows_its_own_detection_to_the_track():
+    # The same edge seen on 4 runs with a slowly changing height, then an empty run: Hazard.meta is always the
+    # metadata of the last matched detection (observed, then persisted); an RGB detection carries none
+    comp = Model3Perception(1440, 1920, ground=False, footprint="box")
+    g = tuple(ds.gravity(35.0))
+    out = []
+    for k in range(5):
+        meta = {"height_change_m": -0.10 - 0.01 * k, "footprint_m": [[-1, 2], [1, 2], [1, 2.1], [-1, 2.1]]}
+        lid = [detection("elevation_drop", 0.8, (300, 1500 - 4 * k, 1140, 1700 - 4 * k), "lidar", meta)] if k < 4 else []
+        rgb = [detection("person", 0.9, (100, 600, 200, 900), "3a")]
+        out.append(comp.process(FrameInput(k, k / 15, {"lidar": SourceResult(RAN, lid), "3a": SourceResult(RAN, rgb)},
+                                           width=1440, height=1920, gravity=g)))
+    by_source = lambda o, s: [h for h in o.hazards if h.source == s]
+    assert by_source(out[3], "lidar")[0].meta["height_change_m"] == pytest.approx(-0.13)
+    persisted = by_source(out[4], "lidar")[0]
+    assert persisted.status == "persisted" and persisted.meta["height_change_m"] == pytest.approx(-0.13)
+    assert all(h.meta is None for o in out for h in by_source(o, "3a"))

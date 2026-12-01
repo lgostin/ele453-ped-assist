@@ -31,7 +31,10 @@ LIDAR_EVERY, NO_DEPTH = 3, {21, 33}          # frames whose depth run had no dep
 
 
 def det_json(d):
-    return {"cls": d.cls, "conf": fx.num(d.conf, 4), "xyxy": fx.num(list(d.xyxy), 2), "tag": d.model}
+    out = {"cls": d.cls, "conf": fx.num(d.conf, 4), "xyxy": fx.num(list(d.xyxy), 2), "tag": d.model}
+    if getattr(d, "meta", None) is not None:          # the LiDAR observation's height change and ground outline
+        out["meta"] = {k: fx.num(v, 4) for k, v in d.meta.items()}
+    return out
 
 
 def result_json(r):

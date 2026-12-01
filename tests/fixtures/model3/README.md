@@ -33,15 +33,17 @@ jitter and no false positives; the edits listed above are added on top.
  "frames": [{"frame_id", "t", "width", "height", "intrinsics": [fx, fy, cx, cy],
              "gravity": [gx, gy, gz] | null, "pose": {"yaw", "position": [x, z], "valid"} | null,
              "image_shift": [dx, dy],
-             "results": {"3a" | "3b": {"status": "ran" | "skipped" | "failed", "t_capture", "frame_id", "error",
-                                       "detections": [{"cls", "conf", "xyxy": [x1, y1, x2, y2], "tag"}]}},
+             "results": {"3a" | "3b" | "lidar": {"status": "ran" | "skipped" | "failed", "t_capture", "frame_id", "error",
+                                       "detections": [{"cls", "conf", "xyxy": [x1, y1, x2, y2], "tag",
+                                                       "meta"?: {"height_change_m", "footprint_m"}}]}},
              "expected": {"walking": {"state", "psi_deg", "sd_deg"},
                           "horizon": {"y", "roll", "conf", "source", "heading", "heading_sd"},
                           "hazards": [Hazard], "duplicates": [Hazard], "expired": [{"track_id", "cls", "age_s"}]}}]}
 ```
 
 A `Hazard` has the fields of `models/hazards/perception/interface.py`, apart from `distance_m`, `scale_source`, `certainty`
-and `score`, which are not compared.
+and `score`, which are not compared. `meta` is present only on hazards whose last matched detection carried metadata
+(the LiDAR source: `height_change_m`, `footprint_m`); a hazard whose field set differs from the expected one is a mismatch.
 
 **Conventions:**
 - Camera: x right, y down, z forward.

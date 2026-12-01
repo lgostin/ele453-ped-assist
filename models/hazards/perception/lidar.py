@@ -13,6 +13,10 @@ This module only turns its components into the observation fields agreed with th
   confidence        min(1, 0.3 + width_m / 2): a heuristic that grows with the edge's width, not a probability
   t_capture         capture time of the depth frame (set by the caller)
 
+height_change_m and footprint_m also travel with each detection as metadata (interface.GeoDetection) and reach the
+track's Hazard.meta: the values of the observation it last matched (Hazard.age_s old), in the gravity-aligned frame
+of the camera at that observation's capture.
+
 A frame without usable depth or without ground to compare against is skipped: no evidence, never "no hazard".
 """
 from __future__ import annotations
@@ -29,11 +33,15 @@ def confidence(width_m):
     return min(1.0, 0.3 + width_m / 2)
 
 
+def footprint(h):
+    """The component's edge band as a ground polygon [(x, z)], counter-clockwise seen from above."""
+    return [[h["x_left"], h["z_near"]], [h["x_right"], h["z_near"]], [h["x_right"], h["z_far"]], [h["x_left"], h["z_far"]]]
+
+
 def observation(h, gravity, K, W, H):
     """One depth_hazards component as an observation (fields above)."""
     return {"kind": h["kind"], "distance_m": h["z_near"], "height_change_m": h["dh"], "width_m": h["width_m"],
-            "footprint_m": [[h["x_left"], h["z_near"]], [h["x_right"], h["z_near"]],
-                            [h["x_right"], h["z_far"]], [h["x_left"], h["z_far"]]],
+            "footprint_m": footprint(h),
             "region_px": dh.to_image_box(h, gravity, K, W, H, DEPTH_AHEAD_M), "confidence": confidence(h["width_m"])}
 
 
@@ -45,10 +53,16 @@ def observe(depth_m, conf, K_depth, gravity, K, W, H):
     return None if found is None else [observation(h, gravity, K, W, H) for h in found]
 
 
+def metadata(o):
+    """The geometric metadata a detection carries to its track: height change and ground outline."""
+    return {"height_change_m": o["height_change_m"], "footprint_m": o["footprint_m"]}
+
+
 def source_result(observations, t_capture=None, frame_id=None):
     """The SourceResult the component receives: skipped without evidence, else the observations with an image region
     as flat detections (an edge outside the RGB image is still an observation, but cannot be tracked in it)."""
     if observations is None:
         return SourceResult(SKIPPED)
-    dets = [detection(o["kind"], o["confidence"], o["region_px"], SOURCE) for o in observations if o["region_px"]]
+    dets = [detection(o["kind"], o["confidence"], o["region_px"], SOURCE, metadata(o))
+            for o in observations if o["region_px"]]
     return SourceResult(RAN, dets, t_capture, frame_id)

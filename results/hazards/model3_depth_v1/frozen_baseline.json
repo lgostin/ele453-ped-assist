@@ -20,5 +20,7 @@
                           "models/hazards/perception/lidar.py": "c41e411180665b8c2f7139fbd46bbb4590233e30",
                           "models/hazards/spatial/classes.py": "018f644a5fc3e73047c1ddfcffee33b576ea6ec1"},
   "behaviour_since": "72edda8 (phase6c-lidar-v1): identical outputs on all 25,460 frames of the walk (lidar_only and fused replays recomputed; only the source name changed from depth to lidar)",
+  "changes_since_freeze": ["6b9d881: evaluation tools only (session tables, conditional stairs case, fused_15_5_lidar15)",
+                           "metadata commit: lidar.py also attaches height_change_m and footprint_m to each detection (GeoDetection -> Hazard.meta); detect(), DEPTH, the observations, boxes, classes and confidences are unchanged"],
   "fixtures": "tests/fixtures/model3_depth/ (23 geometry cases, format v2) and tests/fixtures/model3/lidar_level_change.json"
 }

@@ -139,4 +139,4 @@ class Model3Perception:
                       tuple(obs.distance_range), obs.far, metres, self.scale_source if metres else None,
                       st["ttc"], obs.band, obs.side, obs.relevance, tuple(obs.relevance_range), st["in_path"],
                       it["path"], it["certainty"], it["score"], f"{dup[0]}:{dup[1]}" if dup else None,
-                      not failed, new, tuple(failed), tr.det.model)
+                      not failed, new, tuple(failed), tr.det.model, getattr(tr.det, "meta", None))

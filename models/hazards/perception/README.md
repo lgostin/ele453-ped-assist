@@ -71,6 +71,7 @@ Each `Hazard` in `hazards` (ranked by priority score) or in `duplicates` has the
 | `relevance`, `relevance_range`, `in_path`, `path` | corridor relevance; its range over horizon and walking-direction uncertainty; smoothed decision; `in` / `out` / `uncertain` |
 | `certainty`, `score` | confidence × contact × horizon × maturity × freshness; priority |
 | `duplicate_of` | in `duplicates`: the track this one repeats |
+| `meta` | optional geometric metadata of the last matched detection (`GeoDetection`; LiDAR: `height_change_m`, `footprint_m` in the gravity-aligned frame of the camera at that capture); `None` for RGB sources |
 | `eligible`, `newly_eligible`, `not_eligible` | announcement criteria met now; for the first time for this track; the failed criteria |
 
 `expired` lists each track once, when it is older than `max_age_s` (1 s): `track_id`, `cls`, `box`, `age_s`.

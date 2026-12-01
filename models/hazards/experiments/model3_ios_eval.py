@@ -53,7 +53,8 @@ def depth_detections(line):
     i.e. skipped) or the level-change observations as flat detections, as lidar.source_result builds them."""
     if line is None or not line.get("depth") or not line.get("ref"):
         return None
-    return [detection(h["kind"], lidar.confidence(h["width_m"]), h["box"], lidar.SOURCE)
+    return [detection(h["kind"], lidar.confidence(h["width_m"]), h["box"], lidar.SOURCE,
+                      {"height_change_m": h["dh"], "footprint_m": lidar.footprint(h)})
             for h in line["hazards"] if h["box"] is not None]
 
 

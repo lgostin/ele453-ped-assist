@@ -1,7 +1,7 @@
 # LiDAR level-change geometry: frozen development baseline and iPhone handoff (2026-11-30)
 
-**Status:** the development baseline is frozen. The interface below answers the proposal in
-[`2026-11-30-ios-runtime-integration.md`](2026-11-30-ios-runtime-integration.md) §2 (branch `feat/ios-deployment`); the open points (§3) need team agreement.
+**Status:** the development baseline is frozen and accepted. The interface below answers the proposal in
+[`2026-11-30-ios-runtime-integration.md`](2026-11-30-ios-runtime-integration.md) §2 (branch `feat/ios-deployment`). The points of §3 were **decided** on 2026-11-30 (§3a); the geometric metadata is implemented (§3b).
 
 **Branch:** `feat/model3-rgb-baseline` (Windows), commits:
 - `7710b4e`: RGB baseline, Phase 6C.1;
@@ -46,6 +46,35 @@
    - **Alternative:** add an optional pass-through field to `Detection` / `Hazard` (Python and Swift).
 3. **Rate and association** (§4): either run the geometry at about 15 Hz (cheap, §5), or associate LiDAR observations in metric ground coordinates with the ARKit pose instead of image boxes. Neither is implemented. That is a design change for after the next recording.
 
+### 3a. Decisions (2026-11-30)
+
+| question | decision |
+|---|---|
+| source name | `lidar` |
+| cross-source duplicates | kept inside spatial perception, as now: an overlapping same-group track is listed in `duplicates` |
+| metric fields | optional observation metadata, carried by the originating detection through its track association, **not** by box overlap (§3b) |
+| rate | target **15 Hz** for the LiDAR geometry on the phone, plus 30 Hz as an additional benchmark configuration |
+| confirmation | 3 matches (`min_hits`), unchanged for the initial port |
+
+**Mobile configuration:** `fused_15_5_lidar15` in `model3_ios_eval.py` (3A 15 Hz, 3B 5 Hz, LiDAR 15 Hz). The every-frame configurations remain the comparison reference.
+
+### 3b. Geometric metadata (`GeoDetection`, `Hazard.meta`)
+
+The LiDAR source builds each detection as an `interface.GeoDetection`, a subclass of the shared `Detection`, which is unchanged. It carries `meta = {"height_change_m", "footprint_m"}` from `lidar.metadata(observation)`.
+- **How it travels:** tracking copies detections only with `dataclasses.replace`, which keeps the subclass and its fields. So the metadata stays with its own detection through alignment, class grouping, duplicate suppression and track association.
+- **Where it ends up:** `Hazard.meta`. For an observed hazard it is the metadata of the detection it matched on its last run. A persisted hazard keeps the last one, which is `age_s` old.
+- **Frame:** the values are in the gravity-aligned frame of the camera **at that observation's capture**, so a persisted footprint does not follow the user's motion.
+- **Duplicates** carry their own metadata.
+- **Backward compatibility:** detections without metadata are plain `Detection`s, and their hazards have `meta = None`, as for every RGB source.
+- **Fixtures:** the `meta` key is written only when present. The 11 existing Model 3 fixtures are byte-identical; `lidar_level_change.json` adds `meta` on its LiDAR detections and on the hazards they confirm (17 hazard entries, observed, persisted and duplicates).
+- **Comparison rule:** a hazard with an unexpected or missing `meta` is a mismatch (`fixtures.compare` checks the field set).
+
+**For Swift:**
+1. Give the LiDAR detection an optional metadata value.
+2. Keep it on the track's last matched detection.
+3. Copy it to the hazard output.
+4. Never derive it from the box overlap with an observation.
+
 ## 4. Behaviour at the iPhone build's rates (development walk, LiDAR only; `evaluation.json`)
 
 The detector is unchanged; only the rate at which the geometry runs differs. Rates are time-based, and a result arrives on its own frame.
@@ -82,7 +111,7 @@ Measured on the desktop CPU (Ryzen 9 9950X3D), Python and NumPy, one thread, ove
 
 Almost all of the Python time is interpreter loops over a few hundred cells, so compiled Swift should be much cheaper. That is an expectation; **it has to be measured on the device**.
 
-## 6. Steps for the Mac agent
+## 6. Steps for the Mac agent (updated for §3a)
 
 1. Port the geometry per the specification (`DEPTH_HAZARDS_SPEC.md`), in `Double` from the points onward. Inputs on the phone:
    - ARKit `sceneDepth.depthMap` (Float32 metres) and `confidenceMap`, rotated to canonical (or indexed as if rotated);
@@ -94,11 +123,11 @@ Almost all of the Python time is interpreter loops over a few hundred cells, so 
    - put `stairs` into `level_change`.
 
    The 11 existing fixtures are unaffected; I regenerated them and they are byte-identical.
-4. Replay `tests/fixtures/model3/lidar_level_change.json` with the existing Model 3 fixture harness. It needs a third source key, `lidar`.
+4. Replay `tests/fixtures/model3/lidar_level_change.json` with the existing Model 3 fixture harness. It needs a third source key, `lidar`, and the optional `meta` on detections and hazards (§3b).
 5. Wire it up:
    - newest depth frame → `observe` → `source_result(t_capture)` → `Model3Live` as source `lidar`;
    - `skipped` without depth, without a ground reference, or when tracking is not available.
-6. Measure on the device: ms per frame, CPU share, and any effect on the camera and inference rates. Record the results in `results/ios/`.
+6. Measure on the device at **15 Hz**, and at 30 Hz as the additional benchmark: ms per frame, CPU share, and any effect on the camera and inference rates. Record the results in `results/ios/`.
 7. Do not change thresholds. Rate (§4) and the open points (§3) are team decisions.
 
 ## 7. Validation status and limitations (unchanged)
@@ -113,6 +142,15 @@ Almost all of the Python time is interpreter loops over a few hundred cells, so 
 - no reference on 28 % of indoor frames;
 - below about 6 cm nothing is claimed.
 
-**Second walk (night, if recovered).** Evaluate it as a separate session with the frozen baseline: `model3_depth_detect.py`, `model3_ios_eval.py`, `model3_depth_eval.py`, with no change to `DEPTH`. Report it apart from the first walk, as the first data not used for tuning.
+**Second walk (night, if recovered).** It is held-out data. The procedure:
+1. Verify its integrity (`model3_recording_check.py`).
+2. Identify its scene segments by selective frame inspection, never from detector output, into a session table (`model3_segments.py`, `--segments`). A staircase is evaluated only where the table names a `stairs_descent` case.
+3. Run the frozen evaluation:
+   - `model3_depth_detect.py`;
+   - the RGB detection cache (one GPU job under the resource monitor);
+   - `model3_ios_eval.py` at every frame (`reference`, `lidar_only`, `fused`) and in the mobile configuration (`rate_15_5`, `lidar_only_15hz`, `fused_15_5_lidar15`);
+   - `model3_ios_metrics.py`, `model3_walking_check.py`, `model3_depth_eval.py`.
+4. Keep `DEPTH`, the thresholds and the confirmation policy unchanged, and report the night walk apart from the first walk.
+5. If anything is later tuned on it, it stops being held-out data.
 - The LiDAR is an active sensor, but ARKit tracking (pose, gravity) and the RGB detectors may degrade in the dark, so report reference availability and tracking state too.
 - It is still not ground truth. Physical measurements (the list in `results/hazards/model3_depth_v1/README.md` §8) remain needed.

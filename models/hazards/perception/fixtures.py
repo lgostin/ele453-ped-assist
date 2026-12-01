@@ -3,7 +3,9 @@
 A fixture is {"name", "description", "covers", "config", "tolerance", "frames": [{"input", "expected"}]}. Inputs are
 exactly what FrameInput carries (no images: the image motion is given as image_shift, the horizon comes from gravity
 or is given), and expected holds every decision the component made on that frame. Floats are compared with
-tolerance["abs"]; everything else exactly. See tests/fixtures/model3/README.md.
+tolerance["abs"]; everything else exactly. A detection or hazard may carry "meta" (geometric metadata of a
+GeoDetection); the key is written only when present, so fixtures without metadata are unchanged. See
+tests/fixtures/model3/README.md.
 """
 from __future__ import annotations
 
@@ -43,7 +45,7 @@ def decode_float(v):
 
 
 def frame_from_json(f):
-    results = {s: SourceResult(r["status"], [detection(d["cls"], d["conf"], d["xyxy"], d.get("tag", ""))
+    results = {s: SourceResult(r["status"], [detection(d["cls"], d["conf"], d["xyxy"], d.get("tag", ""), d.get("meta"))
                                              for d in r.get("detections", [])], r.get("t_capture"), r.get("frame_id"),
                                r.get("error", "")) for s, r in f["results"].items()}
     pose = f.get("pose")
@@ -58,8 +60,11 @@ def frame_from_json(f):
 
 
 def hazard_json(h):
-    return {k: encode_float(num(getattr(h, k))) if k in NUMERIC else
-            (list(getattr(h, k)) if isinstance(getattr(h, k), tuple) else getattr(h, k)) for k in DISCRETE + NUMERIC}
+    out = {k: encode_float(num(getattr(h, k))) if k in NUMERIC else
+           (list(getattr(h, k)) if isinstance(getattr(h, k), tuple) else getattr(h, k)) for k in DISCRETE + NUMERIC}
+    if h.meta is not None:
+        out["meta"] = {k: num(v) for k, v in h.meta.items()}
+    return out
 
 
 def expected_json(out):
@@ -73,6 +78,8 @@ def expected_json(out):
 
 def _close(a, b, tol):
     a, b = decode_float(a), decode_float(b)
+    if isinstance(a, dict):
+        return isinstance(b, dict) and a.keys() == b.keys() and all(_close(a[k], b[k], tol) for k in a)
     if isinstance(a, list):
         return isinstance(b, list) and len(a) == len(b) and all(_close(x, y, tol) for x, y in zip(a, b))
     if isinstance(a, float) and isinstance(b, float) and (math.isnan(a) or math.isnan(b)):
@@ -96,6 +103,9 @@ def compare(expected, actual, tol, where=""):
             bad.append(f"{where} {key}: {[h['track_id'] for h in e]} != {[h['track_id'] for h in a]}")
             continue
         for he, ha in zip(e, a):
+            if ha.keys() != he.keys():
+                bad.append(f"{where} {key} {he['track_id']} fields: {sorted(set(he) ^ set(ha))}")
+                continue
             for k, v in he.items():
                 if not _close(v, ha[k], tol if k != "box" else 100 * tol):
                     bad.append(f"{where} {key} {he['track_id']}.{k}: {v} != {ha[k]}")
