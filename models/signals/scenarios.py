@@ -110,6 +110,13 @@ def both_directions():
     return runs(3.0, 7.5, lambda t: [det("ped_go", x_for_bearing(0)), det("ped_stop", x_for_bearing(30))])
 
 
+def stop_head_unseen_rival_go():
+    # the head on the crossing (4 degrees) shows stop until 1 s, then is not detected; a second head 14 degrees off
+    # shows go throughout (the night replay at 105 s): the go must not be announced while the stop head may still stop
+    return runs(3.0, 7.5, lambda t: ([det("ped_stop", x_for_bearing(4))] if t < 1.0 else [])
+                + [det("ped_go", x_for_bearing(14))])
+
+
 KNOWN_WALK = Walking(psi=math.radians(-20), sd=math.radians(3), state="walking", tracking="normal")
 
 
@@ -168,6 +175,7 @@ SCENARIOS = {
     "competing_countdown": sc(competing_countdown),
     "both_directions_ahead": sc(both_directions, crossing_deg=0.0),
     "both_directions_crossing_right": sc(both_directions, crossing_deg=25.0),
+    "stop_head_unseen_rival_go": sc(stop_head_unseen_rival_go, crossing_deg=0.0),
     # the head ahead shows go while the phone swings +-20 degrees: with the ARKit yaw the head keeps its id
     "pan_swing_with_yaw": sc(lambda: panned(swing, [("ped_go", 0.0)]), walking=walking_for(swing),
                              camera_yaw=yaw_for(swing)),

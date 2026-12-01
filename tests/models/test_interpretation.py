@@ -190,8 +190,14 @@ def test_pan_between_model1_and_model2_keeps_the_crossing_head():
     assert seq[-1][1].state == "walk" and all(o.state == "walk" for t, o in seq if t >= 0.6)
 
 
+def test_unseen_dont_walk_head_blocks_a_rival_go():
+    seq, _ = play("stop_head_unseen_rival_go")
+    assert all(o.state != "walk" for _, o in seq)
+    assert any(o.per_head.get(1, ("",))[0] == "unknown" for t, o in seq if t > 2.2)
+
+
 def test_every_scenario_is_defined():
-    assert len(SCENARIOS) == 24
+    assert len(SCENARIOS) == 25
 
 
 # --------------------------------------------------------------------------- crossing context

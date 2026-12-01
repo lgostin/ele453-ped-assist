@@ -20,6 +20,9 @@ crossing direction when known, else the walking direction. Among heads within MA
 closest is chosen (ties: lower head id). Any other head within the ambiguity window of the chosen one whose state
 differs (including unknown and countdown-only heads, e.g. both directions of a crossing in view) makes the result
 unknown. Without a crossing direction the window widens to the walking direction's 1-sigma.
+A head that was DON'T WALK within the last WINDOW_S but is not seen at the moment (a missed detection, the dark phase
+of a flashing hand) stays in the selection and the rival check as unknown: another head's go is not announced while a
+head at least as close to the target may still show DON'T WALK (found in the 30 November night replay, 105 s).
 
 Camera pans between runs: head association is by image distance (heads.py), and a head 40 px wide moves by more
 than its own size when the phone turns ~2 degrees between runs. When the frame's ARKit camera yaw is given, the
@@ -99,6 +102,7 @@ class SignalInterpreter:
         self.tracker = HeadTracker()
         self.last: SignalObservation | None = None
         self.last_yaw: float | None = None
+        self.last_dont_walk: dict[int, float] = {}   # head id -> time of its latest DON'T WALK
 
     def _rotate_heads(self, d_yaw: float, hz: Horizon, W: int, H: int, cfg: SpatialConfig):
         """Move the tracked heads' boxes as the camera turned right by d_yaw radians since the last run."""
@@ -139,6 +143,10 @@ class SignalInterpreter:
         cands = []
         for h in heads:
             state, flashing, countdown = head_state(h.history, t)
+            if state == "dont_walk":
+                self.last_dont_walk[h.id] = t
+            elif state == "none" and t - self.last_dont_walk.get(h.id, -math.inf) <= WINDOW_S:
+                state = "unknown"     # recently DON'T WALK, unseen now: still a rival
             b = camera_bearing_deg(h, hz, W, H, cfg) - psi_deg
             obs.per_head[h.id] = (state, round(b, 1))
             if state != "none" and abs(b - target) <= MAX_BEARING_DEG:
