@@ -69,6 +69,31 @@ Details are in `results/hazards/model3_heldout_v1/`.
 - **Why they miss it.** From the top, at 1.5–2.4 m, the short stair is a fully observed, smooth surface falling about
   0.02–0.04 m per 0.1 m cell, a grade of about 20–33 %. That is inside the slope range v3 and v4 were built to reject.
 
+## How to read these results
+
+1. **Development stair delays are temporal-association delays.**
+   - On the 30 November stairs, v3 and v4 first detect the stair top on the same frame as v1 (day 325.20 s, night
+     560.87 s).
+   - Their components are narrower or shifted, so consecutive image boxes overlap below the tracker's IoU threshold of
+     0.3 (night: 0.27 against v1's 0.40).
+   - The 3-match confirmation therefore arrives 0.26–0.30 s later. The warning is late, not missing.
+2. **Independent stair misses are failures of initial geometric detection.**
+   - On the held-out short stair, v3 and v4 produce a drop on only 3 of 111 frames, against v1's 24.
+   - The geometry from the top, a smooth surface of about 20–33 %, is detrended away as a slope.
+   - No track forms, so association and confirmation never come into play. Where events do form, confirmation takes
+     0.07–0.20 s in every version.
+3. **Steep-slope rejection was shown synthetically and on the development night walk, not on the independent walks.**
+   - v4 rejects every synthetic 15–30 % downhill, crest and sag, and the 17–21 % night downhill (development data).
+   - The held-out hill reaches only −13 % median and −16 % max, below where v1 fails, so it tests neither the failure
+     nor the fix.
+   - "0 slope false drops on held-out data" holds for every version, v1 included. It is not evidence that the
+     correction generalises.
+4. **Every real-walk figure is an event-based observation, not a formally annotated detection metric.**
+   - "Seen", "none" and "unclear" are my judgements on event frames.
+   - Segment boundaries come from contact sheets and ARKit.
+   - The walks have no annotated ground truth, so no accuracy, precision, recall or miss rate is reported. The stair
+     "miss" means one identified case without an eligible event.
+
 ## What we learned
 
 1. **Measuring falls against the local gradient removes slope false drops.** v4 gives 0 on every slope, crest and sag
@@ -91,9 +116,11 @@ Details are in `results/hazards/model3_heldout_v1/`.
   - v4 fails the registered stair-timing criteria (D1, N2) on development data.
   - On the held-out walks it misses a genuine stair that v1 warns of 2.5 s ahead.
   - v2 and v3 fail registered criteria too.
-- **v1 stays the frozen baseline,** with its known false drops on downhills of about 20 % and steeper.
-- **v4 is frozen unchanged as the final experimental research candidate** (`results/hazards/model3_depth_v4/frozen_candidate.json`).
-- Nothing is ported to Swift. The evening return walk stays a separate independent session.
+- **v1 is the deployed demonstration baseline,** with its known false drops on downhills of about 20 % and steeper.
+- **v2, v3 and v4 remain experimental and are not approved for deployment.**
+- **Development is concluded and all four versions are frozen** (`docs/decisions/2026-12-01-lidar-final-freeze.md`).
+  v4 is the final research candidate (`results/hazards/model3_depth_v4/frozen_candidate.json`).
+- Nothing is ported to Swift, and no further evaluation is planned.
 
 ## Future work (each changes an agreed interface and needs team approval)
 

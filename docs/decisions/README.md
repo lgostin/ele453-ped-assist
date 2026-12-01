@@ -44,6 +44,8 @@ unchanged.
 [`2026-12-01-heldout-comparative-amendment.md`](2026-12-01-heldout-comparative-amendment.md): protocol amendment
 (Daniel): one comparative held-out evaluation of v1-v4 on the morning walks, decided after the development results and
 before any held-out data was looked at; v4 frozen as the final research candidate, deployment criteria unchanged.
+[`2026-12-01-lidar-final-freeze.md`](2026-12-01-lidar-final-freeze.md): spatial algorithm development concluded;
+v1-v4 frozen; v1 the deployed demonstration baseline, v2-v4 experimental and not approved for deployment.
 
 **Branch reconciliation (2026-11-30):** `feat/hazards-foundation`'s shared evaluation partition ADR was numbered
 0007, like `main`'s Models 1 / 2 v1 ADR. Main's record keeps 0007; the partition ADR is now 0009. Handoffs written
