@@ -33,6 +33,8 @@ stopped at the runtime integration checkpoint.
 [`2026-11-30-lidar-level-change-handoff.md`](2026-11-30-lidar-level-change-handoff.md): frozen LiDAR level-change
 baseline (`lidar_levelchange_dev_v1`), the `lidar` source interface against the iOS proposal, cost and behaviour at
 5 Hz, Swift fixtures and porting steps.
+[`2026-11-30-lidar-v2-slope-proposal.md`](2026-11-30-lidar-v2-slope-proposal.md): proposed v2 correction for false
+drops on steep continuous slopes (seen synthetically and on the night walk); not implemented, v1 stays frozen.
 
 **Branch reconciliation (2026-11-30):** `feat/hazards-foundation`'s shared evaluation partition ADR was numbered
 0007, like `main`'s Models 1 / 2 v1 ADR. Main's record keeps 0007; the partition ADR is now 0009. Handoffs written

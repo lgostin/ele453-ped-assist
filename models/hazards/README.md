@@ -73,7 +73,7 @@ Tracking, geometry and alerts are **shared runtime**. Agree changes to them with
 | `perception/recording.py`, `perception/fixtures.py` | ARKit metadata -> `FrameInput`; JSON form of the Swift equivalence fixtures (`tests/fixtures/model3/`) |
 | `spatial/depth_hazards.py`, `spatial/depth_synthetic.py`, `spatial/DEPTH_HAZARDS_SPEC.md` | LiDAR level changes (descending edges, stairs, kerbs) by classical geometry, frozen development baseline `lidar_levelchange_dev_v1`; synthetic terrains for tests and fixtures; the specification for the Swift port |
 | `perception/lidar.py` | the observation interface of the independent source `lidar` (agreed field names, skipped without evidence) |
-| `experiments/model3_depth_detect.py`, `model3_depth_eval.py`, `model3_depth_cost.py`, `model3_depth_fixtures.py`, `model3_depth_sequence.py` | depth characterisation and detections over a session, RGB / LiDAR / fused comparison (every frame and the iPhone rates), cost at 5 Hz, Swift fixtures |
+| `experiments/model3_depth_detect.py`, `model3_depth_eval.py`, `model3_depth_cost.py`, `model3_depth_fixtures.py`, `model3_depth_sequence.py`, `model3_depth_diagnose.py` | depth characterisation and detections over a session, RGB / LiDAR / fused comparison (every frame and the iPhone rates), cost at 5 Hz, Swift fixtures |
 | `perception/pose_filter.py` | causal rejection of ARKit position discontinuities before the walking direction uses them |
 | `experiments/model3_recording_check.py`, `model3_walking_check.py`, `model3_pose_check.py` | iPhone session checks: manifest, conventions, pose discontinuities, walking direction against ARKit's trajectory, rejection side effects |
 | `experiments/model3_ios_detect.py`, `model3_ios_eval.py`, `model3_ios_metrics.py` | frozen detectors over a whole session (cached), replay of 13 configurations, consistency / eligibility / latency summaries |
@@ -111,7 +111,8 @@ Results: `results/hazards/obstacles_pretrained_v0/` (3A benchmark and failure ca
 `results/hazards/model3_v1/` (the component with the frozen E7 / E3: re-evaluation, confidence and duplicates, schedules, benchmark),
 `results/hazards/model3_rgb_v1/` (Phase 6C.1: the RGB baseline on the first real iPhone walk, no depth, no labels yet),
 `results/hazards/model3_depth_v1/` (Phase 6C: LiDAR level-change perception, RGB vs LiDAR vs fused on the first walk),
-`results/hazards/model3_night_v1/` (the frozen evaluation of the held-out night walk, reported apart).
+`results/hazards/model3_night_v1/` (the frozen evaluation of the held-out night walk, reported apart);
+`results/hazards/MODEL3_DAY_NIGHT_COMPARISON.md` (a one-page comparison of the two walks).
 spatial_v0–v2 used the earlier 3A v1 / 3B v1 detections (640 px); model3_v1 uses the frozen selection.
 Incoming data: `docs/datasets/HAZARDS_DATA_PLAN.md`.
 
