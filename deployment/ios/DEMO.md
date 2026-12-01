@@ -17,7 +17,10 @@ Stable build: tag `ios-demo-2026-11-30` (`03a3803`); signed copy in `artifacts/b
   Wait until both models show `on` with a rate (about 2 s to load).
 - To keep evidence, also press **Record** (sessions export as in `docs/datasets/IPHONE_RECORDING_FORMAT.md`); start
   with three sharp left-right turns for the clock check. Recording and the demo run together (benchmark: 15 / 5 Hz
-  held, nothing dropped).
+  held, nothing dropped). While recording, a red `REC m:ss` stays at the top; Record / Stop and the
+  diagnostics toggle stay at the bottom (the panel scrolls, and the chevron hides it). Builds before the fix of
+  30 November evening could push Stop off screen with both models on: there, sending the app to the background
+  (swipe home) also ends the recording cleanly.
 
 ## During
 

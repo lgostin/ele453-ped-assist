@@ -10,6 +10,8 @@ struct DiagnosticsPanel: View {
         VStack(alignment: .leading, spacing: 6) {
             Text(String(format: "Camera %.1f fps · frames %llu · ARKit gaps %llu · inference skipped %llu",
                         model.cameraFPS, model.framesReceived, model.framesMissedByARKit, model.inferenceSkipped))
+            // Positive and small when ARKit and the app use the same uptime clock
+            Text(String(format: "Capture to app %.0f ms", model.captureLatencyMs))
             Text("Format \(model.videoFormat) · canonical \(Int(model.frameSize.width))x\(Int(model.frameSize.height)) · tracking \(model.tracking)")
             Text("Depth \(model.depthAvailable ? "yes" : "no") · thermal \(model.thermal)")
             Text(String(format: "Memory %.0f MB used · %.0f MB available", model.footprintMB, model.availableMB))

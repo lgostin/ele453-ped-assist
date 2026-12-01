@@ -34,11 +34,16 @@ final class AppModel {
     var results: [String: ModelResult] = [:]
     var maskImages: [String: CGImage] = [:]
     var isRecording = false
+    var recordingStarted: Date?                // for the elapsed time shown while recording
     var recordingMessage = ""
     var thermal = DeviceDiagnostics.thermalState
     var footprintMB = 0.0
     var availableMB = 0.0
+    // Display clock (uptime, the clock of ARFrame.timestamp). Ages are now - capture time, so `now` is refreshed
+    // whenever a result is stored, not only by the 0.5 s timer: otherwise a result captured after the last tick showed
+    // a negative age
     var now = CACurrentMediaTime()
+    var captureLatencyMs = 0.0                 // app time at frame arrival - ARFrame.timestamp (same-clock check)
     var videoFormat = "-"
     var benchmarkStatus = ""
     var loadTimesMs: [String: Double] = [:]
@@ -77,6 +82,7 @@ final class AppModel {
             let (out, pose) = self.model3Live.process(frame, outputs: outputs)
             let ms = (CACurrentMediaTime() - start) * 1000
             DispatchQueue.main.async {
+                self.now = CACurrentMediaTime()
                 self.model3 = out
                 self.poseStatus = pose
                 self.model3Ms += 0.1 * (ms - self.model3Ms)
@@ -110,6 +116,7 @@ final class AppModel {
         if let w = fpsWindow, frame.timestamp > w.time { fps = Double(frame.id - w.frames) / (frame.timestamp - w.time) }
         fpsWindow = (frame.id, frame.timestamp)
         let missed = camera.framesMissedByARKit, depth = frame.depth != nil
+        let latencyMs = (CACurrentMediaTime() - frame.timestamp) * 1000
         let size = CGSize(width: frame.canonicalWidth, height: frame.canonicalHeight)
         let format = camera.videoFormat.map(ARCameraSource.describe) ?? "-"
         DispatchQueue.main.async {
@@ -121,6 +128,7 @@ final class AppModel {
             self.framesReceived = frame.id
             self.framesMissedByARKit = missed
             self.depthAvailable = depth
+            self.captureLatencyMs = latencyMs
         }
     }
 
@@ -138,6 +146,7 @@ final class AppModel {
         statuses[result.modelID] = s
         results[result.modelID] = result
         maskImages[result.modelID] = mask
+        now = CACurrentMediaTime()
     }
 
     private func refresh() {
@@ -255,7 +264,8 @@ final class AppModel {
                                 "age_s": now - m3.t, "classes": m3.hazards.map(\.cls)]
         }
         let status: [String: Any] = ["seconds_since_start": now - (demoStarted ?? now), "camera": cameraStatus,
-                                     "camera_fps": cameraFPS, "tracking": tracking, "thermal": thermal,
+                                     "camera_fps": cameraFPS, "capture_latency_ms": captureLatencyMs,
+                                     "tracking": tracking, "thermal": thermal,
                                      "footprint_mb": footprintMB, "models": models]
         let dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("Diagnostics")
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
@@ -308,6 +318,7 @@ final class AppModel {
                     // Auto-lock would send the app to the background, which ends the recording
                     UIApplication.shared.isIdleTimerDisabled = true
                     self.isRecording = true
+                    self.recordingStarted = Date()
                     self.recordingMessage = "Recording \(folder.lastPathComponent)"
                 }
             } catch {
@@ -328,6 +339,7 @@ final class AppModel {
                 DispatchQueue.main.async {
                     UIApplication.shared.isIdleTimerDisabled = false
                     self.isRecording = false
+                    self.recordingStarted = nil
                     let c = info.counts
                     self.recordingMessage = "\(r.folder.lastPathComponent): \(info.status), "
                         + "\(c["frames_written"] ?? 0) frames written, \(c["frames_dropped"] ?? 0) dropped"

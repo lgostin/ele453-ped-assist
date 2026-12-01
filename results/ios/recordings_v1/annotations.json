@@ -37,6 +37,7 @@
         "focal length varies 1324-1369 px with focus; use the per-frame intrinsics",
         "no ground truth (boxes, distances, crossing states) yet"
       ]
-    }
+    },
+    "20261130-185958": {"role": "walk home at night, hand-held chest, 9 min 49 s; 3A and 3B switched on in the app (live inference not logged)", "use": "development data; night (exposure at the 1/60 s maximum throughout)", "ended": "by sending the app to the background: Stop was off screen with both models on (UI bug, fixed the same evening); the recorder finished cleanly (status complete)"}
   }
 }
