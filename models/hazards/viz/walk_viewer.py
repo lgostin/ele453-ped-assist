@@ -3,14 +3,15 @@
 
   python models/hazards/viz/walk_viewer.py view   --walk day --start 320 --end 345 [--compare]
   python models/hazards/viz/walk_viewer.py export --walk day --start 322 --end 341 --out <file.mp4> [--compare]
-  python models/hazards/viz/walk_viewer.py clips  --out-dir <folder> [--only stairs_descent_day,...]
+  python models/hazards/viz/walk_viewer.py clips  --out-dir <folder> [--only 01_stairs_descent_day,...] [--highlights]
 
 Common options: --artifacts (the Phase 6C artifacts folder with the caches), --ios-tools (deployment/ios of a
 feat/ios-deployment checkout), --data-root (or PED_ASSIST_DATA_ROOT). Recordings and every rendered frame are
 private: write them under <data root>/derived/ or artifacts/, never into git.
 
 Viewer keys: space play / pause, a d one frame, j l one second, 1-9 toggle a layer (order of walk_draw.LAYERS),
-v switch LiDAR v1 / v2, c side-by-side v1 | v2, b anonymisation, i o set the export range, e export it, q quit.
+v next LiDAR version, c side by side v1 | the shown version, b anonymisation, i o set the export range, e export it,
+q quit.
 """
 from __future__ import annotations
 
@@ -26,14 +27,14 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from models.hazards.viz import walk_draw as wd  # noqa: E402
 from models.hazards.viz import walk_video as wv  # noqa: E402
-from models.hazards.viz.walk_data import load_clips, load_walk  # noqa: E402
+from models.hazards.viz.walk_data import WALKS, load_clips, load_walk  # noqa: E402
 
 
 def render(image, fr, data, st):
     if st["gamma"] != 1.0:
         image = cv2.LUT(image, wv.gamma_lut(st["gamma"]))
     if st["compare"]:
-        return wd.draw_compare(image, fr, data, st["on"], st["caption"], st["anonymize"])
+        return wd.draw_compare(image, fr, data, st["on"], st["caption"], st["anonymize"], ("v1", st["compare"]))
     return wd.draw_frame(image, fr, data, st["version"], st["on"], st["caption"], st["anonymize"])
 
 
@@ -73,9 +74,10 @@ def view(data, args, st):
         elif ord("1") <= key <= ord("9"):
             st["on"] ^= {wd.LAYERS[key - ord("1")]}
         elif key == ord("v"):
-            st["version"] = "v2" if st["version"] == "v1" else "v1"
+            vs = data["versions"]
+            st["version"] = vs[(vs.index(st["version"]) + 1) % len(vs)]
         elif key == ord("c"):
-            st["compare"] = not st["compare"]
+            st["compare"] = None if st["compare"] else (st["version"] if st["version"] != "v1" else data["versions"][1])
         elif key == ord("b"):
             st["anonymize"] = not st["anonymize"]
         elif key == ord("i"):
@@ -83,7 +85,8 @@ def view(data, args, st):
         elif key == ord("o"):
             t_out = frames[k]["t"]
         elif key == ord("e") and t_out > t_in:
-            out = Path(args.out_dir) / f"{data['walk']}_{t_in:.1f}-{t_out:.1f}{'_compare' if st['compare'] else ''}.mp4"
+            suffix = f"_v1_vs_{st['compare']}" if st["compare"] else ""
+            out = Path(args.out_dir) / f"{data['walk']}_{t_in:.1f}-{t_out:.1f}{suffix}.mp4"
             export(data, t_in, t_out, out, args.width, st)
         k = min(max(k + step + (1 if playing else 0), 0), len(frames) - 1)
         if playing and k == len(frames) - 1:
@@ -95,12 +98,13 @@ def view(data, args, st):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("mode", choices=("view", "export", "clips"))
-    ap.add_argument("--walk", choices=("day", "night"), default="day")
+    ap.add_argument("--walk", choices=tuple(WALKS), default="day")
     ap.add_argument("--start", type=float, default=0.0, help="seconds from the walk's first frame")
     ap.add_argument("--end", type=float, default=30.0)
     ap.add_argument("--config", default="fused_15_5_lidar30", help="replay run (model3_ios_eval.CONFIGS)")
-    ap.add_argument("--version", choices=("v1", "v2"), default="v1", help="LiDAR version for single views")
-    ap.add_argument("--compare", action="store_true", help="LiDAR v1 | v2 side by side")
+    ap.add_argument("--version", choices=("v1", "v2", "v3", "v4"), default="v1", help="LiDAR version for single views")
+    ap.add_argument("--compare", nargs="?", const="v2", choices=("v2", "v3", "v4"),
+                    help="LiDAR v1 | this version side by side (default v2)")
     ap.add_argument("--layers", help=f"comma-separated subset of {','.join(wd.LAYERS)} (default: all but raw 3A / 3B)")
     ap.add_argument("--caption", default="")
     ap.add_argument("--gamma", type=float, default=1.0, help="display brightening, e.g. 1.6 for the night walk")
@@ -110,6 +114,7 @@ def main():
     ap.add_argument("--out", type=Path)
     ap.add_argument("--out-dir", type=Path)
     ap.add_argument("--only", help="clips mode: comma-separated clip names")
+    ap.add_argument("--highlights", action="store_true", help="clips mode: only each clip's short highlight range")
     ap.add_argument("--artifacts", type=Path, default=Path(os.environ.get("PED_ASSIST_ARTIFACTS", "artifacts")) / "hazards")
     ap.add_argument("--ios-tools", default=os.environ.get("PED_ASSIST_IOS_TOOLS"))
     ap.add_argument("--data-root", default=os.environ.get("PED_ASSIST_DATA_ROOT"))
@@ -131,9 +136,12 @@ def main():
             if a.only and c["name"] not in a.only.split(","):
                 continue
             data = load(c["walk"], c["start"], c["end"], c.get("config", a.config))
-            st = state(compare=c.get("compare", False), version=c.get("version", "v1"), caption=c["caption"],
+            compare = c.get("compare")
+            st = state(compare="v2" if compare is True else compare, version=c.get("version", "v1"),
+                       caption=c["caption"],
                        gamma=c.get("gamma", 1.0), **({"on": set(c["layers"])} if "layers" in c else {}))
-            export(data, c["start"], c["end"], a.out_dir / f"{c['name']}.mp4", a.width, st)
+            t0, t1 = c["highlight"] if a.highlights else (c["start"], c["end"])
+            export(data, t0, t1, a.out_dir / f"{c['name']}{'_highlight' if a.highlights else ''}.mp4", a.width, st)
         return
     data = load(a.walk, a.start, a.end, a.config)
     if a.mode == "export":

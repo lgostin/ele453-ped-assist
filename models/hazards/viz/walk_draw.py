@@ -20,7 +20,8 @@ PATH = {"in": (40, 40, 230), "uncertain": (0, 200, 255), "out": (170, 170, 170)}
 ELIGIBLE, WHITE, CORRIDOR, HORIZON = (0, 0, 255), (255, 255, 255), (255, 200, 0), (255, 120, 255)
 FONT = cv2.FONT_HERSHEY_DUPLEX
 HUD_H = 62                      # height of the top status band at a 720 px wide panel
-LIDAR_NAME = {"v1": "LiDAR v1 (frozen)", "v2": "LiDAR v2 (experimental, not deployed)"}
+LIDAR_NAME = {"v1": "LiDAR v1 (frozen)", "v2": "LiDAR v2 (experimental, not deployed)",
+              "v3": "LiDAR v3 (experimental, not deployed)", "v4": "LiDAR v4 (final candidate, not deployed)"}
 SCHEDULE_NAME = {"all_frames": "3A, 3B every frame", "rate_15_5_lidar30": "3A 15 Hz, 3B 5 Hz, LiDAR 30 Hz",
                  "rate_15_5_lidar15": "3A 15 Hz, 3B 5 Hz, LiDAR 15 Hz", "rate_15_5": "3A 15 Hz, 3B 5 Hz"}
 CLASS_NAME = {"elevation_drop": "level drop", "elevation_rise": "level rise"}
@@ -175,10 +176,10 @@ def draw_frame(image, fr, data, version="v1", on=None, caption="", anonymize=Tru
     return out
 
 
-def draw_compare(image, fr, data, on=None, caption="", anonymize=True):
-    """LiDAR v1 (left) and v2 (right) on the same frame, each with its own LiDAR boxes, tracks and eligibility."""
-    panels = [draw_frame(image, fr, data, v, on, caption if v == "v1" else "", anonymize) for v in ("v1", "v2")]
-    for panel, v in zip(panels, ("v1", "v2")):
+def draw_compare(image, fr, data, on=None, caption="", anonymize=True, versions=("v1", "v2")):
+    """Two LiDAR versions (left, right) on the same frame, each with its own LiDAR boxes, tracks and eligibility."""
+    panels = [draw_frame(image, fr, data, v, on, caption if v == versions[0] else "", anonymize) for v in versions]
+    for panel, v in zip(panels, versions):
         s = panel.shape[1] / 720
         label(panel, LIDAR_NAME[v], 8 * s, 92 * s, SOURCE["lidar"], 1.1 * s)
     return np.hstack([panels[0], np.full((image.shape[0], 4, 3), 255, np.uint8), panels[1]])

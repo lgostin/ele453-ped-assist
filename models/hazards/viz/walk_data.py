@@ -2,7 +2,8 @@
 
 Sources, all written by the Phase 6C scripts and read unchanged:
 - detections: model3_ios_detect.py cache (3A E7 and 3B E3 on every frame);
-- LiDAR level changes: model3_depth_detect.py caches of the frozen v1 and the experimental v2 detector;
+- LiDAR level changes: model3_depth_detect.py caches of the frozen v1 and the experimental v2 detector (and of
+  v1-v4 on the held-out morning walk, from its frozen comparison);
 - tracks, path relevance and announcement eligibility: model3_ios_eval.py replay runs (one per LiDAR version).
 The horizon and walking corridor are not cached, so they are recomputed here on the CPU with the same component
 (Model3Perception, no detections) and the same pose rejection as the replays; the replay's walking uncertainty is
@@ -30,6 +31,11 @@ WALKS = {  # paths relative to the artifacts folder of the Phase 6C work (git-ig
               "lidar": {"v1": "model3_night_v1/depth_20261130-185958.jsonl", "v2": "model3_depth_v2/night/depth_v2.jsonl"},
               "runs": {"v1": "model3_night_v1/runs", "v2": "model3_depth_v2/night/runs"},
               "segments": "results/hazards/model3_night_v1/segments_20261130-185958.json"},
+    # Held out: the frozen v1-v4 comparison (20607bd) is complete. View and render only; nothing is tuned on it.
+    "morning": {"session": "20261201-074027", "dets": "model3_heldout_v1/dets_20261201-074027.jsonl",
+                "lidar": {v: f"model3_heldout_v1/20261201-074027/{v}/depth.jsonl" for v in ("v1", "v2", "v3", "v4")},
+                "runs": {v: f"model3_heldout_v1/20261201-074027/{v}/runs" for v in ("v1", "v2", "v3", "v4")},
+                "segments": "results/hazards/model3_heldout_v1/segments_20261201-074027.json"},
 }
 TRACK_FIELDS = ("id", "cls", "status", "path", "box", "eligible", "new", "conf", "dist", "side", "age", "hits", "first_t")
 
@@ -61,9 +67,10 @@ def held_detections(run_header, dets_lines, lidar_lines):
     return out
 
 
-def load_walk(walk, artifacts, ios_tools, data_root, start, end, config="fused_15_5_lidar30", versions=("v1", "v2")):
+def load_walk(walk, artifacts, ios_tools, data_root, start, end, config="fused_15_5_lidar30", versions=None):
     """Frames of `walk` between start and end (seconds from its first frame) with every annotation layer."""
     w = WALKS[walk]
+    versions = tuple(versions or w["lidar"])
     session = Path(data_root) / "datasets" / "iphone_spatial" / w["session"]
     segments.use(session, REPO_ROOT / w["segments"] if w["segments"] else None)
     ios_recording, ios_replay = rec.ios_tools(ios_tools)
@@ -99,7 +106,7 @@ def load_walk(walk, artifacts, ios_tools, data_root, start, end, config="fused_1
                        "sd": o.walking["sd_deg"], "segment": segments.segment_of(t), "dets": held[i],
                        "dets_all": {s: dets[i][s] for s in ("3a", "3b")},
                        "lidar": {v: lidar_state(lidar[v][i]) for v in versions}, "tracks": tracks})
-    return {"walk": walk, "session": session, "config": config, "options": opt, "frames": frames}
+    return {"walk": walk, "session": session, "config": config, "options": opt, "versions": versions, "frames": frames}
 
 
 def load_clips(path=Path(__file__).with_name("clips.json")):

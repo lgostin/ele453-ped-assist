@@ -68,4 +68,33 @@ def test_lidar_state():
 def test_clips_are_valid():
     for c in load_clips():
         assert c["walk"] in WALKS and c["start"] < c["end"]
+        assert c["start"] <= c["highlight"][0] < c["highlight"][1] <= c["end"]
+        assert c.get("compare") in (None, True, *WALKS[c["walk"]]["lidar"])
         assert not any(b in c["caption"].lower() for b in BANNED_WORDS), c["caption"]
+
+
+def test_compare_any_version_pair():
+    fr = fake_frame()
+    fr["lidar"]["v4"], fr["tracks"]["v4"] = {"status": "ok", "hazards": []}, []
+    out = wd.draw_compare(np.full((960, 720, 3), 90, np.uint8), fr, DATA, versions=("v1", "v4"))
+    assert out.shape == (960, 2 * 720 + 4, 3) and set(wd.LIDAR_NAME) >= {"v1", "v2", "v3", "v4"}
+
+
+def test_figure_data_from_committed_results():
+    from models.hazards.viz import fig_lidar, fig_stair_slope, figure_style as fs
+    false, found, edges = fig_lidar.synthetic_counts(fs.results_json(fig_lidar.SYNTHETIC))
+    assert false["v1"] == {"downhill": 6, "crest or sag": 10} and false["v4"] == {"downhill": 0, "crest or sag": 0}
+    assert edges == 12 and found["v2"] < found["v1"] == found["v4"]
+    leads = fig_lidar.stair_leads()
+    assert leads["am", "v1"][:2] == (2.53, 2.23) and leads["am", "v4"][:2] == (None, None)
+    frames = fig_stair_slope.read_trace((fs.REPO_ROOT / fig_stair_slope.TRACE).read_text(encoding="utf-8"))
+    assert len(frames) == 3 and all(len(p) > 5 and len(w) > 0 for cols in frames.values() for _, _, p, w in cols)
+
+
+def test_quantitative_figures_render(tmp_path):
+    from models.hazards.viz import fig_diagrams, fig_lidar, fig_stair_slope, figure_style as fs
+    fs.setup()
+    for make in (fig_diagrams.figure_detectors, fig_diagrams.figure_pipeline, fig_lidar.figure_synthetic,
+                 fig_lidar.figure_stairs, fig_stair_slope.figure_stair_vs_slope):
+        svg, png = make(tmp_path)
+        assert svg.stat().st_size > 10_000 and png.stat().st_size > 50_000
