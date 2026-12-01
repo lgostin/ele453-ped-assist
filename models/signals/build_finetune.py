@@ -4,9 +4,9 @@
     python models/signals/build_finetune.py --base <prepared>/signals_aps_v2 --out <prepared>/signals_ft_<name> \
         --hard-negatives <dir> [<dir> ...] [--positives <dir>] [--hn-repeat 1] [--pos-repeat 3] [--mask-green-go]
 
-Hard negatives (mine_hard_negatives.py; images/ + empty labels/) become source "hn_iphone", which annotates every
-signal class, so a lit window or a dark region is trained as "no signal" (aps_button stays masked: a pushbutton may
-be in view and unlabelled). Positives (<dir>/images, <dir>/labels in this 9-class order, hand-checked) become source
+Hard negatives (mine_hard_negatives.py; images/ + empty labels/) become source "hn_iphone", which annotates the
+pedestrian-signal classes, so a lit window or a dark region is trained as "no pedestrian signal" (vehicle lights and
+aps_button stay masked: they may be in view and unlabelled). Positives (<dir>/images, <dir>/labels in this 9-class order, hand-checked) become source
 "pos_iphone" annotating ped_go, ped_stop. Both go to the train split only; val / test stay those of the base.
 
 --mask-green-go: rf_pedtl and roboflow_pedlight show WALK as a green walking figure (non-US); their ped_go boxes are
@@ -23,8 +23,9 @@ from pathlib import Path
 import yaml
 
 GREEN_GO_SOURCES = ("rf_pedtl", "roboflow_pedlight")
-SIGNAL_CLASSES = ["ped_go", "ped_stop", "ped_countdown", "ped_unknown", "veh_red", "veh_yellow", "veh_green",
-                  "veh_unknown"]
+# Hard negatives annotate the pedestrian-signal classes only: vehicle lights (and pushbuttons) may be in view and
+# unlabelled in a street frame, so their loss stays masked.
+PED_CLASSES = ["ped_go", "ped_stop", "ped_countdown", "ped_unknown"]
 
 
 def link(src: Path, dst: Path):
@@ -84,7 +85,7 @@ def main():
         for s in GREEN_GO_SOURCES:
             ann[s] = [c for c in ann[s] if c != "ped_go"]
     if a.hard_negatives:
-        ann["hn_iphone"] = SIGNAL_CLASSES
+        ann["hn_iphone"] = PED_CLASSES
     if a.positives:
         ann["pos_iphone"] = ["ped_go", "ped_stop"]
     out_meta = {**meta, "path": a.out.as_posix(), "annotated_classes_by_source": ann,
