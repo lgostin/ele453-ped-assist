@@ -1,0 +1,1 @@
+{"images": 200, "same_decision_set": 199, "torch_positive_frames_per_class": {"ped_stop": 41, "ped_go": 25, "aps_button": 26, "ped_countdown": 7}, "flips": [["f2341.jpg", ["ped_go"], []]]}

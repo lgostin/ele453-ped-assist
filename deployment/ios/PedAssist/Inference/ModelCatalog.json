@@ -1,5 +1,5 @@
 {
-  "comment": "Single source for deployment/ios/export_coreml.py, verify_coreml.py and the app. Weights paths are relative to the repository root and git-ignored. Model 3 entries follow results/hazards/phase4_final/frozen_manifest.yaml; Model 1 and 2 entries are proposals pending Lola's final checkpoint selection. Fixtures only test the tooling and are never project models.",
+  "comment": "Single source for deployment/ios/export_coreml.py, verify_coreml.py and the app. Weights paths are relative to the repository root and git-ignored. Model 3 entries follow results/hazards/phase4_final/frozen_manifest.yaml; Model 1 and 2 entries follow Lola's handoff of 2026-11-30 (Model 2 provisional). Fixtures only test the tooling and are never project models.",
   "models": [
     {
       "id": "model3a_e7_960", "role": "3a", "task": "detect", "status": "frozen, selected",
@@ -58,14 +58,21 @@
       "classes": ["surface_damage"]
     },
     {
-      "id": "model2_yolov8s_640", "role": "signals", "task": "detect", "status": "proposed, pending Lola (conf and NMS IoU provisional)",
+      "id": "model2_yolov8s_640", "role": "signals", "task": "detect", "status": "PROVISIONAL: Lola 2026-11-30 handoff (models_1_2_selected.yaml); masked-loss retrain pending, replace weights + sha256 and re-export",
       "weights": "artifacts/weights/signals/yolov8s_640_masked_v2/best.pt",
       "sha256": "76159fc4b4938eb08c12ed5e7014369316e1b2c4f4ff611ac3edf4c9812e6754",
-      "imgsz": 640, "conf": 0.25, "iou": 0.7, "max_det": 300,
+      "imgsz": 640, "conf": 0.25, "iou": 0.45, "max_det": 300,
       "classes": ["ped_go", "ped_stop", "ped_countdown", "ped_unknown", "veh_red", "veh_yellow", "veh_green", "veh_unknown", "aps_button"]
     },
     {
-      "id": "model1_lraspp_512", "role": "context", "task": "segment", "status": "proposed, pending Lola",
+      "id": "model2_yolov8s_480x640", "role": "signals", "task": "detect", "status": "PROVISIONAL deployment variant: model2_yolov8s_640 with a camera-shaped input (3:4 portrait frames), the shape of Ultralytics' rectangular letterbox used in Lola's evaluation; same weights and thresholds",
+      "weights": "artifacts/weights/signals/yolov8s_640_masked_v2/best.pt",
+      "sha256": "76159fc4b4938eb08c12ed5e7014369316e1b2c4f4ff611ac3edf4c9812e6754",
+      "imgsz": 640, "input_wh": [480, 640], "conf": 0.25, "iou": 0.45, "max_det": 300,
+      "classes": ["ped_go", "ped_stop", "ped_countdown", "ped_unknown", "veh_red", "veh_yellow", "veh_green", "veh_unknown", "aps_button"]
+    },
+    {
+      "id": "model1_lraspp_512", "role": "context", "task": "segment", "status": "selected: Lola 2026-11-30 handoff (models_1_2_selected.yaml); presence = P(crosswalk) >= 0.5 on >= 0.005 of valid pixels",
       "weights": "artifacts/weights/context/lraspp_mbv3_all_512_v2/best.pt",
       "sha256": "d6bf7675b555512b7f08ce606d3aa539a744efa2fff61818e2d32c3a65f5257d",
       "imgsz": 512,

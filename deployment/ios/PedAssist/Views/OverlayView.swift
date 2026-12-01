@@ -10,6 +10,10 @@ struct OverlayView: View {
     var staleAfter: TimeInterval = 1.0
 
     private static let colors: [Color] = [.yellow, .orange, .cyan, .pink, .mint, .purple]
+    // Model 2 classes by meaning; vehicle lights are context only (never a pedestrian signal) and drawn dashed
+    private static let signalColors: [String: Color] = ["ped_go": .green, "ped_stop": .red, "ped_countdown": .orange,
+                                                        "ped_unknown": .white, "aps_button": .cyan, "veh_red": .red,
+                                                        "veh_yellow": .yellow, "veh_green": .green, "veh_unknown": .gray]
 
     var body: some View {
         Canvas { ctx, size in
@@ -27,17 +31,23 @@ struct OverlayView: View {
                 case .detections(let dets):
                     for d in dets {
                         let r = place(d.box, fill)
-                        ctx.stroke(Path(r), with: .color(color), lineWidth: 2)
+                        let c = stale ? color : (spec.role == "signals" ? Self.signalColors[d.cls] ?? color : color)
+                        let dash: [CGFloat] = d.cls.hasPrefix("veh_") ? [4, 3] : []
+                        ctx.stroke(Path(r), with: .color(c), style: StrokeStyle(lineWidth: 2, dash: dash))
                         let label = "\(d.cls) \(String(format: "%.2f", d.conf))" + (stale ? String(format: " stale %.1fs", age) : "")
-                        ctx.draw(Text(label).font(.caption2.bold()).foregroundColor(color),
+                        ctx.draw(Text(label).font(.caption2.bold()).foregroundColor(c),
                                  at: CGPoint(x: r.minX + 2, y: r.minY - 2), anchor: .bottomLeading)
                     }
-                case .segmentation:
+                case .segmentation(let m):
                     // The mask covers the whole canonical frame (padding already removed)
                     guard !stale, let image = model.maskImages[spec.id] else { continue }
                     ctx.draw(Image(decorative: image, scale: 1),
                              in: CGRect(x: fill.offset.x, y: fill.offset.y,
                                         width: frame.width * fill.scale, height: frame.height * fill.scale))
+                    // The measured fraction of valid pixels against Lola's presence threshold (developer view)
+                    let label = String(format: "crosswalk %.2f%% of image (presence ≥ 0.50%%)", 100 * m.crosswalkFraction)
+                    ctx.draw(Text(label).font(.caption.bold()).foregroundColor(.green),
+                             at: CGPoint(x: 12, y: size.height * 0.2), anchor: .leading)
                 }
             }
         }

@@ -98,6 +98,15 @@ final class AlertTests: XCTestCase {
         XCTAssertNil(s.tick(t: 2.0), "older than 1.5 s: dropped")
     }
 
+    func testSignalAlertsLoggedButNeverSpoken() {
+        let s = Speaker()
+        s.speechOn = true
+        s.push([Alert(t: 0, priority: 1, message: "Pedestrian walk signal detected", key: "signal:walk")])
+        XCTAssertEqual(s.tick(t: 0.1)?.message, "Pedestrian walk signal detected", "logged for the developer view")
+        XCTAssertEqual(s.withheld, 1, "not spoken while Model 2 is validated")
+        XCTAssertFalse(Speaker.signalSpeech)
+    }
+
     func testCrossingSchedulerRatesAndHold() {
         var c = CrossingScheduler()
         XCTAssertEqual((c.model1Every, c.model2Every).0, 10)

@@ -192,6 +192,27 @@ steps, stair tops) from ARKit scene depth, as flat detections of `elevation_drop
 `TEST_RUNNER_PEDASSIST_LIDAR_REPLAY=<make_lidar_replay.py outputs> TEST_RUNNER_PEDASSIST_RECORDINGS=<sessions>`.
 Until the Windows branch is merged, the fixtures are a git-ignored extract (`git archive db411a6 tests/fixtures`; the metadata fixtures need `db411a6` or later).
 
+## Models 1 and 2
+
+Lola's handoff of 2026-11-30: Model 1 `model1_lraspp_512` (LR-ASPP MobileNetV3, `d6bf7675…`) and Model 2
+`model2_yolov8s_480x640` (YOLOv8s, `76159fc4…`, **provisional**), exported here (the handoff had no Core ML files).
+Model 2 runs camera-shaped (480 × 640), the shape of Ultralytics' rectangular letterbox used in her evaluation; the
+square 640 export differs from it on 62 of 200 walk frames. Verification and parity:
+`results/ios/models12_parity_v1/`. Rates: Model 1 every 10th / 6th frame, Model 2 every 30th / 4th (normal /
+crossing), from `CrossingScheduler`. The overlay colours signal classes (WALK green, DON'T WALK red, countdown
+orange, button cyan, vehicle lights dashed as context only) and shows Model 1's mask with its valid-pixel fraction.
+Their interpretation is still the provisional scaffold (`UnifiedRuntime`), to be replaced by a port of Lola's
+reference (`docs/decisions/2026-12-01-pr7-swift-integration-plan.md`); **signal alerts are logged but never spoken**
+(`Speaker.signalSpeech = false`), whatever the speech switch says.
+
+**Replacing Model 2** (e.g. the masked-loss retrain) changes data, not code:
+1. Put the new `best.pt` at a new path, e.g. `artifacts/weights/signals/<run>/best.pt`.
+2. In `ModelCatalog.json`, set `weights` and `sha256` of both `model2_yolov8s_480x640` and `model2_yolov8s_640`
+   (same classes in the same order; the export stops on a checksum or class-order mismatch).
+3. `.venv-coreml/bin/python deployment/ios/export_coreml.py model2_yolov8s_480x640 model2_yolov8s_640`
+4. `verify_coreml.py model2_yolov8s_480x640 --images results/ios/models12_parity_v1/images_model2.txt --out results/ios/<run>/`
+5. Rebuild: the build phase bundles the new compiled model; the app checks its embedded checksum against the catalog.
+
 ## Demonstration and on-device benchmark
 
 - **Demo:** the diagnostics panel's "Demo 3A 15 Hz + 3B 5 Hz" button (or launch argument `-demo`) runs the
@@ -203,6 +224,11 @@ Until the Windows branch is merged, the fixtures are a git-ignored extract (`git
   (`-benchmark 0.1` = 10 % length) runs `BenchmarkPlan.standard` (~17 min) on the live camera; copy
   `Documents/Benchmarks/<time>` off the phone and run `benchmark_report.py`. Results: `results/ios/device_benchmark_v1/`.
   Keep the phone still and preferably unplugged (charging heats it).
+- **Pipeline measurement:** `-demo -pipeline-log` logs the real demonstration pipeline (every model and LiDAR run
+  with its outcome, every processed frame, thermal state, memory and camera twice a second) to
+  `Documents/Benchmarks/pipeline-<time>/`; `-force-crossing` holds the crossing-mode rates, `-demo-only id,id` runs a
+  subset (with `-lidar-every 0` for no LiDAR), `-pipeline-seconds n` stops after n seconds. Summarise with
+  `python deployment/ios/pipeline_report.py <folder>`. Measurement only, never in a demonstration.
 
 ## Tests
 

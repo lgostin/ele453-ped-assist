@@ -81,7 +81,7 @@ def verify_detect(m, images, mlmodels):
             if name != "torch_rect":
                 d["xyxy"] = unletterbox(d["xyxy"], gain, pad, w, h)
         pair = lambda a, b: compare(runs[a, "op"], runs[b, "op"], runs[a, "low"], runs[b, "low"], m["conf"])
-        row = {"image": rel(path), "image_path": str(path), "size": [w, h], "same_vs_rect": pair("torch_rect", "torch_same"),
+        row = {"image": rel(path), "image_path": str(path.resolve()), "size": [w, h], "same_vs_rect": pair("torch_rect", "torch_same"),
                # Reference for the app's own pipeline (PedAssistTests/CoreMLParityTests.swift)
                "torch_square": as_list(runs["torch_same", "op"])}
         for unit in mlmodels:
@@ -105,7 +105,7 @@ def verify_segment(m, images, mlmodels):
             / torch.tensor(IMAGENET_STD).view(1, 3, 1, 1)
         with torch.no_grad():
             ref = net(x)["out"][0].numpy()
-        row = {"image": rel(path), "image_path": str(path), "size": [w, h], "prob_png": str(EXPORT_DIR / f"verify_{m['id']}_{path.stem}_prob.png")}
+        row = {"image": rel(path), "image_path": str(path.resolve()), "size": [w, h], "prob_png": str(EXPORT_DIR / f"verify_{m['id']}_{path.stem}_prob.png")}
         # Reference crosswalk probability x 255 at the letterbox's resized resolution, for the app's own pipeline
         p_ref = 1 / (1 + np.exp(ref[0] - ref[1]))                 # softmax over 2 classes
         cv2.imwrite(row["prob_png"], np.round(p_ref[top:top + nh, left:left + nw] * 255).astype(np.uint8))

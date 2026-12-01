@@ -51,6 +51,21 @@ final class FrameMailbox {
     }
 }
 
+/// One model or LiDAR run, for measurement (PipelineLog). outcome: completed / failed for models; ran / skipped /
+/// failed for LiDAR (skipped = no depth or no ground reference). framesSinceLast > every means the run was delayed:
+/// the worker reached the model later than its rate asked (a busy worker, or the due frame was replaced).
+struct RunRecord {
+    let id: String
+    let frameID: UInt64
+    let capture: TimeInterval
+    let start: TimeInterval
+    let finished: TimeInterval
+    let timings: Timings
+    let outcome: String
+    let every: Int
+    let framesSinceLast: UInt64?
+}
+
 /// Runs the enabled models one after another (serialised inference) on the newest frame, off the camera and
 /// main threads. No scheduling policy: every enabled model runs on every frame the worker picks up.
 final class InferenceRunner {
@@ -63,6 +78,10 @@ final class InferenceRunner {
     var onFrame: ((CameraFrame, [String: ModelOutput], SourceResult?) -> Void)?
     /// Each LiDAR run (inference queue): frame id, capture time, geometry ms, result, observations (nil = no evidence).
     var onLidar: ((UInt64, TimeInterval, Double, SourceResult, [LidarSource.Observation]?) -> Void)?
+    /// Measurement only (nil unless PipelineLog is on): every run, and every processed frame with the start and end of
+    /// all its work (models, LiDAR and the onFrame step).
+    var onRun: ((RunRecord) -> Void)?
+    var onFrameDone: ((CameraFrame, TimeInterval, TimeInterval, [String], Bool) -> Void)?
 
     private let queue = DispatchQueue(label: "inference", qos: .userInitiated)
     private let mailbox = FrameMailbox()
@@ -158,36 +177,55 @@ final class InferenceRunner {
             let rates = every, lidarRate = lidarEvery
             let ids = specs.map(\.id).filter(enabled.contains)
             lock.unlock()
+            let frameStart = CACurrentMediaTime()
             let image = frame.canonicalImage()
             var ran: [String: ModelOutput] = [:]
             for id in ids {
                 guard let model = models[id] else { continue }
                 // Fixed rate: at least `every` frames since this model last ran (newest frame, so no backlog)
-                if let last = lastRunFrame[id], frame.id - last < UInt64(rates[id] ?? 1) { continue }
+                let last = lastRunFrame[id], n = rates[id] ?? 1
+                if let last, frame.id - last < UInt64(n) { continue }
                 lastRunFrame[id] = frame.id
+                let start = CACurrentMediaTime()
+                let record = { (t: Timings, outcome: String) in
+                    self.onRun?(RunRecord(id: id, frameID: frame.id, capture: frame.timestamp, start: start,
+                                          finished: CACurrentMediaTime(), timings: t, outcome: outcome, every: n,
+                                          framesSinceLast: last.map { frame.id - $0 }))
+                }
                 do {
                     let (output, timings) = try model.run(image, width: frame.canonicalWidth, height: frame.canonicalHeight)
                     ran[id] = output
                     onResult?(ModelResult(modelID: id, frameID: frame.id, captureTimestamp: frame.timestamp,
                                           finishedTimestamp: CACurrentMediaTime(), frameWidth: frame.canonicalWidth,
                                           frameHeight: frame.canonicalHeight, timings: timings, output: output))
+                    record(timings, "completed")
                 } catch {
                     models[id] = nil
                     onState?(id, .failed("inference: \(error.localizedDescription)"))
+                    record(Timings(), "failed")
                 }
             }
             var lidar: SourceResult?
             if lidarRate > 0 {
                 lidar = SourceResult(status: .skipped)
                 if lastLidarFrame == nil || frame.id - lastLidarFrame! >= UInt64(lidarRate) {
+                    let last = lastLidarFrame
                     lastLidarFrame = frame.id
                     let start = CACurrentMediaTime()
                     let (result, observations) = LidarSource.run(frame)
                     lidar = result
-                    onLidar?(frame.id, frame.timestamp, (CACurrentMediaTime() - start) * 1000, result, observations)
+                    let ms = (CACurrentMediaTime() - start) * 1000
+                    onLidar?(frame.id, frame.timestamp, ms, result, observations)
+                    var t = Timings()
+                    t.inferenceMs = ms
+                    onRun?(RunRecord(id: "lidar", frameID: frame.id, capture: frame.timestamp, start: start,
+                                     finished: CACurrentMediaTime(), timings: t, outcome: result.status.rawValue,
+                                     every: lidarRate, framesSinceLast: last.map { frame.id - $0 }))
                 }
             }
-            if !ran.isEmpty || lastLidarFrame == frame.id { onFrame?(frame, ran, lidar) }
+            let lidarRan = lastLidarFrame == frame.id
+            if !ran.isEmpty || lidarRan { onFrame?(frame, ran, lidar) }
+            onFrameDone?(frame, frameStart, CACurrentMediaTime(), Array(ran.keys), lidarRan)
         }
     }
 }

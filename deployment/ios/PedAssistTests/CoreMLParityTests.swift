@@ -33,10 +33,36 @@ final class CoreMLParityTests: XCTestCase {
     }
 
     func testDetectionFixtureMatchesPyTorch() throws {
-        let (model, rows) = try setUp("fixture_coco_yolov8n_640")
+        try checkDetection("fixture_coco_yolov8n_640", minIoU: 0.9, maxDconf: 0.05, nearThreshold: 0.05)
+    }
+
+    /// Model 2 (camera-shaped) on 200 walk frames (deployment/ios/README.md, Models 1 and 2). Signal boxes are small
+    /// (often under 30 px), so a pixel of resize difference moves the IoU more than on the fixture.
+    func testModel2MatchesPyTorch() throws {
+        try checkDetection("model2_yolov8s_480x640", minIoU: 0.7, maxDconf: 0.1, nearThreshold: 0.1)
+    }
+
+    func testSegmentationFixtureMatchesPyTorch() throws {
+        try checkSegmentation("fixture_lraspp_person_512", minAgreement: 0.99, minMeanAgreement: 0.99, maxPresenceFlips: 0)
+    }
+
+    /// Model 1 on 200 walk frames: pixel agreement where the reference is confident, and the presence decision
+    /// (crosswalk on >= 0.005 of the valid pixels, Lola's threshold). Measured 2026-12-01: per frame >= 0.966, 2 flips.
+    /// The app resizes with Core Image Lanczos (training: OpenCV INTER_AREA) and the simulator runs float16 on the CPU;
+    /// on large striped crosswalks that moves up to 3 % of the confident pixels at stripe edges. A wrong letterbox
+    /// offset or padding fails these limits by far.
+    func testModel1MatchesPyTorch() throws {
+        try checkSegmentation("model1_lraspp_512", minAgreement: 0.96, minMeanAgreement: 0.99, maxPresenceFlips: 4)
+    }
+
+    private func checkDetection(_ id: String, minIoU: Double, maxDconf: Double, nearThreshold: Double) throws {
+        let (model, rows) = try setUp(id)
         let info = try XCTUnwrap(ModelCatalog.embeddedInfo(model))
-        let detector = try YOLODetector(model: model, classes: info.classes, conf: 0.25, iou: 0.7, context: context)
+        let spec = ModelCatalog.bundled().first { $0.id == id }
+        let conf = spec?.conf ?? 0.25
+        let detector = try YOLODetector(model: model, classes: info.classes, conf: conf, iou: spec?.iou ?? 0.7, context: context)
         var ious: [Double] = [], dconf: [Double] = []
+        var unmatched = 0
         for row in rows {
             let (img, w, h) = try image(row)
             guard case .detections(let dets) = try detector.run(img, width: w, height: h).0 else { return XCTFail() }
@@ -45,25 +71,29 @@ final class CoreMLParityTests: XCTestCase {
                 // Best same-class reference box by IoU
                 let scored = refs.enumerated().filter { Int($0.element[4]) == d.classIndex }.map { ($0.offset, iou(d.box, $0.element)) }
                 guard let (k, v) = scored.max(by: { $0.1 < $1.1 }), v >= 0.5 else {
-                    XCTAssertLessThan(abs(Double(d.conf) - 0.25), 0.05, "unmatched app box \(d.cls) \(d.conf) is not near the threshold")
+                    unmatched += 1
+                    XCTAssertLessThan(abs(Double(d.conf) - conf), nearThreshold, "unmatched app box \(d.cls) \(d.conf) is not near the threshold")
                     continue
                 }
                 ious.append(v)
                 dconf.append(abs(Double(d.conf) - refs[k][5]))
                 refs.remove(at: k)
             }
-            for r in refs { XCTAssertLessThan(abs(r[5] - 0.25), 0.05, "reference box \(r) missed by the app") }
+            unmatched += refs.count
+            for r in refs { XCTAssertLessThan(abs(r[5] - conf), nearThreshold, "reference box \(r) missed by the app") }
         }
-        print("PARITY detect: matched \(ious.count), mean IoU \(ious.reduce(0, +) / Double(max(ious.count, 1))), "
-              + "min IoU \(ious.min() ?? 0), max |dconf| \(dconf.max() ?? 0)")
+        print("PARITY \(id): images \(rows.count), matched \(ious.count), unmatched (near threshold) \(unmatched), "
+              + "mean IoU \(ious.reduce(0, +) / Double(max(ious.count, 1))), min IoU \(ious.min() ?? 0), "
+              + "mean |dconf| \(dconf.reduce(0, +) / Double(max(dconf.count, 1))), max |dconf| \(dconf.max() ?? 0)")
         XCTAssertGreaterThan(ious.count, 0)
-        XCTAssertGreaterThanOrEqual(ious.min() ?? 0, 0.9)
-        XCTAssertLessThanOrEqual(dconf.max() ?? 1, 0.05)
+        XCTAssertGreaterThanOrEqual(ious.min() ?? 0, minIoU)
+        XCTAssertLessThanOrEqual(dconf.max() ?? 1, maxDconf)
     }
 
-    func testSegmentationFixtureMatchesPyTorch() throws {
-        let (model, rows) = try setUp("fixture_lraspp_person_512")
+    private func checkSegmentation(_ id: String, minAgreement: Double, minMeanAgreement: Double, maxPresenceFlips: Int) throws {
+        let (model, rows) = try setUp(id)
         let segmenter = try CrosswalkSegmenter(model: model, context: context)
+        var flips = 0, worst = 1.0, sum = 0.0
         for row in rows {
             let (img, w, h) = try image(row)
             guard case .segmentation(let m) = try segmenter.run(img, width: w, height: h).0 else { return XCTFail() }
@@ -73,11 +103,18 @@ final class CoreMLParityTests: XCTestCase {
             let confident = zip(ref, m.mask).filter { abs(Double($0.0) - 127.5) > 12.75 }
             let agree = confident.filter { ($0.0 > 127) == ($0.1 == 1) }.count
             let agreement = Double(agree) / Double(max(confident.count, 1))
-            print("PARITY segment \(row["image"] as? String ?? ""): "
-                  + "confident pixels \(confident.count) of \(ref.count), agreement \(agreement), app fraction \(m.crosswalkFraction)")
+            let refFraction = Double(ref.filter { $0 > 127 }.count) / Double(max(ref.count, 1))
+            if (refFraction >= 0.005) != (m.crosswalkFraction >= 0.005) { flips += 1 }
+            worst = min(worst, agreement)
+            sum += agreement
             XCTAssertGreaterThan(confident.count, ref.count / 2)
-            XCTAssertGreaterThanOrEqual(agreement, 0.99)
+            XCTAssertGreaterThanOrEqual(agreement, minAgreement, row["image"] as? String ?? "")
         }
+        let mean = sum / Double(max(rows.count, 1))
+        print("PARITY \(id): images \(rows.count), confident-pixel agreement min \(worst) mean \(mean), "
+              + "presence flips at 0.005: \(flips)")
+        XCTAssertGreaterThanOrEqual(mean, minMeanAgreement)
+        XCTAssertLessThanOrEqual(flips, maxPresenceFlips)
     }
 
     private func iou(_ a: CGRect, _ r: [Double]) -> Double {

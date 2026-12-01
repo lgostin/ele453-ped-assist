@@ -4,8 +4,12 @@ import AVFoundation
 /// alerts older than maxAgeS dropped because they describe a scene that no longer exists, queued duplicates of the
 /// spoken key dropped, and any text outside Phrases.allowed refused. Speech is off unless switched on; the log keeps
 /// what was (or would have been) said, for the developer panel. Main thread.
+/// Pedestrian signal alerts (WALK, DON'T WALK, signal uncertain) are never spoken while Model 2 and its interpretation
+/// are being validated (team decision 2026-12-01): they are logged and shown, and counted in `withheld`.
 final class Speaker {
     var speechOn = false
+    static let signalSpeech = false                 // provisional Model 2 and scaffold interpretation: keep off
+    private(set) var withheld = 0                   // signal alerts logged but not spoken while speech is on
     let maxAgeS = 1.5
     private(set) var log: [Alert] = []              // last 20 alerts taken from the queue
     private var queue: [Alert] = []
@@ -36,7 +40,9 @@ final class Speaker {
         busyUntil = t + 0.3 + 0.33 * Double(a.message.split(separator: " ").count)   // speech.py est_duration
         log.append(a)
         if log.count > 20 { log.removeFirst() }
-        if speechOn {
+        let silenced = a.key.hasPrefix("signal") && !Self.signalSpeech
+        if speechOn && silenced { withheld += 1 }
+        if speechOn && !silenced {
             try? AVAudioSession.sharedInstance().setCategory(.playback, options: [.duckOthers])
             synthesizer.speak(AVSpeechUtterance(string: a.message))
         }

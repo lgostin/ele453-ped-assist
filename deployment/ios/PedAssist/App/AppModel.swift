@@ -57,6 +57,7 @@ final class AppModel {
     var speechOn = false { didSet { speaker.speechOn = speechOn } }
     @ObservationIgnored let runtime: UnifiedRuntime          // inference queue only
     @ObservationIgnored let speaker = Speaker()              // main thread
+    @ObservationIgnored let pipelineLog = PipelineLog()      // "-pipeline-log" only (measurement)
 
     // The recorder is shared by the camera and motion queues (guarded by `lock`); the rest is camera-queue only
     @ObservationIgnored private let lock = NSLock()
@@ -102,7 +103,7 @@ final class AppModel {
             }
             let step = self.runtime.step(t: frame.timestamp, width: Double(frame.canonicalWidth),
                                          height: Double(frame.canonicalHeight), outputs: outputs, model3: m3)
-            if let rates = step.rates {
+            if let rates = step.rates, !Self.forceCrossing {
                 for spec in self.specs where spec.role == "context" { self.inference.setRate(spec.id, every: rates.model1) }
                 for spec in self.specs where spec.role == "signals" { self.inference.setRate(spec.id, every: rates.model2) }
             }
@@ -118,6 +119,12 @@ final class AppModel {
             DispatchQueue.main.async {
                 self?.lidar.add(ms: ms, capture: capture, observations: observations)
                 self?.now = CACurrentMediaTime()
+            }
+        }
+        if let log = pipelineLog {
+            inference.onRun = { log.run($0) }
+            inference.onFrameDone = { frame, start, end, ran, lidar in
+                log.frame(id: frame.id, capture: frame.timestamp, start: start, end: end, ran: ran, lidar: lidar)
             }
         }
         inference.onResult = { result in
@@ -194,6 +201,20 @@ final class AppModel {
         inferenceSkipped = inference.skippedFrames
         stepBenchmark()
         if demoStarted != nil { writeDemoStatus() }
+        if let log = pipelineLog, let started = demoStarted {
+            let device = UIDevice.current
+            log.sample([String(format: "%.6f", now), thermal, String(format: "%.1f", footprintMB), String(format: "%.1f", availableMB),
+                        String(format: "%.2f", cameraFPS), String(framesReceived), String(framesMissedByARKit),
+                        String(inferenceSkipped), crossing ? "1" : "0", String(format: "%.3f", device.batteryLevel),
+                        device.batteryState == .charging || device.batteryState == .full ? "1" : "0"])
+            log.flush()
+            // "-pipeline-seconds n": stop every model after n seconds, so a measurement ends cleanly
+            if let limit = Self.pipelineSeconds, now - started >= limit, statuses.values.contains(where: \.enabled) || lidar.enabled {
+                for spec in specs { setModel(spec.id, enabled: false) }
+                setLidar(every: 0)
+                log.writeMeta(pipelineMeta(finished: true))
+            }
+        }
     }
 
     func startBenchmark() {
@@ -268,9 +289,23 @@ final class AppModel {
     /// everything else off. Fixed rates only; the adaptive scheduler is a later, team-agreed milestone.
     /// Models 1 / 2 join at their normal provisional rates (3 Hz, 1 Hz) once bundled; the crossing scheduler raises
     /// them during a crossing. A model that is not bundled is skipped.
+    /// Model 2 runs as its camera-shaped variant: the input shape of Ultralytics' rectangular letterbox, which Lola's
+    /// evaluation used (results/ios/models12_parity_v1); the square 640 export differs on 62 of 200 walk frames.
     static let demo = [("model3a_e7_736x960", 2), ("model3b_e3_480x640", 6),
                        ("model1_lraspp_512", CrossingScheduler.model1Every.normal),
-                       ("model2_yolov8s_640", CrossingScheduler.model2Every.normal)]
+                       ("model2_yolov8s_480x640", CrossingScheduler.model2Every.normal)]
+    /// Measurement launch arguments: "-force-crossing" holds the crossing-mode rates (Model 1 every 6th frame, Model 2
+    /// every 4th) whatever the scene; "-demo-only id,id" runs only those preset models; "-pipeline-seconds n" stops
+    /// everything after n seconds. Never used in a demonstration.
+    static let forceCrossing = ProcessInfo.processInfo.arguments.contains("-force-crossing")
+    static let demoOnly: Set<String>? = {
+        let args = ProcessInfo.processInfo.arguments
+        return args.firstIndex(of: "-demo-only").flatMap { args.indices.contains($0 + 1) ? Set(args[$0 + 1].split(separator: ",").map(String.init)) : nil }
+    }()
+    static let pipelineSeconds: Double? = {
+        let args = ProcessInfo.processInfo.arguments
+        return args.firstIndex(of: "-pipeline-seconds").flatMap { args.indices.contains($0 + 1) ? Double(args[$0 + 1]) : nil }
+    }()
     /// LiDAR level changes in the demo: every frame (30 Hz), the team's provisional choice (2026-11-30: about 2 ms per
     /// run, no measured effect on the detectors, camera or ARKit, better coverage of short-lived edges); 15 Hz (every
     /// 2nd frame) stays the fallback, in the panel or with the launch argument "-lidar-every n" (0 = off).
@@ -287,8 +322,23 @@ final class AppModel {
         for spec in specs { setModel(spec.id, enabled: false) }
         // Model 3's tracks start fresh with the demo pair
         inference.onQueue { [model3Live] in model3Live.reset() }
-        for (id, every) in Self.demo where statuses[id]?.state != .missing { setModel(id, enabled: true, every: every) }
+        for (id, normal) in Self.demo where statuses[id]?.state != .missing && (Self.demoOnly?.contains(id) ?? true) {
+            var every = normal
+            let role = specs.first { $0.id == id }?.role
+            if Self.forceCrossing && role == "context" { every = CrossingScheduler.model1Every.crossing }
+            if Self.forceCrossing && role == "signals" { every = CrossingScheduler.model2Every.crossing }
+            setModel(id, enabled: true, every: every)
+        }
         setLidar(every: Self.demoLidarEvery)
+        pipelineLog?.writeMeta(pipelineMeta(finished: false))
+    }
+
+    private func pipelineMeta(finished: Bool) -> [String: Any] {
+        let device = UIDevice.current
+        return ["device_model": DeviceDiagnostics.modelIdentifier, "os_version": device.systemVersion,
+                "arguments": Array(ProcessInfo.processInfo.arguments.dropFirst()), "camera_video_format": videoFormat,
+                "force_crossing": Self.forceCrossing, "lidar_every": lidar.every, "finished": finished,
+                "load_ms": loadTimesMs, "models": statuses.filter(\.value.enabled).mapValues { "\($0.state)" }]
     }
 
     func setLidar(every: Int) {
@@ -304,10 +354,15 @@ final class AppModel {
             guard let st = statuses[id] else { continue }
             var m: [String: Any] = ["state": "\(st.state)", "enabled": st.enabled, "results": st.runs,
                                     "rate_hz": st.rateHz, "infer_ms": st.timings.inferenceMs]
-            if let r = results[id], case .detections(let d) = r.output {
-                m["boxes_latest"] = d.count
-                m["latest_classes"] = d.map(\.cls)
+            if let r = results[id] {
                 m["age_s"] = now - r.captureTimestamp
+                switch r.output {
+                case .detections(let d):
+                    m["boxes_latest"] = d.count
+                    m["latest_classes"] = d.map(\.cls)
+                case .segmentation(let mask):
+                    m["crosswalk_fraction"] = mask.crosswalkFraction
+                }
             }
             models[id] = m
         }
@@ -324,7 +379,7 @@ final class AppModel {
                                      "tracking": tracking, "thermal": thermal,
                                      "footprint_mb": footprintMB, "frames_missed_by_arkit": framesMissedByARKit,
                                      "inference_skipped": inferenceSkipped, "lidar": lidar.summary, "models": models,
-                                     "crossing": crossing, "speech_on": speechOn, "unspoken_hazards": unspokenCount,
+                                     "crossing": crossing, "speech_on": speechOn, "signal_speech_withheld": speaker.withheld, "unspoken_hazards": unspokenCount,
                                      "alerts": alertLog.suffix(10).map { ["t": $0.t, "message": $0.message, "key": $0.key] }]
         let dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("Diagnostics")
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
@@ -335,10 +390,13 @@ final class AppModel {
         }
     }
 
-    /// `every` defaults to the model's accepted rate (the demo preset) so a model switched on by hand never runs
-    /// unthrottled: unlimited inference starves ARKit (night walk 20261130-185958: 60 frames missed)
+    /// `every` defaults to the model's accepted rate (the demo preset), or for a variant outside the preset (e.g. the
+    /// square Model 2 or the alternative Model 3 exports) the preset rate of its role, so a model switched on by hand
+    /// never runs unthrottled: unlimited inference starves ARKit (night walk 20261130-185958: 60 frames missed)
     func setModel(_ id: String, enabled: Bool, every: Int? = nil) {
-        let every = every ?? Self.demo.first { $0.0 == id }?.1 ?? 1
+        let role = specs.first { $0.id == id }?.role
+        let every = every ?? Self.demo.first { $0.0 == id }?.1
+            ?? Self.demo.first { d in specs.first { $0.id == d.0 }?.role == role }?.1 ?? 1
         statuses[id]?.enabled = enabled
         statuses[id]?.runs = 0
         statuses[id]?.lastFinished = nil
