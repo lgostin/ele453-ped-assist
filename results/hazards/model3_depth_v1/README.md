@@ -105,6 +105,11 @@ The detector is unchanged; only the rate of the geometry changes. Three matches 
 - **RGB:** it keeps 339 / 339 of the RGB-only events at those rates.
 - **Stale observations:** none became eligible.
 
+**With LiDAR at 30 Hz** (`fused_15_5_lidar30`, provisionally adopted after the on-device benchmark): the level-change events equal those of every-frame LiDAR.
+- **Staircase:** eligible 1.83 s before the descent, edge 0.9 m.
+- **Other events:** the second flight, both kerbs, and the parking-lot event.
+- **RGB:** 339 / 339 events kept.
+
 Fused at 3A 15 Hz, 3B 5 Hz and LiDAR 5 Hz gives the same level-change events as LiDAR at 5 Hz. It keeps 339 / 339 of the RGB-only events at those rates.
 - **Cause:** near the user, a flat edge box moves far in the image between runs 0.2 s apart, so kerbs seen for 0.3–1 s rarely reach three matches.
 - **Options for the team:** a higher rate, or association in metric coordinates with the ARKit pose. Neither is implemented, because that would be tuning before new data.

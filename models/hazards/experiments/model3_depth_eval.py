@@ -120,7 +120,8 @@ def main():
     for l in depth_lines:
         minutes[segment_of(l["t"])] += 1 / 30 / 60
     names = [n for n in ("reference", "lidar_only", "fused", "rate_15_5", "lidar_only_5hz", "fused_15_5_lidar5",
-                         "lidar_only_10hz", "lidar_only_15hz", "fused_15_5_lidar15")
+                         "lidar_only_10hz", "lidar_only_15hz", "fused_15_5_lidar15",
+                         "fused_15_5_lidar30")
              if (args.runs / f"{n}.jsonl").exists()]
     for name in names:
         _, fr = frames(args.runs / f"{name}.jsonl")
@@ -137,7 +138,7 @@ def main():
         out["events"][name]["stale_eligible"] = sum(e["stale"] for e in ev)
     other = lambda name: [e for e in runs[name] if e["g"] != LEVEL]
     out["rgb_kept_in_fused"] = match(other("reference"), other("fused"))
-    for fused in ("fused_15_5_lidar5", "fused_15_5_lidar15"):   # the same check at the iPhone build's rates
+    for fused in ("fused_15_5_lidar5", "fused_15_5_lidar15", "fused_15_5_lidar30"):   # the same check at the iPhone build's rates
         if fused in runs and "rate_15_5" in runs:
             out[f"rgb_kept_in_{fused}"] = match(other("rate_15_5"), other(fused))
     print(json.dumps({k: v for k, v in out.items() if k in stairs or k.startswith("rgb_kept")}, indent=1))

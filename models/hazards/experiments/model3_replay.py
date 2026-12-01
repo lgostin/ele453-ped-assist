@@ -31,6 +31,7 @@ SCHEDULES = {
     "rate_15_5_lidar5": {"3a": {"rate": 15}, "3b": {"rate": 5}, "lidar": {"rate": 5}},
     "rate_15_5_lidar10": {"3a": {"rate": 15}, "3b": {"rate": 5}, "lidar": {"rate": 10}},
     "rate_15_5_lidar15": {"3a": {"rate": 15}, "3b": {"rate": 5}, "lidar": {"rate": 15}},
+    "rate_15_5_lidar30": {"3a": {"rate": 15}, "3b": {"rate": 5}, "lidar": {"rate": 30}},
 }
 
 
