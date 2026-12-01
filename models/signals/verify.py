@@ -19,11 +19,15 @@ import numpy as np
 
 SIGNAL = ("ped_go", "ped_stop")
 
-# Geometry: normalized by the frame size (canonical portrait frame on the phone)
-GEO_MAX_W = 0.12          # box width / frame width
-GEO_MAX_H = 0.12          # box height / frame height
-GEO_MAX_AREA = 0.006      # (w * h) / (W * H)
-GEO_ASPECT = (0.6, 3.5)   # h / w
+# Geometry: normalized by the frame size (canonical 1440 x 1920 portrait frame on the phone). Training labels cannot
+# bound the size (half the sources are close-up crops: UCI median box width 0.28 of the image, p95 1.0), so the bound
+# is physical: a pedestrian signal head is at most about 0.45 m across; seen from 3 m (closer than a kerb-to-signal
+# distance) with fx ~ 1440 px that is 1440 x 0.45 / 3 = 216 px = 0.15 of the 1440 px width. Height allows the
+# taller countdown / hand housings (aspect up to ~1.5): 216 x 1.5 = 324 px = 0.17 of 1920.
+GEO_MAX_W = 0.15          # box width / frame width
+GEO_MAX_H = 0.17          # box height / frame height
+GEO_MAX_AREA = 0.02       # (w * h) / (W * H): 0.15 x 0.17 = 0.026, rounded down
+GEO_ASPECT = (0.5, 4.0)   # h / w in pixels; training ped_go / ped_stop p1 .. p99 is 0.51 .. 3.65 (4.71 one source)
 
 # Colour: lit pixels and hue classes (OpenCV HSV: H 0..179, S and V 0..255)
 LIT_REL = 0.55            # lit = V >= LIT_REL x (95th percentile of V in the box) ...
@@ -32,6 +36,8 @@ MIN_LIT = 6               # fewer lit pixels: colour undecidable, the check abst
 SAT_COLOURED = 90         # S above this: a coloured (not white) lit pixel
 GREEN_BLUE_H = (35, 135)  # hue band green .. cyan .. blue (70..270 degrees)
 COLOUR_REJECT = 0.60      # reject ped_go when this share of the lit pixels is saturated green/cyan/blue
+# Calibration (training + val ped_go boxes): US lunar-white WALK symbols reach 0.60 in 0.4 % (UCI, n = 814) and 2 %
+# (TLoNY, n = 49) of boxes; the green walking figures of the non-US sources in 44-54 % (rf_pedtl, roboflow_pedlight).
 
 
 def geometry(cls, xyxy, W, H):
