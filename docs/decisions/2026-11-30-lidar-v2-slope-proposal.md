@@ -149,3 +149,11 @@ Everything else is v1. No parameter is changed after this point without being re
 - **Reason:** behind a real drop of depth $h$, the hidden length is about $D\,h/(H_c - h)$, so the fall across the gap has grade about $(H_c - h)/D$. That is ≥ 0.35 out to about 3 m for a 1.05–1.3 m camera. A sparsely sampled 20 % slope falls at 0.2 across any gap.
 - **Unchanged:** condition 2, all parameter values and all criteria.
 - **Expected cost:** kerbs seen only from beyond about 3 m behind a long gap may no longer qualify through condition 1. They can still qualify through condition 2, or nearer through the near rule.
+
+**Iteration 2 result** (`results/hazards/model3_depth_v2/`): passes 11 of 13 criteria, so it is **not a candidate as is**.
+- **Fixed:** the night downhill false drops are removed (10 of 10).
+- **Unchanged:** stairs warnings, rises, crossings at night, RGB retention; cost +0.2 % at most.
+- **Fails S1:** a 30 % synthetic slope still gives a drop, because quantisation brings a 0.3 m window to 0.35.
+- **Fails D2:** the day kerb drop at 713 s is lost, because its occlusion gap falls at 0.26–0.33 against 0.35.
+
+**Proposed iteration 3 (not run).** Measure the fall across a gap relative to the slope fitted to the observed cells before it, not against a fixed grade. It would be set and checked on the controlled recordings (measured kerbs and slopes), not tuned on the two walks.

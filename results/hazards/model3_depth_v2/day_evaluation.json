@@ -1,0 +1,527 @@
+{
+  "stairs_descent_01": {
+    "descent_start_s": 327.1366619999999,
+    "reference": {},
+    "lidar_only": {
+      "reported": {
+        "t": 325.3033,
+        "lead_s": 1.83,
+        "path": "in",
+        "cls": "elevation_drop",
+        "lidar_edge_m": 0.9
+      },
+      "eligible": {
+        "t": 325.3033,
+        "lead_s": 1.83,
+        "path": "in",
+        "cls": "elevation_drop",
+        "lidar_edge_m": 0.9
+      }
+    },
+    "fused": {
+      "reported": {
+        "t": 325.3033,
+        "lead_s": 1.83,
+        "path": "in",
+        "cls": "elevation_drop",
+        "lidar_edge_m": 0.9
+      },
+      "eligible": {
+        "t": 325.3033,
+        "lead_s": 1.83,
+        "path": "in",
+        "cls": "elevation_drop",
+        "lidar_edge_m": 0.9
+      }
+    },
+    "rate_15_5": {},
+    "lidar_only_15hz": {
+      "reported": {
+        "t": 325.37,
+        "lead_s": 1.77,
+        "path": "in",
+        "cls": "elevation_drop",
+        "lidar_edge_m": 1.0
+      },
+      "eligible": {
+        "t": 325.37,
+        "lead_s": 1.77,
+        "path": "in",
+        "cls": "elevation_drop",
+        "lidar_edge_m": 1.0
+      }
+    },
+    "fused_15_5_lidar15": {
+      "reported": {
+        "t": 325.37,
+        "lead_s": 1.77,
+        "path": "in",
+        "cls": "elevation_drop",
+        "lidar_edge_m": 1.0
+      },
+      "eligible": {
+        "t": 325.37,
+        "lead_s": 1.77,
+        "path": "in",
+        "cls": "elevation_drop",
+        "lidar_edge_m": 1.0
+      }
+    },
+    "fused_15_5_lidar30": {
+      "reported": {
+        "t": 325.3033,
+        "lead_s": 1.83,
+        "path": "in",
+        "cls": "elevation_drop",
+        "lidar_edge_m": 0.9
+      },
+      "eligible": {
+        "t": 325.3033,
+        "lead_s": 1.83,
+        "path": "in",
+        "cls": "elevation_drop",
+        "lidar_edge_m": 0.9
+      }
+    }
+  },
+  "events": {
+    "reference": {
+      "parking_lot": {
+        "level_change_per_min": 1.58,
+        "after_cooldown_per_min": 1.58,
+        "by_class": {
+          "stairs": 1
+        }
+      },
+      "outdoor": {
+        "level_change_per_min": 0.11,
+        "after_cooldown_per_min": 0.11,
+        "by_class": {
+          "stairs": 1
+        }
+      },
+      "crossing": {
+        "level_change_per_min": 0.0,
+        "after_cooldown_per_min": 0.0,
+        "by_class": {
+          "stairs": 0
+        }
+      },
+      "stairs": {
+        "level_change_per_min": 0.0,
+        "after_cooldown_per_min": 0.0,
+        "by_class": {
+          "stairs": 0
+        }
+      },
+      "indoor": {
+        "level_change_per_min": 0.0,
+        "after_cooldown_per_min": 0.0,
+        "by_class": {
+          "stairs": 0
+        }
+      },
+      "stale_eligible": 0
+    },
+    "lidar_only": {
+      "parking_lot": {
+        "level_change_per_min": 1.58,
+        "after_cooldown_per_min": 1.58,
+        "by_class": {
+          "elevation_drop": 1,
+          "elevation_rise": 0
+        }
+      },
+      "outdoor": {
+        "level_change_per_min": 0.0,
+        "after_cooldown_per_min": 0.0,
+        "by_class": {
+          "elevation_drop": 0,
+          "elevation_rise": 0
+        }
+      },
+      "crossing": {
+        "level_change_per_min": 0.74,
+        "after_cooldown_per_min": 0.74,
+        "by_class": {
+          "elevation_drop": 0,
+          "elevation_rise": 1
+        }
+      },
+      "stairs": {
+        "level_change_per_min": 20.0,
+        "after_cooldown_per_min": 8.0,
+        "by_class": {
+          "elevation_drop": 5,
+          "elevation_rise": 0
+        }
+      },
+      "indoor": {
+        "level_change_per_min": 0.0,
+        "after_cooldown_per_min": 0.0,
+        "by_class": {
+          "elevation_drop": 0,
+          "elevation_rise": 0
+        }
+      },
+      "stale_eligible": 0
+    },
+    "fused": {
+      "parking_lot": {
+        "level_change_per_min": 3.16,
+        "after_cooldown_per_min": 3.16,
+        "by_class": {
+          "elevation_drop": 1,
+          "elevation_rise": 0,
+          "stairs": 1
+        }
+      },
+      "outdoor": {
+        "level_change_per_min": 0.11,
+        "after_cooldown_per_min": 0.11,
+        "by_class": {
+          "elevation_drop": 0,
+          "elevation_rise": 0,
+          "stairs": 1
+        }
+      },
+      "crossing": {
+        "level_change_per_min": 0.74,
+        "after_cooldown_per_min": 0.74,
+        "by_class": {
+          "elevation_drop": 0,
+          "elevation_rise": 1,
+          "stairs": 0
+        }
+      },
+      "stairs": {
+        "level_change_per_min": 20.0,
+        "after_cooldown_per_min": 8.0,
+        "by_class": {
+          "elevation_drop": 5,
+          "elevation_rise": 0,
+          "stairs": 0
+        }
+      },
+      "indoor": {
+        "level_change_per_min": 0.0,
+        "after_cooldown_per_min": 0.0,
+        "by_class": {
+          "elevation_drop": 0,
+          "elevation_rise": 0,
+          "stairs": 0
+        }
+      },
+      "stale_eligible": 0
+    },
+    "rate_15_5": {
+      "parking_lot": {
+        "level_change_per_min": 0.0,
+        "after_cooldown_per_min": 0.0,
+        "by_class": {}
+      },
+      "outdoor": {
+        "level_change_per_min": 0.0,
+        "after_cooldown_per_min": 0.0,
+        "by_class": {}
+      },
+      "crossing": {
+        "level_change_per_min": 0.0,
+        "after_cooldown_per_min": 0.0,
+        "by_class": {}
+      },
+      "stairs": {
+        "level_change_per_min": 0.0,
+        "after_cooldown_per_min": 0.0,
+        "by_class": {}
+      },
+      "indoor": {
+        "level_change_per_min": 0.0,
+        "after_cooldown_per_min": 0.0,
+        "by_class": {}
+      },
+      "stale_eligible": 0
+    },
+    "lidar_only_15hz": {
+      "parking_lot": {
+        "level_change_per_min": 1.58,
+        "after_cooldown_per_min": 1.58,
+        "by_class": {
+          "elevation_drop": 1
+        }
+      },
+      "outdoor": {
+        "level_change_per_min": 0.0,
+        "after_cooldown_per_min": 0.0,
+        "by_class": {
+          "elevation_drop": 0
+        }
+      },
+      "crossing": {
+        "level_change_per_min": 0.0,
+        "after_cooldown_per_min": 0.0,
+        "by_class": {
+          "elevation_drop": 0
+        }
+      },
+      "stairs": {
+        "level_change_per_min": 16.0,
+        "after_cooldown_per_min": 8.0,
+        "by_class": {
+          "elevation_drop": 4
+        }
+      },
+      "indoor": {
+        "level_change_per_min": 0.0,
+        "after_cooldown_per_min": 0.0,
+        "by_class": {
+          "elevation_drop": 0
+        }
+      },
+      "stale_eligible": 0
+    },
+    "fused_15_5_lidar15": {
+      "parking_lot": {
+        "level_change_per_min": 1.58,
+        "after_cooldown_per_min": 1.58,
+        "by_class": {
+          "elevation_drop": 1
+        }
+      },
+      "outdoor": {
+        "level_change_per_min": 0.0,
+        "after_cooldown_per_min": 0.0,
+        "by_class": {
+          "elevation_drop": 0
+        }
+      },
+      "crossing": {
+        "level_change_per_min": 0.0,
+        "after_cooldown_per_min": 0.0,
+        "by_class": {
+          "elevation_drop": 0
+        }
+      },
+      "stairs": {
+        "level_change_per_min": 16.0,
+        "after_cooldown_per_min": 8.0,
+        "by_class": {
+          "elevation_drop": 4
+        }
+      },
+      "indoor": {
+        "level_change_per_min": 0.0,
+        "after_cooldown_per_min": 0.0,
+        "by_class": {
+          "elevation_drop": 0
+        }
+      },
+      "stale_eligible": 0
+    },
+    "fused_15_5_lidar30": {
+      "parking_lot": {
+        "level_change_per_min": 1.58,
+        "after_cooldown_per_min": 1.58,
+        "by_class": {
+          "elevation_drop": 1,
+          "elevation_rise": 0
+        }
+      },
+      "outdoor": {
+        "level_change_per_min": 0.0,
+        "after_cooldown_per_min": 0.0,
+        "by_class": {
+          "elevation_drop": 0,
+          "elevation_rise": 0
+        }
+      },
+      "crossing": {
+        "level_change_per_min": 0.74,
+        "after_cooldown_per_min": 0.74,
+        "by_class": {
+          "elevation_drop": 0,
+          "elevation_rise": 1
+        }
+      },
+      "stairs": {
+        "level_change_per_min": 20.0,
+        "after_cooldown_per_min": 8.0,
+        "by_class": {
+          "elevation_drop": 5,
+          "elevation_rise": 0
+        }
+      },
+      "indoor": {
+        "level_change_per_min": 0.0,
+        "after_cooldown_per_min": 0.0,
+        "by_class": {
+          "elevation_drop": 0,
+          "elevation_rise": 0
+        }
+      },
+      "stale_eligible": 0
+    }
+  },
+  "depth": {
+    "parking_lot": {
+      "frames": 1140,
+      "depth_share": 0.9807,
+      "reference_share": 0.8596,
+      "confidence_high_med_low_lower_half": [
+        0.74,
+        0.185,
+        0.076
+      ],
+      "hi_conf_corridor_points_per_1m_bin_median": [
+        0.0,
+        1219.0,
+        693.0,
+        263.0,
+        117.0,
+        22.0
+      ],
+      "ground_reach_m_median": 5.0,
+      "ground_noise_mm_median_p90": [
+        1.44,
+        15.71
+      ],
+      "ground_height_change_mm_per_frame_median_p95": [
+        8.3,
+        46.7
+      ]
+    },
+    "outdoor": {
+      "frames": 16560,
+      "depth_share": 0.9913,
+      "reference_share": 0.975,
+      "confidence_high_med_low_lower_half": [
+        0.661,
+        0.232,
+        0.108
+      ],
+      "hi_conf_corridor_points_per_1m_bin_median": [
+        0.0,
+        1121.0,
+        688.0,
+        256.0,
+        119.0,
+        41.0
+      ],
+      "ground_reach_m_median": 5.0,
+      "ground_noise_mm_median_p90": [
+        1.63,
+        5.3
+      ],
+      "ground_height_change_mm_per_frame_median_p95": [
+        7.9,
+        22.0
+      ]
+    },
+    "crossing": {
+      "frames": 2430,
+      "depth_share": 1.0,
+      "reference_share": 0.9914,
+      "confidence_high_med_low_lower_half": [
+        0.726,
+        0.189,
+        0.085
+      ],
+      "hi_conf_corridor_points_per_1m_bin_median": [
+        0.0,
+        1213.0,
+        719.0,
+        272.0,
+        126.0,
+        39.0
+      ],
+      "ground_reach_m_median": 5.0,
+      "ground_noise_mm_median_p90": [
+        1.38,
+        2.33
+      ],
+      "ground_height_change_mm_per_frame_median_p95": [
+        6.1,
+        19.4
+      ]
+    },
+    "stairs": {
+      "frames": 450,
+      "depth_share": 0.9711,
+      "reference_share": 0.5812,
+      "confidence_high_med_low_lower_half": [
+        0.504,
+        0.242,
+        0.254
+      ],
+      "hi_conf_corridor_points_per_1m_bin_median": [
+        0.0,
+        848.0,
+        466.0,
+        166.0,
+        12.0,
+        0.0
+      ],
+      "ground_reach_m_median": 3.5,
+      "ground_noise_mm_median_p90": [
+        2.33,
+        5.92
+      ],
+      "ground_height_change_mm_per_frame_median_p95": [
+        13.5,
+        67.7
+      ]
+    },
+    "indoor": {
+      "frames": 4880,
+      "depth_share": 0.9977,
+      "reference_share": 0.7211,
+      "confidence_high_med_low_lower_half": [
+        0.757,
+        0.15,
+        0.092
+      ],
+      "hi_conf_corridor_points_per_1m_bin_median": [
+        0.0,
+        1062.0,
+        831.0,
+        301.0,
+        133.0,
+        62.0
+      ],
+      "ground_reach_m_median": 5.5,
+      "ground_noise_mm_median_p90": [
+        2.06,
+        9.41
+      ],
+      "ground_height_change_mm_per_frame_median_p95": [
+        12.3,
+        188.4
+      ]
+    },
+    "detector_ms_mean_p95": [
+      9.66,
+      12.93
+    ]
+  },
+  "rgb_kept_in_fused": {
+    "reference_events": 454,
+    "variant_events": 454,
+    "matched_share": 1.0,
+    "matched_delay_mean_s": 0.0,
+    "matched_delay_p90_s": 0.0
+  },
+  "rgb_kept_in_fused_15_5_lidar15": {
+    "reference_events": 339,
+    "variant_events": 339,
+    "matched_share": 1.0,
+    "matched_delay_mean_s": 0.0,
+    "matched_delay_p90_s": 0.0
+  },
+  "rgb_kept_in_fused_15_5_lidar30": {
+    "reference_events": 339,
+    "variant_events": 339,
+    "matched_share": 1.0,
+    "matched_delay_mean_s": 0.0,
+    "matched_delay_p90_s": 0.0
+  }
+}

@@ -1,0 +1,57 @@
+{
+ "detector": "lidar_levelchange_dev_v2, iteration 2 (DEPTH_V2: gap_cells 2, steep_cells 3, steep_grade 0.35, gap_needs_steep true)",
+ "registered": "docs/decisions/2026-11-30-lidar-v2-slope-proposal.md sections 6-7 (commits 3a2ea8f, ad7a849), before running",
+ "data": "synthetic; both walks are development data for v2",
+ "criteria": {
+  "S1 no drop on 15-30 % downhills, clean and noisy": {
+   "pass": false,
+   "detail": "15, 20, 25 %: none; 30 %: a drop at 2.0 m (clean and noisy): cell-height quantisation lets a 0.3 m window reach the 0.35 steep grade"
+  },
+  "S2 v1 fixtures unchanged except slope_down_20pct -> []": {
+   "pass": true
+  },
+  "S3 edges found by v1 still found": {
+   "pass": true,
+   "detail": "steps at the crest of 10 / 20 % downhills, kerb below a 20 % slope, stairs from the top at 1.5 and 2 m"
+  },
+  "D1 day staircase not later than v1": {
+   "pass": true,
+   "detail": "1.83 s every frame and at 30 Hz fused, 1.77 s at 15 Hz (v1 identical)"
+  },
+  "D2 day second flight and kerbs kept": {
+   "pass": false,
+   "detail": "second flight and kerb rise (721 s) kept; kerb drop at 713 s lost (2 of 3 crossing events at every frame, 2 of 2 at 15 Hz): its occlusion gap (0.4-0.6 m, flat approach) falls at grade 0.26-0.33 < 0.35"
+  },
+  "D3 day no more events on sidewalk, indoor, parking lot": {
+   "pass": true,
+   "detail": "0, 0, 1 (unchanged)"
+  },
+  "N1 at least 8 of 10 night downhill false drops removed": {
+   "pass": true,
+   "detail": "10 of 10 removed; also the unverified 514 s drop on an 11-13 % descent"
+  },
+  "N2 night descending stair not later than v1": {
+   "pass": true,
+   "detail": "1.70 s every frame, 1.60 s at 15 Hz (v1 identical)"
+  },
+  "N3 rises unchanged": {
+   "pass": true
+  },
+  "N4 every crossing with a v1 event keeps one": {
+   "pass": true,
+   "detail": "7 of 7 events (2 shifted by 1-4 frames)"
+  },
+  "N5 no new events elsewhere": {
+   "pass": true
+  },
+  "both walks: RGB events kept, no stale eligibility": {
+   "pass": true,
+   "detail": "day 454/454, 339/339; night 264/264, 182/182; stale 0"
+  },
+  "C cost <= +10 %": {
+   "pass": true,
+   "detail": "-0.3 % (day), +0.2 % (night), interleaved"
+  }
+ },
+ "outcome": "fails S1 (30 % slope) and D2 (day kerb drop at 713 s): not a candidate as is; reported, not adjusted"
+}
