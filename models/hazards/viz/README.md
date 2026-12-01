@@ -4,6 +4,9 @@ This tool shows a recorded iPhone walk with the Model 3 results drawn on the ori
 time range to an annotated MP4. **It reads cached results only**: no network runs, and no GPU is used. It changes
 no algorithm.
 
+Layers 1 and 2 are **recomputed geometry**: the overlay derives them from the recorded sensors, and they are not
+cached inference results. Layers 3–7 are **cached results**, read as they are from the Phase 6C caches and replays.
+
 | Layer (viewer key) | Drawn from |
 |---|---|
 | 1 corridor, 2 horizon | recomputed on the CPU with `Model3Perception` (no detections) and the replay's pose rejection; checked against the replay's walking state on every frame |
@@ -41,9 +44,9 @@ low-resolution frames.
 
 - **Privacy.** Recordings and every rendered frame stay private, outside git: write them under
   `<data root>/derived/` or `artifacts/`.
-- **Anonymisation** (on by default) is best effort only. It pixelates the head of each 3A `person` box and the
-  lower part of each `vehicle` box. A person or vehicle that 3A missed stays visible, so **review every clip by
-  eye before sharing it**.
+- **Anonymisation** (on by default) is best effort only and **does not guarantee privacy**. It pixelates the head
+  of each 3A `person` box and the lower part of each `vehicle` box. A person or vehicle that 3A missed stays
+  visible, and a box can miss a face or a plate, so **review every clip by eye before sharing it**.
 - **Night clips** use `--gamma` to brighten the display only. Nothing is computed from the brightened frames.
 - **Day vs night data.** The day walk is development data. The night walk is held out for LiDAR v1: viewing it is
   fine, but tuning anything on it is not. Never open the 1 December recordings with this tool before their frozen
