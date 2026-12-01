@@ -42,6 +42,8 @@ CONFIGS = {"reference": {}, "reference_profile": {"images": True}, "pose_raw": {
            "lidar_only": {"sources": ["lidar"]}, "fused": {"sources": ["3a", "3b", "lidar"]},
            "lidar_only_5hz": {"schedule": "rate_15_5_lidar5", "sources": ["lidar"]},
            "fused_15_5_lidar5": {"schedule": "rate_15_5_lidar5", "sources": ["3a", "3b", "lidar"]},
+           # The intended mobile configuration (team decision 2026-11-30): 3A 15 Hz, 3B 5 Hz, LiDAR geometry 15 Hz
+           "fused_15_5_lidar15": {"schedule": "rate_15_5_lidar15", "sources": ["3a", "3b", "lidar"]},
            # Rate sensitivity only (the detector is unchanged): LiDAR geometry at 10 and 15 Hz
            **{f"lidar_only_{r}hz": {"schedule": f"rate_15_5_lidar{r}", "sources": ["lidar"]} for r in (10, 15)}}
 

@@ -1,11 +1,13 @@
 """iPhone recording use by Model 3 (Phase 6C.1): pose discontinuity rejection, the replay adapter, scene segments,
 the annotation subset rule and the CVAT import. Synthetic inputs only (no recording, no weights)."""
+import json
 import math
 
 import numpy as np
 import pytest
 
 from models.hazards.experiments import model3_annotation as ann
+from models.hazards.experiments import model3_segments as segs
 from models.hazards.experiments.model3_segments import segment_of
 from models.hazards.perception import recording as rec
 from models.hazards.perception.interface import SourceResult
@@ -90,3 +92,20 @@ def test_pose_filter_is_causal():
     for n in (10, 41, 42, 81, 120):
         part = PoseFilter()
         assert [part.update(t, p) for t, p in pts[:n]] == whole[:n]
+
+
+def test_each_session_uses_its_own_segment_table(tmp_path):
+    table = {"session": "20261201-000000", "method": "test", "segments": [[10, 20, "crossing", "a note"]],
+             "pose_jump_windows": []}
+    path = tmp_path / "segments.json"
+    path.write_text(json.dumps(table))
+    try:
+        segs.use("some/folder/20261201-000000", path)
+        assert segment_of(15) == "crossing" and segment_of(600) == "outdoor" and segs.cases("stairs_descent") == {}
+        with pytest.raises(SystemExit):
+            segs.use("20261201-000001")              # an unknown session without a table is an error
+        with pytest.raises(AssertionError):
+            segs.use("20261201-000001", path)        # a table of another session is refused
+    finally:
+        segs.use(segs.SESSION)
+    assert segment_of(330) == "stairs" and list(segs.cases("stairs_descent")) == ["stairs_descent_01"]

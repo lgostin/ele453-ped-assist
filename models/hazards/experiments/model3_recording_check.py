@@ -110,7 +110,9 @@ def poses(rows):
             "path_length_m": round(float(horizontal.sum()), 1), "path_length_without_jumps_m":
                 round(float(np.delete(horizontal, jumps).sum()), 1),
             "tracking_not_normal": sum(r["tracking"] != "normal" for r in rows), "first_events": events[:15],
-            "events_390_420": [e for e in events if 390 <= e["t"] <= 420][:12]}
+            "events_390_420": [e for e in events if 390 <= e["t"] <= 420][:12],
+            # Any session: the 30 s window with the most discontinuities (on the first walk, 390-420 s)
+            "busiest_30s_window": max(windows, key=lambda k: len(windows[k]), default=None)}
 
 
 def main():

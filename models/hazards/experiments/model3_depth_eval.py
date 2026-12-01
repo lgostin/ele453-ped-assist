@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """RGB-only vs LiDAR-only vs fused Model 3 on a real walk (development data; no ground truth, no accuracy claims).
 
-  stairs     on the development case stairs_descent_01: when the descent starts (the ARKit camera height first
-             falls 0.10 m below its level at 324.5-325.5 s), and for each configuration the first reported and the
+  stairs     only on explicitly identified staircase cases of the session's segment table (model3_segments.py,
+             kind stairs_descent; the first walk: stairs_descent_01): when the descent starts (the ARKit camera
+             height first falls 0.10 m below its level in the second around the case start), and for each
+             configuration the first reported and the
              first eligible level-change hazard (stairs, elevation_drop, elevation_rise) in the 15 s before it,
              with the lead time and the LiDAR distance of the edge (metres, from the depth cache)
   events     level-change eligibility events per minute and per segment (after the 4 s cooldown too); outside
@@ -12,7 +14,7 @@
   depth      characterisation per segment from model3_depth_detect.py: reference availability, confidence shares,
              ground reach, ground noise, frame-to-frame ground height change, detector time
 
-  python models/hazards/experiments/model3_depth_eval.py --session <session> --ios-tools <deployment/ios> --runs artifacts/hazards/model3_depth_v1/runs --depth-cache <depth.jsonl> --out results/hazards/model3_depth_v1/evaluation.json
+  python models/hazards/experiments/model3_depth_eval.py --session <session> --ios-tools <deployment/ios> --runs artifacts/hazards/model3_depth_v1/runs --depth-cache <depth.jsonl> --out results/hazards/model3_depth_v1/evaluation.json [--segments <table.json>]
 """
 from __future__ import annotations
 
@@ -27,7 +29,8 @@ import numpy as np
 REPO_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO_ROOT))
 from models.hazards.experiments.model3_ios_metrics import frames, gate, match  # noqa: E402
-from models.hazards.experiments.model3_segments import DEV_CASES, segment_of  # noqa: E402
+from models.hazards.experiments import model3_segments as segs  # noqa: E402
+from models.hazards.experiments.model3_segments import segment_of  # noqa: E402
 from models.hazards.perception import recording as rec  # noqa: E402
 from models.hazards.spatial.classes import group  # noqa: E402
 
@@ -103,24 +106,27 @@ def main():
     ap.add_argument("--runs", type=Path, required=True)
     ap.add_argument("--depth-cache", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--segments", type=Path, help="scene segment table (JSON) of a session other than the first walk")
     args = ap.parse_args()
+    segs.use(args.session, args.segments)
     ios_recording, _ = rec.ios_tools(args.ios_tools)
     rows = [r for r in ios_recording.load(args.session)["frames"] if r["video_index"] >= 0]
     _, depth_lines = frames(args.depth_cache)
     depth_by_t = {round(l["t"], 4): l for l in depth_lines}
-    case = DEV_CASES["stairs_descent_01"]
-    t_reach = descent_start(rows, case)
-    out = {"stairs_descent_01": {"descent_start_s": t_reach}, "events": {}, "depth": depth_summary(depth_lines)}
+    stairs = {name: (case, descent_start(rows, case)) for name, case in segs.cases("stairs_descent").items()}
+    out = {**{name: {"descent_start_s": t} for name, (_, t) in stairs.items()},
+           "events": {}, "depth": depth_summary(depth_lines)}
     runs, minutes = {}, defaultdict(float)
     for l in depth_lines:
         minutes[segment_of(l["t"])] += 1 / 30 / 60
     names = [n for n in ("reference", "lidar_only", "fused", "rate_15_5", "lidar_only_5hz", "fused_15_5_lidar5",
-                         "lidar_only_10hz", "lidar_only_15hz")
+                         "lidar_only_10hz", "lidar_only_15hz", "fused_15_5_lidar15")
              if (args.runs / f"{n}.jsonl").exists()]
     for name in names:
         _, fr = frames(args.runs / f"{name}.jsonl")
         runs[name] = ev = events_of(fr)
-        out["stairs_descent_01"][name] = stairs_case(fr, depth_by_t, t_reach, case)
+        for case_name, (case, t_reach) in stairs.items():
+            out[case_name][name] = stairs_case(fr, depth_by_t, t_reach, case) if t_reach is not None else {}
         level = [e for e in ev if e["g"] == LEVEL]
         gated = gate(level)
         out["events"][name] = {s: {"level_change_per_min": round(sum(e["seg"] == s for e in level) / m, 2),
@@ -131,9 +137,10 @@ def main():
         out["events"][name]["stale_eligible"] = sum(e["stale"] for e in ev)
     other = lambda name: [e for e in runs[name] if e["g"] != LEVEL]
     out["rgb_kept_in_fused"] = match(other("reference"), other("fused"))
-    if "fused_15_5_lidar5" in runs:         # the same check at the iPhone build's rates (RGB-only run from 6C.1)
-        out["rgb_kept_in_fused_15_5_lidar5"] = match(other("rate_15_5"), other("fused_15_5_lidar5"))
-    print(json.dumps({k: v for k, v in out.items() if k.startswith(("stairs", "rgb_kept"))}, indent=1))
+    for fused in ("fused_15_5_lidar5", "fused_15_5_lidar15"):   # the same check at the iPhone build's rates
+        if fused in runs and "rate_15_5" in runs:
+            out[f"rgb_kept_in_{fused}"] = match(other("rate_15_5"), other(fused))
+    print(json.dumps({k: v for k, v in out.items() if k in stairs or k.startswith("rgb_kept")}, indent=1))
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(out, indent=2))
 

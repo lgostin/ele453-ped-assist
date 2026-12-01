@@ -23,6 +23,7 @@ import numpy as np
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO_ROOT))
+from models.hazards.experiments import model3_segments as segs  # noqa: E402
 from models.hazards.experiments.model3_segments import segment_of  # noqa: E402
 from models.hazards.perception import recording as rec  # noqa: E402
 from models.hazards.perception.pose_filter import PoseFilter  # noqa: E402
@@ -92,14 +93,19 @@ def main():
     ap.add_argument("--session", type=Path, required=True)
     ap.add_argument("--ios-tools", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--segments", type=Path, help="scene segment table (JSON) of a session other than the first walk")
     args = ap.parse_args()
+    segs.use(args.session, args.segments)
     ios_recording, ios_replay = rec.ios_tools(args.ios_tools)
     rows = ios_recording.load(args.session)["frames"]
     t, yaw, raw, filtered, jumps, degraded = trajectory(rows, ios_replay)
     ref, ok = reference(t, filtered, jumps, np.array([r["tracking"] == "normal" for r in rows]))
     rel = t - t[0]
     segments = np.array([segment_of(s) for s in rel])
-    jump_window = (rel >= 385) & (rel <= 425)
+    # Windows of ARKit position discontinuities, from the session table (found by model3_recording_check.py)
+    jump_window = np.zeros(len(rel), bool)
+    for a, b in segs.ACTIVE.get("pose_jump_windows", []):
+        jump_window |= (rel >= a) & (rel <= b)
     out = {"reference_valid_share": round(float(ok.mean()), 4), "rejected_steps": int(jumps.sum()), "sources": {}}
     # Turning: the reference direction changes by more than 15 deg/s (centred difference over 0.5 s)
     turn = np.zeros(len(t), bool)
@@ -115,8 +121,9 @@ def main():
                                  ("straight", ~turn), ("turning", turn))}
         # In the discontinuity window the reference is not valid: report how much the estimate itself moves
         w = np.array([e[0] for e in est])[jump_window]
-        out["sources"][mode]["jump_window_heading_change_deg_s_p95"] = round(float(np.percentile(
-            np.abs(np.degrees(np.diff(np.unwrap(w)))) * 30, 95)), 2)
+        if len(w) > 1:
+            out["sources"][mode]["jump_window_heading_change_deg_s_p95"] = round(float(np.percentile(
+                np.abs(np.degrees(np.diff(np.unwrap(w)))) * 30, 95)), 2)
         print(mode, json.dumps(out["sources"][mode]["all"]), flush=True)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(out, indent=2))

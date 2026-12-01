@@ -30,6 +30,7 @@ import numpy as np
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO_ROOT))
+from models.hazards.experiments import model3_segments as segs  # noqa: E402
 from models.hazards.experiments.model3_segments import segment_of  # noqa: E402
 from models.hazards.spatial.classes import group  # noqa: E402
 
@@ -186,9 +187,10 @@ def main():
     ap.add_argument("--runs", type=Path, required=True)
     ap.add_argument("--cache", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--segments", type=Path, help="scene segment table (JSON) of a session other than the first walk")
     args = ap.parse_args()
     with open(args.cache) as f:
-        f.readline()
+        segs.use(json.loads(f.readline())["session"], args.segments)
         lines = [json.loads(line) for line in f]
     shifts = [l["shift"] for l in lines]
     out, events = {"detections": detector_stats(lines)}, {}
