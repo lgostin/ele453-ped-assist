@@ -60,6 +60,31 @@ crops (`<data root>/derived/model3a_review/bollard_fp_v1/`, see `../model3a_expa
 **Frame-filling:** a box covering more than 30 % of the 1440 × 1920 frame.
 **Close-range:** a box covering at least 10 % of the frame.
 
+## One human review for both questions (E7 / A1 / B2, and the teacher-model benchmark)
+
+The registered review protocol is unchanged. The order below keeps independent and teacher-assisted judgments apart.
+
+1. **Blind pass.** The reviewer fills in `review.csv`, using the verdicts and `object_at_box`.
+   - **`object_at_box`:** the true class at the event box, or `none`. It is model-independent, so it also scores the
+     teacher models.
+   - **What the reviewer sees:** only the rendered E7 | A1 | B2 clips. No teacher output is shown or opened.
+   - **The bollard crops:** reviewed the same way.
+2. **Lock.** The filled sheets are copied to `review_blind_v1.csv`, with their SHA-256, date and reviewer recorded. The
+   blind sheets are never edited after this.
+3. **Teacher outputs.**
+   - **Who:** produced by the acquisition agent (LLMDet Large, YOLOE-26x and others), locally.
+   - **Where:** in their own folder.
+   - **When:** at any time, but kept unseen by the reviewer until step 2.
+4. **Scoring.** E7, A1, B2 and every teacher model are scored against the locked blind sheets only. The same
+   judgments serve both comparisons.
+   - **Sample bias:** the items were chosen by detector disagreement, so the teacher benchmark measures these hard
+     cases, not a random sample.
+5. **Optional teacher-assisted second look, after the lock.**
+   - **Scope:** only items where a teacher disagrees with the blind verdict.
+   - **Recording:** in separate columns (`verdict_after_teacher`, `reason`) of a separate file.
+   - **Reporting:** results from it are reported separately and labelled teacher-assisted. They never replace the
+     blind verdicts.
+
 ## Teacher models (automatic annotation; owned by the dataset acquisition agent)
 
 - **Use:** teacher predictions may rank or pre-mark items, for example which `new_bollard` boxes look like
