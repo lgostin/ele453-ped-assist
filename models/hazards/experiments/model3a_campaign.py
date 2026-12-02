@@ -12,6 +12,8 @@
   included; each evaluation is its own guarded job.
 - **`gate`:** the registered E7 gates on the original val at one epoch, for EMA **and** raw weights: mAP50-95 within
   0.005, and person, vehicle and pole AP50-95 each within 0.01. A failed gate skips every step that requires it.
+  - **`"eval": "corrected"`:** the corrected-evaluation v1 gates instead (`model3a_corrected_eval.py`): cmAP within
+    0.005 of E7, and person, vehicle and pole within 0.01, again for EMA and raw weights.
 
 **Safety:**
 - **Stops** at the first unexpected failure (a guard stop, an unexpected exit code, a failed integrity check, or a
@@ -101,7 +103,25 @@ def metrics(plan, name, tag):
     return json.loads(p.read_text()) if p.exists() else None
 
 
+def corrected_gate(plan, step):
+    sys.path.insert(0, str(Path(__file__).parent))
+    from model3a_corrected_eval import corrected, gates
+    root, res, ok = Path(plan["eval_root"]), {}, True
+    e7 = corrected(root, "E7")
+    for kind in ("ema", "raw"):
+        x = corrected(root, f"{step['run']}_{kind}_e{step['epoch']}")
+        if x is None or e7 is None:
+            return False, {"error": f"missing {kind} or E7 corrected metrics"}
+        g = gates(x, e7)
+        ok &= g["pass"]
+        res[kind] = {"mAP50_95": x["cmAP50_95"], "vs_E7": round(x["cmAP50_95"] - e7["cmAP50_95"], 4), "checks": g,
+                     "original_mAP50_95": x["original_mAP50_95"]}
+    return ok, res
+
+
 def gate(plan, step):
+    if step.get("eval") == "corrected":
+        return corrected_gate(plan, step)
     e7, res, ok = metrics(plan, "original", "E7"), {}, True
     for kind in ("ema", "raw"):
         m = metrics(plan, "original", f"{step['run']}_{kind}_e{step['epoch']}")
