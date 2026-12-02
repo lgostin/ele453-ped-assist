@@ -278,7 +278,10 @@ TEST_RUNNER_PEDASSIST_EXPORTS=$PWD/../../artifacts/exports/coreml TEST_RUNNER_PE
 ```
 
 The parity tests skip unless the exports and `verify_*.json` exist. Simulator and Mac timings say nothing about the
-iPhone; latency, throughput and thermal behaviour must be measured on the device.
+iPhone; latency, throughput and thermal behaviour must be measured on the device (`ACCEPTANCE.md` for the
+interpretation build). Known Python failure on macOS, pre-existing and not caused by the iOS work:
+`tests/runtime/test_pipeline.py::test_missing_weights_are_skipped_not_loaded[artifacts\\missing\\best.pt]` uses a
+Windows path (a backslash is a filename character on macOS); it fails identically on `2c0b34b`.
 
 Repository-wide changes for this folder: `.gitignore` ignores `Config/Signing.local.xcconfig` and `.venv-coreml/`;
 `tests/deployment/` tests the recording reader's conventions.

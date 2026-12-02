@@ -18,6 +18,13 @@ Drive, whose File Provider adds Finder metadata that a strict `codesign` check r
 intact; every build passes on a clean copy). Installing keeps the app's recordings; copy any new recordings off the
 phone first (`deployment/ios/README.md`, Recording). Lola's IPAs: `artifacts/handoffs/app_for_lola_20261201/`.
 
+**Candidate for staged device validation: `artifacts/builds/ios-2026-12-01-interp/`** (`c261866`, not installed).
+It adds the PR #7 interpretation, the seven speech gates with class restrictions, and the pole and LiDAR phrases; its
+models and catalog are byte-identical to the current build. It also has an IPA
+(`PedAssist-ios-2026-12-01-interp.ipa` with its SHA-256) and the same profile and expiry. It replaces the current build
+only after the acceptance procedure in `ACCEPTANCE.md` passes on a phone and each install is approved; until then
+`ios-2026-12-01-panel` stays the demonstration build and the fallback.
+
 Earlier builds, kept unchanged (all in `artifacts/builds/`): `ios-demo-2026-11-30` (tag `ios-demo-2026-11-30`, the
 stable Model 3 demo; profile until 7 December 2026), `-alerts`, `-lidar`, `-lidar30`, `-posefilter`, `-uifix`,
 `ios-demo-2026-12-01-models12` (`8cce2ce`, first integrated build, Daniel's phone only), `ios-lola-2026-12-01-models12`
