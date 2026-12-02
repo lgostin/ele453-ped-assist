@@ -25,6 +25,9 @@ Runs live in artifacts/runs/hazards_ft/<run>/, on the checkpoint drive (G:), git
 - **No silent new run:** without a verified copy, or once a run is finished, resume is an error.
 - **Emergency stop:** the guard's Job Object can still end the whole process tree at any moment. The run then resumes
   from the last verified copy, and the interrupted epoch is repeated.
+- **Resumed runs are not bit-identical:** a resumed run is a valid continuation, numerically close to an uninterrupted
+  run but not necessarily identical. Ultralytics reseeds on resume and stores optimizer and EMA state in fp16.
+  Measured in `results/hazards/model3_finetune_feasibility/checkpoint_recovery_test.json`.
 """
 import argparse, hashlib, json, os, platform, shutil, sys, time
 from pathlib import Path
