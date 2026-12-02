@@ -1,0 +1,32 @@
+{
+ "command": [
+  "<python>",
+  "models/hazards/finetune.py",
+  "continue",
+  "--run",
+  "stage_c_a1",
+  "--base",
+  "<repo>/artifacts/runs/hazards_ft/stage_a_a1/weights/epoch4.pt",
+  "--base-sha256",
+  "11c87d7a97a8e0253835ad2ea7f01fe39fc46b7c4a6762faa2f923cc0b6f0e0f",
+  "--data",
+  "<data_root>/prepared/hazards_3a/yolo_v2_a1/data.yaml",
+  "--workers",
+  "4",
+  "--patience",
+  "0",
+  "--close-mosaic-override",
+  "0"
+ ],
+ "exit_code": 0,
+ "stopped_by_guard": null,
+ "job_mem_cap_gb": 48.0,
+ "job_peak_commit_gb": 42.612,
+ "peaks": {
+  "ram_used_pct": 47.5,
+  "min_avail_gb": 49.11,
+  "job_rss_gb": 26.16,
+  "vram_mb": 11006.0
+ },
+ "minutes": 15.35
+}
