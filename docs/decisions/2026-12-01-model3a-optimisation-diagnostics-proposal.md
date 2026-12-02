@@ -103,3 +103,25 @@ configuration this identifies.
   for it.
 
 **Kept apart:** improvement over the fine-tuning control, over frozen E7, and on walking footage.
+
+## 6. Labels and future checkpoint infrastructure (Daniel, 2026-12-01)
+
+**Labels used in every result:**
+- **D3** is an **experimental EMA-counter initialisation**, not a restoration of missing state.
+  - The counter value 13,632 is exact. It matches Ultralytics' optimizer-step accounting at all 20 stored E7
+    counters (`results/hazards/model3a_finetune_v1/diagnostics/e7_ema_counter_check.json`).
+  - But only the decay ramp of a new EMA is set. No optimizer history exists.
+- **D4** is an **approximate continuation.** Ultralytics resumes from the **EMA** weights, because raw weights are not
+  in the checkpoint.
+  - **Restored:** the optimizer state stored in **fp16** (momentum buffers included), the scaler, the EMA and its
+    counter, the epoch and schedule position, and the early-stopping state.
+  - **Not restored:** the random-number state, which is reseeded with `seed + 2 + epoch`.
+
+**Future improvements (recorded, not implemented):** save, in addition to Ultralytics' checkpoint, at each epoch:
+- **Full-precision optimizer state.** Ultralytics stores momentum and other buffers in fp16.
+- **Raw training weights.** `finetune_checks.make_weight_tracker` already writes them as fp16 snapshots for evaluation;
+  a resumable fp32 copy would be needed for an exact continuation.
+- **Random-number state:** Python, NumPy, torch CPU and CUDA generators, and the DataLoader sampler.
+
+**Why it matters:** with all three, a continuation could be exact rather than approximate. Each needs its own
+verification, like the interruption test.

@@ -252,8 +252,11 @@ def main():
             ck = torch.load(base_copy, map_location="cpu", weights_only=False)
             if any(ck.get(k) is None for k in REQUIRED_KEYS) or ck["epoch"] < 0:
                 sys.exit("refused: --base is not a full training checkpoint (stripped, or no optimizer state)")
-            registered = {**{k: ck["train_args"].get(k) for k in fc_checked()}, "patience": a.patience, "workers": a.workers}
-            args = dict(resume=True, data=str(a.data), save_dir=str(run_dir), patience=a.patience, workers=a.workers)
+            # save_period 1 overrides the source's (E7: 5), so every epoch's full checkpoint is kept (D4 lacked epochs 87-88)
+            registered = {**{k: ck["train_args"].get(k) for k in fc_checked()}, "patience": a.patience, "workers": a.workers,
+                          "save_period": 1}
+            args = dict(resume=True, data=str(a.data), save_dir=str(run_dir), patience=a.patience, workers=a.workers,
+                        save_period=1)
             source = {"epoch_completed": ck["epoch"] + 1, "updates": ck["updates"]}
             del ck
         else:
