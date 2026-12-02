@@ -75,6 +75,59 @@ def make_check(registered, report_path, ema_updates=None, dry=False):
     return check
 
 
+def make_weight_tracker(run_dir):
+    """Raw training weights and weight drift, which Ultralytics checkpoints do not record (they store the EMA only).
+
+    - At `on_pretrain_routine_end` (after any resumed state is loaded), the starting raw and EMA weights are kept on the
+      CPU.
+    - At every `on_model_save`:
+      - the raw weights are written as `raw/epoch_NNN.pt`, loadable by `YOLO()` for validation;
+      - `weight_drift.csv` gets the relative L2 change of the raw and EMA parameters from their start, the raw-to-EMA
+        distance, and the same for float buffers (BatchNorm running statistics).
+    """
+    import copy, math
+    import torch
+    from ultralytics.utils.torch_utils import unwrap_model
+    start = {}
+
+    def tensors(module):
+        p = {k: v.detach().float().cpu() for k, v in module.named_parameters()}
+        b = {k: v.detach().float().cpu() for k, v in module.named_buffers() if v.is_floating_point()}
+        return p, b
+
+    def rel(a, b):     # ||a - b|| / ||b|| over all tensors
+        num = math.sqrt(sum(float((a[k] - b[k]).pow(2).sum()) for k in b))
+        return num / max(math.sqrt(sum(float(b[k].pow(2).sum()) for k in b)), 1e-12)
+
+    def begin(trainer):
+        start["raw"], start["ema"] = tensors(unwrap_model(trainer.model)), tensors(trainer.ema.ema)
+
+    def record(trainer):
+        done = trainer.epoch + 1
+        raw_m = unwrap_model(trainer.model)
+        snap = copy.deepcopy(raw_m).half().to(memory_format=torch.contiguous_format)
+        if hasattr(snap, "criterion"):
+            snap.criterion = None
+        (run_dir / "raw").mkdir(exist_ok=True)
+        torch.save({"epoch": trainer.epoch, "model": snap, "ema": None, "optimizer": None, "kind": "raw training weights",
+                    "train_args": vars(trainer.args)}, run_dir / "raw" / f"epoch_{done:03d}.pt")
+        (rp, rb), (ep, eb) = tensors(raw_m), tensors(trainer.ema.ema)
+        row = {"epoch": done, "ema_updates": trainer.ema.updates, "ema_decay": round(trainer.ema.decay(trainer.ema.updates), 6),
+               "raw_param_rel_change": rel(rp, start["raw"][0]), "ema_param_rel_change": rel(ep, start["ema"][0]),
+               "raw_vs_ema_param_rel": rel(rp, ep), "raw_buffer_rel_change": rel(rb, start["raw"][1]),
+               "ema_buffer_rel_change": rel(eb, start["ema"][1]),
+               "raw_param_max_abs_change": max(float((rp[k] - start["raw"][0][k]).abs().max()) for k in rp),
+               "ema_param_max_abs_change": max(float((ep[k] - start["ema"][0][k]).abs().max()) for k in ep)}
+        path = run_dir / "weight_drift.csv"
+        new = not path.exists()
+        with open(path, "a", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=list(row))
+            if new:
+                w.writeheader()
+            w.writerow({k: (f"{v:.6g}" if isinstance(v, float) else v) for k, v in row.items()})
+    return begin, record
+
+
 def make_lr_trace(path):
     """on_train_batch_end: the learning rate and momentum actually used, per group; every batch of the first 10,
     every 25th batch of the first epoch, and the last batch of every epoch."""

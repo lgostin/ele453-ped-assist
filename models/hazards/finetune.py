@@ -159,6 +159,9 @@ def train(model_path, run_dir, registered=None, report="config_check.json", ema_
     if not dry:
         model.add_callback("on_train_batch_end", fc.make_lr_trace(run_dir / "lr_trace.csv"))
         model.add_callback("on_model_save", preserve)
+        begin, record = fc.make_weight_tracker(run_dir)       # raw weights and drift (Ultralytics keeps the EMA only)
+        model.add_callback("on_pretrain_routine_end", begin)
+        model.add_callback("on_model_save", record)
     if stop_after:
         def stop_after_k(trainer):     # after preserve's verified copy: a planned stop, resumable like a STOP request
             if trainer.epoch + 1 - trainer.start_epoch >= stop_after:
