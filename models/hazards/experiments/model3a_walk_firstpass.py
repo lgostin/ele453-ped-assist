@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+"""First-pass walking review (about 50 events), drawn from the existing E7 / A1 / B2 caches and replays (no inference).
+
+Rule, fixed before drawing (seed 453), over the development walks; `review` events are after-cooldown events:
+
+| stratum | events | at most |
+|---|---|---|
+| `new_bollard` | B2 bollard events with no E7 bollard hazard (IoU >= 0.3, +-0.5 s) | 5 per walk, half stocky boxes |
+| `close_miss` | E7 person / vehicle events whose box covers >= 10 % of the frame, absent in B2 | 4 per walk |
+| `removed_ff` | E7 frame-filling (> 30 %) dog / trash_bin events absent in B2 | 3 per walk |
+| `stairs` | stairs events of any model, disagreements first | 3 per walk |
+| `close_miss_box` | box-level episodes: an E7 person / vehicle box >= 10 % of the frame at conf >= 0.35 with no same-class B2 box at IoU >= 0.3 (episodes start >= 1 s apart) | 3 per walk |
+| `agree` | random events present in all three models | 2 per walk |
+
+**Writes:**
+- **Private output** (outside git): the same triptych clips and stills, and `review.csv`, as `model3a_walk_compare.py
+  review`.
+- **Frame list:** `frames.csv` (session, cache line, frame_id, t) for the teacher-model pilot, written to `--frames`.
+
+  python models/hazards/experiments/model3a_walk_firstpass.py --sessions <dir> ... --ios-tools <deployment/ios> `
+      --work artifacts/hazards/model3a_walk_compare --out-dir <private folder> --frames <csv>
+"""
+import argparse, csv, json, random, sys
+from pathlib import Path
+from types import SimpleNamespace
+
+REPO_ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(REPO_ROOT))
+from models.hazards.experiments import model3_segments as segs  # noqa: E402
+from models.hazards.experiments.model3a_walk_compare import FRAME_AREA, compare, ff, present, write_review  # noqa: E402
+
+FROZEN = {"20261130-151440": "artifacts/hazards/model3_rgb_v1/dets_20261130-151440.jsonl",
+          "20261130-185958": "artifacts/hazards/model3_night_v1/dets_20261130-185958.jsonl",
+          "20261201-171451": "artifacts/hazards/model3_evening/dets_20261201-171451.jsonl"}
+SEGMENTS = {"20261130-151440": None, "20261130-185958": "results/hazards/model3_night_v1/segments_20261130-185958.json",
+            "20261201-171451": "results/hazards/model3a_walk_compare/segments_20261201-171451.json"}
+
+
+def area(b):
+    return (b[2] - b[0]) * (b[3] - b[1]) / FRAME_AREA
+
+
+def box_misses(e7, b2, t0):
+    """Episodes where E7 has a large person / vehicle box that B2 lacks (detector level, not announcements)."""
+    from models.hazards.experiments.model3a_walk_compare import iou
+    out, last = [], -1e9
+    for x, y in zip(e7, b2):
+        t = x["t"] - t0
+        for cls, conf, *box in x["3a"]:
+            if cls in ("person", "vehicle") and conf >= 0.35 and area(box) >= 0.10 and t - last >= 1.0 and                     not any(c == cls and iou(box, b) >= 0.3 for c, _, *b in y["3a"]):
+                out.append({"t": t, "cls": cls, "g": cls, "side": "", "box": box, "tid": "", "k": 0})
+                last = t
+                break
+    return out
+
+
+def draw(gated, runs, times, rng, misses):
+    lacks = lambda e, o: not present(e, runs[o], times[o])
+    pick = lambda items, n: rng.sample(items, min(n, len(items)))
+    bol = [e for e in gated["B2"] if e["cls"] == "bollard" and lacks(e, "E7")]
+    stocky = [e for e in bol if e["box"][3] - e["box"][1] < 2 * (e["box"][2] - e["box"][0])]
+    thin = [e for e in bol if e not in stocky]
+    s = {"new_bollard": pick(stocky, 3) + pick(thin, 2),
+         "close_miss": pick([e for e in gated["E7"] if e["cls"] in ("person", "vehicle") and area(e["box"]) >= 0.10 and lacks(e, "B2")], 4),
+         "removed_ff": pick([e for e in gated["E7"] if e["cls"] in ("dog", "trash_bin") and ff(e["box"]) and lacks(e, "B2")], 3)}
+    st = [(m, e) for m in ("E7", "A1", "B2") for e in gated[m] if e["cls"] == "stairs"]
+    dis = [(m, e) for m, e in st if any(lacks(e, o) for o in ("E7", "A1", "B2") if o != m)]
+    rest = [x for x in st if x not in dis]
+    s["stairs"] = [e for _, e in pick(dis, 3)] or [e for _, e in pick(rest, 3)]
+    if len(s["stairs"]) < 3:
+        s["stairs"] += [e for _, e in pick(rest, 3 - len(s["stairs"]))]
+    s["close_miss_box"] = pick(misses, 3)
+    s["agree"] = pick([e for e in gated["E7"] if not lacks(e, "A1") and not lacks(e, "B2")], 2)
+    source = {"new_bollard": "B2", "close_miss": "E7", "removed_ff": "E7", "stairs": "any", "close_miss_box": "E7", "agree": "all"}
+    return [{**e, "source": f"{k}-{source[k]}", "lacking": ""} for k, v in s.items() for e in v]
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--sessions", type=Path, nargs="+", required=True)
+    ap.add_argument("--ios-tools", type=Path, required=True)
+    ap.add_argument("--work", type=Path, required=True)
+    ap.add_argument("--out-dir", type=Path, required=True)
+    ap.add_argument("--frames", type=Path, required=True)
+    a = ap.parse_args()
+    rng, rows = random.Random(453), []
+    for session in a.sessions:
+        s = session.name
+        segs.use(s, SEGMENTS[s])
+        w = a.work
+        b = SimpleNamespace(session=session, ios_tools=a.ios_tools, segments=Path(SEGMENTS[s]) if SEGMENTS[s] else None,
+                            caches={"E7": FROZEN[s], "A1": w / f"dets_{s}_A1.jsonl", "B2": w / f"dets_{s}_B2.jsonl"},
+                            runs={m: w / f"runs_{s}_{m}" / "reference.jsonl" for m in ("E7", "A1", "B2")}, out_dir=a.out_dir / s)
+        _, gated, runs, times = compare(b)
+        rd = lambda path: [json.loads(l) for l in open(path)][1:]
+        e7, b2 = rd(b.caches["E7"]), rd(b.caches["B2"])
+        misses = box_misses(e7, b2, e7[0]["t"])
+        items = draw(gated, runs, times, rng, misses)
+        ordered = sorted(items, key=lambda e: e["t"])
+        write_review(b, items, ordered)
+        with open(FROZEN[s]) as f:
+            f.readline()
+            lines = [json.loads(l) for l in f]
+        t0 = lines[0]["t"]
+        for n, e in enumerate(ordered):
+            k = min(range(len(lines)), key=lambda j: abs(lines[j]["t"] - t0 - e["t"])) if len(lines) < 50 else \
+                next(j for j, l in enumerate(lines) if l["t"] - t0 >= e["t"] - 1e-6)
+            rows.append([s, n, e["source"].split("-")[0], e["cls"], round(e["t"], 3), k, lines[k]["frame_id"], *[round(v) for v in e["box"]]])
+        print(s, {k: sum(r[2] == k for r in rows if r[0] == s) for k in ("new_bollard", "close_miss", "removed_ff", "stairs", "close_miss_box", "agree")}, "box-level episodes", len(misses))
+    a.frames.parent.mkdir(parents=True, exist_ok=True)
+    with open(a.frames, "w", newline="") as fh:
+        csv.writer(fh).writerows([["session", "item", "stratum", "event_class", "t_s", "cache_line", "frame_id", "x1", "y1", "x2", "y2"], *rows])
+    print("items", len(rows), "->", a.out_dir)
+
+
+if __name__ == "__main__":
+    main()
