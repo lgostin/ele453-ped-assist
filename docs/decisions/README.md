@@ -114,6 +114,8 @@ campaign (B2 first) with the corrected evaluation primary.
 A1 and B2 as fixed candidates for the walking-footage comparison (experimental; E7 stays the frozen 3A).
 [`2026-12-02-wotr-capture-session-disjoint-splits.md`](2026-12-02-wotr-capture-session-disjoint-splits.md):
 capture-session-disjoint splits required for future WOTR experiments.
+[`2026-12-02-autoannot-contribution.md`](2026-12-02-autoannot-contribution.md): handoff of the offline automatic
+annotation tooling (`data/autoannot/`): dependencies, tests, limitations; outside the runtime.
 [`2026-12-02-integration-candidate.md`](2026-12-02-integration-candidate.md): the integration branch
 `integration/final-2026-12-02`: branches, conflicts, validation, what stays out; for review before `main`.
 
