@@ -1,0 +1,4 @@
+# Extra packages for the Model 3A YOLOE teacher (teachers.py --teacher yoloe-26x), on top of requirements.txt.
+# The Model 2 signal tool does not need them.
+ultralytics==8.4.225
+clip @ git+https://github.com/ultralytics/CLIP.git@7ffa84b3bfa40c42ecc1c77147a855e69cb2dd40

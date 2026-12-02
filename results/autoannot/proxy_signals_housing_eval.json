@@ -1,0 +1,150 @@
+{
+ "llmdet-large_t0": {
+  "ped_signal": {
+   "n_gt": 261,
+   "AP": 0.312,
+   "best_f1": 0.436,
+   "thr": 0.224,
+   "p": 0.31,
+   "r": 0.732,
+   "r_at_p50": 0.1,
+   "iou": 0.735,
+   "missed": 65,
+   "wrong_cls": 0,
+   "n_small": 74,
+   "small_r": 0.365
+  },
+  "traffic_light_vehicle": {
+   "n_gt": 116,
+   "AP": 0.067,
+   "best_f1": 0.122,
+   "thr": 0.085,
+   "p": 0.109,
+   "r": 0.138,
+   "r_at_p50": 0.052,
+   "iou": 0.768,
+   "missed": 32,
+   "wrong_cls": 68,
+   "n_small": 87,
+   "small_r": 0.115
+  },
+  "_all": {
+   "mAP50": 0.19,
+   "recall_at_p50_weighted": 0.085,
+   "missed": 97,
+   "wrong_cls": 68,
+   "n_gt": 377
+  }
+ },
+ "llmdet-large_t2": {
+  "ped_signal": {
+   "n_gt": 261,
+   "AP": 0.219,
+   "best_f1": 0.305,
+   "thr": 0.371,
+   "p": 0.207,
+   "r": 0.582,
+   "r_at_p50": 0.046,
+   "iou": 0.683,
+   "missed": 106,
+   "wrong_cls": 1,
+   "n_small": 74,
+   "small_r": 0.297
+  },
+  "traffic_light_vehicle": {
+   "n_gt": 116,
+   "AP": 0.154,
+   "best_f1": 0.252,
+   "thr": 0.553,
+   "p": 0.895,
+   "r": 0.147,
+   "r_at_p50": 0.147,
+   "iou": 0.775,
+   "missed": 91,
+   "wrong_cls": 7,
+   "n_small": 87,
+   "small_r": 0.161
+  },
+  "_all": {
+   "mAP50": 0.186,
+   "recall_at_p50_weighted": 0.077,
+   "missed": 197,
+   "wrong_cls": 8,
+   "n_gt": 377
+  }
+ },
+ "yoloe-26x_t0": {
+  "ped_signal": {
+   "n_gt": 261,
+   "AP": 0.057,
+   "best_f1": 0.206,
+   "thr": 0.053,
+   "p": 0.174,
+   "r": 0.253,
+   "r_at_p50": 0.0,
+   "iou": 0.68,
+   "missed": 128,
+   "wrong_cls": 66,
+   "n_small": 74,
+   "small_r": 0.0
+  },
+  "traffic_light_vehicle": {
+   "n_gt": 116,
+   "AP": 0.349,
+   "best_f1": 0.535,
+   "thr": 0.483,
+   "p": 0.512,
+   "r": 0.56,
+   "r_at_p50": 0.569,
+   "iou": 0.749,
+   "missed": 51,
+   "wrong_cls": 0,
+   "n_small": 87,
+   "small_r": 0.448
+  },
+  "_all": {
+   "mAP50": 0.203,
+   "recall_at_p50_weighted": 0.175,
+   "missed": 179,
+   "wrong_cls": 66,
+   "n_gt": 377
+  }
+ },
+ "yoloe-26x_t3": {
+  "ped_signal": {
+   "n_gt": 261,
+   "AP": 0.059,
+   "best_f1": 0.159,
+   "thr": 0.155,
+   "p": 0.144,
+   "r": 0.176,
+   "r_at_p50": 0.0,
+   "iou": 0.693,
+   "missed": 153,
+   "wrong_cls": 60,
+   "n_small": 74,
+   "small_r": 0.108
+  },
+  "traffic_light_vehicle": {
+   "n_gt": 116,
+   "AP": 0.481,
+   "best_f1": 0.548,
+   "thr": 0.639,
+   "p": 0.515,
+   "r": 0.586,
+   "r_at_p50": 0.586,
+   "iou": 0.744,
+   "missed": 47,
+   "wrong_cls": 0,
+   "n_small": 87,
+   "small_r": 0.552
+  },
+  "_all": {
+   "mAP50": 0.27,
+   "recall_at_p50_weighted": 0.18,
+   "missed": 200,
+   "wrong_cls": 60,
+   "n_gt": 377
+  }
+ }
+}

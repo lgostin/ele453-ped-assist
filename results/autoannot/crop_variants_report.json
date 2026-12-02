@@ -1,0 +1,1470 @@
+{
+ "gt": {
+  "all": {
+   "A": {
+    "all": {
+     "n": 1655,
+     "false_walk": "47/1010 (4.7%)",
+     "dont_walk_as_walk": "7/383 (1.8%)",
+     "walk_recall": "608/645 (94.3%)",
+     "readable_acc_committed": "1334/1443 (92.4%)",
+     "abstain": "124/1655 (7.5%)",
+     "dark_on_unlit": "37/126 (29.4%)"
+    },
+    "isolated": {
+     "n": 300,
+     "false_walk": "4/129 (3.1%)",
+     "dont_walk_as_walk": "0/45 (0.0%)",
+     "walk_recall": "164/171 (95.9%)",
+     "readable_acc_committed": "252/273 (92.3%)",
+     "abstain": "15/300 (5.0%)",
+     "dark_on_unlit": "3/15 (20.0%)"
+    },
+    "other-neighbour": {
+     "n": 824,
+     "false_walk": "36/824 (4.4%)",
+     "dont_walk_as_walk": "2/295 (0.7%)",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "600/664 (90.4%)",
+     "abstain": "89/824 (10.8%)",
+     "dark_on_unlit": "30/102 (29.4%)"
+    },
+    "walk-neighbour": {
+     "n": 57,
+     "false_walk": "7/57 (12.3%)",
+     "dont_walk_as_walk": "5/43 (11.6%)",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "38/46 (82.6%)",
+     "abstain": "6/57 (10.5%)",
+     "dark_on_unlit": "4/9 (44.4%)"
+    },
+    "walk-target-w-neighbour": {
+     "n": 474,
+     "false_walk": "0/0",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "444/474 (93.7%)",
+     "readable_acc_committed": "444/460 (96.5%)",
+     "abstain": "14/474 (3.0%)",
+     "dark_on_unlit": "0/0"
+    }
+   },
+   "B": {
+    "all": {
+     "n": 1655,
+     "false_walk": "51/1010 (5.0%)",
+     "dont_walk_as_walk": "6/383 (1.6%)",
+     "walk_recall": "610/645 (94.6%)",
+     "readable_acc_committed": "1302/1413 (92.1%)",
+     "abstain": "165/1655 (10.0%)",
+     "dark_on_unlit": "49/126 (38.9%)"
+    },
+    "isolated": {
+     "n": 300,
+     "false_walk": "5/129 (3.9%)",
+     "dont_walk_as_walk": "2/45 (4.4%)",
+     "walk_recall": "164/171 (95.9%)",
+     "readable_acc_committed": "253/272 (93.0%)",
+     "abstain": "20/300 (6.7%)",
+     "dark_on_unlit": "7/15 (46.7%)"
+    },
+    "other-neighbour": {
+     "n": 824,
+     "false_walk": "44/824 (5.3%)",
+     "dont_walk_as_walk": "3/295 (1.0%)",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "561/634 (88.5%)",
+     "abstain": "126/824 (15.3%)",
+     "dark_on_unlit": "38/102 (37.3%)"
+    },
+    "walk-neighbour": {
+     "n": 57,
+     "false_walk": "2/57 (3.5%)",
+     "dont_walk_as_walk": "1/43 (2.3%)",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "42/46 (91.3%)",
+     "abstain": "6/57 (10.5%)",
+     "dark_on_unlit": "4/9 (44.4%)"
+    },
+    "walk-target-w-neighbour": {
+     "n": 474,
+     "false_walk": "0/0",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "446/474 (94.1%)",
+     "readable_acc_committed": "446/461 (96.7%)",
+     "abstain": "13/474 (2.7%)",
+     "dark_on_unlit": "0/0"
+    }
+   },
+   "C": {
+    "all": {
+     "n": 1655,
+     "false_walk": "44/1010 (4.4%)",
+     "dont_walk_as_walk": "8/383 (2.1%)",
+     "walk_recall": "612/645 (94.9%)",
+     "readable_acc_committed": "1263/1353 (93.3%)",
+     "abstain": "239/1655 (14.4%)",
+     "dark_on_unlit": "63/126 (50.0%)"
+    },
+    "isolated": {
+     "n": 300,
+     "false_walk": "3/129 (2.3%)",
+     "dont_walk_as_walk": "1/45 (2.2%)",
+     "walk_recall": "165/171 (96.5%)",
+     "readable_acc_committed": "248/264 (93.9%)",
+     "abstain": "29/300 (9.7%)",
+     "dark_on_unlit": "8/15 (53.3%)"
+    },
+    "other-neighbour": {
+     "n": 824,
+     "false_walk": "38/824 (4.6%)",
+     "dont_walk_as_walk": "6/295 (2.0%)",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "527/586 (89.9%)",
+     "abstain": "186/824 (22.6%)",
+     "dark_on_unlit": "50/102 (49.0%)"
+    },
+    "walk-neighbour": {
+     "n": 57,
+     "false_walk": "3/57 (5.3%)",
+     "dont_walk_as_walk": "1/43 (2.3%)",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "41/45 (91.1%)",
+     "abstain": "8/57 (14.0%)",
+     "dark_on_unlit": "5/9 (55.6%)"
+    },
+    "walk-target-w-neighbour": {
+     "n": 474,
+     "false_walk": "0/0",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "447/474 (94.3%)",
+     "readable_acc_committed": "447/458 (97.6%)",
+     "abstain": "16/474 (3.4%)",
+     "dark_on_unlit": "0/0"
+    }
+   },
+   "D": {
+    "all": {
+     "n": 1655,
+     "false_walk": "35/1010 (3.5%)",
+     "dont_walk_as_walk": "5/383 (1.3%)",
+     "walk_recall": "607/645 (94.1%)",
+     "readable_acc_committed": "1281/1414 (90.6%)",
+     "abstain": "167/1655 (10.1%)",
+     "dark_on_unlit": "51/126 (40.5%)"
+    },
+    "isolated": {
+     "n": 300,
+     "false_walk": "2/129 (1.6%)",
+     "dont_walk_as_walk": "0/45 (0.0%)",
+     "walk_recall": "163/171 (95.3%)",
+     "readable_acc_committed": "248/276 (89.9%)",
+     "abstain": "14/300 (4.7%)",
+     "dark_on_unlit": "5/15 (33.3%)"
+    },
+    "other-neighbour": {
+     "n": 824,
+     "false_walk": "30/824 (3.6%)",
+     "dont_walk_as_walk": "4/295 (1.4%)",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "550/637 (86.3%)",
+     "abstain": "127/824 (15.4%)",
+     "dark_on_unlit": "41/102 (40.2%)"
+    },
+    "walk-neighbour": {
+     "n": 57,
+     "false_walk": "3/57 (5.3%)",
+     "dont_walk_as_walk": "1/43 (2.3%)",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "39/43 (90.7%)",
+     "abstain": "10/57 (17.5%)",
+     "dark_on_unlit": "5/9 (55.6%)"
+    },
+    "walk-target-w-neighbour": {
+     "n": 474,
+     "false_walk": "0/0",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "444/474 (93.7%)",
+     "readable_acc_committed": "444/458 (96.9%)",
+     "abstain": "16/474 (3.4%)",
+     "dark_on_unlit": "0/0"
+    }
+   },
+   "E": {
+    "all": {
+     "n": 1655,
+     "false_walk": "42/1010 (4.2%)",
+     "dont_walk_as_walk": "5/383 (1.3%)",
+     "walk_recall": "612/645 (94.9%)",
+     "readable_acc_committed": "1300/1425 (91.2%)",
+     "abstain": "138/1655 (8.3%)",
+     "dark_on_unlit": "34/126 (27.0%)"
+    },
+    "isolated": {
+     "n": 300,
+     "false_walk": "3/129 (2.3%)",
+     "dont_walk_as_walk": "0/45 (0.0%)",
+     "walk_recall": "166/171 (97.1%)",
+     "readable_acc_committed": "249/271 (91.9%)",
+     "abstain": "20/300 (6.7%)",
+     "dark_on_unlit": "6/15 (40.0%)"
+    },
+    "other-neighbour": {
+     "n": 824,
+     "false_walk": "36/824 (4.4%)",
+     "dont_walk_as_walk": "2/295 (0.7%)",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "563/648 (86.9%)",
+     "abstain": "96/824 (11.7%)",
+     "dark_on_unlit": "22/102 (21.6%)"
+    },
+    "walk-neighbour": {
+     "n": 57,
+     "false_walk": "3/57 (5.3%)",
+     "dont_walk_as_walk": "3/43 (7.0%)",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "42/47 (89.4%)",
+     "abstain": "7/57 (12.3%)",
+     "dark_on_unlit": "6/9 (66.7%)"
+    },
+    "walk-target-w-neighbour": {
+     "n": 474,
+     "false_walk": "0/0",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "446/474 (94.1%)",
+     "readable_acc_committed": "446/459 (97.2%)",
+     "abstain": "15/474 (3.2%)",
+     "dark_on_unlit": "0/0"
+    }
+   }
+  },
+  "roboflow_pedlight": {
+   "A": {
+    "all": {
+     "n": 923,
+     "false_walk": "5/307 (1.6%)",
+     "dont_walk_as_walk": "5/307 (1.6%)",
+     "walk_recall": "589/616 (95.6%)",
+     "readable_acc_committed": "880/907 (97.0%)",
+     "abstain": "16/923 (1.7%)",
+     "dark_on_unlit": "0/0"
+    },
+    "isolated": {
+     "n": 200,
+     "false_walk": "0/35 (0.0%)",
+     "dont_walk_as_walk": "0/35 (0.0%)",
+     "walk_recall": "159/165 (96.4%)",
+     "readable_acc_committed": "190/197 (96.4%)",
+     "abstain": "3/200 (1.5%)",
+     "dark_on_unlit": "0/0"
+    },
+    "other-neighbour": {
+     "n": 238,
+     "false_walk": "2/238 (0.8%)",
+     "dont_walk_as_walk": "2/238 (0.8%)",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "231/238 (97.1%)",
+     "abstain": "0/238 (0.0%)",
+     "dark_on_unlit": "0/0"
+    },
+    "walk-neighbour": {
+     "n": 34,
+     "false_walk": "3/34 (8.8%)",
+     "dont_walk_as_walk": "3/34 (8.8%)",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "29/33 (87.9%)",
+     "abstain": "1/34 (2.9%)",
+     "dark_on_unlit": "0/0"
+    },
+    "walk-target-w-neighbour": {
+     "n": 451,
+     "false_walk": "0/0",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "430/451 (95.3%)",
+     "readable_acc_committed": "430/439 (97.9%)",
+     "abstain": "12/451 (2.7%)",
+     "dark_on_unlit": "0/0"
+    }
+   },
+   "B": {
+    "all": {
+     "n": 923,
+     "false_walk": "5/307 (1.6%)",
+     "dont_walk_as_walk": "5/307 (1.6%)",
+     "walk_recall": "589/616 (95.6%)",
+     "readable_acc_committed": "881/910 (96.8%)",
+     "abstain": "13/923 (1.4%)",
+     "dark_on_unlit": "0/0"
+    },
+    "isolated": {
+     "n": 200,
+     "false_walk": "2/35 (5.7%)",
+     "dont_walk_as_walk": "2/35 (5.7%)",
+     "walk_recall": "158/165 (95.8%)",
+     "readable_acc_committed": "188/199 (94.5%)",
+     "abstain": "1/200 (0.5%)",
+     "dark_on_unlit": "0/0"
+    },
+    "other-neighbour": {
+     "n": 238,
+     "false_walk": "2/238 (0.8%)",
+     "dont_walk_as_walk": "2/238 (0.8%)",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "230/238 (96.6%)",
+     "abstain": "0/238 (0.0%)",
+     "dark_on_unlit": "0/0"
+    },
+    "walk-neighbour": {
+     "n": 34,
+     "false_walk": "1/34 (2.9%)",
+     "dont_walk_as_walk": "1/34 (2.9%)",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "32/34 (94.1%)",
+     "abstain": "0/34 (0.0%)",
+     "dark_on_unlit": "0/0"
+    },
+    "walk-target-w-neighbour": {
+     "n": 451,
+     "false_walk": "0/0",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "431/451 (95.6%)",
+     "readable_acc_committed": "431/439 (98.2%)",
+     "abstain": "12/451 (2.7%)",
+     "dark_on_unlit": "0/0"
+    }
+   },
+   "C": {
+    "all": {
+     "n": 923,
+     "false_walk": "6/307 (2.0%)",
+     "dont_walk_as_walk": "6/307 (2.0%)",
+     "walk_recall": "591/616 (95.9%)",
+     "readable_acc_committed": "878/906 (96.9%)",
+     "abstain": "17/923 (1.8%)",
+     "dark_on_unlit": "0/0"
+    },
+    "isolated": {
+     "n": 200,
+     "false_walk": "1/35 (2.9%)",
+     "dont_walk_as_walk": "1/35 (2.9%)",
+     "walk_recall": "159/165 (96.4%)",
+     "readable_acc_committed": "186/194 (95.9%)",
+     "abstain": "6/200 (3.0%)",
+     "dark_on_unlit": "0/0"
+    },
+    "other-neighbour": {
+     "n": 238,
+     "false_walk": "4/238 (1.7%)",
+     "dont_walk_as_walk": "4/238 (1.7%)",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "228/238 (95.8%)",
+     "abstain": "0/238 (0.0%)",
+     "dark_on_unlit": "0/0"
+    },
+    "walk-neighbour": {
+     "n": 34,
+     "false_walk": "1/34 (2.9%)",
+     "dont_walk_as_walk": "1/34 (2.9%)",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "32/34 (94.1%)",
+     "abstain": "0/34 (0.0%)",
+     "dark_on_unlit": "0/0"
+    },
+    "walk-target-w-neighbour": {
+     "n": 451,
+     "false_walk": "0/0",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "432/451 (95.8%)",
+     "readable_acc_committed": "432/440 (98.2%)",
+     "abstain": "11/451 (2.4%)",
+     "dark_on_unlit": "0/0"
+    }
+   },
+   "D": {
+    "all": {
+     "n": 923,
+     "false_walk": "3/307 (1.0%)",
+     "dont_walk_as_walk": "3/307 (1.0%)",
+     "walk_recall": "588/616 (95.5%)",
+     "readable_acc_committed": "875/908 (96.4%)",
+     "abstain": "15/923 (1.6%)",
+     "dark_on_unlit": "0/0"
+    },
+    "isolated": {
+     "n": 200,
+     "false_walk": "0/35 (0.0%)",
+     "dont_walk_as_walk": "0/35 (0.0%)",
+     "walk_recall": "158/165 (95.8%)",
+     "readable_acc_committed": "189/199 (95.0%)",
+     "abstain": "1/200 (0.5%)",
+     "dark_on_unlit": "0/0"
+    },
+    "other-neighbour": {
+     "n": 238,
+     "false_walk": "2/238 (0.8%)",
+     "dont_walk_as_walk": "2/238 (0.8%)",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "226/238 (95.0%)",
+     "abstain": "0/238 (0.0%)",
+     "dark_on_unlit": "0/0"
+    },
+    "walk-neighbour": {
+     "n": 34,
+     "false_walk": "1/34 (2.9%)",
+     "dont_walk_as_walk": "1/34 (2.9%)",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "30/32 (93.8%)",
+     "abstain": "2/34 (5.9%)",
+     "dark_on_unlit": "0/0"
+    },
+    "walk-target-w-neighbour": {
+     "n": 451,
+     "false_walk": "0/0",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "430/451 (95.3%)",
+     "readable_acc_committed": "430/439 (97.9%)",
+     "abstain": "12/451 (2.7%)",
+     "dark_on_unlit": "0/0"
+    }
+   },
+   "E": {
+    "all": {
+     "n": 923,
+     "false_walk": "3/307 (1.0%)",
+     "dont_walk_as_walk": "3/307 (1.0%)",
+     "walk_recall": "591/616 (95.9%)",
+     "readable_acc_committed": "877/908 (96.6%)",
+     "abstain": "15/923 (1.6%)",
+     "dark_on_unlit": "0/0"
+    },
+    "isolated": {
+     "n": 200,
+     "false_walk": "0/35 (0.0%)",
+     "dont_walk_as_walk": "0/35 (0.0%)",
+     "walk_recall": "160/165 (97.0%)",
+     "readable_acc_committed": "187/197 (94.9%)",
+     "abstain": "3/200 (1.5%)",
+     "dark_on_unlit": "0/0"
+    },
+    "other-neighbour": {
+     "n": 238,
+     "false_walk": "2/238 (0.8%)",
+     "dont_walk_as_walk": "2/238 (0.8%)",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "227/238 (95.4%)",
+     "abstain": "0/238 (0.0%)",
+     "dark_on_unlit": "0/0"
+    },
+    "walk-neighbour": {
+     "n": 34,
+     "false_walk": "1/34 (2.9%)",
+     "dont_walk_as_walk": "1/34 (2.9%)",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "32/34 (94.1%)",
+     "abstain": "0/34 (0.0%)",
+     "dark_on_unlit": "0/0"
+    },
+    "walk-target-w-neighbour": {
+     "n": 451,
+     "false_walk": "0/0",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "431/451 (95.6%)",
+     "readable_acc_committed": "431/439 (98.2%)",
+     "abstain": "12/451 (2.7%)",
+     "dark_on_unlit": "0/0"
+    }
+   }
+  },
+  "tlony": {
+   "A": {
+    "all": {
+     "n": 732,
+     "false_walk": "42/703 (6.0%)",
+     "dont_walk_as_walk": "2/76 (2.6%)",
+     "walk_recall": "19/29 (65.5%)",
+     "readable_acc_committed": "454/536 (84.7%)",
+     "abstain": "108/732 (14.8%)",
+     "dark_on_unlit": "37/126 (29.4%)"
+    },
+    "isolated": {
+     "n": 100,
+     "false_walk": "4/94 (4.3%)",
+     "dont_walk_as_walk": "0/10 (0.0%)",
+     "walk_recall": "5/6 (83.3%)",
+     "readable_acc_committed": "62/76 (81.6%)",
+     "abstain": "12/100 (12.0%)",
+     "dark_on_unlit": "3/15 (20.0%)"
+    },
+    "other-neighbour": {
+     "n": 586,
+     "false_walk": "34/586 (5.8%)",
+     "dont_walk_as_walk": "0/57 (0.0%)",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "369/426 (86.6%)",
+     "abstain": "89/586 (15.2%)",
+     "dark_on_unlit": "30/102 (29.4%)"
+    },
+    "walk-neighbour": {
+     "n": 23,
+     "false_walk": "4/23 (17.4%)",
+     "dont_walk_as_walk": "2/9 (22.2%)",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "9/13 (69.2%)",
+     "abstain": "5/23 (21.7%)",
+     "dark_on_unlit": "4/9 (44.4%)"
+    },
+    "walk-target-w-neighbour": {
+     "n": 23,
+     "false_walk": "0/0",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "14/23 (60.9%)",
+     "readable_acc_committed": "14/21 (66.7%)",
+     "abstain": "2/23 (8.7%)",
+     "dark_on_unlit": "0/0"
+    }
+   },
+   "B": {
+    "all": {
+     "n": 732,
+     "false_walk": "46/703 (6.5%)",
+     "dont_walk_as_walk": "1/76 (1.3%)",
+     "walk_recall": "21/29 (72.4%)",
+     "readable_acc_committed": "421/503 (83.7%)",
+     "abstain": "152/732 (20.8%)",
+     "dark_on_unlit": "49/126 (38.9%)"
+    },
+    "isolated": {
+     "n": 100,
+     "false_walk": "3/94 (3.2%)",
+     "dont_walk_as_walk": "0/10 (0.0%)",
+     "walk_recall": "6/6 (100.0%)",
+     "readable_acc_committed": "65/73 (89.0%)",
+     "abstain": "19/100 (19.0%)",
+     "dark_on_unlit": "7/15 (46.7%)"
+    },
+    "other-neighbour": {
+     "n": 586,
+     "false_walk": "42/586 (7.2%)",
+     "dont_walk_as_walk": "1/57 (1.8%)",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "331/396 (83.6%)",
+     "abstain": "126/586 (21.5%)",
+     "dark_on_unlit": "38/102 (37.3%)"
+    },
+    "walk-neighbour": {
+     "n": 23,
+     "false_walk": "1/23 (4.3%)",
+     "dont_walk_as_walk": "0/9 (0.0%)",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "10/12 (83.3%)",
+     "abstain": "6/23 (26.1%)",
+     "dark_on_unlit": "4/9 (44.4%)"
+    },
+    "walk-target-w-neighbour": {
+     "n": 23,
+     "false_walk": "0/0",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "15/23 (65.2%)",
+     "readable_acc_committed": "15/22 (68.2%)",
+     "abstain": "1/23 (4.3%)",
+     "dark_on_unlit": "0/0"
+    }
+   },
+   "C": {
+    "all": {
+     "n": 732,
+     "false_walk": "38/703 (5.4%)",
+     "dont_walk_as_walk": "2/76 (2.6%)",
+     "walk_recall": "21/29 (72.4%)",
+     "readable_acc_committed": "385/447 (86.1%)",
+     "abstain": "222/732 (30.3%)",
+     "dark_on_unlit": "63/126 (50.0%)"
+    },
+    "isolated": {
+     "n": 100,
+     "false_walk": "2/94 (2.1%)",
+     "dont_walk_as_walk": "0/10 (0.0%)",
+     "walk_recall": "6/6 (100.0%)",
+     "readable_acc_committed": "62/70 (88.6%)",
+     "abstain": "23/100 (23.0%)",
+     "dark_on_unlit": "8/15 (53.3%)"
+    },
+    "other-neighbour": {
+     "n": 586,
+     "false_walk": "34/586 (5.8%)",
+     "dont_walk_as_walk": "2/57 (3.5%)",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "299/348 (85.9%)",
+     "abstain": "186/586 (31.7%)",
+     "dark_on_unlit": "50/102 (49.0%)"
+    },
+    "walk-neighbour": {
+     "n": 23,
+     "false_walk": "2/23 (8.7%)",
+     "dont_walk_as_walk": "0/9 (0.0%)",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "9/11 (81.8%)",
+     "abstain": "8/23 (34.8%)",
+     "dark_on_unlit": "5/9 (55.6%)"
+    },
+    "walk-target-w-neighbour": {
+     "n": 23,
+     "false_walk": "0/0",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "15/23 (65.2%)",
+     "readable_acc_committed": "15/18 (83.3%)",
+     "abstain": "5/23 (21.7%)",
+     "dark_on_unlit": "0/0"
+    }
+   },
+   "D": {
+    "all": {
+     "n": 732,
+     "false_walk": "32/703 (4.6%)",
+     "dont_walk_as_walk": "2/76 (2.6%)",
+     "walk_recall": "19/29 (65.5%)",
+     "readable_acc_committed": "406/506 (80.2%)",
+     "abstain": "152/732 (20.8%)",
+     "dark_on_unlit": "51/126 (40.5%)"
+    },
+    "isolated": {
+     "n": 100,
+     "false_walk": "2/94 (2.1%)",
+     "dont_walk_as_walk": "0/10 (0.0%)",
+     "walk_recall": "5/6 (83.3%)",
+     "readable_acc_committed": "59/77 (76.6%)",
+     "abstain": "13/100 (13.0%)",
+     "dark_on_unlit": "5/15 (33.3%)"
+    },
+    "other-neighbour": {
+     "n": 586,
+     "false_walk": "28/586 (4.8%)",
+     "dont_walk_as_walk": "2/57 (3.5%)",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "324/399 (81.2%)",
+     "abstain": "127/586 (21.7%)",
+     "dark_on_unlit": "41/102 (40.2%)"
+    },
+    "walk-neighbour": {
+     "n": 23,
+     "false_walk": "2/23 (8.7%)",
+     "dont_walk_as_walk": "0/9 (0.0%)",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "9/11 (81.8%)",
+     "abstain": "8/23 (34.8%)",
+     "dark_on_unlit": "5/9 (55.6%)"
+    },
+    "walk-target-w-neighbour": {
+     "n": 23,
+     "false_walk": "0/0",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "14/23 (60.9%)",
+     "readable_acc_committed": "14/19 (73.7%)",
+     "abstain": "4/23 (17.4%)",
+     "dark_on_unlit": "0/0"
+    }
+   },
+   "E": {
+    "all": {
+     "n": 732,
+     "false_walk": "39/703 (5.5%)",
+     "dont_walk_as_walk": "2/76 (2.6%)",
+     "walk_recall": "21/29 (72.4%)",
+     "readable_acc_committed": "423/517 (81.8%)",
+     "abstain": "123/732 (16.8%)",
+     "dark_on_unlit": "34/126 (27.0%)"
+    },
+    "isolated": {
+     "n": 100,
+     "false_walk": "3/94 (3.2%)",
+     "dont_walk_as_walk": "0/10 (0.0%)",
+     "walk_recall": "6/6 (100.0%)",
+     "readable_acc_committed": "62/74 (83.8%)",
+     "abstain": "17/100 (17.0%)",
+     "dark_on_unlit": "6/15 (40.0%)"
+    },
+    "other-neighbour": {
+     "n": 586,
+     "false_walk": "34/586 (5.8%)",
+     "dont_walk_as_walk": "0/57 (0.0%)",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "336/410 (82.0%)",
+     "abstain": "96/586 (16.4%)",
+     "dark_on_unlit": "22/102 (21.6%)"
+    },
+    "walk-neighbour": {
+     "n": 23,
+     "false_walk": "2/23 (8.7%)",
+     "dont_walk_as_walk": "2/9 (22.2%)",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "10/13 (76.9%)",
+     "abstain": "7/23 (30.4%)",
+     "dark_on_unlit": "6/9 (66.7%)"
+    },
+    "walk-target-w-neighbour": {
+     "n": 23,
+     "false_walk": "0/0",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "15/23 (65.2%)",
+     "readable_acc_committed": "15/20 (75.0%)",
+     "abstain": "3/23 (13.0%)",
+     "dark_on_unlit": "0/0"
+    }
+   }
+  }
+ },
+ "det": {
+  "all": {
+   "A": {
+    "all": {
+     "n": 600,
+     "false_walk": "163/377 (43.2%)",
+     "dont_walk_as_walk": "1/25 (4.0%)",
+     "walk_recall": "205/223 (91.9%)",
+     "readable_acc_committed": "227/241 (94.2%)",
+     "abstain": "49/600 (8.2%)",
+     "dark_on_unlit": "1/2 (50.0%)"
+    },
+    "fp_near_walk": {
+     "n": 250,
+     "false_walk": "158/250 (63.2%)",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "0/0",
+     "abstain": "20/250 (8.0%)",
+     "dark_on_unlit": "0/0"
+    },
+    "fp_other": {
+     "n": 100,
+     "false_walk": "4/100 (4.0%)",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "0/0",
+     "abstain": "21/100 (21.0%)",
+     "dark_on_unlit": "0/0"
+    },
+    "loose_on_walk": {
+     "n": 150,
+     "false_walk": "0/0",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "136/150 (90.7%)",
+     "readable_acc_committed": "136/145 (93.8%)",
+     "abstain": "5/150 (3.3%)",
+     "dark_on_unlit": "0/0"
+    },
+    "on_gt": {
+     "n": 100,
+     "false_walk": "1/27 (3.7%)",
+     "dont_walk_as_walk": "1/25 (4.0%)",
+     "walk_recall": "69/73 (94.5%)",
+     "readable_acc_committed": "91/96 (94.8%)",
+     "abstain": "3/100 (3.0%)",
+     "dark_on_unlit": "1/2 (50.0%)"
+    }
+   },
+   "B": {
+    "all": {
+     "n": 600,
+     "false_walk": "81/377 (21.5%)",
+     "dont_walk_as_walk": "0/25 (0.0%)",
+     "walk_recall": "199/223 (89.2%)",
+     "readable_acc_committed": "220/237 (92.8%)",
+     "abstain": "118/600 (19.7%)",
+     "dark_on_unlit": "1/2 (50.0%)"
+    },
+    "fp_near_walk": {
+     "n": 250,
+     "false_walk": "76/250 (30.4%)",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "0/0",
+     "abstain": "72/250 (28.8%)",
+     "dark_on_unlit": "0/0"
+    },
+    "fp_other": {
+     "n": 100,
+     "false_walk": "5/100 (5.0%)",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "0/0",
+     "abstain": "34/100 (34.0%)",
+     "dark_on_unlit": "0/0"
+    },
+    "loose_on_walk": {
+     "n": 150,
+     "false_walk": "0/0",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "133/150 (88.7%)",
+     "readable_acc_committed": "133/144 (92.4%)",
+     "abstain": "6/150 (4.0%)",
+     "dark_on_unlit": "0/0"
+    },
+    "on_gt": {
+     "n": 100,
+     "false_walk": "0/27 (0.0%)",
+     "dont_walk_as_walk": "0/25 (0.0%)",
+     "walk_recall": "66/73 (90.4%)",
+     "readable_acc_committed": "87/93 (93.5%)",
+     "abstain": "6/100 (6.0%)",
+     "dark_on_unlit": "1/2 (50.0%)"
+    }
+   },
+   "C": {
+    "all": {
+     "n": 600,
+     "false_walk": "49/377 (13.0%)",
+     "dont_walk_as_walk": "0/25 (0.0%)",
+     "walk_recall": "198/223 (88.8%)",
+     "readable_acc_committed": "219/239 (91.6%)",
+     "abstain": "150/600 (25.0%)",
+     "dark_on_unlit": "2/2 (100.0%)"
+    },
+    "fp_near_walk": {
+     "n": 250,
+     "false_walk": "42/250 (16.8%)",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "0/0",
+     "abstain": "104/250 (41.6%)",
+     "dark_on_unlit": "0/0"
+    },
+    "fp_other": {
+     "n": 100,
+     "false_walk": "7/100 (7.0%)",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "0/0",
+     "abstain": "35/100 (35.0%)",
+     "dark_on_unlit": "0/0"
+    },
+    "loose_on_walk": {
+     "n": 150,
+     "false_walk": "0/0",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "130/150 (86.7%)",
+     "readable_acc_committed": "130/144 (90.3%)",
+     "abstain": "6/150 (4.0%)",
+     "dark_on_unlit": "0/0"
+    },
+    "on_gt": {
+     "n": 100,
+     "false_walk": "0/27 (0.0%)",
+     "dont_walk_as_walk": "0/25 (0.0%)",
+     "walk_recall": "68/73 (93.2%)",
+     "readable_acc_committed": "89/95 (93.7%)",
+     "abstain": "5/100 (5.0%)",
+     "dark_on_unlit": "2/2 (100.0%)"
+    }
+   },
+   "D": {
+    "all": {
+     "n": 600,
+     "false_walk": "83/377 (22.0%)",
+     "dont_walk_as_walk": "0/25 (0.0%)",
+     "walk_recall": "198/223 (88.8%)",
+     "readable_acc_committed": "219/242 (90.5%)",
+     "abstain": "129/600 (21.5%)",
+     "dark_on_unlit": "2/2 (100.0%)"
+    },
+    "fp_near_walk": {
+     "n": 250,
+     "false_walk": "82/250 (32.8%)",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "0/0",
+     "abstain": "89/250 (35.6%)",
+     "dark_on_unlit": "0/0"
+    },
+    "fp_other": {
+     "n": 100,
+     "false_walk": "1/100 (1.0%)",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "0/0",
+     "abstain": "32/100 (32.0%)",
+     "dark_on_unlit": "0/0"
+    },
+    "loose_on_walk": {
+     "n": 150,
+     "false_walk": "0/0",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "129/150 (86.0%)",
+     "readable_acc_committed": "129/146 (88.4%)",
+     "abstain": "4/150 (2.7%)",
+     "dark_on_unlit": "0/0"
+    },
+    "on_gt": {
+     "n": 100,
+     "false_walk": "0/27 (0.0%)",
+     "dont_walk_as_walk": "0/25 (0.0%)",
+     "walk_recall": "69/73 (94.5%)",
+     "readable_acc_committed": "90/96 (93.8%)",
+     "abstain": "4/100 (4.0%)",
+     "dark_on_unlit": "2/2 (100.0%)"
+    }
+   },
+   "E": {
+    "all": {
+     "n": 600,
+     "false_walk": "142/377 (37.7%)",
+     "dont_walk_as_walk": "0/25 (0.0%)",
+     "walk_recall": "202/223 (90.6%)",
+     "readable_acc_committed": "223/241 (92.5%)",
+     "abstain": "69/600 (11.5%)",
+     "dark_on_unlit": "1/2 (50.0%)"
+    },
+    "fp_near_walk": {
+     "n": 250,
+     "false_walk": "138/250 (55.2%)",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "0/0",
+     "abstain": "33/250 (13.2%)",
+     "dark_on_unlit": "0/0"
+    },
+    "fp_other": {
+     "n": 100,
+     "false_walk": "4/100 (4.0%)",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "0/0",
+     "abstain": "28/100 (28.0%)",
+     "dark_on_unlit": "0/0"
+    },
+    "loose_on_walk": {
+     "n": 150,
+     "false_walk": "0/0",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "135/150 (90.0%)",
+     "readable_acc_committed": "135/146 (92.5%)",
+     "abstain": "4/150 (2.7%)",
+     "dark_on_unlit": "0/0"
+    },
+    "on_gt": {
+     "n": 100,
+     "false_walk": "0/27 (0.0%)",
+     "dont_walk_as_walk": "0/25 (0.0%)",
+     "walk_recall": "67/73 (91.8%)",
+     "readable_acc_committed": "88/95 (92.6%)",
+     "abstain": "4/100 (4.0%)",
+     "dark_on_unlit": "1/2 (50.0%)"
+    }
+   }
+  },
+  "roboflow_pedlight": {
+   "A": {
+    "all": {
+     "n": 525,
+     "false_walk": "162/304 (53.3%)",
+     "dont_walk_as_walk": "1/16 (6.2%)",
+     "walk_recall": "203/221 (91.9%)",
+     "readable_acc_committed": "218/230 (94.8%)",
+     "abstain": "34/525 (6.5%)",
+     "dark_on_unlit": "0/0"
+    },
+    "fp_near_walk": {
+     "n": 249,
+     "false_walk": "158/249 (63.5%)",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "0/0",
+     "abstain": "20/249 (8.0%)",
+     "dark_on_unlit": "0/0"
+    },
+    "fp_other": {
+     "n": 39,
+     "false_walk": "3/39 (7.7%)",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "0/0",
+     "abstain": "7/39 (17.9%)",
+     "dark_on_unlit": "0/0"
+    },
+    "loose_on_walk": {
+     "n": 148,
+     "false_walk": "0/0",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "134/148 (90.5%)",
+     "readable_acc_committed": "134/143 (93.7%)",
+     "abstain": "5/148 (3.4%)",
+     "dark_on_unlit": "0/0"
+    },
+    "on_gt": {
+     "n": 89,
+     "false_walk": "1/16 (6.2%)",
+     "dont_walk_as_walk": "1/16 (6.2%)",
+     "walk_recall": "69/73 (94.5%)",
+     "readable_acc_committed": "84/87 (96.6%)",
+     "abstain": "2/89 (2.2%)",
+     "dark_on_unlit": "0/0"
+    }
+   },
+   "B": {
+    "all": {
+     "n": 525,
+     "false_walk": "79/304 (26.0%)",
+     "dont_walk_as_walk": "0/16 (0.0%)",
+     "walk_recall": "197/221 (89.1%)",
+     "readable_acc_committed": "213/226 (94.2%)",
+     "abstain": "99/525 (18.9%)",
+     "dark_on_unlit": "0/0"
+    },
+    "fp_near_walk": {
+     "n": 249,
+     "false_walk": "76/249 (30.5%)",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "0/0",
+     "abstain": "72/249 (28.9%)",
+     "dark_on_unlit": "0/0"
+    },
+    "fp_other": {
+     "n": 39,
+     "false_walk": "3/39 (7.7%)",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "0/0",
+     "abstain": "16/39 (41.0%)",
+     "dark_on_unlit": "0/0"
+    },
+    "loose_on_walk": {
+     "n": 148,
+     "false_walk": "0/0",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "131/148 (88.5%)",
+     "readable_acc_committed": "131/142 (92.3%)",
+     "abstain": "6/148 (4.1%)",
+     "dark_on_unlit": "0/0"
+    },
+    "on_gt": {
+     "n": 89,
+     "false_walk": "0/16 (0.0%)",
+     "dont_walk_as_walk": "0/16 (0.0%)",
+     "walk_recall": "66/73 (90.4%)",
+     "readable_acc_committed": "82/84 (97.6%)",
+     "abstain": "5/89 (5.6%)",
+     "dark_on_unlit": "0/0"
+    }
+   },
+   "C": {
+    "all": {
+     "n": 525,
+     "false_walk": "47/304 (15.5%)",
+     "dont_walk_as_walk": "0/16 (0.0%)",
+     "walk_recall": "197/221 (89.1%)",
+     "readable_acc_committed": "213/228 (93.4%)",
+     "abstain": "129/525 (24.6%)",
+     "dark_on_unlit": "0/0"
+    },
+    "fp_near_walk": {
+     "n": 249,
+     "false_walk": "42/249 (16.9%)",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "0/0",
+     "abstain": "103/249 (41.4%)",
+     "dark_on_unlit": "0/0"
+    },
+    "fp_other": {
+     "n": 39,
+     "false_walk": "5/39 (12.8%)",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "0/0",
+     "abstain": "17/39 (43.6%)",
+     "dark_on_unlit": "0/0"
+    },
+    "loose_on_walk": {
+     "n": 148,
+     "false_walk": "0/0",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "129/148 (87.2%)",
+     "readable_acc_committed": "129/142 (90.8%)",
+     "abstain": "6/148 (4.1%)",
+     "dark_on_unlit": "0/0"
+    },
+    "on_gt": {
+     "n": 89,
+     "false_walk": "0/16 (0.0%)",
+     "dont_walk_as_walk": "0/16 (0.0%)",
+     "walk_recall": "68/73 (93.2%)",
+     "readable_acc_committed": "84/86 (97.7%)",
+     "abstain": "3/89 (3.4%)",
+     "dark_on_unlit": "0/0"
+    }
+   },
+   "D": {
+    "all": {
+     "n": 525,
+     "false_walk": "82/304 (27.0%)",
+     "dont_walk_as_walk": "0/16 (0.0%)",
+     "walk_recall": "196/221 (88.7%)",
+     "readable_acc_committed": "211/231 (91.3%)",
+     "abstain": "108/525 (20.6%)",
+     "dark_on_unlit": "0/0"
+    },
+    "fp_near_walk": {
+     "n": 249,
+     "false_walk": "82/249 (32.9%)",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "0/0",
+     "abstain": "88/249 (35.3%)",
+     "dark_on_unlit": "0/0"
+    },
+    "fp_other": {
+     "n": 39,
+     "false_walk": "0/39 (0.0%)",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "0/0",
+     "abstain": "14/39 (35.9%)",
+     "dark_on_unlit": "0/0"
+    },
+    "loose_on_walk": {
+     "n": 148,
+     "false_walk": "0/0",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "127/148 (85.8%)",
+     "readable_acc_committed": "127/144 (88.2%)",
+     "abstain": "4/148 (2.7%)",
+     "dark_on_unlit": "0/0"
+    },
+    "on_gt": {
+     "n": 89,
+     "false_walk": "0/16 (0.0%)",
+     "dont_walk_as_walk": "0/16 (0.0%)",
+     "walk_recall": "69/73 (94.5%)",
+     "readable_acc_committed": "84/87 (96.6%)",
+     "abstain": "2/89 (2.2%)",
+     "dark_on_unlit": "0/0"
+    }
+   },
+   "E": {
+    "all": {
+     "n": 525,
+     "false_walk": "140/304 (46.1%)",
+     "dont_walk_as_walk": "0/16 (0.0%)",
+     "walk_recall": "200/221 (90.5%)",
+     "readable_acc_committed": "215/230 (93.5%)",
+     "abstain": "53/525 (10.1%)",
+     "dark_on_unlit": "0/0"
+    },
+    "fp_near_walk": {
+     "n": 249,
+     "false_walk": "138/249 (55.4%)",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "0/0",
+     "abstain": "32/249 (12.9%)",
+     "dark_on_unlit": "0/0"
+    },
+    "fp_other": {
+     "n": 39,
+     "false_walk": "2/39 (5.1%)",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "0/0",
+     "abstain": "14/39 (35.9%)",
+     "dark_on_unlit": "0/0"
+    },
+    "loose_on_walk": {
+     "n": 148,
+     "false_walk": "0/0",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "133/148 (89.9%)",
+     "readable_acc_committed": "133/144 (92.4%)",
+     "abstain": "4/148 (2.7%)",
+     "dark_on_unlit": "0/0"
+    },
+    "on_gt": {
+     "n": 89,
+     "false_walk": "0/16 (0.0%)",
+     "dont_walk_as_walk": "0/16 (0.0%)",
+     "walk_recall": "67/73 (91.8%)",
+     "readable_acc_committed": "82/86 (95.3%)",
+     "abstain": "3/89 (3.4%)",
+     "dark_on_unlit": "0/0"
+    }
+   }
+  },
+  "tlony": {
+   "A": {
+    "all": {
+     "n": 75,
+     "false_walk": "1/73 (1.4%)",
+     "dont_walk_as_walk": "0/9 (0.0%)",
+     "walk_recall": "2/2 (100.0%)",
+     "readable_acc_committed": "9/11 (81.8%)",
+     "abstain": "15/75 (20.0%)",
+     "dark_on_unlit": "1/2 (50.0%)"
+    },
+    "fp_near_walk": {
+     "n": 1,
+     "false_walk": "0/1 (0.0%)",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "0/0",
+     "abstain": "0/1 (0.0%)",
+     "dark_on_unlit": "0/0"
+    },
+    "fp_other": {
+     "n": 61,
+     "false_walk": "1/61 (1.6%)",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "0/0",
+     "abstain": "14/61 (23.0%)",
+     "dark_on_unlit": "0/0"
+    },
+    "loose_on_walk": {
+     "n": 2,
+     "false_walk": "0/0",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "2/2 (100.0%)",
+     "readable_acc_committed": "2/2 (100.0%)",
+     "abstain": "0/2 (0.0%)",
+     "dark_on_unlit": "0/0"
+    },
+    "on_gt": {
+     "n": 11,
+     "false_walk": "0/11 (0.0%)",
+     "dont_walk_as_walk": "0/9 (0.0%)",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "7/9 (77.8%)",
+     "abstain": "1/11 (9.1%)",
+     "dark_on_unlit": "1/2 (50.0%)"
+    }
+   },
+   "B": {
+    "all": {
+     "n": 75,
+     "false_walk": "2/73 (2.7%)",
+     "dont_walk_as_walk": "0/9 (0.0%)",
+     "walk_recall": "2/2 (100.0%)",
+     "readable_acc_committed": "7/11 (63.6%)",
+     "abstain": "19/75 (25.3%)",
+     "dark_on_unlit": "1/2 (50.0%)"
+    },
+    "fp_near_walk": {
+     "n": 1,
+     "false_walk": "0/1 (0.0%)",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "0/0",
+     "abstain": "0/1 (0.0%)",
+     "dark_on_unlit": "0/0"
+    },
+    "fp_other": {
+     "n": 61,
+     "false_walk": "2/61 (3.3%)",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "0/0",
+     "abstain": "18/61 (29.5%)",
+     "dark_on_unlit": "0/0"
+    },
+    "loose_on_walk": {
+     "n": 2,
+     "false_walk": "0/0",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "2/2 (100.0%)",
+     "readable_acc_committed": "2/2 (100.0%)",
+     "abstain": "0/2 (0.0%)",
+     "dark_on_unlit": "0/0"
+    },
+    "on_gt": {
+     "n": 11,
+     "false_walk": "0/11 (0.0%)",
+     "dont_walk_as_walk": "0/9 (0.0%)",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "5/9 (55.6%)",
+     "abstain": "1/11 (9.1%)",
+     "dark_on_unlit": "1/2 (50.0%)"
+    }
+   },
+   "C": {
+    "all": {
+     "n": 75,
+     "false_walk": "2/73 (2.7%)",
+     "dont_walk_as_walk": "0/9 (0.0%)",
+     "walk_recall": "1/2 (50.0%)",
+     "readable_acc_committed": "6/11 (54.5%)",
+     "abstain": "21/75 (28.0%)",
+     "dark_on_unlit": "2/2 (100.0%)"
+    },
+    "fp_near_walk": {
+     "n": 1,
+     "false_walk": "0/1 (0.0%)",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "0/0",
+     "abstain": "1/1 (100.0%)",
+     "dark_on_unlit": "0/0"
+    },
+    "fp_other": {
+     "n": 61,
+     "false_walk": "2/61 (3.3%)",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "0/0",
+     "abstain": "18/61 (29.5%)",
+     "dark_on_unlit": "0/0"
+    },
+    "loose_on_walk": {
+     "n": 2,
+     "false_walk": "0/0",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "1/2 (50.0%)",
+     "readable_acc_committed": "1/2 (50.0%)",
+     "abstain": "0/2 (0.0%)",
+     "dark_on_unlit": "0/0"
+    },
+    "on_gt": {
+     "n": 11,
+     "false_walk": "0/11 (0.0%)",
+     "dont_walk_as_walk": "0/9 (0.0%)",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "5/9 (55.6%)",
+     "abstain": "2/11 (18.2%)",
+     "dark_on_unlit": "2/2 (100.0%)"
+    }
+   },
+   "D": {
+    "all": {
+     "n": 75,
+     "false_walk": "1/73 (1.4%)",
+     "dont_walk_as_walk": "0/9 (0.0%)",
+     "walk_recall": "2/2 (100.0%)",
+     "readable_acc_committed": "8/11 (72.7%)",
+     "abstain": "21/75 (28.0%)",
+     "dark_on_unlit": "2/2 (100.0%)"
+    },
+    "fp_near_walk": {
+     "n": 1,
+     "false_walk": "0/1 (0.0%)",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "0/0",
+     "abstain": "1/1 (100.0%)",
+     "dark_on_unlit": "0/0"
+    },
+    "fp_other": {
+     "n": 61,
+     "false_walk": "1/61 (1.6%)",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "0/0",
+     "abstain": "18/61 (29.5%)",
+     "dark_on_unlit": "0/0"
+    },
+    "loose_on_walk": {
+     "n": 2,
+     "false_walk": "0/0",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "2/2 (100.0%)",
+     "readable_acc_committed": "2/2 (100.0%)",
+     "abstain": "0/2 (0.0%)",
+     "dark_on_unlit": "0/0"
+    },
+    "on_gt": {
+     "n": 11,
+     "false_walk": "0/11 (0.0%)",
+     "dont_walk_as_walk": "0/9 (0.0%)",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "6/9 (66.7%)",
+     "abstain": "2/11 (18.2%)",
+     "dark_on_unlit": "2/2 (100.0%)"
+    }
+   },
+   "E": {
+    "all": {
+     "n": 75,
+     "false_walk": "2/73 (2.7%)",
+     "dont_walk_as_walk": "0/9 (0.0%)",
+     "walk_recall": "2/2 (100.0%)",
+     "readable_acc_committed": "8/11 (72.7%)",
+     "abstain": "16/75 (21.3%)",
+     "dark_on_unlit": "1/2 (50.0%)"
+    },
+    "fp_near_walk": {
+     "n": 1,
+     "false_walk": "0/1 (0.0%)",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "0/0",
+     "abstain": "1/1 (100.0%)",
+     "dark_on_unlit": "0/0"
+    },
+    "fp_other": {
+     "n": 61,
+     "false_walk": "2/61 (3.3%)",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "0/0",
+     "abstain": "14/61 (23.0%)",
+     "dark_on_unlit": "0/0"
+    },
+    "loose_on_walk": {
+     "n": 2,
+     "false_walk": "0/0",
+     "dont_walk_as_walk": "0/0",
+     "walk_recall": "2/2 (100.0%)",
+     "readable_acc_committed": "2/2 (100.0%)",
+     "abstain": "0/2 (0.0%)",
+     "dark_on_unlit": "0/0"
+    },
+    "on_gt": {
+     "n": 11,
+     "false_walk": "0/11 (0.0%)",
+     "dont_walk_as_walk": "0/9 (0.0%)",
+     "walk_recall": "0/0",
+     "readable_acc_committed": "6/9 (66.7%)",
+     "abstain": "1/11 (9.1%)",
+     "dark_on_unlit": "1/2 (50.0%)"
+    }
+   }
+  }
+ },
+ "flips_vs_A": {
+  "gt:walk-neighbour:B": {
+   "walk_in_A_not_in_variant": 5,
+   "walk_in_variant_not_in_A": 0,
+   "n": 57
+  },
+  "gt:walk-neighbour:C": {
+   "walk_in_A_not_in_variant": 6,
+   "walk_in_variant_not_in_A": 2,
+   "n": 57
+  },
+  "gt:walk-neighbour:D": {
+   "walk_in_A_not_in_variant": 5,
+   "walk_in_variant_not_in_A": 1,
+   "n": 57
+  },
+  "gt:walk-neighbour:E": {
+   "walk_in_A_not_in_variant": 4,
+   "walk_in_variant_not_in_A": 0,
+   "n": 57
+  },
+  "det:fp_near_walk:B": {
+   "walk_in_A_not_in_variant": 91,
+   "walk_in_variant_not_in_A": 9,
+   "n": 250
+  },
+  "det:fp_near_walk:C": {
+   "walk_in_A_not_in_variant": 119,
+   "walk_in_variant_not_in_A": 3,
+   "n": 250
+  },
+  "det:fp_near_walk:D": {
+   "walk_in_A_not_in_variant": 78,
+   "walk_in_variant_not_in_A": 2,
+   "n": 250
+  },
+  "det:fp_near_walk:E": {
+   "walk_in_A_not_in_variant": 23,
+   "walk_in_variant_not_in_A": 3,
+   "n": 250
+  }
+ }
+}

@@ -1,0 +1,68 @@
+[
+ {
+  "period_s": 0.5,
+  "classifier_error": 0.0,
+  "trials": 100,
+  "flashing_visible_in_trials": "100/100",
+  "dark_frames_wrongly_filled_as_steady_dont_walk": "162/5018 (3.2%)",
+  "flash_frames_assigned_walk": 0,
+  "nonwalk_frames_assigned_walk_whole_track": 0,
+  "intervals_in_10s_flashing_median": 41,
+  "classifier_calls_per_200_frames_median": 85
+ },
+ {
+  "period_s": 0.5,
+  "classifier_error": 0.05,
+  "trials": 100,
+  "flashing_visible_in_trials": "100/100",
+  "dark_frames_wrongly_filled_as_steady_dont_walk": "235/4927 (4.8%)",
+  "flash_frames_assigned_walk": 74,
+  "nonwalk_frames_assigned_walk_whole_track": 90,
+  "intervals_in_10s_flashing_median": 42,
+  "classifier_calls_per_200_frames_median": 91
+ },
+ {
+  "period_s": 0.5,
+  "classifier_error": 0.1,
+  "trials": 100,
+  "flashing_visible_in_trials": "100/100",
+  "dark_frames_wrongly_filled_as_steady_dont_walk": "244/5099 (4.8%)",
+  "flash_frames_assigned_walk": 192,
+  "nonwalk_frames_assigned_walk_whole_track": 250,
+  "intervals_in_10s_flashing_median": 46,
+  "classifier_calls_per_200_frames_median": 97
+ },
+ {
+  "period_s": 0.2,
+  "classifier_error": 0.0,
+  "trials": 100,
+  "flashing_visible_in_trials": "100/100",
+  "dark_frames_wrongly_filled_as_steady_dont_walk": "10/5026 (0.2%)",
+  "flash_frames_assigned_walk": 0,
+  "nonwalk_frames_assigned_walk_whole_track": 0,
+  "intervals_in_10s_flashing_median": 51,
+  "classifier_calls_per_200_frames_median": 121
+ },
+ {
+  "period_s": 0.2,
+  "classifier_error": 0.05,
+  "trials": 100,
+  "flashing_visible_in_trials": "100/100",
+  "dark_frames_wrongly_filled_as_steady_dont_walk": "24/5077 (0.5%)",
+  "flash_frames_assigned_walk": 95,
+  "nonwalk_frames_assigned_walk_whole_track": 123,
+  "intervals_in_10s_flashing_median": 52,
+  "classifier_calls_per_200_frames_median": 128
+ },
+ {
+  "period_s": 0.2,
+  "classifier_error": 0.1,
+  "trials": 100,
+  "flashing_visible_in_trials": "100/100",
+  "dark_frames_wrongly_filled_as_steady_dont_walk": "23/4978 (0.5%)",
+  "flash_frames_assigned_walk": 175,
+  "nonwalk_frames_assigned_walk_whole_track": 246,
+  "intervals_in_10s_flashing_median": 54,
+  "classifier_calls_per_200_frames_median": 135
+ }
+]

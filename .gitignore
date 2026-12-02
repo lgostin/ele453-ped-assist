@@ -59,3 +59,18 @@ xcuserdata/
 # per-developer signing (team id, bundle id) and the macOS Core ML conversion venv
 deployment/ios/Config/Signing.local.xcconfig
 .venv-coreml/
+
+# ---------------------------------------------------------------- offline auto-annotation tooling (data/autoannot)
+# Environments, model caches, weights, decoded frames and inference outputs stay local.
+/data/autoannot/site.json
+/data/autoannot/.venv/
+/data/autoannot/cache/
+/data/autoannot/tools/
+/data/autoannot/weights/
+/data/autoannot/work/
+/data/autoannot/runs/
+/data/autoannot/proxy/
+/data/autoannot/pilot/
+/data/autoannot/logs/
+/data/autoannot/vendor/
+/data/autoannot/mobileclip*.ts

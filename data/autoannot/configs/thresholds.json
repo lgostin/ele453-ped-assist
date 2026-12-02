@@ -1,0 +1,135 @@
+{
+ "note": "Per-teacher, per-class proposal thresholds: best-F1 score threshold on the public GuideCaneOD proxy (runs/proxy3a/eval.json), clamped to [0.20, 0.45] to favour completeness; 0.30 where the proxy has no labels (dog, trash_bin, fire_hydrant). proxy_recall: recall / precision at that best-F1 point on the proxy, NOT measured on our footage.",
+ "thresholds": {
+  "llmdet-large": {
+   "person": 0.45,
+   "two_wheeler": 0.45,
+   "vehicle": 0.45,
+   "dog": 0.3,
+   "pole": 0.32,
+   "bollard": 0.2,
+   "cone_barrel": 0.45,
+   "barrier": 0.34,
+   "stairs": 0.44,
+   "trash_bin": 0.3,
+   "fire_hydrant": 0.3,
+   "tree": 0.45
+  },
+  "yoloe-26x": {
+   "person": 0.45,
+   "two_wheeler": 0.31,
+   "vehicle": 0.45,
+   "dog": 0.3,
+   "pole": 0.2,
+   "bollard": 0.2,
+   "cone_barrel": 0.45,
+   "barrier": 0.2,
+   "stairs": 0.2,
+   "trash_bin": 0.3,
+   "fire_hydrant": 0.3,
+   "tree": 0.2
+  }
+ },
+ "proxy_recall": {
+  "llmdet-large": {
+   "person": {
+    "recall": 0.752,
+    "precision": 0.537,
+    "n_gt": 105
+   },
+   "two_wheeler": {
+    "recall": 0.353,
+    "precision": 0.429,
+    "n_gt": 17
+   },
+   "vehicle": {
+    "recall": 0.727,
+    "precision": 0.603,
+    "n_gt": 165
+   },
+   "dog": "no proxy labels",
+   "pole": {
+    "recall": 0.455,
+    "precision": 0.072,
+    "n_gt": 231
+   },
+   "bollard": {
+    "recall": 0.198,
+    "precision": 0.052,
+    "n_gt": 248
+   },
+   "cone_barrel": {
+    "recall": 0.814,
+    "precision": 0.814,
+    "n_gt": 86
+   },
+   "barrier": {
+    "recall": 0.218,
+    "precision": 0.039,
+    "n_gt": 78
+   },
+   "stairs": {
+    "recall": 0.375,
+    "precision": 0.273,
+    "n_gt": 16
+   },
+   "trash_bin": "no proxy labels",
+   "fire_hydrant": "no proxy labels",
+   "tree": {
+    "recall": 0.149,
+    "precision": 0.109,
+    "n_gt": 148
+   }
+  },
+  "yoloe-26x": {
+   "person": {
+    "recall": 0.752,
+    "precision": 0.454,
+    "n_gt": 105
+   },
+   "two_wheeler": {
+    "recall": 0.941,
+    "precision": 0.271,
+    "n_gt": 17
+   },
+   "vehicle": {
+    "recall": 0.721,
+    "precision": 0.548,
+    "n_gt": 165
+   },
+   "dog": "no proxy labels",
+   "pole": {
+    "recall": 0.087,
+    "precision": 0.148,
+    "n_gt": 231
+   },
+   "bollard": {
+    "recall": 0.02,
+    "precision": 0.2,
+    "n_gt": 248
+   },
+   "cone_barrel": {
+    "recall": 0.849,
+    "precision": 0.839,
+    "n_gt": 86
+   },
+   "barrier": {
+    "recall": 0.128,
+    "precision": 0.07,
+    "n_gt": 78
+   },
+   "stairs": {
+    "recall": 0.25,
+    "precision": 0.286,
+    "n_gt": 16
+   },
+   "trash_bin": "no proxy labels",
+   "fire_hydrant": "no proxy labels",
+   "tree": {
+    "recall": 0.061,
+    "precision": 0.173,
+    "n_gt": 148
+   }
+  }
+ }
+}
