@@ -53,6 +53,7 @@ def main():
     ap.add_argument("--exclude", type=Path, help="CSV of images to leave out (see above)")
     ap.add_argument("--imgsz", type=int, default=640)
     ap.add_argument("--device", default="0")
+    ap.add_argument("--workers", type=int, default=8, help="DataLoader workers (results do not depend on it; ~2 GB each on Windows)")
     ap.add_argument("--data", type=Path, help="validate on this data.yaml's val list (default: the 3A manifest split)")
     ap.add_argument("--out", type=Path, default=REPO_ROOT / "artifacts" / "runs" / "hazards" / "val_3a")
     a = ap.parse_args()
@@ -74,7 +75,8 @@ def main():
         data.pop(k, None)
     (a.out / "data.yaml").write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
     r = YOLO(str(a.weights)).val(data=str(a.out / "data.yaml"), split="val", imgsz=a.imgsz, device=a.device,
-                                 project=str(a.out), name=a.split, exist_ok=True, plots=False, save_json=True)
+                                 workers=a.workers, project=str(a.out), name=a.split, exist_ok=True, plots=False,
+                                 save_json=True)
     names = r.names
     res = {"split": a.split, "weights": portable(a.weights), "imgsz": a.imgsz, "images": n_used, "images_in_split": n_all,
            "excluded_by": a.exclude.name if a.exclude else None,

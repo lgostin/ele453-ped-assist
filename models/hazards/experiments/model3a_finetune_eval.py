@@ -38,9 +38,10 @@ def run(e7, runs, data, out):
         if not weights.exists():
             print(f"[eval] missing {weights}; skipped")
             continue
-        cmd = [py, str(REPO / "scripts" / "guarded_run.py"), "--job-mem-gb", "16", "--gpu", "--log", str(out / f"{tag}_guard.csv"),
+        # 4 workers (~2 GB each on Windows); the validation result does not depend on the worker count
+        cmd = [py, str(REPO / "scripts" / "guarded_run.py"), "--job-mem-gb", "24", "--gpu", "--log", str(out / f"{tag}_guard.csv"),
                "--", py, str(REPO / "models" / "hazards" / "obstacles" / "val_3a.py"), "--weights", str(weights),
-               "--imgsz", "960", "--data", str(data), "--out", str(dest)]
+               "--imgsz", "960", "--workers", "4", "--data", str(data), "--out", str(dest)]
         code = subprocess.run(cmd, stdout=subprocess.DEVNULL).returncode
         print(f"[eval] {tag}: exit {code}", flush=True)
         if code != 0:
