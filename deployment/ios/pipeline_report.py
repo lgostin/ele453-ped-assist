@@ -12,6 +12,9 @@ Per model and for LiDAR, over the measured span (capture times of the first and 
 Per processed frame: the worker's busy fraction and the latency from capture to the end of all its work (models,
 LiDAR, Model 3's spatial step, scheduler and alerts). From the twice-a-second samples: camera rate, frames missed
 by ARKit and skipped by the worker during the span, memory, and the time spent in each thermal state.
+For walks (natural crossing mode, sustained runs): a per-minute profile (worst thermal state, memory, model rates,
+LiDAR runs with a ground reference) and, when crossing mode was not forced, whether each change of crossing mode
+(interpretation.csv) gave the next Model 1 / Model 2 runs the matching interval (6 / 4 frames on, 10 / 30 off).
 """
 from __future__ import annotations
 
@@ -34,6 +37,42 @@ def pct(values, qs=(50, 95)) -> dict:
     v = np.asarray(values, float)
     return {**{f"p{q}": round(float(np.percentile(v, q)), 2) for q in qs}, "max": round(float(v.max()), 2),
             "mean": round(float(v.mean()), 2)}
+
+
+THERMAL = ["nominal", "fair", "serious", "critical"]
+INTERVALS = {"model1": (10, 6), "model2": (30, 4)}     # (normal, crossing) frames, CrossingScheduler
+
+
+def profile(runs, samples, start, bin_s=60.0):
+    """Per bin of bin_s seconds: worst thermal state, memory max, crossing share, runs per second per model."""
+    out = []
+    for k in range(int(max((float(s["t"]) - start for s in samples), default=0) // bin_s) + 1):
+        lo, hi = start + k * bin_s, start + (k + 1) * bin_s
+        ss = [s for s in samples if lo <= float(s["t"]) < hi]
+        rs = [r for r in runs if lo <= float(r["capture_t"]) < hi]
+        if not ss:
+            continue
+        rates = {m: round(sum(r["model"] == m and r["outcome"] in ("completed", "ran", "skipped") for r in rs) / bin_s, 2)
+                 for m in sorted({r["model"] for r in rs})}
+        lidar = [r for r in rs if r["model"] == "lidar"]
+        out.append({"minute": k, "thermal_worst": max((s["thermal"] for s in ss), key=THERMAL.index),
+                    "footprint_mb_max": round(max(float(s["footprint_mb"]) for s in ss), 1),
+                    "crossing_fraction": round(sum(s["crossing"] == "1" for s in ss) / len(ss), 2), "runs_per_s": rates,
+                    "lidar_ground_fraction": round(sum(r["outcome"] == "ran" for r in lidar) / len(lidar), 2) if lidar else None})
+    return out
+
+
+def crossing_switches(runs, interp):
+    """Each change of crossing mode, and whether the next run of Models 1 and 2 used the matching interval."""
+    changes = [(float(b["capture_t"]), b["crossing"] == "1") for a, b in zip(interp, interp[1:]) if a["crossing"] != b["crossing"]]
+    ok = bad = 0
+    for t, on in changes:
+        for prefix, (normal, crossing) in INTERVALS.items():
+            nxt = next((r for r in runs if r["model"].startswith(prefix) and float(r["capture_t"]) > t), None)
+            if nxt is not None:
+                ok, bad = (ok + 1, bad) if int(nxt["every"]) == (crossing if on else normal) else (ok, bad + 1)
+    return {"changes": len(changes), "entered": sum(on for _, on in changes), "next_runs_matching": ok,
+            "next_runs_not_matching": bad}
 
 
 def summarise(folder: Path, warmup: float = 5.0) -> dict:
@@ -99,6 +138,10 @@ def summarise(folder: Path, warmup: float = 5.0) -> dict:
             "ms_model1_frames": pct([m for m, r in zip(ms, interp) if r["model1"] == "1"]),
             "ms_model2_frames": pct([m for m, r in zip(ms, interp) if r["model2"] == "1"]),
             "signal_states": {s: sum(r["signal_state"] == s for r in interp) for s in sorted({r["signal_state"] for r in interp})}}
+        if not meta.get("force_crossing"):
+            out["crossing_switches"] = crossing_switches(runs, interp)
+    if frames and samples:
+        out["profile_per_min"] = profile(runs, samples, start)
     return out
 
 

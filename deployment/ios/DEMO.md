@@ -8,22 +8,25 @@ Model 3 component: tracking, walking direction, the walking corridor and announc
 evidence of a free path, and a WALK signal or an empty corridor is never a reason to cross. A second person watches
 traffic; cross only as you normally would.
 
-**Current demonstration build (both phones): `artifacts/builds/ios-2026-12-01-panel/`** (`ea8c291`; git-ignored).
+**Rollback build, and the build on Lola's phone: `artifacts/builds/ios-2026-12-01-panel/`** (`ea8c291`; git-ignored). It was the demonstration build until the presentation candidate below.
 Release, all 13 compiled models, signed for Daniel's iPhone 16 Pro (UDID ending `FA801C`) and Lola's iPhone 14 Pro
 (`68201E`); the Personal Team profile **expires 8 December 2026, 16:43 UTC**, after which it must be rebuilt
-(`deployment/ios/README.md`, Builds for another iPhone). Installed on both phones on 1 December. Install or reinstall
+(`deployment/ios/README.md`, Builds for another iPhone). Installed on both phones on 1 December; Daniel's iPhone has run the candidate since the evening of 1 December. Install or reinstall
 with `sh deployment/ios/install_build.sh artifacts/builds/ios-2026-12-01-panel <device id>` (without the device id
 it only verifies). The script checks the signature strictly on a clean copy: the builds folder is synced by iCloud
 Drive, whose File Provider adds Finder metadata that a strict `codesign` check rejects in place (the signatures are
 intact; every build passes on a clean copy). Installing keeps the app's recordings; copy any new recordings off the
 phone first (`deployment/ios/README.md`, Recording). Lola's IPAs: `artifacts/handoffs/app_for_lola_20261201/`.
 
-**Candidate for staged device validation: `artifacts/builds/ios-2026-12-01-interp/`** (`c261866`, not installed).
-It adds the PR #7 interpretation, the seven speech gates with class restrictions, and the pole and LiDAR phrases; its
-models and catalog are byte-identical to the current build. It also has an IPA
-(`PedAssist-ios-2026-12-01-interp.ipa` with its SHA-256) and the same profile and expiry. It replaces the current build
-only after the acceptance procedure in `ACCEPTANCE.md` passes on a phone and each install is approved; until then
-`ios-2026-12-01-panel` stays the demonstration build and the fallback.
+**Current presentation candidate: `artifacts/builds/ios-2026-12-01-interp/`** (`c261866`). It adds the PR #7
+interpretation, the seven speech gates with class restrictions, and the pole and LiDAR phrases; its models and catalog
+are byte-identical to `ios-2026-12-01-panel`. It also has an IPA (`PedAssist-ios-2026-12-01-interp.ipa` with its SHA-256)
+and the same profile and expiry. Installed on Daniel's iPhone 16 Pro on 1 December (evening). Initial acceptance
+passed (`results/ios/device_acceptance_interp_v1/`). That run was an empty-scene benchmark, so it does not show the
+build to be faster or lighter than the panel build. The real-scene run and the staged speech-gate tests are still to
+do (`ACCEPTANCE.md` §5).
+**Rollback build: `ios-2026-12-01-panel`** (still on Lola's iPhone 14 Pro, which is not to be changed yet):
+`sh deployment/ios/install_build.sh artifacts/builds/ios-2026-12-01-panel <device id>`.
 
 Earlier builds, kept unchanged (all in `artifacts/builds/`): `ios-demo-2026-11-30` (tag `ios-demo-2026-11-30`, the
 stable Model 3 demo; profile until 7 December 2026), `-alerts`, `-lidar`, `-lidar30`, `-posefilter`, `-uifix`,

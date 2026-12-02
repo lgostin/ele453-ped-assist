@@ -102,6 +102,60 @@ accuracy figures.
 - If any criterion fails, reinstall the fallback with
   `sh deployment/ios/install_build.sh artifacts/builds/ios-2026-12-01-panel <UDID>`.
 
+## 5. Supplementary real-scene run (planned for 2 December)
+
+**Why.** The first benchmark (1 December, `results/ios/device_acceptance_interp_v1/`) met every numerical criterion, but
+in an empty scene: the camera was at the floor, LiDAR had no ground reference, and there were no signals or crosswalks.
+It shows neither real interpretation and LiDAR costs nor a speed or memory advantage over the panel build. This run
+measures them under real conditions, and it includes the staged speech-gate tests.
+
+**Setup.**
+- Phone **unplugged**, held as when walking (chest height, portrait, camera ahead), with ground and obstacles in view.
+- No `-force-crossing`: crossing mode switches naturally.
+- Speech on only during the gate tests.
+- Recording is off: the app's sensor recorder adds load. If a session is recorded anyway, it is new private data and
+  is registered (development / held out) before any use.
+
+**Steps.**
+1. At home, with the cable in:
+   - `xcrun devicectl device process launch --device <UDID> --terminate-existing -- edu.syr.ele453.pedassist.dev7d8521 -demo -pipeline-log -pipeline-seconds 2400`
+     (40 min, then the models stop by themselves);
+   - unplug and set Auto-Lock to Never. The demo keeps the screen awake.
+2. Optional but useful: start the iPhone's own screen recording (Control Center). It captures the panel and the app's
+   speech, as evidence of what was said. It is private: keep it local.
+3. **Sustained walk, at least 15 minutes continuously.** Ordinary pavement, then a route with:
+   - a marked crosswalk and a pedestrian signal (natural crossing mode);
+   - kerbs or steps;
+   - poles.
+
+   Avoid steep downhills (LiDAR v1 false drops at about 20 % and steeper). Note the time of each crosswalk approach.
+4. **Staged speech-gate tests**, `results/ios/device_acceptance_interp_v1/STAGED_TESTS.md`, rows 1–9:
+   - switch Speech on and **one** gate on in the panel's "Speech gates" (no cable needed);
+   - perform the scene and write down the time and what was heard;
+   - switch the gate off again before the next test;
+   - row 9 (every gate on) at a signalised crossing.
+5. Back home, with the cable in: `sh deployment/ios/collect_pipeline.sh <UDID> artifacts/benchmarks/pipeline_real_20261202`
+   copies the log and writes `summary.json`.
+
+**Criteria (fixed before the run).** The baseline is the 1 December charging run; unplugged differs, so these are
+reported side by side, not as a claim of speed or efficiency.
+
+| quantity (`summary.json`) | pass |
+|---|---|
+| rate per model, in each mode it ran in | within 2 % of nominal; delayed fraction ≤ 0.02 |
+| natural crossing mode (`crossing_switches`) | at least one entry at a real crosswalk or signal; every next Model 1 / Model 2 run after a change uses the matching interval (`next_runs_not_matching` = 0) |
+| interpretation p95, frames with Model 1 | ≤ 5 ms |
+| interpretation p95, all frames | ≤ 0.5 ms |
+| memory max over the run | ≤ 700 MB; last full minute minus first full minute (`profile_per_min`) ≤ 50 MB |
+| thermal | no `critical`; report the minute of the first `serious` and the fractions |
+| camera | delivery ≥ 29.5 Hz; longest stall < 1 s |
+| ARKit frames missed | ≤ 5 per 10 minutes |
+| LiDAR | ground reference on ≥ 50 % of outdoor walking runs (reported per minute) |
+| failed runs | 0 |
+| staged tests | each row's observation matches its expected column; any signal phrase heard is a failure |
+
+Report each criterion individually. A row without an observation stays NOT RUN.
+
 ## Known test status at `c261866`
 
 - **Swift:** 60 / 60 on the simulator with every data folder, none skipped.

@@ -2,7 +2,15 @@
 
 **Status: NOT RUN.** Each row needs a real observation by the tester. Nothing here is marked passed without one.
 
-**How to run one test.**
+**On the 2 December walk** (`deployment/ios/ACCEPTANCE.md` §5, phone unplugged):
+1. In the panel, switch **Speech** on and exactly **one** gate on under "Speech gates".
+2. Perform the scene, then write the time and what you heard in the row.
+3. Switch the gate off again before the next test.
+
+The iPhone's screen recording, if on, is the evidence of what was said; the pipeline log records the signal state and
+crossing mode.
+
+**With the cable at home**, the helper takes an app-side snapshot of one test:
 1. Run `sh deployment/ios/gate_test.sh <UDID> <gate> 90`.
 2. Switch **Speech** on in the panel, then perform the scene within the 90 s.
 3. The script snapshots `demo_status.json` to `artifacts/acceptance/gate_tests/`. The snapshot holds the gates the app
@@ -13,7 +21,7 @@
 slopes of about 20 % and steeper. The speech is a developer alert stream. It implies no collision avoidance or
 navigation safety.
 
-| # | gate | staged scene | expected (from ACCEPTANCE.md) | heard | app snapshot | result |
+| # | gate | staged scene | expected (from ACCEPTANCE.md) | time, heard | evidence | result |
 |---|---|---|---|---|---|---|
 | 1 | `none` | person, pole and a step in view, Speech on | nothing spoken; hazards listed with "gate off" | | | NOT RUN |
 | 2 | `model3a-people-vehicles` | a person steps into the corridor ahead | "Person ahead", once per track; nothing else | | | NOT RUN |
