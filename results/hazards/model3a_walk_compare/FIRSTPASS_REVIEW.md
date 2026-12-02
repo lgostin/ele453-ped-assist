@@ -6,7 +6,8 @@
 
 **What this is:**
 - **A subset:** a smaller first pass, drawn by `model3a_walk_firstpass.py` (rule in its docstring, seed 453) from the
-  existing caches and replays. No inference was run.
+  existing caches and replays. One moment gives one item: an event within 1.5 s of an item already chosen in the same
+  walk is skipped. No inference was run.
 - **Where:** `<data root>/derived/model3a_review/walk_firstpass_v1/<session>/`, private and outside git.
   - **Per item:** a 1.5 s clip and a still (E7 | A1 | B2 side by side).
   - **Per session:** a `review.csv`.
