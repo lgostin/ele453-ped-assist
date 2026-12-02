@@ -53,6 +53,8 @@ side or distance; the demonstration implies no collision avoidance or navigation
 **Implemented (2026-12-01):** the PR #7 interpretation port (`feat/ios-interpretation-port`, parity in
 `results/ios/interpretation_port_v1/`) and the approved hazard phrases "Drop ahead", "Raised surface ahead", "Pole ahead"
 behind their gates.
+[`2026-12-01-branch-merge-order.md`](2026-12-01-branch-merge-order.md): branch dependencies and the recommended merge
+order (PR #6, PR #7, spatial visualization, iOS last); simulated merge clean except this index.
 
 **Branch reconciliation (2026-11-30):** `feat/hazards-foundation`'s shared evaluation partition ADR was numbered
 0007, like `main`'s Models 1 / 2 v1 ADR. Main's record keeps 0007; the partition ADR is now 0009. Handoffs written
