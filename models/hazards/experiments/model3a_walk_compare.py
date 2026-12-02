@@ -26,7 +26,7 @@ clips) with `review.csv`.
       --caches E7=<jsonl> A1=<jsonl> B2=<jsonl> --runs E7=<reference.jsonl> A1=... B2=... [--segments <json>] --out <json>
   python models/hazards/experiments/model3a_walk_compare.py review ... --out-dir <private folder>
 """
-import argparse, csv, json, random, sys
+import argparse, csv, hashlib, json, random, sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -120,8 +120,9 @@ def compare(a):
     return out, gated, runs, times
 
 
-def review(a):
-    out, gated, runs, times = compare(a)
+def select(gated, runs, times):
+    """The registered review draw (seed 453): disagreements per (model, class group), at most 8 each, then as many
+    random agreement events. Returns the items in time order (their index is the item number)."""
     rng, items = random.Random(453), []
     agree = [e for e in gated["E7"] if all(present(e, runs[o], times[o]) for o in ("A1", "B2"))]
     strata = defaultdict(list)
@@ -134,8 +135,14 @@ def review(a):
         items += rng.sample(strata[key], min(8, len(strata[key])))
     n_dis = len(items)
     items += [{**e, "source": "all", "lacking": ""} for e in rng.sample(agree, min(n_dis, len(agree)))]
-    write_review(a, items, sorted(items, key=lambda e: e["t"]))
-    print(json.dumps({"disagreement_items": n_dis, "agreement_controls": len(items) - n_dis,
+    return sorted(items, key=lambda e: e["t"]), n_dis, strata
+
+
+def review(a):
+    out, gated, runs, times = compare(a)
+    ordered, n_dis, strata = select(gated, runs, times)
+    write_review(a, ordered, ordered)
+    print(json.dumps({"disagreement_items": n_dis, "agreement_controls": len(ordered) - n_dis,
                       "strata": {f"{k[0]}:{k[1]}": len(v) for k, v in strata.items()}}))
 
 
@@ -151,11 +158,11 @@ def write_review(a, items, ordered):
     rel = np.array([l["t"] - t0 for l in caches["E7"]])
     wanted = {}
     for n, e in enumerate(ordered):
-        k = int(np.searchsorted(rel, e["t"]))
+        k = e["k"]          # the exact frame index of the event (replay row = cache line); never looked up by time
         for j in range(max(0, k - 22), min(len(rel), k + 23)):
             wanted.setdefault(j, []).append(n)
     colours = {"E7": (200, 200, 200), "A1": (255, 160, 0), "B2": (0, 0, 255)}
-    writers, rows = {}, []
+    writers, rows, manifest = {}, [], []
     n_written = sum(r["video_index"] >= 0 for r in ios_recording.load(a.session)["frames"])
     assert n_written == len(rel), "cache and video frames differ"
     cap = cv2.VideoCapture(str(a.session / "video.mov"))
@@ -179,19 +186,24 @@ def write_review(a, items, ordered):
             name = f"{n:03d}_{e['source']}_{e['cls']}_{e['t']:.1f}s"
             if n not in writers:
                 writers[n] = cv2.VideoWriter(str(a.out_dir / f"{name}.mp4"), cv2.VideoWriter_fourcc(*"mp4v"), 15, (1440, 640))
-                rows.append([f"{name}.mp4", f"{name}.jpg", e["source"], e["lacking"], e["cls"], round(e["t"], 2), *[round(v) for v in e["box"]], "", "", ""])
+                rows.append([f"{name}.mp4", f"{name}.jpg", e["source"], e["lacking"], e["cls"], round(e["t"], 2), e["k"],
+                             caches["E7"][e["k"]]["frame_id"], *[round(v) for v in e["box"]], "", "", "", ""])
             if j % 2 == 0:
                 writers[n].write(strip)
-            if j == int(np.searchsorted(rel, e["t"])):
+            if j == e["k"]:
                 cv2.imwrite(str(a.out_dir / f"{name}.jpg"), strip)
+                manifest.append([f"{name}.jpg", j, *(caches[m][j]["frame_id"] for m in MODELS), hashlib.md5(image.tobytes()).hexdigest()])
     cap.release()
     for w in writers.values():
         w.release()
     with open(a.out_dir / "review.csv", "w", newline="") as fh:
         w = csv.writer(fh)
-        w.writerow(["clip", "still", "event_of", "absent_in", "class", "t_s", "x1", "y1", "x2", "y2",
-                    "verdict_E7_A1_B2 (correct/false/missed/unsure each)", "object_in_path", "note"])
+        w.writerow(["clip", "still", "event_of", "absent_in", "class", "t_s", "cache_line", "frame_id", "x1", "y1", "x2", "y2",
+                    "verdict_E7_A1_B2 (correct/false/missed/unsure each)", "object_at_box (class or none, judged blind)",
+                    "object_in_path", "note"])
         w.writerows(rows)
+    with open(a.out_dir / "render_manifest.csv", "w", newline="") as fh:   # which source frame each still shows
+        csv.writer(fh).writerows([["still", "cache_line", "frame_id_E7", "frame_id_A1", "frame_id_B2", "frame_md5"], *manifest])
 
 
 def main():

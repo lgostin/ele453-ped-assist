@@ -8,11 +8,13 @@
 - **A subset:** a smaller first pass, drawn by `model3a_walk_firstpass.py` (rule in its docstring, seed 453) from the
   existing caches and replays. One moment gives one item: an event within 1.5 s of an item already chosen in the same
   walk is skipped. No inference was run.
-- **Where:** `<data root>/derived/model3a_review/walk_firstpass_v1/<session>/`, private and outside git.
+- **Where (use v1.1):** `<data root>/derived/model3a_review/walk_firstpass_v1_1/<session>/`, private and outside git.
   - **Per item:** a 1.5 s clip and a still (E7 | A1 | B2 side by side).
-  - **Per session:** a `review.csv`.
-- **Frame identities:** `firstpass_v1_frames.csv` (session, item, stratum, event class, time, cache line, frame_id,
-  box), committed.
+  - **Per session:** a `review.csv` and a `render_manifest.csv` (which source frame each still shows).
+- **Frame identities (use v1.1):** `firstpass_v1_1_frames.csv` (session, item, stratum, event class, time, cache line,
+  frame_id, box), committed.
+- **Kept for reproducibility, superseded:** v1 (`walk_firstpass_v1/` and `firstpass_v1_frames.csv`). See "Frame
+  alignment correction (v1.1)" below.
 
 | stratum | day | night | Chipotle | total | what it tests |
 |---|---|---|---|---|---|
@@ -106,3 +108,51 @@ reported separately (step 5).
 - **Not ground truth:** they are never verified ground truth, and no accuracy is reported from them.
 - **Verified labels** come only from a person filling in `review.csv` (or the labelme `verified_all_classes` flag).
 - **Privacy:** every model runs locally, and no imagery leaves this machine.
+
+## Frame alignment correction (v1.1)
+
+**The error:**
+- **Replay times:** `model3_ios_eval.py` writes each frame's time rounded to 4 decimals.
+- **The v1 lookup:** v1 of `model3a_walk_firstpass.py` and `model3a_walk_compare.write_review` found an event's frame
+  as the first cache frame whose (6-decimal) time was at or after the event time.
+- **What went wrong:** when rounding raised the time a few tens of microseconds above its frame's own time, the lookup
+  returned the next frame.
+- **Who found it:** the acquisition agent, comparing timestamps.
+
+**Its effect on the first-pass set:**
+- **Wrong frame:** for 17 of the 49 events (in all three walks), `frame_id` in `firstpass_v1_frames.csv` and the still
+  were one frame (33 ms) late.
+- **Clip:** each of those clips was centred one frame late.
+- **What was right:** `t_s`, the event box, the selection and the item numbering.
+- **Not affected:** the 9 `close_miss_box` items, which are timed from the cache itself.
+
+**The correction:**
+- **Frame:** the event frame is now the replay's exact frame index (replay row = cache line = written video frame).
+- **Time:** `t_s` is that frame's `frames.csv` timestamp minus the first written frame's, at full precision.
+- **Replay time:** `t_replay_s` keeps the replay's 4-decimal time.
+
+**Verification** (`firstpass_v1_1_frames_verification.json`, from `model3a_walk_firstpass.py --verify`):
+- **Same draw:**
+  - the same 49 events (session, item, stratum, class and box equal; times within 0.6 ms);
+  - the same item numbers;
+  - 17 `frame_id`s changed, each by exactly −1.
+- **For every item, the same source frame across:** `frames.csv`, the E7, A1 and B2 cache lines, the rendered still
+  (`render_manifest.csv`: per-model frame ids and an MD5 of the decoded frame), and an independent decode with
+  `recording.iter_frames`. 0 problems.
+- **Teacher table:** `firstpass_teacher_events.csv` (its `teacher_frame_id` column only; no prediction was read) ran
+  on the corrected frame for all 49 events.
+- **The v1.1 render:** 32 stills and clips byte-identical to v1; exactly the 17 corrected items differ.
+- **No reviewer harm:** the v1 sheets had no reviewer entries, so no human judgment was made on a misaligned frame.
+
+**Teacher tables:**
+- **Authoritative:** `<data root>/autoannot/runs/events/firstpass_teacher_events.csv`.
+- **Superseded, not to be scored:** `firstpass_teacher_events_exact.csv`. It is kept unchanged, but for the same 17
+  events it ran on the late v1 frame.
+
+**The registered 560-item set (`walk_disagreements_v1`, preserved unchanged):**
+- **How it was checked:** `model3a_review_frame_check.py` reproduces its draw (every item name matches an existing
+  file) and finds the same fault.
+- **What it found:** 282 of the 560 stills are one frame (33 ms) late (`disagreements_v1_frame_check.json` lists the
+  items), and their clips are centred one frame late.
+- **What is still right:** the event times, the boxes and the selection.
+- **If it is ever reviewed:** re-render it first with the corrected renderer (the same draw, into a new folder).

@@ -100,3 +100,6 @@ other.
 | the existing Chipotle selection set (99 frames, all 12 classes) | 99 | about 2 h | needed for recall; optional |
 
 **Until this review is done:** none of the counts above is precision or recall.
+
+**Frame alignment:** 282 of the 560 stills, and 17 of the first-pass items in v1, were one frame (33 ms) late. The
+first pass is corrected in v1.1; see `FIRSTPASS_REVIEW.md`, "Frame alignment correction (v1.1)".

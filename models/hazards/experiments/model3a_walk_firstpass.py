@@ -17,6 +17,13 @@ Strata are drawn in table order, and an event within 1.5 s of an item already ch
 - **Private output** (outside git): the same triptych clips and stills, and `review.csv`, as `model3a_walk_compare.py
   review`.
 - **Frame list:** `frames.csv` (session, cache line, frame_id, t) for the teacher-model pilot, written to `--frames`.
+  - **Event frame:** the replay's exact frame index (replay row = cache line = written video frame).
+  - **`t_s`:** that frame's `frames.csv` timestamp minus the first written frame's, at full precision.
+  - **Change in v1.1:** v1 looked frames up by the replay's 4-decimal times, and 17 events landed one frame late
+    (`results/hazards/model3a_walk_compare/FIRSTPASS_REVIEW.md`).
+- **`--verify`:** checks every item against the E7 / A1 / B2 caches, `frames.csv`, an independent decode
+  (`recording.iter_frames`) and, if given, the teacher table's frame column. A previous frame list may be passed to
+  confirm that the same events were drawn.
 
   python models/hazards/experiments/model3a_walk_firstpass.py --sessions <dir> ... --ios-tools <deployment/ios> `
       --work artifacts/hazards/model3a_walk_compare --out-dir <private folder> --frames <csv>
@@ -45,11 +52,11 @@ def box_misses(e7, b2, t0):
     """Episodes where E7 has a large person / vehicle box that B2 lacks (detector level, not announcements)."""
     from models.hazards.experiments.model3a_walk_compare import iou
     out, last = [], -1e9
-    for x, y in zip(e7, b2):
+    for k, (x, y) in enumerate(zip(e7, b2)):
         t = x["t"] - t0
         for cls, conf, *box in x["3a"]:
             if cls in ("person", "vehicle") and conf >= 0.35 and area(box) >= 0.10 and t - last >= 1.0 and                     not any(c == cls and iou(box, b) >= 0.3 for c, _, *b in y["3a"]):
-                out.append({"t": t, "cls": cls, "g": cls, "side": "", "box": box, "tid": "", "k": 0})
+                out.append({"t": t, "cls": cls, "g": cls, "side": "", "box": box, "tid": "", "k": k})
                 last = t
                 break
     return out
@@ -90,7 +97,12 @@ def main():
     ap.add_argument("--work", type=Path, required=True)
     ap.add_argument("--out-dir", type=Path, required=True)
     ap.add_argument("--frames", type=Path, required=True)
+    ap.add_argument("--verify", action="store_true")
+    ap.add_argument("--previous", type=Path, help="earlier frame list: the drawn events must be the same")
+    ap.add_argument("--teacher", type=Path, help="teacher table: only its session, item and frame columns are read")
     a = ap.parse_args()
+    from models.hazards.perception import recording as rec
+    ios_recording, _ = rec.ios_tools(a.ios_tools)
     rng, rows = random.Random(453), []
     for session in a.sessions:
         s = session.name
@@ -106,19 +118,62 @@ def main():
         items = draw(gated, runs, times, rng, misses)
         ordered = sorted(items, key=lambda e: e["t"])
         write_review(b, items, ordered)
-        with open(FROZEN[s]) as f:
-            f.readline()
-            lines = [json.loads(l) for l in f]
-        t0 = lines[0]["t"]
+        written = [r for r in ios_recording.load(session)["frames"] if r["video_index"] >= 0]
+        a1 = rd(b.caches["A1"])
         for n, e in enumerate(ordered):
-            k = min(range(len(lines)), key=lambda j: abs(lines[j]["t"] - t0 - e["t"])) if len(lines) < 50 else \
-                next(j for j, l in enumerate(lines) if l["t"] - t0 >= e["t"] - 1e-6)
-            rows.append([s, n, e["source"].split("-")[0], e["cls"], round(e["t"], 3), k, lines[k]["frame_id"], *[round(v) for v in e["box"]]])
+            k = e["k"]
+            assert written[k]["frame_id"] == e7[k]["frame_id"] == a1[k]["frame_id"] == b2[k]["frame_id"], (s, n)
+            rows.append([s, n, e["source"].split("-")[0], e["cls"], repr(written[k]["timestamp"] - written[0]["timestamp"]),
+                         round(e["t"], 4), k, written[k]["frame_id"], *[round(v) for v in e["box"]]])
         print(s, {k: sum(r[2] == k for r in rows if r[0] == s) for k in ("new_bollard", "close_miss", "removed_ff", "stairs", "close_miss_box", "agree")}, "box-level episodes", len(misses))
     a.frames.parent.mkdir(parents=True, exist_ok=True)
     with open(a.frames, "w", newline="") as fh:
-        csv.writer(fh).writerows([["session", "item", "stratum", "event_class", "t_s", "cache_line", "frame_id", "x1", "y1", "x2", "y2"], *rows])
+        csv.writer(fh).writerows([["session", "item", "stratum", "event_class", "t_s", "t_replay_s", "cache_line", "frame_id",
+                                   "x1", "y1", "x2", "y2"], *rows])
     print("items", len(rows), "->", a.out_dir)
+    if a.verify:
+        verify(a, ios_recording, rows)
+
+
+def verify(a, ios_recording, rows):
+    """Every still shows its registered frame: frames.csv, the three caches, an independent decode and the teacher frame agree."""
+    import hashlib
+    report = {"items": len(rows), "problems": []}
+    if a.previous:
+        prev = list(csv.DictReader(open(a.previous)))
+        # Same event: session, item, stratum, class and box equal, time within 0.6 ms (v1 rounded t to 3 decimals)
+        report["same_events_as_previous"] = len(prev) == len(rows) and all(
+            (o["session"], int(o["item"]), o["stratum"], o["event_class"], *map(int, (o["x1"], o["y1"], o["x2"], o["y2"]))) ==
+            (r[0], r[1], r[2], r[3], *r[8:12]) and abs(float(o["t_s"]) - r[5]) <= 6e-4 for o, r in zip(prev, rows))
+        report["same_item_numbers"] = [(r["session"], int(r["item"]), r["stratum"]) for r in prev] == [(r[0], r[1], r[2]) for r in rows]
+        report["frame_id_changed"] = [[o["session"], int(o["item"]), int(o["frame_id"]), r[7]] for o, r in zip(prev, rows) if int(o["frame_id"]) != r[7]]
+    teacher = {}
+    if a.teacher:
+        for r in csv.DictReader(open(a.teacher)):
+            teacher[(r["session"], int(r["item"]))] = int(r["teacher_frame_id"])
+    for s in sorted({r[0] for r in rows}):
+        session = next(p for p in a.sessions if p.name == s)
+        man = {int(m["cache_line"]): m for m in csv.DictReader(open(a.out_dir / s / "render_manifest.csv"))}
+        row0 = next(x for x in ios_recording.load(session)["frames"] if x["video_index"] >= 0)
+        items = [r for r in rows if r[0] == s]
+        decoded = {}                       # independent decode: one pass of recording.iter_frames over the items' span
+        t_abs = {r[1]: row0["timestamp"] + float(r[4]) for r in items}
+        for row, image in ios_recording.iter_frames(session, start=min(t_abs.values()) - 1e-6, end=max(t_abs.values()) + 1e-6):
+            for n, t in t_abs.items():
+                if abs(row["timestamp"] - t) < 1e-6:
+                    decoded[n] = (row["frame_id"], hashlib.md5(image.tobytes()).hexdigest())
+        for r in items:
+            k, fid = r[6], r[7]
+            m = man.get(k)
+            if m is None or {int(m["frame_id_E7"]), int(m["frame_id_A1"]), int(m["frame_id_B2"])} != {fid}:
+                report["problems"].append([s, r[1], "render manifest frame differs"])
+            elif decoded.get(r[1]) != (fid, m["frame_md5"]):
+                report["problems"].append([s, r[1], "independent decode differs"])
+            if teacher and teacher.get((s, r[1])) != fid:
+                report["problems"].append([s, r[1], f"teacher frame {teacher.get((s, r[1]))} != {fid}"])
+    report["teacher_checked"] = bool(teacher)
+    print(json.dumps({k: v for k, v in report.items() if k != "frame_id_changed"} | {"frame_id_changed_n": len(report.get("frame_id_changed", []))}, indent=1))
+    Path(a.frames).with_name(Path(a.frames).stem + "_verification.json").write_text(json.dumps(report, indent=1))
 
 
 if __name__ == "__main__":
