@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Start labelme 5.5.0 from its own venv, with its state kept inside the tool folder.
 
-  artifacts\\tools\\labelme-5.5.0\\venv\\Scripts\\python.exe scripts\\labelme_isolated.py <candidate folder>
+  artifacts\\tools\\labelme-5.5.0\\venv\\Scripts\\python.exe scripts\\labelme_isolated.py <candidate folder | one .json>
 
 **Isolation:**
 - **Config:** labelme writes `~/.labelmerc`, and gdown caches under `~`. The home folder (USERPROFILE / HOME) is
@@ -27,8 +27,9 @@ class IniSettings(QtCore.QSettings):
 
 
 QtCore.QSettings = IniSettings
-folder = Path(sys.argv[1]).resolve()
-sys.argv = ["labelme", str(folder), "--labels", str(folder / "labels.txt"), "--flags", str(folder / "flags.txt"),
+target = Path(sys.argv[1]).resolve()                   # a whole folder, or one annotation opened by the reviewer
+folder = target if target.is_dir() else target.parent
+sys.argv = ["labelme", str(target), "--labels", str(folder / "labels.txt"), "--flags", str(folder / "flags.txt"),
             "--nodata", "--autosave", "--output", str(folder)]
 from labelme.__main__ import main  # noqa: E402
 

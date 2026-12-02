@@ -1,0 +1,120 @@
+# Registration: Model 3A fine-tuning arms 3A-N, 3A-X and 3A-NX (2026-12-01, before any training)
+
+**Status:**
+- **Registered** before any arm is trained, and before the pilot and selection frames are annotated.
+- **Authorised:** the three arms (Daniel, 2026-12-01). **No training starts until this protocol has been reviewed.**
+- **Scope:** an offline experiment. It does not change the frozen Thursday configuration
+  (`2026-12-01-model3-final-handoff.md`) or the iOS integration.
+- **Evidence:**
+  - `results/hazards/model3_dataset_quality_v1/` (why exclusion and hard negatives);
+  - `results/hazards/model3a_finetune_v1/view_x1_accounting.json` (the exclusion view).
+
+## 1. Arms
+
+| arm | training data (GuideCaneOD val unchanged in every arm) | new annotation | train list lines |
+|---|---|---|---|
+| **3A-N** | original `yolo_v2` train (10,042) + the verified pilot hard negatives ×3 | pilot: 77 frames | 10,042 + 3 × (verified pilot frames) |
+| **3A-X** | `yolo_v2_x1`: original train minus **480 images** (below) | none | 9,562 |
+| **3A-NX** | `yolo_v2_x1` + the same verified pilot frames ×3 | the same pilot | 9,562 + 3 × (verified pilot frames) |
+
+**Views:** every view is built by `models/hazards/experiments/model3_training_view.py`.
+- **Files:** hard links to the frozen images, plus copied label files. The frozen `yolo_v2` is only read; verified
+  byte-identical after building `yolo_v2_x1`.
+- **Order:** 3A-X needs no annotation and can run first. 3A-N and 3A-NX wait for the pilot export.
+- **Same pilot:** 3A-N and 3A-NX use exactly the same exported pilot folder.
+
+**Exclusion accounting** (`view_x1_accounting.json`, with the 480 image names):
+- **Rule:** remove every training image with a `dog` or `trash_bin` box covering more than 30 % of the image.
+- **Images removed:** 480.
+  - 193 had an oversized dog;
+  - 287 had an oversized bin;
+  - the whole image is removed, because dropping only the box would leave a real dog or bin unlabelled.
+- **Boxes removed with those images:**
+  - dog 211 of 704 (493 kept; 412 images kept);
+  - trash_bin 340 of 1,464 (1,124 kept);
+  - also person 80, tree 24, vehicle 23, two_wheeler 19, pole 15, cone_barrel 2.
+  - No other class loses boxes, and bollard, barrier, stairs and fire_hydrant are untouched.
+- **Validation:** val is unchanged (2,259 images), and test is not used.
+
+**Pilot hard negatives** (`artifacts/hazards/model3_annotation_3a_n/train_pilot/`):
+- **Frames:** 77 frames covering all 58 failure episodes of the 183 candidates (one frame per episode of one or two
+  frames; the first and last frame of longer ones).
+- **Sessions:** the development sessions `20261130-151440` and `-185958`.
+- **Verification:** every frame is verified by a person for all 12 classes
+  (`docs/datasets/MODEL3_FINETUNE_ANNOTATION.md`).
+- **Second check:** a second person re-checks a random 10 %, with seed 453, before export.
+- **Not used:** frames that are not verified.
+
+## 2. Common training configuration (identical for every arm)
+
+| setting | value |
+|---|---|
+| start | a copy of frozen **3A E7** (`6c5b4431…`), hash checked before and after |
+| script | `models/hazards/finetune.py start` under `scripts/guarded_run.py --job-mem-gb 40 --gpu` (resumable: a verified checkpoint every epoch; stop and resume as documented) |
+| epochs / patience | **20 / 20** (no early stop, so every arm sees the same schedule) |
+| image size, batch, workers | 960, 16, 6 |
+| optimizer | MuSGD, lr0 0.002 (E7's rate / 5), lrf 0.1, warmup 1 epoch, momentum and weight decay as E7 |
+| augmentation | Ultralytics defaults as E7; mosaic 1.0, close_mosaic 5 |
+| seed | 42, deterministic, AMP |
+| validation during training | GuideCaneOD val every epoch (Ultralytics) |
+| resources (expected) | about 20–25 min per arm; VRAM about 8 GB; job RAM about 25–30 GB (cap 40 GB); about 0.3 GB of checkpoints per arm on G: |
+
+**Interruption:** a resumed arm is valid. It is close to, not bit-identical with, an uninterrupted run
+(`results/hazards/model3_finetune_feasibility/checkpoint_recovery_test.json`). Any resume is recorded.
+
+## 3. Checkpoint selection (the same rule for every arm, fixed now)
+
+**Candidates per arm:** `weights/epoch{4,9,14,19}.pt`, that is, after epochs 5, 10, 15 and 20.
+
+**Selection set:** the 99 Chipotle-walk frames (`20261201-171451`: 39 frame-filling candidates and 60 random frames,
+seed 453).
+- **Separate:** it is kept apart from training, and no frame of this session is ever trained on.
+- **Verification:** every frame is verified by a person for all 12 classes before any arm's checkpoint is scored.
+
+**Gates on GuideCaneOD val** (`val_3a.py`, the same command for E7 and each candidate, run at the same time):
+- mAP50-95 over 12 classes $A \ge A_{E7} - 0.005$;
+- person, vehicle and pole AP50-95 each $\ge$ E7 $- 0.01$;
+- dog and trash_bin are reported but not gated, since val has almost none of the excluded close-ups.
+
+**Selection metric,** on the selection set at the deployment operating point (conf 0.25, NMS IoU 0.70, 960 px):
+- **Primary, FF:** the number of **false frame-filling short-class boxes**.
+  - "Short class" means dog, trash_bin, bollard, cone_barrel or fire_hydrant.
+  - A box counts when it covers more than 30 % of the image and has no verified box of the same class at IoU ≥ 0.5.
+- **Secondary gate:** recall of verified person, vehicle and pole boxes (IoU ≥ 0.5) must be at least E7's recall on
+  the same frames minus 0.02.
+- **Choice:** each arm's checkpoint is the one that passes both gates with the lowest FF. Ties go to the earlier
+  epoch. If none passes, the arm is rejected.
+
+**Between arms:** the arm with the lowest FF among those with a passing checkpoint becomes the single candidate for
+independent evaluation. Ties go to the arm with fewer changes, in the order 3A-X, 3A-N, 3A-NX. This is decided
+before any 2 December inference.
+
+**Diagnostic only:** before the selection set is verified, raw detector-output counts of frame-filling short-class
+boxes on these frames may be reported for 3A-X. They are not ground truth, and they are not used for any choice.
+
+## 4. Independent evaluation (once, on the 2 December recordings)
+
+**Protocol:**
+- **Before inference:** the fresh 2 December recordings are inventoried and split, and given a fixed review plan, as
+  in `2026-12-01-evening-recordings-split.md`. Until then they are not opened for Model 3.
+- **Models:** frozen E7 and the single selected candidate run on the same frames. The other arms' selected
+  checkpoints may be run and reported descriptively, but they cannot change the choice.
+- **Acceptance:**
+  - no new in-path miss of person, vehicle or pole relative to E7 on the reviewed frames;
+  - frame-filling short-class false announcements at least halved;
+  - no new kind of false box.
+- **What the counts are:** audit counts on viewed frames. They become precision and recall only if those frames are
+  annotated.
+
+**Even if accepted:** the candidate is not part of Thursday's demonstration. Any later deployment needs a separate
+decision and the iOS export (Mac agent).
+
+## 5. Interpretation limits, stated in advance
+
+- **No control arm:** without an arm fine-tuned the same way on unchanged data, an improvement in any arm cannot be
+  separated from the effect of 20 more epochs at a lower learning rate. **Proposed** (not part of this registration
+  until approved): **3A-C**, original `yolo_v2`, same configuration, about 20 min of GPU, no annotation.
+- **One seed per arm:** differences of about 0.01 $A$ are within checkpoint-to-checkpoint noise (phase 4 campaign).
+- **Small, correlated pilot and selection sets:** the pilot comes from two sessions and 58 episodes, and the
+  selection set from one night session. Conclusions are about these failure types in this city, at this camera
+  height.

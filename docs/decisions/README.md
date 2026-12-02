@@ -56,6 +56,9 @@ Mac agent (checkpoint hashes, configuration, announcement classes, representativ
 [`2026-12-01-model3-finetune-feasibility.md`](2026-12-01-model3-finetune-feasibility.md): 3A / 3B targeted fine-tuning
 feasibility (data composition, failures vs data, annotation effort, proposed campaign) and the resumable training
 infrastructure with its interruption test; proposal, no training started.
+[`2026-12-01-model3a-finetune-registration.md`](2026-12-01-model3a-finetune-registration.md): registered arms 3A-N
+(hard negatives), 3A-X (oversized dog / bin exclusion) and 3A-NX from frozen E7: data, configuration, selection rule,
+independent evaluation on 2 December recordings; before training.
 
 **Branch reconciliation (2026-11-30):** `feat/hazards-foundation`'s shared evaluation partition ADR was numbered
 0007, like `main`'s Models 1 / 2 v1 ADR. Main's record keeps 0007; the partition ADR is now 0009. Handoffs written

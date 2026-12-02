@@ -11,6 +11,8 @@ Enforcement (no reliance on paging as the first intervention):
 - Preflight: system RAM < 75 %, >= 14 GB available plus the job cap, VRAM used <= 14 GB, no other CUDA compute
   process when --gpu, and a lock file so only one memory-intensive job runs at a time.
 - Watchdog every --interval s: if system RAM > 85 %, available < 14 GB, or VRAM > 14 GB, the whole job is terminated.
+- --light (interactive CPU tools such as the annotation GUI, cap <= 4 GB, no --gpu): the same Job Object cap,
+  kill-on-close and watchdog, but no heavy-job lock, so one heavy job (training) can run beside it.
 Logs one CSV row per sample and <log>.peaks.json. Limits follow CLAUDE.md and the 2026-12-01 incident instructions.
 """
 from __future__ import annotations
@@ -30,6 +32,7 @@ import psutil
 
 # VRAM: the stricter existing limit (scripts/resource_monitor.py, CLAUDE.md: 13 GB) rather than 14 GB
 MAX_RAM_PCT, START_RAM_PCT, MIN_AVAIL_GB, MAX_VRAM_MB = 85.0, 75.0, 14.0, 13 * 1024
+LIGHT_MAX_GB = 4.0     # --light: interactive CPU tools (annotation GUIs) that may run beside one heavy job
 LOCK = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "pedassist" / "heavy_job.lock"   # one lock for every worktree
 k32, ntdll = ctypes.WinDLL("kernel32", use_last_error=True), ctypes.WinDLL("ntdll")
 JobObjectBasicProcessIdList, JobObjectExtendedLimitInformation = 3, 9
@@ -101,7 +104,7 @@ def cuda_processes():
     return [line.strip(" |") for line in out.splitlines() if "   C   " in line]
 
 
-def preflight(cap_gb, gpu):
+def preflight(cap_gb, gpu, light=False):
     vm, problems = psutil.virtual_memory(), []
     if vm.percent >= START_RAM_PCT:
         problems.append(f"RAM {vm.percent} % >= {START_RAM_PCT} %")
@@ -112,7 +115,9 @@ def preflight(cap_gb, gpu):
         problems.append(f"VRAM {v} MB > {MAX_VRAM_MB} MB")
     if gpu and cuda_processes():
         problems.append(f"another CUDA compute process: {cuda_processes()}")
-    if LOCK.exists():
+    if light and (cap_gb > LIGHT_MAX_GB or gpu):
+        problems.append(f"--light is for interactive CPU tools with a cap of at most {LIGHT_MAX_GB} GB")
+    if LOCK.exists() and not light:
         pid = int(LOCK.read_text().split()[0])
         if psutil.pid_exists(pid):
             problems.append(f"another guarded job is running (pid {pid}, {LOCK})")
@@ -123,17 +128,20 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--job-mem-gb", type=float, required=True, help="committed-memory cap for the whole process tree")
     ap.add_argument("--gpu", action="store_true", help="the job uses CUDA: refuse if another compute process exists")
+    ap.add_argument("--light", action="store_true",
+                    help=f"interactive CPU tool, cap <= {LIGHT_MAX_GB} GB: same Job Object and watchdog, no heavy-job lock")
     ap.add_argument("--interval", type=float, default=2.0)
     ap.add_argument("--log", type=Path, required=True)
     ap.add_argument("cmd", nargs=argparse.REMAINDER)
     a = ap.parse_args()
     cmd = a.cmd[1:] if a.cmd and a.cmd[0] == "--" else a.cmd
-    problems = preflight(a.job_mem_gb, a.gpu)
+    problems = preflight(a.job_mem_gb, a.gpu, a.light)
     if problems:
         print("[guard] NOT STARTED:", "; ".join(problems), flush=True)
         sys.exit(3)
-    LOCK.parent.mkdir(parents=True, exist_ok=True)
-    LOCK.write_text(f"{os.getpid()} {' '.join(cmd)[:200]}")
+    if not a.light:
+        LOCK.parent.mkdir(parents=True, exist_ok=True)
+        LOCK.write_text(f"{os.getpid()} {' '.join(cmd)[:200]}")
     job = create_job(int(a.job_mem_gb * 2**30))
     # PEDASSIST_GUARD_PID lets a child check that it runs under this guard (models/hazards/finetune.py refuses otherwise)
     proc = subprocess.Popen(cmd, creationflags=CREATE_SUSPENDED, env={**os.environ, "PEDASSIST_GUARD_PID": str(os.getpid())})
@@ -165,7 +173,8 @@ def main():
                 break
             time.sleep(a.interval)
     code = proc.wait()
-    LOCK.unlink(missing_ok=True)
+    if not a.light:
+        LOCK.unlink(missing_ok=True)
     summary = {"command": cmd, "exit_code": code, "stopped_by_guard": reason, "job_mem_cap_gb": a.job_mem_gb,
                "job_peak_commit_gb": round(job_info(job).PeakJobMemoryUsed / 2**30, 3),
                "peaks": {k: round(v, 2) for k, v in peaks.items()}, "minutes": round((time.time() - t0) / 60, 2)}

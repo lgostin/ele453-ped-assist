@@ -12,6 +12,11 @@
   - optionally `--random N` further frames, chosen with a fixed seed.
   - Every frozen-E7 box becomes a proposal labelled `?<class>`, which a person must relabel, correct or delete. The
     image flag `verified_all_classes` starts false.
+- **`pilot`** copies a diverse subset of a prepared folder into a new folder, keeping at most two frames per failure
+  episode (candidates <= 4 s apart in one session): a lone frame, or the first and last of a longer episode.
+- **`assist`** adds proposals from another local model (`--weights`, for example E7 at `--conf 0.10` or COCO yolov8n),
+  again as `?<class>`. A box overlapping an existing proposal of the same class is skipped, and images already flagged
+  verified are left untouched. Predictions are made in bounded batches of 16 images.
 - **`export`** converts verified labelme JSONs to YOLO txt (hazards_3a ids) plus `provenance.csv`. It refuses any file
   that is not flagged `verified_all_classes`, still has a `?` proposal, or uses a label outside hazards_3a.
 
@@ -81,6 +86,63 @@ def prepare(session, ios_recording, dets, role, n_random, out):
     return len(index)
 
 
+def pilot(folder, out, gap_s=4.0):
+    rows = sorted(csv.DictReader(open(folder / "index.csv")), key=lambda r: (r["session"], float(r["t_s"])))
+    episodes, last = [], None
+    for r in rows:
+        if last is None or r["session"] != last["session"] or float(r["t_s"]) - float(last["t_s"]) > gap_s:
+            episodes.append([])
+        episodes[-1].append(r)
+        last = r
+    keep = [e[0] for e in episodes if len(e) <= 2] + [f for e in episodes if len(e) > 2 for f in (e[0], e[-1])]
+    out.mkdir(parents=True, exist_ok=False)
+    for r in keep:
+        for suffix in (".jpg", ".json"):
+            shutil.copyfile((folder / r["image"]).with_suffix(suffix), (out / r["image"]).with_suffix(suffix))
+    with open(out / "index.csv", "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(keep[0]))
+        w.writeheader()
+        w.writerows(keep)
+    for name in ("labels.txt", "flags.txt"):
+        shutil.copyfile(folder / name, out / name)
+    return len(episodes), len(keep)
+
+
+# COCO names that map onto hazards_3a; every other COCO class is ignored
+COCO_TO_3A = {"person": "person", "bicycle": "two_wheeler", "motorcycle": "two_wheeler", "car": "vehicle",
+              "bus": "vehicle", "truck": "vehicle", "dog": "dog", "fire hydrant": "fire_hydrant"}
+
+
+def iou(a, b):
+    ix = max(0.0, min(a[2], b[2]) - max(a[0], b[0]))
+    iy = max(0.0, min(a[3], b[3]) - max(a[1], b[1]))
+    inter = ix * iy
+    return inter / ((a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - inter + 1e-9)
+
+
+def assist(folder, weights, conf, imgsz, tag):
+    from ultralytics import YOLO
+    model = YOLO(str(weights))
+    names = {i: COCO_TO_3A.get(n, n if n in CLASSES_3A else None) for i, n in model.names.items()}
+    jsons = [j for j in sorted(folder.glob("*.json")) if not json.loads(j.read_text())["flags"].get(VERIFIED)]
+    added = 0
+    for k in range(0, len(jsons), 16):                         # bounded batches, never the whole folder at once
+        part = jsons[k:k + 16]
+        for js, res in zip(part, model.predict([str(j.with_suffix(".jpg")) for j in part], conf=conf, imgsz=imgsz, verbose=False)):
+            doc = json.loads(js.read_text())
+            have = [(s["label"].lstrip("?"), [c for p in s["points"] for c in p]) for s in doc["shapes"]]
+            for (x1, y1, x2, y2), c, s in zip(res.boxes.xyxy.tolist(), res.boxes.cls.tolist(), res.boxes.conf.tolist()):
+                cls = names[int(c)]
+                if cls and not any(h == cls and iou((x1, y1, x2, y2), (min(p[0], p[2]), min(p[1], p[3]), max(p[0], p[2]), max(p[1], p[3]))) > 0.5 for h, p in have):
+                    doc["shapes"].append({**proposal(cls, s, x1, y1, x2, y2), "description": f"{tag} {s:.2f}"})
+                    have.append((cls, [x1, y1, x2, y2]))
+                    added += 1
+            tmp = js.with_name(js.name + ".tmp")
+            tmp.write_text(json.dumps(doc, indent=1))
+            tmp.replace(js)
+    return len(jsons), added
+
+
 def to_yolo(doc):
     """YOLO lines of one verified labelme document; ValueError if any part is unverified."""
     if not doc["flags"].get(VERIFIED):
@@ -126,17 +188,25 @@ def export(folder, out):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("step", choices=["prepare", "export"])
+    ap.add_argument("step", choices=["prepare", "pilot", "assist", "export"])
     ap.add_argument("--session", type=Path)
     ap.add_argument("--ios-tools", type=Path)
     ap.add_argument("--dets", type=Path)
     ap.add_argument("--role", choices=["train", "selection"])
     ap.add_argument("--random", type=int, default=0)
     ap.add_argument("--folder", type=Path)
-    ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--weights", type=Path)
+    ap.add_argument("--conf", type=float, default=0.25)
+    ap.add_argument("--imgsz", type=int, default=960)
+    ap.add_argument("--tag", default="assist")
+    ap.add_argument("--out", type=Path)
     a = ap.parse_args()
     if a.step == "export":
         export(a.folder, a.out)
+    elif a.step == "pilot":
+        print("%d episodes -> %d pilot frames" % pilot(a.folder, a.out))
+    elif a.step == "assist":
+        print("%d unverified images, %d proposals added" % assist(a.folder, a.weights, a.conf, a.imgsz, a.tag))
     else:
         ios_recording, _ = rec.ios_tools(a.ios_tools)
         print(prepare(a.session, ios_recording, a.dets, a.role, a.random, a.out), "frames")
