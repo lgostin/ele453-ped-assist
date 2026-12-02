@@ -82,6 +82,9 @@ final class InferenceRunner {
     /// all its work (models, LiDAR and the onFrame step).
     var onRun: ((RunRecord) -> Void)?
     var onFrameDone: ((CameraFrame, TimeInterval, TimeInterval, [String], Bool) -> Void)?
+    /// Before the models of a frame are chosen (inference queue): lets the crossing-mode rates follow the context state
+    /// at this frame's capture time, as ped_assist/scheduler.py decides each frame from ContextState.at(t).
+    var beforeFrame: ((CameraFrame) -> Void)?
 
     private let queue = DispatchQueue(label: "inference", qos: .userInitiated)
     private let mailbox = FrameMailbox()
@@ -171,8 +174,16 @@ final class InferenceRunner {
         }
     }
 
+    /// ped_assist/scheduler.py Scheduler.due: at least `every` frames since the last run, counted from that run (not
+    /// frame % every), so a switch into crossing mode shortens the wait at once.
+    static func isDue(_ frame: UInt64, last: UInt64?, every: Int) -> Bool {
+        guard let last else { return true }
+        return frame - last >= UInt64(max(every, 1))
+    }
+
     private func drain() {
         while let frame = mailbox.take() {
+            beforeFrame?(frame)
             lock.lock()
             let rates = every, lidarRate = lidarEvery
             let ids = specs.map(\.id).filter(enabled.contains)
@@ -184,7 +195,7 @@ final class InferenceRunner {
                 guard let model = models[id] else { continue }
                 // Fixed rate: at least `every` frames since this model last ran (newest frame, so no backlog)
                 let last = lastRunFrame[id], n = rates[id] ?? 1
-                if let last, frame.id - last < UInt64(n) { continue }
+                guard Self.isDue(frame.id, last: last, every: n) else { continue }
                 lastRunFrame[id] = frame.id
                 let start = CACurrentMediaTime()
                 let record = { (t: Timings, outcome: String) in
@@ -208,7 +219,7 @@ final class InferenceRunner {
             var lidar: SourceResult?
             if lidarRate > 0 {
                 lidar = SourceResult(status: .skipped)
-                if lastLidarFrame == nil || frame.id - lastLidarFrame! >= UInt64(lidarRate) {
+                if Self.isDue(frame.id, last: lastLidarFrame, every: lidarRate) {
                     let last = lastLidarFrame
                     lastLidarFrame = frame.id
                     let start = CACurrentMediaTime()

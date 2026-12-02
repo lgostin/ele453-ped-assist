@@ -90,6 +90,15 @@ def summarise(folder: Path, warmup: float = 5.0) -> dict:
             "crossing_fraction": round(float(num("crossing").mean()), 3),
             "battery_first_last": [float(samples[0]["battery"]), float(samples[-1]["battery"])],
             "charging": bool(num("charging").max())}
+    interp = read(folder / "interpretation.csv") if (folder / "interpretation.csv").exists() else []
+    interp = [r for r in interp if not frames or float(r["capture_t"]) >= start]
+    if interp:
+        ms = [float(r["interp_ms"]) for r in interp]
+        out["interpretation"] = {
+            "frames": len(interp), "ms_all_frames": pct(ms),
+            "ms_model1_frames": pct([m for m, r in zip(ms, interp) if r["model1"] == "1"]),
+            "ms_model2_frames": pct([m for m, r in zip(ms, interp) if r["model2"] == "1"]),
+            "signal_states": {s: sum(r["signal_state"] == s for r in interp) for s in sorted({r["signal_state"] for r in interp})}}
     return out
 
 

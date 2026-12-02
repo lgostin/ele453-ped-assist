@@ -9,6 +9,9 @@ import UIKit
 ///                skipped = no depth or no ground reference, no evidence); frames_since_last > every = delayed
 ///   frames.csv   every frame the inference worker processed: start and end of all its work, what ran on it
 ///   samples.csv  twice a second: thermal state, memory, camera rate, ARKit misses, frames skipped by the worker
+///   interpretation.csv  every processed frame: the Models 1 / 2 interpretation's time (CrossingObserver,
+///                SignalInterpreter, ContextState; Model 1's probability map is decoded in its post_ms), the signal
+///                state and crossing mode
 /// A due run whose frame was replaced before the worker reached it is not lost: it runs on the newer frame, which
 /// shows as frames_since_last > every (delayed). A model that failed stops and logs one failed run.
 final class PipelineLog {
@@ -18,7 +21,8 @@ final class PipelineLog {
 
     static let headers = ["runs": "model,frame_id,capture_t,start_t,finished_t,pre_ms,infer_ms,post_ms,outcome,every,frames_since_last",
                           "frames": "frame_id,capture_t,start_t,end_t,ran,lidar",
-                          "samples": "t,thermal,footprint_mb,available_mb,camera_fps,frames_received,arkit_missed,worker_skipped,crossing,battery,charging"]
+                          "samples": "t,thermal,footprint_mb,available_mb,camera_fps,frames_received,arkit_missed,worker_skipped,crossing,battery,charging",
+                          "interpretation": "frame_id,capture_t,interp_ms,model1,model2,signal_state,crossing"]
 
     init?(arguments: [String] = ProcessInfo.processInfo.arguments) {
         guard arguments.contains("-pipeline-log") else { return nil }
@@ -43,6 +47,13 @@ final class PipelineLog {
     /// Inference queue.
     func frame(id: UInt64, capture: TimeInterval, start: TimeInterval, end: TimeInterval, ran: [String], lidar: Bool) {
         add("frames", [String(id), fmt(capture), fmt(start), fmt(end), ran.sorted().joined(separator: ";"), lidar ? "1" : "0"])
+    }
+
+    /// Inference queue.
+    func interpretation(id: UInt64, capture: TimeInterval, ms: Double, model1: Bool, model2: Bool, signal: String,
+                        crossing: Bool) {
+        add("interpretation", [String(id), fmt(capture), fmt(ms), model1 ? "1" : "0", model2 ? "1" : "0", signal,
+                               crossing ? "1" : "0"])
     }
 
     /// Main thread.

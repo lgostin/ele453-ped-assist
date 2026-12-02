@@ -93,6 +93,13 @@ enum Geo {
         return (dx * c + dy * s, -dx * s + dy * c)
     }
 
+    /// The inverse of imageToHorizon (geometry.py horizon_to_image; used by the signal interpreter's yaw compensation).
+    static func horizonToImage(_ u: Double, _ v: Double, _ hz: Horizon, _ W: Double, _ H: Double) -> (Double, Double) {
+        let (ax, ay) = apex(hz, W, H)
+        let c = cos(hz.roll), s = sin(hz.roll)
+        return (ax + u * c - v * s, ay + u * s + v * c)
+    }
+
     static func pitch(_ hz: Horizon, _ W: Double, _ H: Double, _ cfg: SpatialConfig) -> Double {
         atan2(imageToHorizon(W / 2, H / 2, hz, W, H).v, focalPx(W, H, cfg))
     }

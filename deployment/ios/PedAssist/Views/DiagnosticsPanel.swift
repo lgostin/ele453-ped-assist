@@ -75,8 +75,9 @@ struct DiagnosticsPanel: View {
             DisclosureGroup("Speech gates (\(SpeechGates.switchable.filter { model.speechGates.allows($0) }.count) of "
                             + "\(SpeechGates.switchable.count) on; each is independent)") { gateRows }
                 .tint(.white)
-            Text("Crossing mode \(model.crossing ? "ON (Model 1 5 Hz, Model 2 7.5 Hz)" : "off (3 Hz, 1 Hz)") · "
-                 + "\(model.unspokenCount) hazards without an agreed phrase")
+            Text("Crossing mode \(model.crossing ? "ON (\(model.crossingReason); Model 1 5 Hz, Model 2 7.5 Hz)" : "off (3 Hz, 1 Hz)") · "
+                 + "\(model.unspokenCount) hazards not spoken")
+            Text(String(format: "Signal (never spoken): %@ · interpretation %.2f ms", model.signalState, model.interpretationMs))
             ForEach(Array(model.alertLog.suffix(4).enumerated()), id: \.offset) { _, a in
                 Text(String(format: "%.1f s ago: %@", model.now - a.t, a.message)).foregroundStyle(.yellow)
             }

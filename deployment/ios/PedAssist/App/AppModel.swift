@@ -53,6 +53,9 @@ final class AppModel {
     var lidar = LidarStatus()                  // LiDAR level-change source (frozen lidar_levelchange_dev_v1)
     var alertLog: [Alert] = []                 // alerts taken by the speaker (spoken only with speech on)
     var crossing = false                       // crossing mode of the Model 1 / 2 scheduler
+    var crossingReason = ""                    // what holds crossing mode (crosswalk, signal, pushbutton)
+    var signalState = "no Model 2 run yet"     // interpreted pedestrian signal (never spoken)
+    var interpretationMs = 0.0                 // Models 1 / 2 interpretation per processed frame (smoothed)
     var unspokenCount = 0                      // eligible hazards without an agreed phrase (not spoken)
     var speechOn = false { didSet { speaker.speechOn = speechOn } }
     /// Runtime speech gates, all off at every launch unless "-speech-gates a,b" names some (SpeechGates)
@@ -103,19 +106,34 @@ final class AppModel {
                     self.model3Ms += 0.1 * (ms - self.model3Ms)
                 }
             }
-            let step = self.runtime.step(t: frame.timestamp, width: Double(frame.canonicalWidth),
-                                         height: Double(frame.canonicalHeight), outputs: outputs, model3: m3)
-            if let rates = step.rates, !Self.forceCrossing {
-                for spec in self.specs where spec.role == "context" { self.inference.setRate(spec.id, every: rates.model1) }
-                for spec in self.specs where spec.role == "signals" { self.inference.setRate(spec.id, every: rates.model2) }
-            }
+            let W = Double(frame.canonicalWidth), H = Double(frame.canonicalHeight)
+            let available = frame.tracking != "not_available"
+            let info = UnifiedRuntime.FrameInfo(
+                t: frame.timestamp, width: W, height: H, focalRatio: frame.canonicalIntrinsics.fx / max(W, H),
+                gravity: available ? [frame.gravity.x, frame.gravity.y, frame.gravity.z] : nil,
+                cameraYaw: frame.tracking == "normal" ? Model3Live.cameraYaw(frame.cameraTransform) : nil,
+                tracking: frame.tracking)
+            let step = self.runtime.step(info, outputs: outputs, model3: m3)
+            self.pipelineLog?.interpretation(id: frame.id, capture: frame.timestamp, ms: step.interpretationMs,
+                                             model1: step.crossingObservation != nil,
+                                             model2: step.signal.map { $0.t == frame.timestamp } ?? false,
+                                             signal: step.signal?.state ?? "none", crossing: step.crossing)
             let unspoken = self.runtime.alerts.unspoken.count
             DispatchQueue.main.async {
                 self.crossing = step.crossing
+                self.crossingReason = step.context?.reason ?? ""
+                self.signalState = step.signal.map { "\($0.state)\($0.flashing ? " (flashing)" : "")" + ($0.reason.isEmpty ? "" : ": \($0.reason)") } ?? "no Model 2 run yet"
+                self.interpretationMs += 0.1 * (step.interpretationMs - self.interpretationMs)
                 self.unspokenCount = unspoken
                 self.speaker.push(step.alerts)
                 self.tickSpeaker()
             }
+        }
+        // Crossing mode at each frame's capture time, before its models are chosen (ped_assist/scheduler.py)
+        inference.beforeFrame = { [weak self] frame in
+            guard let self, let rates = self.runtime.schedule(t: frame.timestamp), !Self.forceCrossing else { return }
+            for spec in self.specs where spec.role == "context" { self.inference.setRate(spec.id, every: rates.model1) }
+            for spec in self.specs where spec.role == "signals" { self.inference.setRate(spec.id, every: rates.model2) }
         }
         inference.onLidar = { [weak self] _, capture, ms, _, observations in
             DispatchQueue.main.async {
@@ -335,7 +353,10 @@ final class AppModel {
         UIApplication.shared.isIdleTimerDisabled = true
         for spec in specs { setModel(spec.id, enabled: false) }
         // Model 3's tracks start fresh with the demo pair
-        inference.onQueue { [model3Live] in model3Live.reset() }
+        inference.onQueue { [model3Live, runtime] in
+            model3Live.reset()
+            runtime.reset()
+        }
         for (id, normal) in Self.demo where statuses[id]?.state != .missing && (Self.demoOnly?.contains(id) ?? true) {
             var every = normal
             let role = specs.first { $0.id == id }?.role
@@ -393,7 +414,8 @@ final class AppModel {
                                      "tracking": tracking, "thermal": thermal,
                                      "footprint_mb": footprintMB, "frames_missed_by_arkit": framesMissedByARKit,
                                      "inference_skipped": inferenceSkipped, "lidar": lidar.summary, "models": models,
-                                     "crossing": crossing, "speech_on": speechOn, "signal_speech_withheld": speaker.withheld,
+                                     "crossing": crossing, "crossing_reason": crossingReason,
+                                     "signal_state": signalState, "interpretation_ms": interpretationMs, "speech_on": speechOn, "signal_speech_withheld": speaker.withheld,
                                      "speech_gates": SpeechGates.switchable.filter { speechGates.allows($0) }.map(\.rawValue),
                                      "speech_gated": speaker.gated, "unspoken_hazards": unspokenCount,
                                      "alerts": alertLog.suffix(10).map { ["t": $0.t, "message": $0.message, "key": $0.key] }]

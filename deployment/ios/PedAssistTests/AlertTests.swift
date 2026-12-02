@@ -20,11 +20,11 @@ final class AlertTests: XCTestCase {
         for m in Phrases.allowed { XCTAssertFalse(Phrases.bannedWords.contains { m.lowercased().contains($0) }, m) }
     }
 
-    private func hazard(_ id: String, _ cls: String, status: String = "observed", path: String = "in",
+    private func hazard(_ id: String, _ cls: String, source: String = "3a", status: String = "observed", path: String = "in",
                         side: String = "ahead", eligible: Bool? = nil, newly: Bool = false, duplicateOf: String? = nil,
                         boxHeight: Double = 600) -> Hazard {
         let ok = eligible ?? (status == "observed" && path == "in" && duplicateOf == nil)
-        return Hazard(trackID: id, source: "3a", cls: cls, classShare: 1, conf: 0.8,
+        return Hazard(trackID: id, source: source, cls: cls, classShare: 1, conf: 0.8,
                       box: Box(x1: 600, y1: 1000, x2: 800, y2: 1000 + boxHeight), status: status, ageS: 0, hits: 5,
                       kind: "upright", contact: "visible", footprint: "box", lateral: (-0.1, 0.1), distance: 3,
                       distanceRange: (2.9, 3.1), far: .nan, distanceM: nil, ttc: .infinity, band: "near", side: side,
@@ -65,31 +65,30 @@ final class AlertTests: XCTestCase {
         let people = (1...4).map { hazard("3a:\($0)", "person") }
         XCTAssertEqual(step(m, 0, people), ["Crowded area ahead"])
         // Level changes, obstacles and stairs have no agreed phrase: never spoken, counted for the developer view
-        XCTAssertEqual(step(m, 1, [hazard("lidar:1", "elevation_drop", newly: true), hazard("3a:9", "pole", newly: true),
-                                   hazard("3a:8", "stairs", newly: true)]), [])
-        XCTAssertEqual(m.unspoken.map(\.cls), ["elevation_drop", "pole", "stairs"])
+        // With their gates on, a LiDAR drop and a pole have the demonstration phrases; 3A stairs stays visual only
+        XCTAssertEqual(step(m, 1, [hazard("lidar:1", "elevation_drop", source: "lidar", newly: true), hazard("3a:9", "pole", newly: true),
+                                   hazard("3a:8", "stairs", newly: true)]), ["Drop ahead", "Pole ahead"])
+        XCTAssertEqual(m.unspoken.map(\.cls), ["stairs"])
     }
 
-    func testSignalVoteAndApsPreference() {
+    func testSignalAnnouncedFromInterpretedStateAndApsPreference() {
         let m = AlertManager(gates: Self.allGates)
-        let walk = [InfraTrack(id: 1, cls: "ped_go", meanConf: 0.8, box: Box(x1: 600, y1: 300, x2: 700, y2: 400))]
-        var said: [String] = []
-        for i in 0..<20 { said += step(m, Double(i) * 0.125, infra: walk) }
-        XCTAssertEqual(said.filter { $0 != "Crossing ahead" }, ["Pedestrian walk signal detected"],
-                       "committed once, only with a full 15-run window")
-        XCTAssertEqual(said.filter { $0 == "Crossing ahead" }.count, 1)
-        // Disagreeing runs give the uncertainty phrase, never a guess
+        func step(_ t: Double, _ s: SignalObservation?, infra: [InfraTrack]? = nil) -> [String] {
+            m.update(t: t, hazards: nil, frameHeight: 1920, infra: infra, frameWidth: 1440, crossing: nil, signal: s)
+                .map(\.message)
+        }
+        // A fresh decided state is announced once (logged; the speaker never speaks it) and is crossing evidence
+        XCTAssertEqual(step(0, SignalObservation(t: 0, state: "walk")), ["Crossing ahead", "Pedestrian walk signal detected"])
+        XCTAssertEqual(step(0.1, SignalObservation(t: 0, state: "walk")), [], "a repeat of the same run says nothing")
+        XCTAssertEqual(step(0.2, SignalObservation(t: 0.2, state: "dont_walk", flashing: true)), ["Don't walk signal detected"])
+        // A stale state reads as unknown (SignalInterpreter.stateAt): the uncertainty phrase, never a stale WALK
+        XCTAssertEqual(step(2.0, SignalObservation(t: 0.2, state: "unknown", reason: "stale: no recent Model 2 run")),
+                       ["Unable to confidently determine pedestrian signal state"])
+        // A confirmed pushbutton is preferred: no signal announcement within 2 s of it
         let m2 = AlertManager(gates: Self.allGates)
-        let stop = [InfraTrack(id: 2, cls: "ped_stop", meanConf: 0.8, box: walk[0].box)]
-        said = []
-        for i in 0..<16 { said += step(m2, Double(i) * 0.125, infra: i % 2 == 0 ? walk : stop) }
-        XCTAssert(said.contains("Unable to confidently determine pedestrian signal state"))
-        XCTAssertFalse(said.contains("Pedestrian walk signal detected"))
-        // A confirmed pushbutton is preferred: no signal vote within 2 s of it
-        let m3 = AlertManager(gates: Self.allGates)
         let button = InfraTrack(id: 3, cls: "aps_button", meanConf: 0.7, box: Box(x1: 1100, y1: 900, x2: 1200, y2: 1000))
-        said = []
-        for i in 0..<20 { said += step(m3, Double(i) * 0.125, infra: walk + [button]) }
+        let said = m2.update(t: 0, hazards: nil, frameHeight: 1920, infra: [button], frameWidth: 1440, crossing: nil,
+                             signal: SignalObservation(t: 0, state: "walk")).map(\.message)
         XCTAssert(said.contains("Pedestrian button detected ahead right"))
         XCTAssertFalse(said.contains("Pedestrian walk signal detected"))
     }
@@ -114,17 +113,20 @@ final class AlertTests: XCTestCase {
         XCTAssertFalse(Speaker.signalSpeech)
     }
 
-    func testCrossingSchedulerRatesAndHold() {
-        var c = CrossingScheduler()
-        XCTAssertEqual((c.model1Every, c.model2Every).0, 10)
-        XCTAssertFalse(c.update(t: 0, crosswalkFraction: 0.001, infra: nil))
-        XCTAssertTrue(c.update(t: 1, crosswalkFraction: 0.02, infra: nil))
-        XCTAssertEqual(c.model1Every, 6)
-        XCTAssertEqual(c.model2Every, 4)
-        XCTAssertFalse(c.update(t: 3.9, crosswalkFraction: nil, infra: nil), "held 3 s after the last evidence")
-        XCTAssertTrue(c.update(t: 4.1, crosswalkFraction: nil, infra: nil))
-        XCTAssertEqual(c.model2Every, 30)
-        let sig = [InfraTrack(id: 1, cls: "ped_stop", meanConf: 0.5, box: Box(x1: 0, y1: 0, x2: 10, y2: 10))]
-        XCTAssertTrue(c.update(t: 5, crosswalkFraction: nil, infra: sig), "Model 2's fallback run finds a crossing")
+    func testCrossingModeHysteresisAndRates() {
+        XCTAssert(CrossingScheduler.rates(crossing: false) == (10, 30))
+        XCTAssert(CrossingScheduler.rates(crossing: true) == (6, 4))
+        let rt = UnifiedRuntime(roles: [:])
+        XCTAssertNil(rt.schedule(t: 0), "starts in normal mode")
+        rt.context.addModel1(CrossingObservation(t: 1, present: true, fraction: 0.02))
+        XCTAssert(rt.schedule(t: 1.03)! == (6, 4), "one present Model 1 run enters crossing mode")
+        XCTAssertNil(rt.schedule(t: 3.9), "held 3 s after the last evidence")
+        XCTAssert(rt.schedule(t: 4.1)! == (10, 30))
+        // Model 2's fallback run finds a pushbutton (>= 0.40): crossing mode again; a stale signal never refreshes it
+        rt.context.addModel2(t: 5, signal: nil, dets: [SpatialDetection(cls: "aps_button", conf: 0.5,
+                                                                        box: Box(x1: 0, y1: 0, x2: 10, y2: 10))])
+        XCTAssert(rt.schedule(t: 5.03)! == (6, 4))
+        rt.context.addModel2(t: 9, signal: SignalObservation(t: 5, state: "dont_walk"))
+        XCTAssert(rt.schedule(t: 8.1)! == (10, 30), "a repeat of an older run is not fresh evidence")
     }
 }

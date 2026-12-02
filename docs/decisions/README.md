@@ -50,6 +50,9 @@ the integration path to the final configuration.
 implemented**: after the Windows spatial audit, spoken classes limited to 3A person, vehicle and pole and LiDAR
 drops / rises ("Step down ahead", "Step up ahead", "Pole ahead" proposed); eligibility unchanged, once per track, no
 side or distance; the demonstration implies no collision avoidance or navigation safety.
+**Implemented (2026-12-01):** the PR #7 interpretation port (`feat/ios-interpretation-port`, parity in
+`results/ios/interpretation_port_v1/`) and the approved hazard phrases "Drop ahead", "Raised surface ahead", "Pole ahead"
+behind their gates.
 
 **Branch reconciliation (2026-11-30):** `feat/hazards-foundation`'s shared evaluation partition ADR was numbered
 0007, like `main`'s Models 1 / 2 v1 ADR. Main's record keeps 0007; the partition ADR is now 0009. Handoffs written

@@ -59,8 +59,11 @@ final class CrosswalkSegmenter: FrameModel {
                 }
             }
         }
+        let square = lb.inputWidth == lb.inputHeight
         return SegmentationMask(width: lb.resizedWidth, height: lb.resizedHeight, mask: mask,
                                 crosswalkFraction: Double(positives) / Double(mask.count),
-                                meanProbability: positives > 0 ? probabilitySum / Double(positives) : 0)
+                                meanProbability: positives > 0 ? probabilitySum / Double(positives) : 0,
+                                probability: square ? CrossingObserver.probability(logits: logits, S: lb.inputWidth) : [],
+                                inputSize: square ? lb.inputWidth : 0)
     }
 }

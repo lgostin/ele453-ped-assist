@@ -35,6 +35,9 @@ deployment/ios/
   make_walk_replay.py   recorded walk + 6C.1 detection cache -> input for PedAssistTests/WalkReplayTests
   make_lidar_replay.py  Python LiDAR reference (450bf90) on a recorded walk -> PedAssistTests/LidarWalkReplayTests
   lidar_rate_bench.sh   on-device demo with the LiDAR geometry at 0 / 5 / 10 / 15 / 30 Hz (demo_status.json snapshots)
+  m12_replay_dump.py    Lola's replay_m12.py (unchanged) on a walk, recording every interpretation input and output
+                        -> PedAssistTests/InterpretationReplayTests (matched-observation replay)
+  make_hazard_fixture.py  Python -> Swift: phrase whitelist and hazard_announcements.json (shared alert evidence)
   Config/               PedAssist.xcconfig, Info.plist; Signing.local.xcconfig (yours, git-ignored)
   PedAssist.xcodeproj   synchronised folders: files added under PedAssist/ or PedAssistTests/ join the build
   PedAssist/
@@ -44,6 +47,8 @@ deployment/ios/
     Inference/          ModelCatalog.json + .swift, Letterbox, YOLODetector, CrosswalkSegmenter, InferenceRunner
     Diagnostics/        thermal state, memory, on-device benchmark
     Perception/         Model 3 spatial / temporal component (Swift port, fixture-validated) and its live bridge
+    Interpretation/     Models 1 / 2 interpretation (port of feat/interpretation-m12 at 5376743): CrossingObserver,
+                        ContextState, SignalHeads, SignalInterpreter
     Alerts/             phrase whitelist (phrases.py), alert manager, speaker queue, Model 1 / 2 crossing scheduler
     Views/              preview, overlay, diagnostics panel, recordings list
   PedAssistTests/       geometry, letterbox / decoding, recording format, recorder end to end, Core ML parity
@@ -203,8 +208,9 @@ integrated on a separate application-level acceptance (decisions equal on 198 / 
 chosen after measurement), not on strict parity. Rates: Model 1 every 10th / 6th frame, Model 2 every 30th / 4th (normal /
 crossing), from `CrossingScheduler`. The overlay colours signal classes (WALK green, DON'T WALK red, countdown
 orange, button cyan, vehicle lights dashed as context only) and shows Model 1's mask with its valid-pixel fraction.
-Their interpretation is still the provisional scaffold (`UnifiedRuntime`), to be replaced by a port of Lola's
-reference (`docs/decisions/2026-12-01-pr7-swift-integration-plan.md`); **signal alerts are logged but never spoken**
+Their interpretation is the Swift port of Lola's reference (`Interpretation/`, `feat/interpretation-m12` at `5376743`;
+`results/ios/interpretation_port_v1/`): equal to Python on all committed fixtures and on every frame of both
+30 November walks with matched observations. **Signal alerts are logged but never spoken**
 (`Speaker.signalSpeech = false`, hard-disabled), whatever the speech switch and the speech gates say.
 
 **Speech gates** (`Alerts/SpeechGates.swift`, `docs/decisions/2026-12-01-ios-speech-gates.md`): every spoken

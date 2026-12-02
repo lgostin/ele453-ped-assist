@@ -16,6 +16,9 @@ enum Phrases {
         "person": "Person ahead",
         "person_moved": "Previously detected person moved {side}",
         "crowd": "Crowded area ahead",
+        "level_drop": "Drop ahead",
+        "level_rise": "Raised surface ahead",
+        "pole": "Pole ahead",
     ]
     static let bannedWords = ["clear", "safe", "no car", "no vehicle", "nothing", "empty"]
     private static let dirAps = ["left": "ahead left", "ahead": "ahead", "right": "ahead right"]

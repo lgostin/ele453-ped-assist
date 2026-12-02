@@ -57,7 +57,8 @@ final class SpeechGateTests: XCTestCase {
             let unspoken = Dictionary(uniqueKeysWithValues: m.unspoken.map { ($0.cls, $0.reason) })
             for (cls, gate) in [("pole", Capability.model3aObstacles), ("surface_damage", .model3bSurfaceDamage),
                                 ("elevation_drop", .lidarLevelChange)] {
-                let on = cls == "surface_damage" ? "class not selected for speech" : "no agreed phrase"
+                // Pole and drops are spoken when their gate is on; 3B surface damage never
+                let on: String? = cls == "surface_damage" ? "class not selected for speech" : nil
                 XCTAssertEqual(unspoken[cls], gate == c ? on : "gate off", "\(c): \(cls)")
             }
         }
@@ -121,14 +122,13 @@ final class SpeechGateTests: XCTestCase {
             said += m.update(t: Double(i), hazards: hazards, frameHeight: 1920, infra: nil, frameWidth: 1440,
                              crossing: nil).map(\.message)
         }
-        XCTAssertEqual(said, [], "a two-wheeler is not a selected class; the others have no agreed phrase")
+        XCTAssertEqual(said, ["Pole ahead", "Raised surface ahead"], "a two-wheeler, bollard, stairs and 3B: visual only")
         let reasons = Dictionary(uniqueKeysWithValues: m.unspoken.map { ($0.cls, $0.reason) })
-        XCTAssertEqual(reasons, ["bollard": "class not selected for speech", "pole": "no agreed phrase",
-                                 "stairs": "class not selected for speech", "surface_damage": "class not selected for speech",
-                                 "elevation_rise": "no agreed phrase"])
+        XCTAssertEqual(reasons, ["bollard": "class not selected for speech", "stairs": "class not selected for speech",
+                                 "surface_damage": "class not selected for speech"])
         XCTAssertEqual(m.update(t: 5, hazards: [hazard("3a:11", "vehicle")], frameHeight: 1920, infra: nil,
                                 frameWidth: 1440, crossing: nil).map(\.message), ["Vehicle detected ahead"])
-        XCTAssertEqual(gates.describe(.model3aObstacles), "on for pole, but no agreed phrase: silent")
+        XCTAssertEqual(gates.describe(.model3aObstacles), "ON for pole (spoken when speech is on)")
         XCTAssertEqual(gates.describe(.model3bSurfaceDamage), "on (no class selected for speech): silent")
         XCTAssertEqual(gates.describe(.model3aPeopleVehicles), "ON for person, vehicle (spoken when speech is on)")
     }

@@ -25,9 +25,9 @@ enum Capability: String, CaseIterable {
         }
     }
 
-    /// Hazard capabilities whose classes have no agreed phrase (Phrases.swift): enabling them says nothing until
-    /// the team agrees a phrase in ped_assist/alerts/phrases.py.
-    var hasAgreedPhrase: Bool { ![.model3aObstacles, .model3bSurfaceDamage, .lidarLevelChange].contains(self) }
+    /// 3B has no phrase (diagnostic view only); 3A pole and LiDAR drops / rises have the controlled-demonstration
+    /// phrases approved on 2026-12-01 (ped_assist/alerts/phrases.py).
+    var hasAgreedPhrase: Bool { self != .model3bSurfaceDamage }
 
     /// The capability of a Model 3 hazard by its source and class.
     static func hazard(source: String, cls: String) -> Capability {

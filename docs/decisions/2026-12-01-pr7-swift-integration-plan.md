@@ -1,6 +1,8 @@
 # PR #7 (Models 1 / 2 interpretation): Swift integration plan (2026-12-01)
 
-**Status:** plan only. Reviewed `feat/interpretation-m12` at `137b3ba` (Lola) without merging or porting it. The
+**Status:** ported on `feat/ios-interpretation-port` (2026-12-01, authorized by Daniel) from the corrected reference
+`5376743`; results in `results/ios/interpretation_port_v1/`. The text below is the original plan and review.
+Originally: plan only. Reviewed `feat/interpretation-m12` at `137b3ba` (Lola) without merging or porting it. The
 architecture is accepted in principle; the corrections listed below are Lola's to make in her reference. The iPhone
 keeps its scaffold (`UnifiedRuntime`, the IoU confirmation and 15-run vote in `AlertManager`), marked provisional,
 and pedestrian signal speech stays off (`Speaker.signalSpeech = false`) until the port is validated.

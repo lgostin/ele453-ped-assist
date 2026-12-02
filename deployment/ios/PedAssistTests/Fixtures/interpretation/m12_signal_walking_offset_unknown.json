@@ -1,0 +1,738 @@
+{
+ "frame": [
+  1440,
+  1920
+ ],
+ "horizon": "prior (level camera)",
+ "walking": null,
+ "crossing_deg": null,
+ "runs": [
+  {
+   "t": 0.0,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      175.88286265666864,
+      680.0,
+      215.88286265666864,
+      720.0
+     ]
+    },
+    {
+     "cls": "ped_stop",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "unknown",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 2,
+    "bearing_deg": 0.0,
+    "reason": ""
+   }
+  },
+  {
+   "t": 0.13333333333333333,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      175.88286265666864,
+      680.0,
+      215.88286265666864,
+      720.0
+     ]
+    },
+    {
+     "cls": "ped_stop",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "unknown",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 2,
+    "bearing_deg": 0.0,
+    "reason": "competing heads disagree"
+   }
+  },
+  {
+   "t": 0.26666666666666666,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      175.88286265666864,
+      680.0,
+      215.88286265666864,
+      720.0
+     ]
+    },
+    {
+     "cls": "ped_stop",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "unknown",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 2,
+    "bearing_deg": 0.0,
+    "reason": "competing heads disagree"
+   }
+  },
+  {
+   "t": 0.4,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      175.88286265666864,
+      680.0,
+      215.88286265666864,
+      720.0
+     ]
+    },
+    {
+     "cls": "ped_stop",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "unknown",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 2,
+    "bearing_deg": 0.0,
+    "reason": "competing heads disagree"
+   }
+  },
+  {
+   "t": 0.5333333333333333,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      175.88286265666864,
+      680.0,
+      215.88286265666864,
+      720.0
+     ]
+    },
+    {
+     "cls": "ped_stop",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "unknown",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 2,
+    "bearing_deg": 0.0,
+    "reason": "competing heads disagree"
+   }
+  },
+  {
+   "t": 0.6666666666666666,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      175.88286265666864,
+      680.0,
+      215.88286265666864,
+      720.0
+     ]
+    },
+    {
+     "cls": "ped_stop",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "unknown",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 2,
+    "bearing_deg": 0.0,
+    "reason": "competing heads disagree"
+   }
+  },
+  {
+   "t": 0.8,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      175.88286265666864,
+      680.0,
+      215.88286265666864,
+      720.0
+     ]
+    },
+    {
+     "cls": "ped_stop",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "unknown",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 2,
+    "bearing_deg": 0.0,
+    "reason": "competing heads disagree"
+   }
+  },
+  {
+   "t": 0.9333333333333333,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      175.88286265666864,
+      680.0,
+      215.88286265666864,
+      720.0
+     ]
+    },
+    {
+     "cls": "ped_stop",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "unknown",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 2,
+    "bearing_deg": 0.0,
+    "reason": "competing heads disagree"
+   }
+  },
+  {
+   "t": 1.0666666666666667,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      175.88286265666864,
+      680.0,
+      215.88286265666864,
+      720.0
+     ]
+    },
+    {
+     "cls": "ped_stop",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "unknown",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 2,
+    "bearing_deg": 0.0,
+    "reason": "competing heads disagree"
+   }
+  },
+  {
+   "t": 1.2,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      175.88286265666864,
+      680.0,
+      215.88286265666864,
+      720.0
+     ]
+    },
+    {
+     "cls": "ped_stop",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "unknown",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 2,
+    "bearing_deg": 0.0,
+    "reason": "competing heads disagree"
+   }
+  },
+  {
+   "t": 1.3333333333333333,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      175.88286265666864,
+      680.0,
+      215.88286265666864,
+      720.0
+     ]
+    },
+    {
+     "cls": "ped_stop",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "unknown",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 2,
+    "bearing_deg": 0.0,
+    "reason": "competing heads disagree"
+   }
+  },
+  {
+   "t": 1.4666666666666666,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      175.88286265666864,
+      680.0,
+      215.88286265666864,
+      720.0
+     ]
+    },
+    {
+     "cls": "ped_stop",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "unknown",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 2,
+    "bearing_deg": 0.0,
+    "reason": "competing heads disagree"
+   }
+  },
+  {
+   "t": 1.6,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      175.88286265666864,
+      680.0,
+      215.88286265666864,
+      720.0
+     ]
+    },
+    {
+     "cls": "ped_stop",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "unknown",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 2,
+    "bearing_deg": 0.0,
+    "reason": "competing heads disagree"
+   }
+  },
+  {
+   "t": 1.7333333333333334,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      175.88286265666864,
+      680.0,
+      215.88286265666864,
+      720.0
+     ]
+    },
+    {
+     "cls": "ped_stop",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "unknown",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 2,
+    "bearing_deg": 0.0,
+    "reason": "competing heads disagree"
+   }
+  },
+  {
+   "t": 1.8666666666666667,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      175.88286265666864,
+      680.0,
+      215.88286265666864,
+      720.0
+     ]
+    },
+    {
+     "cls": "ped_stop",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "unknown",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 2,
+    "bearing_deg": 0.0,
+    "reason": "competing heads disagree"
+   }
+  },
+  {
+   "t": 2.0,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      175.88286265666864,
+      680.0,
+      215.88286265666864,
+      720.0
+     ]
+    },
+    {
+     "cls": "ped_stop",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "unknown",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 2,
+    "bearing_deg": 0.0,
+    "reason": "competing heads disagree"
+   }
+  },
+  {
+   "t": 2.1333333333333333,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      175.88286265666864,
+      680.0,
+      215.88286265666864,
+      720.0
+     ]
+    },
+    {
+     "cls": "ped_stop",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "unknown",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 2,
+    "bearing_deg": 0.0,
+    "reason": "competing heads disagree"
+   }
+  },
+  {
+   "t": 2.2666666666666666,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      175.88286265666864,
+      680.0,
+      215.88286265666864,
+      720.0
+     ]
+    },
+    {
+     "cls": "ped_stop",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "unknown",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 2,
+    "bearing_deg": 0.0,
+    "reason": "competing heads disagree"
+   }
+  },
+  {
+   "t": 2.4,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      175.88286265666864,
+      680.0,
+      215.88286265666864,
+      720.0
+     ]
+    },
+    {
+     "cls": "ped_stop",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "unknown",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 2,
+    "bearing_deg": 0.0,
+    "reason": "competing heads disagree"
+   }
+  },
+  {
+   "t": 2.533333333333333,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      175.88286265666864,
+      680.0,
+      215.88286265666864,
+      720.0
+     ]
+    },
+    {
+     "cls": "ped_stop",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "unknown",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 2,
+    "bearing_deg": 0.0,
+    "reason": "competing heads disagree"
+   }
+  },
+  {
+   "t": 2.6666666666666665,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      175.88286265666864,
+      680.0,
+      215.88286265666864,
+      720.0
+     ]
+    },
+    {
+     "cls": "ped_stop",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "unknown",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 2,
+    "bearing_deg": 0.0,
+    "reason": "competing heads disagree"
+   }
+  },
+  {
+   "t": 2.8,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      175.88286265666864,
+      680.0,
+      215.88286265666864,
+      720.0
+     ]
+    },
+    {
+     "cls": "ped_stop",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "unknown",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 2,
+    "bearing_deg": 0.0,
+    "reason": "competing heads disagree"
+   }
+  }
+ ],
+ "queries": []
+}

@@ -20,6 +20,10 @@ struct SegmentationMask {
     let mask: [UInt8]               // 1 = crosswalk (logit of class 1 above class 0), row-major
     let crosswalkFraction: Double   // crosswalk pixels / image pixels (padding excluded)
     let meanProbability: Double     // mean crosswalk probability over the crosswalk pixels (0 when there are none)
+    /// P(crosswalk) of the whole S x S model input (letterbox, padding included), row-major: what the crossing
+    /// interpretation samples (CrossingObserver); empty for a non-square input
+    var probability: [Float] = []
+    var inputSize = 0
 }
 
 enum ModelOutput {

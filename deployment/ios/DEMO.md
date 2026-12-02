@@ -89,6 +89,10 @@ are never spoken (the panel counts them). Nothing is ever said about an absence.
 demonstration, keep the volume moderate and explain that it is a developer alert stream, not guidance.
 Builds from `feat/ios-speech-gates` on (none installed yet) also need each capability's own speech gate, all off at
 launch: with speech on and no gate on, nothing is spoken (`docs/decisions/2026-12-01-ios-speech-gates.md`).
+Builds from `feat/ios-interpretation-port` (none installed yet) interpret Models 1 / 2 with the port of Lola's
+reference (the panel shows "Signal (never spoken)" and what holds crossing mode) and add "Drop ahead", "Raised surface
+ahead" and "Pole ahead" behind their gates. The demonstration implies no collision avoidance or navigation safety:
+close-range detection can miss pedestrians, vehicles and stairs, and silence never means a free path.
 
 ## Known limits (say them if asked)
 

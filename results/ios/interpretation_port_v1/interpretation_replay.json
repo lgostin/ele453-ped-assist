@@ -1,0 +1,106 @@
+{
+  "20261130-151440" : {
+    "crossing_angle_input_mismatches" : 0,
+    "due_mismatches" : 0,
+    "frames" : 25460,
+    "mode_mismatches" : 0,
+    "model1_examples" : [
+
+    ],
+    "model1_field_mismatches" : {
+
+    },
+    "model1_runs" : 2846,
+    "model2_examples" : [
+
+    ],
+    "model2_field_mismatches" : {
+
+    },
+    "model2_runs" : 1829,
+    "ms_context_at" : {
+      "max" : 0.02483330899849534,
+      "mean" : 0.00016983169206335428,
+      "n" : 25460,
+      "p50" : 4.1676685214042664e-05,
+      "p95" : 0.0012916862033307552
+    },
+    "ms_crossing_observer" : {
+      "max" : 0.76129165245220065,
+      "mean" : 0.3399726079327911,
+      "n" : 2846,
+      "p50" : 0.3359583206474781,
+      "p95" : 0.39154168916866183
+    },
+    "ms_signal_interpreter" : {
+      "max" : 0.10833330452442169,
+      "mean" : 0.0050772513462023832,
+      "n" : 1829,
+      "p50" : 0.0040000304579734802,
+      "p95" : 0.010291696526110172
+    },
+    "signal_states" : {
+      "dont_walk" : 34,
+      "none" : 1537,
+      "unknown" : 258
+    },
+    "stale_refreshes" : 0,
+    "walk_runs" : 0
+  },
+  "20261130-185958" : {
+    "crossing_angle_input_mismatches" : 0,
+    "due_mismatches" : 0,
+    "frames" : 17615,
+    "mode_mismatches" : 0,
+    "model1_examples" : [
+
+    ],
+    "model1_field_mismatches" : {
+
+    },
+    "model1_runs" : 2102,
+    "model2_examples" : [
+
+    ],
+    "model2_field_mismatches" : {
+
+    },
+    "model2_runs" : 1700,
+    "ms_context_at" : {
+      "max" : 0.058958365116268396,
+      "mean" : 0.00028270915343092814,
+      "n" : 17615,
+      "p50" : 4.1676685214042664e-05,
+      "p95" : 0.0014166580513119698
+    },
+    "ms_crossing_observer" : {
+      "max" : 0.62399997841566801,
+      "mean" : 0.35068272309157145,
+      "n" : 2102,
+      "p50" : 0.3411249490454793,
+      "p95" : 0.43270835885778069
+    },
+    "ms_signal_interpreter" : {
+      "max" : 0.12383336434140801,
+      "mean" : 0.0077509313397219077,
+      "n" : 1700,
+      "p50" : 0.0050416565500199795,
+      "p95" : 0.018166669178754091
+    },
+    "signal_states" : {
+      "dont_walk" : 136,
+      "none" : 1105,
+      "unknown" : 441,
+      "walk" : 18
+    },
+    "stale_refreshes" : 0,
+    "walk_runs" : 18
+  },
+  "ms_probability_decode" : {
+    "max" : 1.0209166794084013,
+    "mean" : 0.74385250103659928,
+    "n" : 50,
+    "p50" : 0.73729164432734251,
+    "p95" : 0.74329163180664182
+  }
+}

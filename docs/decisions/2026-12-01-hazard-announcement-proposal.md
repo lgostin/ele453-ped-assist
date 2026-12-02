@@ -1,6 +1,12 @@
 # Proposed hazard announcements for the demonstration: Model 3A and LiDAR v1 (2026-12-01)
 
-**Status:** proposal for the team. **Not implemented**, and no new announcement is enabled. It is revised after the
+**Status (2026-12-01, later):** approved by Daniel with these phrases and implemented on
+`feat/ios-interpretation-port`: "Drop ahead" (`elevation_drop`), "Raised surface ahead" (`elevation_rise`), "Pole ahead"
+(`pole`). Priorities 1 / 1 / 3, cooldowns 4 / 4 / 8 s, once per track, eligibility unchanged, gates off by default.
+Python: `ped_assist/alerts/hazard_announcements.py`; shared fixture
+`deployment/ios/PedAssistTests/Fixtures/hazard_announcements.json`. The text below is the proposal as written.
+
+**Original status:** proposal for the team. **Not implemented**, and no new announcement is enabled. It is revised after the
 Windows spatial audit: the detector checkpoints, thresholds and rates are unchanged. Adopting a phrase means:
 1. adding it to `ped_assist/alerts/phrases.py` first;
 2. then porting the phrase and its rule to `Phrases.swift` and `AlertManager.swift`;

@@ -72,12 +72,11 @@ final class Model3Live {
         var status = PoseStatus()
         if available {
             let t = frame.cameraTransform
-            let forward = -SIMD3(Double(t.columns.2.x), Double(t.columns.2.y), Double(t.columns.2.z))
             let raw = (Double(t.columns.3.x), -Double(t.columns.3.z))
             let (corrected, _) = poseFilter.update(t: frame.timestamp, position: raw)
             status = PoseStatus(degraded: poseFilter.degraded(t: frame.timestamp), rejections: poseFilter.rejected,
                                 offsetM: hypot(poseFilter.offset.0, poseFilter.offset.1))
-            pose = Pose(yaw: atan2(forward.x, -forward.z), position: corrected,
+            pose = Pose(yaw: Self.cameraYaw(t), position: corrected,
                         valid: frame.tracking == "normal" && !status.degraded)
         }
         let input = Model3Input(frameID: Int(frame.id), t: frame.timestamp, results: results, width: Double(W),
@@ -86,6 +85,13 @@ final class Model3Live {
                                 pose: pose, imageShift: shift,
                                 walkingSigmaFloor: status.degraded ? Self.degradedSigma : 0)
         return (component!.process(input), status)
+    }
+
+    /// ARKit camera yaw (radians, increasing to the right), as recording.py converts it: the world turned 180 degrees
+    /// about x, yaw = atan2(forward.x, -forward.z). Also the signal interpreter's pan compensation input.
+    static func cameraYaw(_ t: simd_float4x4) -> Double {
+        let forward = -SIMD3(Double(t.columns.2.x), Double(t.columns.2.y), Double(t.columns.2.z))
+        return atan2(forward.x, -forward.z)
     }
 
     /// Image motion of a distant point between two camera rotations: the previous frame's centre ray, in world
