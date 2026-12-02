@@ -106,3 +106,26 @@ map per Model 1 result.
 - The held-out 1 December walks stay untouched.
 - A new Model 2 checkpoint changes only the catalog. The interpretation reads class names (`ped_go`, `ped_stop`,
   `ped_countdown`, `aps_button`), not a checkpoint.
+
+## Reproduce
+
+From the repository root on the Mac. The dumps derive from private recordings: keep them outside git and off
+cloud-synced folders. Python takes about 11 + 9 minutes on CPU. Create the reference tree once:
+
+```bash
+git worktree add --detach artifacts/reference/m12_5376743_worktree 5376743
+```
+
+Then, for each walk `<session>` (`20261130-151440`, `20261130-185958`):
+
+```bash
+.venv-coreml/bin/python deployment/ios/m12_replay_dump.py artifacts/reference/m12_5376743_worktree artifacts/recordings/iphone/<session> --out <dump folder>/<session> -- --loaders deployment/ios --pose-filter artifacts/reference/lidar_450bf90/models/hazards/perception/pose_filter.py --m1 artifacts/weights/context/lraspp_mbv3_all_512_v2/best.pt --m2 artifacts/weights/signals/yolov8s_640_masked_v2/best.pt
+```
+
+Then the Swift replay:
+
+```bash
+cd deployment/ios && TEST_RUNNER_PEDASSIST_M12_REPLAY=<dump folder> TEST_RUNNER_PEDASSIST_M12_REPLAY_OUT=<out> xcodebuild test -project PedAssist.xcodeproj -scheme PedAssist -configuration Release ENABLE_TESTABILITY=YES -destination 'platform=iOS Simulator,name=iPhone 17 Pro' -only-testing:PedAssistTests/InterpretationReplayTests
+```
+
+Use the Release configuration for timings; Debug is about 90× slower for `CrossingObserver`.
