@@ -1,0 +1,4 @@
+{"_note": "models/signals/evaluate.py on signals_aps_v2 test/val views, conf 0.4, imgsz 640. original = 76159fc4, F2 = 8a16a731.",
+ "mAP50": {"roboflow_pedlight": [0.7925, 0.7826], "ped_push_button": [0.7588, 0.7096], "tlony": [0.2679, 0.279], "uci_pedsignals": [0.9996, 1.0], "rf_pedtl": [0.9111, 0.9034], "rf_combined": [0.7985, 0.747]},
+ "AP50_per_class": {"tlony ped_go": [0.086, 0.088], "tlony ped_stop": [0.335, 0.373], "uci ped_go": [0.999, 1.0], "roboflow_pedlight ped_go": [0.792, 0.791], "roboflow_pedlight ped_stop": [0.793, 0.774], "rf_pedtl ped_go": [0.944, 0.939], "aps_button (ped_push_button)": [0.759, 0.71], "aps_button (rf_combined)": [0.799, 0.747]},
+ "ptl_image_level_all": {"accuracy_on_lit": [0.9676, 0.9694], "accuracy_when_answered": [0.9963, 0.9981], "reject_rate": [0.0288, 0.0288], "unsafe_go": ["1/280", "1/280"]}}

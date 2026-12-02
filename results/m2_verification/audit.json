@@ -1,0 +1,499 @@
+{
+ "images": 7309,
+ "unreadable": 0,
+ "night_median_v_threshold": 70,
+ "annotated_classes_by_source": {
+  "tlony": [
+   "ped_go",
+   "ped_stop",
+   "ped_unknown",
+   "veh_red",
+   "veh_yellow",
+   "veh_green",
+   "veh_unknown"
+  ],
+  "roboflow_pedlight": [
+   "ped_go",
+   "ped_stop"
+  ],
+  "uci_pedsignals": [
+   "ped_go",
+   "ped_stop"
+  ],
+  "rf_pedtl": [
+   "ped_go",
+   "ped_stop",
+   "ped_countdown"
+  ],
+  "ped_push_button": [
+   "aps_button"
+  ],
+  "rf_combined": [
+   "aps_button"
+  ]
+ },
+ "per_split_source": {
+  "test/ped_push_button": {
+   "images": 101,
+   "no_boxes": 0,
+   "night_images": 7,
+   "dim_images": 56,
+   "aps_button": 111,
+   "night_aps_button": 8
+  },
+  "test/rf_combined": {
+   "images": 29,
+   "no_boxes": 0,
+   "night_images": 0,
+   "dim_images": 0,
+   "aps_button": 29
+  },
+  "test/rf_pedtl": {
+   "images": 332,
+   "no_boxes": 13,
+   "night_images": 4,
+   "dim_images": 152,
+   "ped_stop": 115,
+   "ped_go": 169,
+   "ped_countdown": 55,
+   "night_ped_go": 2,
+   "night_ped_countdown": 3
+  },
+  "test/roboflow_pedlight": {
+   "images": 119,
+   "no_boxes": 0,
+   "night_images": 29,
+   "dim_images": 61,
+   "ped_go": 124,
+   "night_ped_go": 33,
+   "ped_stop": 55,
+   "night_ped_stop": 8
+  },
+  "test/uci_pedsignals": {
+   "images": 51,
+   "no_boxes": 0,
+   "night_images": 9,
+   "dim_images": 18,
+   "ped_go": 41,
+   "night_ped_go": 6,
+   "ped_stop": 10,
+   "night_ped_stop": 3
+  },
+  "train/ped_push_button": {
+   "images": 1748,
+   "no_boxes": 0,
+   "night_images": 142,
+   "dim_images": 871,
+   "aps_button": 1907,
+   "night_aps_button": 160
+  },
+  "train/rf_combined": {
+   "images": 143,
+   "no_boxes": 0,
+   "night_images": 0,
+   "dim_images": 2,
+   "aps_button": 155
+  },
+  "train/rf_pedtl": {
+   "images": 1526,
+   "no_boxes": 58,
+   "night_images": 22,
+   "dim_images": 491,
+   "ped_stop": 637,
+   "ped_go": 898,
+   "night_ped_go": 17,
+   "night_ped_stop": 17,
+   "ped_countdown": 127
+  },
+  "train/roboflow_pedlight": {
+   "images": 853,
+   "no_boxes": 0,
+   "night_images": 171,
+   "dim_images": 399,
+   "ped_go": 888,
+   "ped_stop": 341,
+   "night_ped_go": 194,
+   "night_ped_stop": 42
+  },
+  "train/tlony": {
+   "images": 127,
+   "no_boxes": 0,
+   "night_images": 36,
+   "dim_images": 78,
+   "ped_stop": 130,
+   "ped_unknown": 154,
+   "veh_red": 235,
+   "veh_unknown": 329,
+   "ped_go": 35,
+   "night_veh_red": 113,
+   "night_veh_unknown": 76,
+   "night_ped_stop": 54,
+   "veh_green": 144,
+   "night_ped_unknown": 46,
+   "night_ped_go": 7,
+   "night_veh_green": 42,
+   "veh_yellow": 15,
+   "night_veh_yellow": 3
+  },
+  "train/uci_pedsignals": {
+   "images": 1287,
+   "no_boxes": 0,
+   "night_images": 470,
+   "dim_images": 867,
+   "ped_go": 691,
+   "ped_stop": 602,
+   "night_ped_stop": 236,
+   "night_ped_go": 240
+  },
+  "val/ped_push_button": {
+   "images": 288,
+   "no_boxes": 0,
+   "night_images": 22,
+   "dim_images": 145,
+   "aps_button": 306,
+   "night_aps_button": 26
+  },
+  "val/rf_combined": {
+   "images": 48,
+   "no_boxes": 0,
+   "night_images": 0,
+   "dim_images": 1,
+   "aps_button": 52
+  },
+  "val/rf_pedtl": {
+   "images": 277,
+   "no_boxes": 13,
+   "night_images": 3,
+   "dim_images": 99,
+   "ped_stop": 101,
+   "ped_go": 162,
+   "night_ped_go": 1,
+   "night_ped_stop": 3,
+   "ped_countdown": 26
+  },
+  "val/roboflow_pedlight": {
+   "images": 127,
+   "no_boxes": 0,
+   "night_images": 23,
+   "dim_images": 55,
+   "ped_go": 140,
+   "ped_stop": 43,
+   "night_ped_stop": 5,
+   "night_ped_go": 26
+  },
+  "val/tlony": {
+   "images": 23,
+   "no_boxes": 0,
+   "night_images": 4,
+   "dim_images": 13,
+   "ped_stop": 28,
+   "veh_red": 33,
+   "veh_unknown": 80,
+   "ped_unknown": 36,
+   "veh_green": 23,
+   "ped_go": 14,
+   "night_veh_unknown": 4,
+   "night_veh_green": 1,
+   "night_veh_red": 3,
+   "night_ped_stop": 3,
+   "night_ped_unknown": 1
+  },
+  "val/uci_pedsignals": {
+   "images": 230,
+   "no_boxes": 0,
+   "night_images": 95,
+   "dim_images": 172,
+   "ped_go": 126,
+   "ped_stop": 113,
+   "night_ped_stop": 56,
+   "night_ped_go": 39
+  }
+ },
+ "geometry_train": {
+  "ped_go/rf_pedtl": {
+   "n": 898,
+   "w_p50": 0.02,
+   "w_p95": 0.187,
+   "w_p99": 0.3723,
+   "w_p100": 0.637,
+   "h_p50": 0.0455,
+   "h_p95": 0.314,
+   "h_p99": 0.7413,
+   "h_p100": 0.8848,
+   "area_p99": 0.24527,
+   "aspect_p1": 1.38,
+   "aspect_p50": 2.13,
+   "aspect_p99": 3.62
+  },
+  "ped_go/roboflow_pedlight": {
+   "n": 888,
+   "w_p50": 0.2188,
+   "w_p95": 0.5312,
+   "w_p99": 0.7015,
+   "w_p100": 0.9434,
+   "h_p50": 0.292,
+   "h_p95": 0.7868,
+   "h_p99": 0.9074,
+   "h_p100": 0.9902,
+   "area_p99": 0.5284,
+   "aspect_p1": 0.51,
+   "aspect_p50": 1.4,
+   "aspect_p99": 3.62
+  },
+  "ped_go/tlony": {
+   "n": 35,
+   "w_p50": 0.0129,
+   "w_p95": 0.1729,
+   "w_p99": 0.2132,
+   "w_p100": 0.221,
+   "h_p50": 0.0168,
+   "h_p95": 0.3035,
+   "h_p99": 0.354,
+   "h_p100": 0.3711,
+   "area_p99": 0.06723,
+   "aspect_p1": 0.84,
+   "aspect_p50": 1.05,
+   "aspect_p99": 1.85
+  },
+  "ped_go/uci_pedsignals": {
+   "n": 691,
+   "w_p50": 0.2776,
+   "w_p95": 0.9997,
+   "w_p99": 1.0,
+   "w_p100": 1.0,
+   "h_p50": 0.4291,
+   "h_p95": 1.0,
+   "h_p99": 1.0,
+   "h_p100": 1.0,
+   "area_p99": 1.0,
+   "aspect_p1": 0.86,
+   "aspect_p50": 1.44,
+   "aspect_p99": 2.08
+  },
+  "ped_stop/rf_pedtl": {
+   "n": 637,
+   "w_p50": 0.0163,
+   "w_p95": 0.2073,
+   "w_p99": 0.4073,
+   "w_p100": 0.728,
+   "h_p50": 0.0398,
+   "h_p95": 0.4099,
+   "h_p99": 0.7697,
+   "h_p100": 0.9976,
+   "area_p99": 0.24223,
+   "aspect_p1": 1.03,
+   "aspect_p50": 2.06,
+   "aspect_p99": 3.65
+  },
+  "ped_stop/roboflow_pedlight": {
+   "n": 341,
+   "w_p50": 0.1953,
+   "w_p95": 0.5547,
+   "w_p99": 0.7354,
+   "w_p100": 0.8936,
+   "h_p50": 0.2656,
+   "h_p95": 0.8457,
+   "h_p99": 0.9211,
+   "h_p100": 0.9902,
+   "area_p99": 0.62054,
+   "aspect_p1": 0.52,
+   "aspect_p50": 1.38,
+   "aspect_p99": 4.71
+  },
+  "ped_stop/tlony": {
+   "n": 130,
+   "w_p50": 0.0124,
+   "w_p95": 0.1395,
+   "w_p99": 0.2317,
+   "w_p100": 0.3628,
+   "h_p50": 0.0169,
+   "h_p95": 0.1765,
+   "h_p99": 0.318,
+   "h_p100": 0.5318,
+   "area_p99": 0.06084,
+   "aspect_p1": 0.77,
+   "aspect_p50": 1.06,
+   "aspect_p99": 2.23
+  },
+  "ped_stop/uci_pedsignals": {
+   "n": 602,
+   "w_p50": 0.5945,
+   "w_p95": 0.9831,
+   "w_p99": 1.0,
+   "w_p100": 1.0,
+   "h_p50": 0.6391,
+   "h_p95": 0.9879,
+   "h_p99": 1.0,
+   "h_p100": 1.0,
+   "area_p99": 1.0,
+   "aspect_p1": 0.79,
+   "aspect_p50": 1.09,
+   "aspect_p99": 1.89
+  }
+ },
+ "colour_trainval": {
+  "ped_go/rf_pedtl": {
+   "n": 1041,
+   "green_blue_median": 0.526,
+   "white_median": 0.377,
+   "share_green_blue_ge_0.6": 0.443,
+   "share_green_blue_ge_0.4": 0.604
+  },
+  "ped_go/roboflow_pedlight": {
+   "n": 1027,
+   "green_blue_median": 0.632,
+   "white_median": 0.336,
+   "share_green_blue_ge_0.6": 0.543,
+   "share_green_blue_ge_0.4": 0.712
+  },
+  "ped_go/tlony": {
+   "n": 49,
+   "green_blue_median": 0.0,
+   "white_median": 0.685,
+   "share_green_blue_ge_0.6": 0.02,
+   "share_green_blue_ge_0.4": 0.02
+  },
+  "ped_go/uci_pedsignals": {
+   "n": 814,
+   "green_blue_median": 0.002,
+   "white_median": 0.983,
+   "share_green_blue_ge_0.6": 0.004,
+   "share_green_blue_ge_0.4": 0.021
+  },
+  "ped_stop/rf_pedtl": {
+   "n": 720,
+   "green_blue_median": 0.0,
+   "white_median": 0.3,
+   "share_green_blue_ge_0.6": 0.003,
+   "share_green_blue_ge_0.4": 0.007
+  },
+  "ped_stop/roboflow_pedlight": {
+   "n": 384,
+   "green_blue_median": 0.0,
+   "white_median": 0.262,
+   "share_green_blue_ge_0.6": 0.008,
+   "share_green_blue_ge_0.4": 0.026
+  },
+  "ped_stop/tlony": {
+   "n": 158,
+   "green_blue_median": 0.0,
+   "white_median": 0.034,
+   "share_green_blue_ge_0.6": 0.0,
+   "share_green_blue_ge_0.4": 0.0
+  },
+  "ped_stop/uci_pedsignals": {
+   "n": 715,
+   "green_blue_median": 0.0,
+   "white_median": 0.265,
+   "share_green_blue_ge_0.6": 0.0,
+   "share_green_blue_ge_0.4": 0.006
+  }
+ },
+ "near_duplicates_across_splits": {
+  "test-train": 16,
+  "test-val": 1,
+  "train-val": 3
+ },
+ "near_duplicate_examples": [
+  [
+   "rf_pedtl__test__images__VID_20260527_154704_8K_mp4-0003_jpg.rf.ed9dd6374daad39e219bd02810a5bdb5.jpg",
+   "rf_pedtl__train__images__VID_20260527_154704_8K_mp4-0002_jpg.rf.4bd89c4b1e5f915c7bc7673205a35998.jpg",
+   4
+  ],
+  [
+   "roboflow_pedlight__test__images__74_jpeg_jpg.rf.0e0a569181b810de629229bc35827b69.jpg",
+   "roboflow_pedlight__train__images__91_jpeg_jpg.rf.9e2ded182b59ae82790bd4fe10a87def.jpg",
+   2
+  ],
+  [
+   "roboflow_pedlight__test__images__74_jpeg_jpg.rf.0e0a569181b810de629229bc35827b69.jpg",
+   "roboflow_pedlight__valid__images__120145_jpg.rf.c39f1cf9f4386394e20e2ffbedbd93d9.jpg",
+   2
+  ],
+  [
+   "roboflow_pedlight__test__images__75_jpeg_jpg.rf.a3e6960809a2ed89c718a2b9781e833b.jpg",
+   "rf_pedtl__train__images__bing_00972_jpg.rf.5ddb1d2c552127775aacd5ed21b095bd.jpg",
+   4
+  ],
+  [
+   "roboflow_pedlight__test__images__green_035_jpg.rf.e7527e7a26185fffdd35a47d9d987937.jpg",
+   "roboflow_pedlight__train__images__green_101_jpg.rf.84cb2e8040f1ee900759a8cbd9845911.jpg",
+   2
+  ],
+  [
+   "roboflow_pedlight__test__images__green_035_jpg.rf.e7527e7a26185fffdd35a47d9d987937.jpg",
+   "roboflow_pedlight__train__images__green_101_jpg.rf.92feb0df5c97c982c5252a7aa30741be.jpg",
+   2
+  ],
+  [
+   "roboflow_pedlight__test__images__green_284_jpg.rf.2ffc7d0ba8519b8b4a50dd9c8faab646.jpg",
+   "roboflow_pedlight__train__images__signal-light-97-_jpg.rf.493a5fba774226a3ccc75aa86e962c12.jpg",
+   3
+  ],
+  [
+   "roboflow_pedlight__test__images__green_284_jpg.rf.2ffc7d0ba8519b8b4a50dd9c8faab646.jpg",
+   "roboflow_pedlight__valid__images__signal-light-97-_jpg.rf.dca8a6f716af753f39c0578f2c4f216f.jpg",
+   3
+  ],
+  [
+   "roboflow_pedlight__test__images__signal-light-106-_jpg.rf.06c9339fc4ab3b7a0d5c04ae9a75a146.jpg",
+   "rf_pedtl__train__images__bing_00803_jpg.rf.a2f454252a6e448188a2aed6b4d03dfc.jpg",
+   2
+  ],
+  [
+   "roboflow_pedlight__test__images__signal-light-81-_jpg.rf.4bb3a60f997607096bf463c66f5e6017.jpg",
+   "rf_pedtl__train__images__bing_00566_png.rf.ccdbdd67d24b7ec23b8c404400e81e76.jpg",
+   2
+  ],
+  [
+   "roboflow_pedlight__test__images__signal-light-81-_jpg.rf.4bb3a60f997607096bf463c66f5e6017.jpg",
+   "rf_pedtl__train__images__bing_00757_jpg.rf.1a4fca62a28e2afc46d871e2b3199d0a.jpg",
+   2
+  ],
+  [
+   "uci_pedsignals__test__images__Screenshot-2022-12-02-174243_png.rf.3fc2600f4bf3d794d01d6a4d1105bff5.jpg",
+   "uci_pedsignals__train__images__Screenshot-2022-12-02-174234_png.rf.9a090846715ebd6d73a82a48ad8b5655.jpg",
+   1
+  ],
+  [
+   "uci_pedsignals__test__images__Screenshot-2022-12-02-175207_png.rf.44683fe810f41a9b520d3dc49abebcb2.jpg",
+   "uci_pedsignals__train__images__Screenshot-2022-12-02-175120_png.rf.ed73b9d07d16bc67af656f497197d7af.jpg",
+   3
+  ],
+  [
+   "uci_pedsignals__test__images__Screenshot-2022-12-02-175207_png.rf.44683fe810f41a9b520d3dc49abebcb2.jpg",
+   "uci_pedsignals__train__images__Screenshot-2022-12-02-175134_png.rf.77969787be6628547a1ac3fe0fb0c4ab.jpg",
+   3
+  ],
+  [
+   "uci_pedsignals__test__images__Screenshot-2022-12-02-175207_png.rf.44683fe810f41a9b520d3dc49abebcb2.jpg",
+   "uci_pedsignals__train__images__Screenshot-2022-12-02-175156_png.rf.be1b1944f9dbcc2408a30aa611ce383d.jpg",
+   2
+  ],
+  [
+   "uci_pedsignals__test__images__Screenshot-2022-12-02-175207_png.rf.44683fe810f41a9b520d3dc49abebcb2.jpg",
+   "uci_pedsignals__train__images__Screenshot-2022-12-02-175335_png.rf.55574464d355f796390c59980fb88bef.jpg",
+   3
+  ],
+  [
+   "uci_pedsignals__test__images__Screenshot-2022-12-02-175359_png.rf.c542ce5725dd5aea5f271fac14975dd3.jpg",
+   "uci_pedsignals__train__images__Screenshot-2022-12-02-175348_png.rf.e46195027507a207aadaa5e5bd0d042a.jpg",
+   4
+  ],
+  [
+   "uci_pedsignals__train__images__WIN_20230316_19_12_50_Pro_mp4-14_jpg.rf.4f748210aa8a56a5b5b2c77e1f13eecb.jpg",
+   "uci_pedsignals__train__images__WIN_20230316_19_12_50_Pro_mp4-16_jpg.rf.dd4b8429a39c88f26cd7c710b767a9d2.jpg",
+   4
+  ],
+  [
+   "uci_pedsignals__train__images__WIN_20230316_19_12_50_Pro_mp4-15_jpg.rf.46c31e4f548ecdd25ec51f521af6a15f.jpg",
+   "uci_pedsignals__train__images__WIN_20230316_19_12_50_Pro_mp4-16_jpg.rf.dd4b8429a39c88f26cd7c710b767a9d2.jpg",
+   2
+  ],
+  [
+   "uci_pedsignals__valid__images__WIN_20230316_19_12_50_Pro_mp4-132_jpg.rf.b79d6ffc375b7d811ab127dee4a7f17c.jpg",
+   "uci_pedsignals__train__images__WIN_20230316_19_12_50_Pro_mp4-101_jpg.rf.b997eacfe9a2d4bb0e8c09e0d750dfc4.jpg",
+   4
+  ]
+ ]
+}
