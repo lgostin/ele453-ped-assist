@@ -83,3 +83,47 @@ The 2026-12-01 morning walks are held out for LiDAR (`2026-12-01-heldout-morning
 Phrases, priorities, cooldowns and the banned-word rules; Model 3, LiDAR v1 and their rates; the Model 1 / 2 rates
 (3 / 5 Hz, 1 / 7.5 Hz). Model 2 stays provisional (masked-loss retrain pending): a new checkpoint changes the
 catalog's weights and SHA-256 only (`deployment/ios/README.md`, "Models 1 and 2").
+
+## Compatibility review of the corrected reference (`5376743`, 2026-12-01 evening)
+
+Checked in an isolated worktree of `feat/interpretation-m12` at `5376743` (Lola's timestamp fixture correction).
+Nothing is ported.
+
+- **Changed since `44d34ab`:** fixtures, `make_interpretation_fixtures.py`, a fixture test and the decision document.
+  No interpretation module changed (`crossing.py`, `context_state.py`, `heads.py`, `signal_state.py`,
+  `scheduler.py`). `bcb9f3e` records Lola's visual review: all 11 remaining night WALK episodes were Model 2 false
+  positives (lit windows, large dark regions), so WALK from the current checkpoint is not trustworthy. Signal speech
+  stays hard-disabled.
+- **The timestamp discrepancy is resolved.** Times are stored at full precision.
+  - The committed JSON, read back and replayed through the reference, gives **0 mismatches**: 26 signal scenarios
+    with their `state_at` queries, and 6 crossing cases.
+  - The same check on the old `44d34ab` fixtures still gives the 1 flip (`dont_walk_to_walk`, 2.933333 s).
+- **The fixtures reproduce.**
+  - The reference tests pass on the Mac (107 / 107).
+  - A regeneration on the Mac equals the committed files in every expected output. Only input box coordinates differ,
+    by at most 2.3 × 10⁻¹³ px, in 5 scenarios: the last bit of `tan()` differs between macOS and Windows. This is
+    within the reference's 10⁻⁶ regeneration tolerance, and irrelevant to the port, which reads the committed files.
+- **The fixtures suit exact Swift parity.** Swift's `JSONSerialization` reads all 593 fixture times bit for bit as a
+  correctly rounded parse does. Use them unchanged as `Double`; do not round.
+- **The saved draft port** (`artifacts/handoffs/pr7_port_wip_20261201/`, git-ignored) applies cleanly on
+  `feat/ios-speech-gates` (`762f1e5`) and touches none of the files the gates changed. Its logic follows `44d34ab`,
+  which the correction does not change. It was never compiled or tested. Still missing:
+  - the fixture tests;
+  - `AlertManager` announcing from `SignalObservation` instead of the scaffold vote. With the gates, the
+    "Model 2 crossing" trigger becomes a fresh decided signal; signal alerts keep capability `.signal`, so they are
+    never spoken;
+  - the schedule fixture test;
+  - the replay comparison;
+  - the device cost measurement.
+- **PR #8 (`exp/m2-verification` at `b84ddb1`).** It is based on `bcb9f3e` and merges with `5376743` without
+  conflicts. It changes no interpretation module. It adds `models/signals/verify.py` between the detector and
+  `SignalInterpreter`, with three checks:
+
+  | check | what it needs from the app |
+  |---|---|
+  | geometry | the box only |
+  | colour | the frame's pixels inside each `ped_go` box, as OpenCV HSV (H 0–179). The port must reproduce `cv2.cvtColor` on a crop of the canonical frame at the Model 2 run |
+  | crosswalk context | WALK only with a present Model 1 observation within 3 s, applied to each run **and** to every read between runs. With it on, signals no longer enter crossing mode; only pushbuttons and the crosswalk do |
+
+  If the team adopts PR #8 (configuration E4), these become part of the port and of its fixtures. They should be
+  frozen in the reference first.
