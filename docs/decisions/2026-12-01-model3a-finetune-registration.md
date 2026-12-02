@@ -52,7 +52,7 @@
 | start | a copy of frozen **3A E7** (`6c5b4431…`), hash checked before and after |
 | script | `models/hazards/finetune.py start` under `scripts/guarded_run.py --job-mem-gb 40 --gpu` (resumable: a verified checkpoint every epoch; stop and resume as documented) |
 | epochs / patience | **20 / 0**: early stopping disabled, so every arm sees the same schedule (amendment 1) |
-| image size, batch, workers | 960, 16, 6 |
+| image size, batch, workers | 960, 16, **4** (amendment 2; was 6) |
 | optimizer | MuSGD, lr0 0.002 (E7's rate / 5), lrf 0.1, warmup 1 epoch, momentum and weight decay as E7 |
 | augmentation | Ultralytics defaults as E7; mosaic 1.0, close_mosaic 5 |
 | seed | 42, deterministic, AMP |
@@ -155,3 +155,22 @@ decision and the iOS export (Mac agent).
 - **Side-by-side accounting:** a light job's preflight reserves the running heavy job's remaining cap (its cap minus
   its peak commit, from its log). A heavy job's preflight reserves the remaining caps of live light jobs. So both
   together still leave at least 14 GB available.
+
+## 7. Amendment 2 (2026-12-01, before any arm produced a result)
+
+**First 3A-C attempt stopped by the guard:** the Job Object memory cap stopped it during epoch 1's first validation,
+before any checkpoint or metric existed.
+- **Peak commit:** 40.057 GB against the 40 GB cap, so Windows refused the next allocation. That surfaced in PyTorch's
+  pin-memory thread as `CUDA error: resource already mapped`.
+- **Watchdog:** not triggered (system RAM peaked at 36.5 %, at least 59.4 GB available, VRAM 6.1 GB).
+- **Cause:** 6 training workers plus Ultralytics' validation loader, which starts twice as many (12), at about 2.5 GB
+  of commit per Windows worker.
+- **Evidence kept:** `artifacts/runs/hazards_ft/3a_c1_attempt1_failed/`.
+
+**Change, for every arm:** **workers 6 → 4** (8 in validation). The cap stays 40 GB and every resource limit is
+unchanged.
+- **E7 itself was trained with 4 workers.**
+- `docs/training-defaults.md` measured that 4 workers already keep the GPU fed.
+
+**Paging and disk writes:** each run is recorded by `scripts/io_monitor.py`, started under the light guard just
+before training.
