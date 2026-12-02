@@ -86,6 +86,8 @@ def run_one(a):
         t["train_epoch"] = time.perf_counter() - t["start"]
 
     def fit_epoch_end(tr):
+        if tr.epoch >= tr.epochs:    # Ultralytics' final_eval calls this again with epoch + 1: not a training epoch
+            return
         v, s = t.pop("val_epoch", 0.0), t.pop("save_epoch", 0.0)
         n = len(tr.train_loader.dataset)
         rec["per_epoch"].append({"epoch": tr.epoch + 1, "train_s": round(t["train_epoch"], 2), "val_s": round(v, 2),

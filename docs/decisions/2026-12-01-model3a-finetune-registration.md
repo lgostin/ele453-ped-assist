@@ -194,3 +194,37 @@ arm, and to any resume.
 - the Windows pagefile settings.
 
 **Preflight at 48 GB:** a heavy start needs at least 14 + 48 = 62 GB available, plus any light job's remaining cap.
+
+## 9. Deviation found after 3A-C and 3A-X (2026-12-01; recorded, not a protocol change)
+
+**Two settings differed from E7.** §2 says "momentum and weight decay as E7". Comparing the run arguments with E7's
+shows that both arms ran with Ultralytics' defaults where E7 had other values:
+
+| setting | E7 | 3A-C and 3A-X |
+|---|---|---|
+| momentum | 0.9 | 0.937 |
+| `warmup_bias_lr` | 0.0 | 0.1 |
+
+- **Cause:** `finetune.py` did not pass these two arguments.
+- **Everything else** matches §2 or differs only as registered (epochs, lrf, warm-up length, close_mosaic,
+  patience, save_period).
+
+**Consequences:**
+- **3A-C and 3A-X are identical apart from their data,** so the comparison between them is unaffected.
+- **Against E7,** the val gate result of both arms is confounded by these two settings. During the warm-up epoch, a
+  bias learning rate starting at 0.1 is 50 times lr0.
+- **Results stand as run.** No result is re-labelled, and no criterion is changed.
+
+**Correction of an earlier statement:** the 3A-C report said that lr0 0.002 was 20 times E7's final learning rate.
+- **In fact:** the frozen E7 is `best.pt` from **epoch 84**, when its learning rate was about 0.0018 (0.0053 in the
+  MuSGD groups that run at 3 × lr0). Its last-epoch rate was 0.0003.
+- **So:** lr0 0.002 is about the rate at which E7 was saved, not 20 times higher.
+
+**Also relevant: the EMA restarts.** A non-resumed run starts a new EMA with zero updates, whose decay is
+$d(n) = 0.9999\,(1 - e^{-n/2000})$ after $n$ optimizer steps.
+- **The arms:** about 157 steps per epoch give $d \approx 0.70$ at epoch 15 and $0.79$ at epoch 20.
+- **E7:** about 13,200 steps by epoch 84 give $d \approx 0.9985$.
+- **Reading:** the fine-tuned checkpoints average far fewer steps than E7's.
+
+**For future runs:** `finetune.py` now passes `--momentum` and `--warmup_bias_lr` explicitly. The lower-learning-rate
+proposal sets both on purpose.

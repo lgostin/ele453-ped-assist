@@ -186,7 +186,9 @@ def main():
     for name, default in [("epochs", 20), ("imgsz", 960), ("batch", 16), ("workers", 6), ("patience", 10),
                           ("close_mosaic", 5), ("seed", 42)]:
         ap.add_argument(f"--{name}", type=int, default=default)
-    for name, default in [("lr0", 0.002), ("lrf", 0.1), ("warmup_epochs", 1.0), ("mosaic", 1.0)]:
+    # momentum and warmup_bias_lr are always passed explicitly (3A-C / 3A-X ran Ultralytics' 0.937 / 0.1; E7 had 0.9 / 0.0)
+    for name, default in [("lr0", 0.002), ("lrf", 0.1), ("warmup_epochs", 1.0), ("mosaic", 1.0), ("momentum", 0.937),
+                          ("warmup_bias_lr", 0.1)]:
         ap.add_argument(f"--{name}", type=float, default=default)
     ap.add_argument("--optimizer", default="SGD")
     a = ap.parse_args()
@@ -213,7 +215,8 @@ def main():
         assert sha256(base_copy) == a.base_sha256
         args = dict(data=str(a.data), epochs=a.epochs, imgsz=a.imgsz, batch=a.batch, workers=a.workers, patience=a.patience,
                     close_mosaic=a.close_mosaic, seed=a.seed, deterministic=True, lr0=a.lr0, lrf=a.lrf, optimizer=a.optimizer,
-                    warmup_epochs=a.warmup_epochs, mosaic=a.mosaic, cache=False, amp=True, save=True, save_period=1,
+                    warmup_epochs=a.warmup_epochs, mosaic=a.mosaic, momentum=a.momentum, warmup_bias_lr=a.warmup_bias_lr,
+                    cache=False, amp=True, save=True, save_period=1,
                     project=str(RUNS), name=a.run, exist_ok=True)
         manifest = {"run": a.run, "created": time.strftime("%Y-%m-%d %H:%M:%S"), "command": sys.argv,
                     "base": {"path": str(a.base.resolve()), "sha256": a.base_sha256}, "train_args": args,
