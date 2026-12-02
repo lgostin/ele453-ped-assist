@@ -174,3 +174,23 @@ unchanged.
 
 **Paging and disk writes:** each run is recorded by `scripts/io_monitor.py`, started under the light guard just
 before training.
+
+## 8. Amendment 3: resource budget (2026-12-01, Daniel's authorisation)
+
+**The cap:** the training job's committed-memory cap rises from **40 GB to 48 GB**. It applies to 3A-X, to any later
+arm, and to any resume.
+- **Rationale:** the machine has 94 GB of usable RAM, and the first attempt stopped while 59.4 GB was still available.
+
+**The running attempt:** 3A-C attempt 2 was started at 40 GB, and it is **not interrupted** to apply this.
+- **At 21:17:** its peak commit was 35.25 GB through two validations, and system RAM peaked at 34.4 %.
+- **If it hits the 40 GB cap:** the evidence is kept and the run resumes from its newest verified checkpoint, under
+  48 GB.
+
+**Unchanged:**
+- 4 workers and every training hyperparameter;
+- 85 % maximum system RAM, at least 14 GB available, 13 GB VRAM;
+- one heavy job at a time;
+- paging monitoring, emergency termination and light-job accounting;
+- the Windows pagefile settings.
+
+**Preflight at 48 GB:** a heavy start needs at least 14 + 48 = 62 GB available, plus any light job's remaining cap.
