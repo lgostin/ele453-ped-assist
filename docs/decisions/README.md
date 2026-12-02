@@ -97,6 +97,26 @@ behind their gates.
 [`2026-12-01-branch-merge-order.md`](2026-12-01-branch-merge-order.md): branch dependencies and the recommended merge
 order (PR #6, PR #7, spatial visualization, iOS last); simulated merge clean except this index.
 
+Records that were not indexed on their source branches (added at integration):
+[`2026-11-30-runtime-macos-path-test-note.md`](2026-11-30-runtime-macos-path-test-note.md): one pipeline test with a
+Windows-style path fails on macOS / Linux; note for the shared-runtime owner, nothing changed.
+[`2026-12-01-evening-recordings-split.md`](2026-12-01-evening-recordings-split.md): 1 December afternoon / evening
+recordings: integrity, visual inventory and the Model 3 development / held-out split, registered before inference.
+[`2026-12-02-model3a-overnight-campaign-proposal.md`](2026-12-02-model3a-overnight-campaign-proposal.md): unattended
+overnight Model 3A campaign (Stage A pilots A0 / A1).
+[`2026-12-02-model3a-corrected-evaluation-registration.md`](2026-12-02-model3a-corrected-evaluation-registration.md):
+class-aware corrected evaluation v1, registered before computing it.
+[`2026-12-02-model3a-mosaic-diagnostic-registration.md`](2026-12-02-model3a-mosaic-diagnostic-registration.md): mosaic
+diagnostic for A0's late regression, registered before running.
+[`2026-12-02-model3a-revised-campaign-proposal.md`](2026-12-02-model3a-revised-campaign-proposal.md): revised Stage C
+campaign (B2 first) with the corrected evaluation primary.
+[`2026-12-02-model3a-walking-candidates-registration.md`](2026-12-02-model3a-walking-candidates-registration.md): E7,
+A1 and B2 as fixed candidates for the walking-footage comparison (experimental; E7 stays the frozen 3A).
+[`2026-12-02-wotr-capture-session-disjoint-splits.md`](2026-12-02-wotr-capture-session-disjoint-splits.md):
+capture-session-disjoint splits required for future WOTR experiments.
+[`2026-12-02-integration-candidate.md`](2026-12-02-integration-candidate.md): the integration branch
+`integration/final-2026-12-02`: branches, conflicts, validation, what stays out; for review before `main`.
+
 **Branch reconciliation (2026-11-30):** `feat/hazards-foundation`'s shared evaluation partition ADR was numbered
 0007, like `main`'s Models 1 / 2 v1 ADR. Main's record keeps 0007; the partition ADR is now 0009. Handoffs written
 before the merge cite it as "ADR 0007".
