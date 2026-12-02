@@ -25,8 +25,11 @@ Speeds up the human check; nothing becomes a label without a key press.
 | q | quit |
 
 Every decision is saved to the JSON at once, atomically.
+
+**Speed pilot:** `--limit 10` reviews 10 unverified images, drawn at random with a fixed seed. Every reviewed image
+appends one row to `<folder>/review_times.csv`: proposals at the start, keys, seconds, labelme used, verified.
 """
-import argparse, copy, json, subprocess, sys
+import argparse, copy, csv, json, random, subprocess, sys, time
 from pathlib import Path
 
 import cv2
@@ -82,11 +85,24 @@ def draw(img, doc, current, status):
     return view
 
 
-def review(folder):
+def log_time(folder, row):
+    path = folder / "review_times.csv"
+    new = not path.exists()
+    with open(path, "a", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(row))
+        if new:
+            w.writeheader()
+        w.writerow(row)
+
+
+def review(folder, limit=None, seed=453):
     todo = [j for j in sorted(folder.glob("*.json")) if not json.loads(j.read_text())["flags"].get(VERIFIED)]
+    if limit:
+        todo = sorted(random.Random(seed).sample(todo, min(limit, len(todo))))
     cv2.namedWindow("review", cv2.WINDOW_AUTOSIZE)
     for n, js in enumerate(todo):
         img, doc, history = cv2.imread(str(js.with_suffix(".jpg"))), json.loads(js.read_text()), []
+        t0, keys, used_labelme, n0 = time.time(), 0, False, len(doc["shapes"])
         while True:
             i = pending(doc)
             head = f"[{n + 1}/{len(todo)}] {js.stem}  "
@@ -94,6 +110,7 @@ def review(folder):
                       else head + "all proposals decided: v verified, d draw in labelme, n next, q quit")
             cv2.imshow("review", draw(img, doc, i, status))
             key = chr(cv2.waitKey(0) & 0xFF)
+            keys += 1
             if key == "q":
                 cv2.destroyAllWindows()
                 return
@@ -109,17 +126,23 @@ def review(folder):
             elif key == "d":
                 save(js, doc)
                 subprocess.run([str(LABELME_PY), str(REPO / "scripts" / "labelme_isolated.py"), str(js)])
-                doc = json.loads(js.read_text())
+                doc, used_labelme = json.loads(js.read_text()), True
                 continue
             elif key == "n":
                 break
             save(js, doc)
             if doc["flags"].get(VERIFIED):
                 break
+        log_time(folder, {"image": js.name, "proposals_at_start": n0, "boxes_at_end": len(doc["shapes"]), "keys": keys,
+                          "seconds": round(time.time() - t0, 1), "labelme": used_labelme,
+                          "verified": bool(doc["flags"].get(VERIFIED))})
     cv2.destroyAllWindows()
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--folder", type=Path, required=True)
-    review(ap.parse_args().folder)
+    ap.add_argument("--limit", type=int, help="review only this many unverified images (random, fixed seed)")
+    ap.add_argument("--seed", type=int, default=453)
+    a = ap.parse_args()
+    review(a.folder, a.limit, a.seed)

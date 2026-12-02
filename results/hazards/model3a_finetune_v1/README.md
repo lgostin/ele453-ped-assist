@@ -30,7 +30,30 @@
 - **Anchoring:** proposals can steer a reviewer towards what the detector saw. So each image needs an explicit
   whole-image check (`v`), and COCO proposals from an independent model are mixed in.
 
+## 1a. Assistance from Claude's own vision (assessed, not used)
+
+**Not local:** when the agent looks at an image (as in the visual audits), the image is sent to the model provider
+(Anthropic) for processing. It does not stay on this machine.
+
+**Uses that would meet "no upload":** none. The only image-based assistance that is truly local is the local models
+above (E7 at 0.10, COCO yolov8n), or another local open-vocabulary detector if one is downloaded.
+
+**If Daniel accepted the same terms as the audit viewing:** the agent could pre-screen frames ("a bin is probably
+unboxed at the left"). It cannot give reliable box coordinates, and its notes would never become labels. This needs an
+explicit decision. No annotation image has been viewed for this purpose.
+
 ## 2. Estimated review time (one person; to be measured on the first 10 images)
+
+**Speed pilot (10 images, keyboard interface; measured times go to `train_pilot/review_times.csv`):**
+
+```powershell
+python scripts/guarded_run.py --light --job-mem-gb 3 --log artifacts/hazards/model3_annotation_3a_n/review10_guard.csv -- `
+  python models/hazards/experiments/model3_label_review.py --folder artifacts/hazards/model3_annotation_3a_n/train_pilot --limit 10
+```
+
+- **Sample:** the 10 images are a fixed random draw (seed 453) from the 77 pilot images. They count towards the pilot,
+  so nothing is annotated twice.
+- **Separation:** the 77 pilot images and the 99 selection images stay in separate folders.
 
 | set | frames | proposals | estimate |
 |---|---|---|---|

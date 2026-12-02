@@ -12,7 +12,9 @@ Enforcement (no reliance on paging as the first intervention):
   process when --gpu, and a lock file so only one memory-intensive job runs at a time.
 - Watchdog every --interval s: if system RAM > 85 %, available < 14 GB, or VRAM > 14 GB, the whole job is terminated.
 - --light (interactive CPU tools such as the annotation GUI, cap <= 4 GB, no --gpu): the same Job Object cap,
-  kill-on-close and watchdog, but no heavy-job lock, so one heavy job (training) can run beside it.
+  kill-on-close and watchdog, but no heavy-job lock, so one heavy job (training) can run beside it. Its preflight
+  counts the heavy job too: available >= 14 GB + light cap + (heavy cap - heavy peak commit so far, from its log).
+  A light job registers its cap in light_<pid>.lock, and a heavy preflight reserves the remaining caps the same way.
 Logs one CSV row per sample and <log>.peaks.json. Limits follow CLAUDE.md and the 2026-12-01 incident instructions.
 """
 from __future__ import annotations
@@ -33,6 +35,7 @@ import psutil
 # VRAM: the stricter existing limit (scripts/resource_monitor.py, CLAUDE.md: 13 GB) rather than 14 GB
 MAX_RAM_PCT, START_RAM_PCT, MIN_AVAIL_GB, MAX_VRAM_MB = 85.0, 75.0, 14.0, 13 * 1024
 LIGHT_MAX_GB = 4.0     # --light: interactive CPU tools (annotation GUIs) that may run beside one heavy job
+MAX_HEAVY_CAP_GB = 64.0  # assumed cap of a heavy job whose lock does not state one
 LOCK = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "pedassist" / "heavy_job.lock"   # one lock for every worktree
 k32, ntdll = ctypes.WinDLL("kernel32", use_last_error=True), ctypes.WinDLL("ntdll")
 JobObjectBasicProcessIdList, JobObjectExtendedLimitInformation = 3, 9
@@ -104,12 +107,40 @@ def cuda_processes():
     return [line.strip(" |") for line in out.splitlines() if "   C   " in line]
 
 
+def headroom_gb(lock_file):
+    """Memory a running guarded job may still commit: its cap minus its peak commit so far, read from its own log.
+    0 when the job is not running; the whole cap if its log cannot be read (conservative)."""
+    try:
+        tokens = lock_file.read_text().split()
+    except OSError:
+        return 0.0
+    if not tokens or not psutil.pid_exists(int(tokens[0])):
+        return 0.0
+    fields = dict(t.split("=", 1) for t in tokens[1:3] if "=" in t)
+    cap = float(fields.get("cap", MAX_HEAVY_CAP_GB))
+    try:
+        last = open(fields["log"]).read().strip().splitlines()[-1].split(",")
+        return max(0.0, cap - float(last[6]))           # column job_peak_commit_gb
+    except (KeyError, OSError, IndexError, ValueError):
+        return cap
+
+
+def reserved_gb(light):
+    """Remaining caps of the other guarded jobs: a light job reserves for the heavy one, a heavy job for live light ones."""
+    if light:
+        return headroom_gb(LOCK)
+    return sum(headroom_gb(f) for f in LOCK.parent.glob("light_*.lock"))
+
+
 def preflight(cap_gb, gpu, light=False):
     vm, problems = psutil.virtual_memory(), []
     if vm.percent >= START_RAM_PCT:
         problems.append(f"RAM {vm.percent} % >= {START_RAM_PCT} %")
-    if vm.available / 2**30 < MIN_AVAIL_GB + cap_gb:
-        problems.append(f"available {vm.available / 2**30:.1f} GB < {MIN_AVAIL_GB} GB + job cap {cap_gb} GB")
+    # Jobs that run side by side must each leave room for the other to reach its own cap
+    reserve = reserved_gb(light)
+    if vm.available / 2**30 < MIN_AVAIL_GB + cap_gb + reserve:
+        problems.append(f"available {vm.available / 2**30:.1f} GB < {MIN_AVAIL_GB} GB + job cap {cap_gb} GB"
+                        + (f" + other guarded jobs' remaining caps {reserve:.1f} GB" if reserve else ""))
     v = vram_mb()
     if v is not None and v > MAX_VRAM_MB:
         problems.append(f"VRAM {v} MB > {MAX_VRAM_MB} MB")
@@ -139,9 +170,10 @@ def main():
     if problems:
         print("[guard] NOT STARTED:", "; ".join(problems), flush=True)
         sys.exit(3)
-    if not a.light:
-        LOCK.parent.mkdir(parents=True, exist_ok=True)
-        LOCK.write_text(f"{os.getpid()} {' '.join(cmd)[:200]}")
+    # The heavy job holds the machine-wide lock; a light job only registers its cap so a heavy preflight can count it
+    my_lock = LOCK.parent / f"light_{os.getpid()}.lock" if a.light else LOCK
+    my_lock.parent.mkdir(parents=True, exist_ok=True)
+    my_lock.write_text(f"{os.getpid()} cap={a.job_mem_gb} log={a.log.resolve()} {' '.join(cmd)[:200]}")
     job = create_job(int(a.job_mem_gb * 2**30))
     # PEDASSIST_GUARD_PID lets a child check that it runs under this guard (models/hazards/finetune.py refuses otherwise)
     proc = subprocess.Popen(cmd, creationflags=CREATE_SUSPENDED, env={**os.environ, "PEDASSIST_GUARD_PID": str(os.getpid())})
@@ -173,8 +205,7 @@ def main():
                 break
             time.sleep(a.interval)
     code = proc.wait()
-    if not a.light:
-        LOCK.unlink(missing_ok=True)
+    my_lock.unlink(missing_ok=True)
     summary = {"command": cmd, "exit_code": code, "stopped_by_guard": reason, "job_mem_cap_gb": a.job_mem_gb,
                "job_peak_commit_gb": round(job_info(job).PeakJobMemoryUsed / 2**30, 3),
                "peaks": {k: round(v, 2) for k, v in peaks.items()}, "minutes": round((time.time() - t0) / 60, 2)}

@@ -51,7 +51,7 @@
 |---|---|
 | start | a copy of frozen **3A E7** (`6c5b4431…`), hash checked before and after |
 | script | `models/hazards/finetune.py start` under `scripts/guarded_run.py --job-mem-gb 40 --gpu` (resumable: a verified checkpoint every epoch; stop and resume as documented) |
-| epochs / patience | **20 / 20** (no early stop, so every arm sees the same schedule) |
+| epochs / patience | **20 / 0**: early stopping disabled, so every arm sees the same schedule (amendment 1) |
 | image size, batch, workers | 960, 16, 6 |
 | optimizer | MuSGD, lr0 0.002 (E7's rate / 5), lrf 0.1, warmup 1 epoch, momentum and weight decay as E7 |
 | augmentation | Ultralytics defaults as E7; mosaic 1.0, close_mosaic 5 |
@@ -118,3 +118,40 @@ decision and the iOS export (Mac agent).
 - **Small, correlated pilot and selection sets:** the pilot comes from two sessions and 58 episodes, and the
   selection set from one night session. Conclusions are about these failure types in this city, at this camera
   height.
+
+## 6. Amendment 1 (2026-12-01, Daniel's authorisation; registered before any arm is trained)
+
+**Control arm 3A-C (registered):**
+- **Data:** the original training data, in view `yolo_v2_c1`. It is built by the same `model3_training_view.py` with
+  no options, so it has the same 10,042 train and 2,259 val images, hard-linked, and its label caches stay inside the
+  view.
+- **Configuration:** the same as every arm (§2), from the same E7 copy.
+- **Status:** it is one of the arms in §3 and §4, but it is a reference, not a deployment candidate.
+
+**Training authorised now:** **3A-C, then 3A-X**, one after the other, each a single guarded job.
+- 3A-N and 3A-NX wait until their pilot annotations are verified and exported.
+
+**Early stopping, verified in Ultralytics 8.4.220** (`utils/torch_utils.py`, `EarlyStopping`):
+- `self.patience = patience or float("inf")`, so **`patience=0` disables it**. Every arm uses `--patience 0`.
+- The original `patience=20` would not have stopped a 20-epoch run either: the trainer passes epochs 1–20 and the best
+  epoch is at least 1, so at most 19 epochs can pass without improvement.
+- **Confirmation after each run:** `results.csv` must have 20 rows.
+
+**Further evaluation, fixed now:**
+
+| what | where | when |
+|---|---|---|
+| per-class AP50 and AP50-95, and **precision and recall at conf 0.25**, for all 12 classes | GuideCaneOD val (`val_3a.py`, 960 px) | each arm's 4 candidate checkpoints, and E7 in the same session |
+| **genuine dog and trash_bin recall** | val, same run (116 dog, 422 bin boxes), and the selection set once verified | the same |
+| **regression of the classes that 3A-X lost incidentally** (person 80, tree 24, vehicle 23, two_wheeler 19, pole 15, cone_barrel 2 training boxes) | val, per class, 3A-X against 3A-C and against E7 | the same |
+| comparisons | **3A-C vs E7** (the effect of further training); **3A-X vs E7**; **3A-X vs 3A-C** (the effect of exclusion alone) | the same |
+
+**Never used for selection:** the 2 December recordings, for any arm (§4).
+
+**Reporting:** each completed run is reported on its own, as soon as it finishes.
+
+**Resources:** the existing limits are unchanged.
+- **Light annotation mode** (`guarded_run.py --light`) is for bounded, CPU-only tools: cap ≤ 4 GB, no GPU.
+- **Side-by-side accounting:** a light job's preflight reserves the running heavy job's remaining cap (its cap minus
+  its peak commit, from its log). A heavy job's preflight reserves the remaining caps of live light jobs. So both
+  together still leave at least 14 GB available.
