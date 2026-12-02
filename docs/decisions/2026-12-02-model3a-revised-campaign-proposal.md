@@ -9,8 +9,8 @@
 
 | step | run | requires | what | estimate |
 |---|---|---|---|---|
-| C1 | A1 epochs 6–20 | — | from A1's verified epoch-5 checkpoint (SHA-256 `11c87d7a…`); evaluation at 10, 15, 20; corrected gate at 20 | 15 min train + 11 min eval |
-| C2 | `stage_c_b2`, 20 epochs from E7 | C1 finished (not its gate) | B2 view: A1's 10,042 images, labels and masks plus the 1,563 `m3a_general_wotr` train images; A1's configuration and seed 42; evaluation at 5, 10, 15, 20; corrected gate at 20 | 24 min train + 15 min eval |
+| C2 (runs first) | `stage_c_b2`, 20 epochs from E7 | the diagnostic's decision (§2) | B2 view: A1's 10,042 images, labels and masks plus the 1,563 `m3a_general_wotr` train images; A1's configuration and seed 42; evaluation at 5, 10, 15, 20; corrected gate at 20 | 24 min train + 15 min eval |
+| C1 | A1 epochs 6–20 | C2 finished (not its gate) | from A1's verified epoch-5 checkpoint (SHA-256 `11c87d7a…`); evaluation at 10, 15, 20; corrected gate at 20 | 15 min train + 11 min eval |
 | C3 (conditional) | A1 and B2 with seed 43, 20 epochs each | §3 | the same configurations; evaluation at 10 and 20 | 45 min train + 15 min eval |
 
 **Expected duration:**
@@ -56,8 +56,12 @@ masked loss, and patience 0.
   weights. That is, only a candidate improvement gets a replication.
   - **What it reports:** seed-43 − seed-42 differences as an indication of run-to-run spread.
   - **What it does not:** two seeds give no statistical significance.
-- **Why C2 does not require C1's gate:** B2 − A1 is a paired comparison that stays informative even if A1 regresses
-  late. The gate decides whether a model is a candidate, not whether the comparison is worth having.
+- **Order:** B2 runs first, so training on the new WOTR images starts as soon as the diagnostic decides close_mosaic.
+- **Why C1 does not require C2's gate:** B2 − A1 is a paired comparison that stays informative even if either arm
+  regresses late. The gate decides whether a model is a candidate, not whether the comparison is worth having.
+
+**Runnable plans** (machine-local, not committed): `artifacts/campaigns/stage_c_2026-12-02_cm0/plan.json` and
+`_cm5/plan.json`, one per outcome of §2. Seed 43 (C3) is in neither plan; it is proposed separately if §3 is met.
 
 ## 4. Unchanged restrictions
 
