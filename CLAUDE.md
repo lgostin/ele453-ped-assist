@@ -44,9 +44,12 @@ keep the same rules with budgets scaled to that machine's GPU and RAM.
   `.txt` source with `stream=True`. Keep one model on the GPU at a time (`del model; torch.cuda.empty_cache()`).
 - **Training defaults are per machine.** On Daniel's desktop workstation only (Ryzen 9 9950X3D, RTX 5080), use the
   measured defaults in `docs/training-defaults.md`: 6 workers, pinned memory, no image cache, and the batch
-  calibrated per model and input size (yolov8n: 64 at 640, 16 at 960). On any other machine, don't inherit them:
+  calibrated per model and input size (yolov8n: 64 at 640; at 960, **batch 32 is the preferred default for future
+  Model 3A training campaigns**, measured in `results/workstation/throughput_v2/`). On any other machine, don't inherit them:
   calibrate that machine with `scripts/throughput_benchmark.py` (procedure in the same file) or keep the training
-  script's own defaults. Finished runs keep their recorded settings.
+  script's own defaults. Finished runs keep their recorded settings. The registered Model 3A arms (3A-C, 3A-X, 3A-N,
+  3A-NX) and the optimisation diagnostics D1–D4 keep batch 16, so that they stay comparable with each other. A batch-32
+  campaign registers its own control. Channels-last memory layout is a future throughput investigation, not yet tested.
 - **After stopping a task, check that its processes have exited.** On Windows the venv launcher starts a child
   `python.exe` that survives when the launcher or shell is stopped (`Get-CimInstance Win32_Process -Filter "Name='python.exe'"`).
 - Bound every traversal of linked data (parent pointers, graphs, transcripts): keep a visited set and a step limit.

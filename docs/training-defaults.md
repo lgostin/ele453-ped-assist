@@ -61,3 +61,8 @@ On a new machine, run step 1 first with `--workers 4 8` as well, since worker co
   bit-identical. Keep it fixed within a comparison.
 - `deterministic=True` (the Ultralytics default) stays on; disabling it, `torch.compile` and channels-last were not
   tested because they change numerics.
+
+**Future throughput investigation (not yet tested):** channels-last memory layout for yolov8n at 960. In the 2026-12-01
+profile, NCHW ↔ NHWC layout conversion kernels took about 13 % of GPU kernel time
+(`results/workstation/throughput_v2/README.md` §2). It needs its own benchmark and a check of the numerics, and is
+deferred until after the Model 3A optimisation diagnostics.
