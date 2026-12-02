@@ -19,7 +19,8 @@ Speeds up the human check; nothing becomes a label without a key press.
 
 | key | action |
 |---|---|
-| v | every object of the 12 classes is boxed: set `verified_all_classes` and go to the next image |
+| v | every object of the 12 classes is boxed: set `verified_all_classes` (or `--flag`) and go to the next image |
+| e | exclude this image (only in folders that define an `exclude` flag, such as the ROD stairs review) |
 | d | draw or fix boxes in labelme (opens this one image; the review resumes when labelme closes) |
 | n | next image without verifying |
 | q | quit |
@@ -95,8 +96,9 @@ def log_time(folder, row):
         w.writerow(row)
 
 
-def review(folder, limit=None, seed=453):
-    todo = [j for j in sorted(folder.glob("*.json")) if not json.loads(j.read_text())["flags"].get(VERIFIED)]
+def review(folder, limit=None, seed=453, flag=VERIFIED):
+    done = lambda d: d["flags"].get(flag) or d["flags"].get("exclude")
+    todo = [j for j in sorted(folder.glob("*.json")) if not done(json.loads(j.read_text()))]
     if limit:
         todo = sorted(random.Random(seed).sample(todo, min(limit, len(todo))))
     cv2.namedWindow("review", cv2.WINDOW_AUTOSIZE)
@@ -122,7 +124,9 @@ def review(folder, limit=None, seed=453):
                     history.append(doc)
                     doc = new
             elif key == "v":
-                doc["flags"][VERIFIED] = True
+                doc["flags"][flag] = True
+            elif key == "e" and "exclude" in doc["flags"]:   # only where the folder defines an exclude flag
+                doc["flags"]["exclude"] = True
             elif key == "d":
                 save(js, doc)
                 subprocess.run([str(LABELME_PY), str(REPO / "scripts" / "labelme_isolated.py"), str(js)])
@@ -131,11 +135,11 @@ def review(folder, limit=None, seed=453):
             elif key == "n":
                 break
             save(js, doc)
-            if doc["flags"].get(VERIFIED):
+            if done(doc):
                 break
         log_time(folder, {"image": js.name, "proposals_at_start": n0, "boxes_at_end": len(doc["shapes"]), "keys": keys,
                           "seconds": round(time.time() - t0, 1), "labelme": used_labelme,
-                          "verified": bool(doc["flags"].get(VERIFIED))})
+                          "verified": bool(doc["flags"].get(flag)), "excluded": bool(doc["flags"].get("exclude"))})
     cv2.destroyAllWindows()
 
 
@@ -144,5 +148,6 @@ if __name__ == "__main__":
     ap.add_argument("--folder", type=Path, required=True)
     ap.add_argument("--limit", type=int, help="review only this many unverified images (random, fixed seed)")
     ap.add_argument("--seed", type=int, default=453)
+    ap.add_argument("--flag", default=VERIFIED, help="image flag the v key sets (ROD stairs: stairs_reviewed)")
     a = ap.parse_args()
-    review(a.folder, a.limit, a.seed)
+    review(a.folder, a.limit, a.seed, a.flag)
