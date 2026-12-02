@@ -18,6 +18,13 @@ Drive, whose File Provider adds Finder metadata that a strict `codesign` check r
 intact; every build passes on a clean copy). Installing keeps the app's recordings; copy any new recordings off the
 phone first (`deployment/ios/README.md`, Recording). Lola's IPAs: `artifacts/handoffs/app_for_lola_20261201/`.
 
+**Build identities (1 December 2026, end of day). Both pass the strict signature check (`install_build.sh`, verify only).**
+
+| role | build folder | commit | IPA SHA-256 | on |
+|---|---|---|---|---|
+| presentation candidate | `artifacts/builds/ios-2026-12-01-interp/` | `c261866` | `140160732c3a6f65e5ac20530cc62eb4f9202405e6f7d9753e1ce0c993998791` (`PedAssist-ios-2026-12-01-interp.ipa`, beside the app) | Daniel's iPhone 16 Pro |
+| rollback | `artifacts/builds/ios-2026-12-01-panel/` | `ea8c291` | `400e7bbb151b904fca09c63f3cef24cb0421c0158768d550599c80ce7cf3a109` (`artifacts/handoffs/app_for_lola_20261201/PedAssist-ios-2026-12-01-panel.ipa`) | Lola's iPhone 14 Pro |
+
 **Current presentation candidate: `artifacts/builds/ios-2026-12-01-interp/`** (`c261866`). It adds the PR #7
 interpretation, the seven speech gates with class restrictions, and the pole and LiDAR phrases; its models and catalog
 are byte-identical to `ios-2026-12-01-panel`. It also has an IPA (`PedAssist-ios-2026-12-01-interp.ipa` with its SHA-256)
