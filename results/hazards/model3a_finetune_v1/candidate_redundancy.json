@@ -1,0 +1,39 @@
+{
+ "candidates": 183,
+ "episodes": 58,
+ "episode_size_hist": {
+  "1": 28,
+  "2": 11,
+  "3": 3,
+  "4": 2,
+  "5": 3,
+  "6": 2,
+  "7": 2,
+  "8": 2,
+  "9": 3,
+  "14": 1,
+  "18": 1
+ },
+ "near_duplicate_pairs_dhash_le10": 6,
+ "proposals_total": 388,
+ "proposals_per_frame_median": 2.0,
+ "proposals_per_frame_max": 7,
+ "proposals_by_class": {
+  "trash_bin": 121,
+  "dog": 75,
+  "person": 64,
+  "pole": 52,
+  "vehicle": 46,
+  "tree": 10,
+  "cone_barrel": 10,
+  "two_wheeler": 7,
+  "fire_hydrant": 2,
+  "stairs": 1
+ },
+ "proposals_conf_ge_0.6": 102,
+ "night_frames_mean_v_lt_80": 81,
+ "per_session": {
+  "20261130-151440": 69,
+  "20261130-185958": 114
+ }
+}

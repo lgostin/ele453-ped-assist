@@ -1,0 +1,427 @@
+{
+ "mismatches": {},
+ "registered": {
+  "epochs": 20,
+  "imgsz": 960,
+  "batch": 16,
+  "workers": 4,
+  "patience": 0,
+  "close_mosaic": 5,
+  "seed": 42,
+  "deterministic": true,
+  "lr0": 0.0005,
+  "lrf": 0.1,
+  "optimizer": "MuSGD",
+  "warmup_epochs": 1.0,
+  "mosaic": 1.0,
+  "momentum": 0.9,
+  "warmup_bias_lr": 0.0,
+  "cache": false,
+  "amp": true,
+  "save_period": 1
+ },
+ "effective": {
+  "epochs": 20,
+  "imgsz": 960,
+  "batch": 16,
+  "workers": 4,
+  "optimizer": "MuSGD",
+  "lr0": 0.0005,
+  "lrf": 0.1,
+  "momentum": 0.9,
+  "weight_decay": 0.0005,
+  "warmup_epochs": 1.0,
+  "warmup_bias_lr": 0.0,
+  "warmup_momentum": 0.8,
+  "mosaic": 1.0,
+  "close_mosaic": 5,
+  "patience": 0,
+  "seed": 42,
+  "deterministic": true,
+  "amp": true,
+  "cache": false,
+  "save_period": 1,
+  "nbs": 64,
+  "cos_lr": false
+ },
+ "optimizer_type": "MuSGD",
+ "groups": [
+  {
+   "index": 0,
+   "param_group": "weight",
+   "muon": false,
+   "n_params": 0,
+   "initial_lr": 0.0015,
+   "lr_multiplier": 3.0,
+   "lr_now": 0.0015,
+   "momentum": 0.9,
+   "weight_decay": 0.0005
+  },
+  {
+   "index": 1,
+   "param_group": "weight",
+   "muon": false,
+   "n_params": 0,
+   "initial_lr": 0.0005,
+   "lr_multiplier": 1.0,
+   "lr_now": 0.0005,
+   "momentum": 0.9,
+   "weight_decay": 0.0005
+  },
+  {
+   "index": 2,
+   "param_group": "bn",
+   "muon": false,
+   "n_params": 6,
+   "initial_lr": 0.0015,
+   "lr_multiplier": 3.0,
+   "lr_now": 0.0015,
+   "momentum": 0.9,
+   "weight_decay": 0.0
+  },
+  {
+   "index": 3,
+   "param_group": "bn",
+   "muon": false,
+   "n_params": 51,
+   "initial_lr": 0.0005,
+   "lr_multiplier": 1.0,
+   "lr_now": 0.0005,
+   "momentum": 0.9,
+   "weight_decay": 0.0
+  },
+  {
+   "index": 4,
+   "param_group": "bias",
+   "muon": false,
+   "n_params": 9,
+   "initial_lr": 0.0015,
+   "lr_multiplier": 3.0,
+   "lr_now": 0.0015,
+   "momentum": 0.9,
+   "weight_decay": 0.0
+  },
+  {
+   "index": 5,
+   "param_group": "bias",
+   "muon": false,
+   "n_params": 54,
+   "initial_lr": 0.0005,
+   "lr_multiplier": 1.0,
+   "lr_now": 0.0005,
+   "momentum": 0.9,
+   "weight_decay": 0.0
+  },
+  {
+   "index": 6,
+   "param_group": "muon",
+   "muon": true,
+   "n_params": 9,
+   "initial_lr": 0.0015,
+   "lr_multiplier": 3.0,
+   "lr_now": 0.0015,
+   "momentum": 0.9,
+   "weight_decay": 0.0005
+  },
+  {
+   "index": 7,
+   "param_group": "muon",
+   "muon": true,
+   "n_params": 55,
+   "initial_lr": 0.0005,
+   "lr_multiplier": 1.0,
+   "lr_now": 0.0005,
+   "momentum": 0.9,
+   "weight_decay": 0.0005
+  }
+ ],
+ "accumulate": 4,
+ "nbs": 64,
+ "batches_per_epoch": 628,
+ "warmup_iterations": 628,
+ "start_epoch": 0,
+ "ema_updates_at_start": 0,
+ "ema_decay_at_start": 0.0,
+ "warmup_lr_table": [
+  {
+   "ni": 0,
+   "group": 0,
+   "param_group": "weight",
+   "lr": 0.0,
+   "momentum": 0.8
+  },
+  {
+   "ni": 0,
+   "group": 1,
+   "param_group": "weight",
+   "lr": 0.0,
+   "momentum": 0.8
+  },
+  {
+   "ni": 0,
+   "group": 2,
+   "param_group": "bn",
+   "lr": 0.0,
+   "momentum": 0.8
+  },
+  {
+   "ni": 0,
+   "group": 3,
+   "param_group": "bn",
+   "lr": 0.0,
+   "momentum": 0.8
+  },
+  {
+   "ni": 0,
+   "group": 4,
+   "param_group": "bias",
+   "lr": 0.0,
+   "momentum": 0.8
+  },
+  {
+   "ni": 0,
+   "group": 5,
+   "param_group": "bias",
+   "lr": 0.0,
+   "momentum": 0.8
+  },
+  {
+   "ni": 0,
+   "group": 6,
+   "param_group": "muon",
+   "lr": 0.0,
+   "momentum": 0.8
+  },
+  {
+   "ni": 0,
+   "group": 7,
+   "param_group": "muon",
+   "lr": 0.0,
+   "momentum": 0.8
+  },
+  {
+   "ni": 157,
+   "group": 0,
+   "param_group": "weight",
+   "lr": 0.000375,
+   "momentum": 0.825
+  },
+  {
+   "ni": 157,
+   "group": 1,
+   "param_group": "weight",
+   "lr": 0.000125,
+   "momentum": 0.825
+  },
+  {
+   "ni": 157,
+   "group": 2,
+   "param_group": "bn",
+   "lr": 0.000375,
+   "momentum": 0.825
+  },
+  {
+   "ni": 157,
+   "group": 3,
+   "param_group": "bn",
+   "lr": 0.000125,
+   "momentum": 0.825
+  },
+  {
+   "ni": 157,
+   "group": 4,
+   "param_group": "bias",
+   "lr": 0.000375,
+   "momentum": 0.825
+  },
+  {
+   "ni": 157,
+   "group": 5,
+   "param_group": "bias",
+   "lr": 0.000125,
+   "momentum": 0.825
+  },
+  {
+   "ni": 157,
+   "group": 6,
+   "param_group": "muon",
+   "lr": 0.000375,
+   "momentum": 0.825
+  },
+  {
+   "ni": 157,
+   "group": 7,
+   "param_group": "muon",
+   "lr": 0.000125,
+   "momentum": 0.825
+  },
+  {
+   "ni": 314,
+   "group": 0,
+   "param_group": "weight",
+   "lr": 0.00075,
+   "momentum": 0.85
+  },
+  {
+   "ni": 314,
+   "group": 1,
+   "param_group": "weight",
+   "lr": 0.00025,
+   "momentum": 0.85
+  },
+  {
+   "ni": 314,
+   "group": 2,
+   "param_group": "bn",
+   "lr": 0.00075,
+   "momentum": 0.85
+  },
+  {
+   "ni": 314,
+   "group": 3,
+   "param_group": "bn",
+   "lr": 0.00025,
+   "momentum": 0.85
+  },
+  {
+   "ni": 314,
+   "group": 4,
+   "param_group": "bias",
+   "lr": 0.00075,
+   "momentum": 0.85
+  },
+  {
+   "ni": 314,
+   "group": 5,
+   "param_group": "bias",
+   "lr": 0.00025,
+   "momentum": 0.85
+  },
+  {
+   "ni": 314,
+   "group": 6,
+   "param_group": "muon",
+   "lr": 0.00075,
+   "momentum": 0.85
+  },
+  {
+   "ni": 314,
+   "group": 7,
+   "param_group": "muon",
+   "lr": 0.00025,
+   "momentum": 0.85
+  },
+  {
+   "ni": 471,
+   "group": 0,
+   "param_group": "weight",
+   "lr": 0.001125,
+   "momentum": 0.875
+  },
+  {
+   "ni": 471,
+   "group": 1,
+   "param_group": "weight",
+   "lr": 0.000375,
+   "momentum": 0.875
+  },
+  {
+   "ni": 471,
+   "group": 2,
+   "param_group": "bn",
+   "lr": 0.001125,
+   "momentum": 0.875
+  },
+  {
+   "ni": 471,
+   "group": 3,
+   "param_group": "bn",
+   "lr": 0.000375,
+   "momentum": 0.875
+  },
+  {
+   "ni": 471,
+   "group": 4,
+   "param_group": "bias",
+   "lr": 0.001125,
+   "momentum": 0.875
+  },
+  {
+   "ni": 471,
+   "group": 5,
+   "param_group": "bias",
+   "lr": 0.000375,
+   "momentum": 0.875
+  },
+  {
+   "ni": 471,
+   "group": 6,
+   "param_group": "muon",
+   "lr": 0.001125,
+   "momentum": 0.875
+  },
+  {
+   "ni": 471,
+   "group": 7,
+   "param_group": "muon",
+   "lr": 0.000375,
+   "momentum": 0.875
+  },
+  {
+   "ni": 628,
+   "group": 0,
+   "param_group": "weight",
+   "lr": 0.0015,
+   "momentum": 0.9
+  },
+  {
+   "ni": 628,
+   "group": 1,
+   "param_group": "weight",
+   "lr": 0.0005,
+   "momentum": 0.9
+  },
+  {
+   "ni": 628,
+   "group": 2,
+   "param_group": "bn",
+   "lr": 0.0015,
+   "momentum": 0.9
+  },
+  {
+   "ni": 628,
+   "group": 3,
+   "param_group": "bn",
+   "lr": 0.0005,
+   "momentum": 0.9
+  },
+  {
+   "ni": 628,
+   "group": 4,
+   "param_group": "bias",
+   "lr": 0.0015,
+   "momentum": 0.9
+  },
+  {
+   "ni": 628,
+   "group": 5,
+   "param_group": "bias",
+   "lr": 0.0005,
+   "momentum": 0.9
+  },
+  {
+   "ni": 628,
+   "group": 6,
+   "param_group": "muon",
+   "lr": 0.0015,
+   "momentum": 0.9
+  },
+  {
+   "ni": 628,
+   "group": 7,
+   "param_group": "muon",
+   "lr": 0.0005,
+   "momentum": 0.9
+  }
+ ]
+}

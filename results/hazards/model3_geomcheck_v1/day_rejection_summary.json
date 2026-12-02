@@ -1,0 +1,17 @@
+{
+ "frames": 25460,
+ "rejected": 668,
+ "rejected_by_class": {
+  "dog": 139,
+  "fire_hydrant": 0,
+  "bollard": 75,
+  "cone_barrel": 27,
+  "trash_bin": 427
+ },
+ "check_ms_per_frame_mean_p95_max": [
+  0.008,
+  0.0109,
+  0.3866
+ ],
+ "note": "time includes computing the gravity horizon, which the perception already does per frame"
+}

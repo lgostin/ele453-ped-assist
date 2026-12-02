@@ -1,0 +1,39 @@
+{
+ "mosaic_samples": 300,
+ "samples_with_out_of_group_partner": 0,
+ "group_sizes": {
+  "0": 291,
+  "1": 221
+ },
+ "pickled_transforms_keep_same_mask_mosaic": true,
+ "mask_per_source": {
+  "guidecane": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "guidecane_wotr": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ }
+}

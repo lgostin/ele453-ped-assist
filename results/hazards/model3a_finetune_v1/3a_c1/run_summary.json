@@ -1,0 +1,167 @@
+{
+ "run": "3a_c1",
+ "base": {
+  "name": "model3a_e7_960.pt",
+  "sha256": "6c5b443197cfd8c018fdd6978b0c1f3dcec7926ad5dd11721e36da276f374105"
+ },
+ "data_view": "yolo_v2_c1",
+ "train_args": {
+  "epochs": 20,
+  "imgsz": 960,
+  "batch": 16,
+  "workers": 4,
+  "patience": 0,
+  "close_mosaic": 5,
+  "seed": 42,
+  "deterministic": true,
+  "lr0": 0.002,
+  "lrf": 0.1,
+  "optimizer": "MuSGD",
+  "warmup_epochs": 1.0,
+  "mosaic": 1.0,
+  "cache": false,
+  "amp": true,
+  "save": true,
+  "save_period": 1,
+  "name": "3a_c1",
+  "exist_ok": true
+ },
+ "environment": {
+  "python": "3.11.9",
+  "ultralytics": "8.4.220",
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91900,
+  "numpy": "2.4.6",
+  "opencv": "5.1.0",
+  "os": "Windows-10-10.0.26200-SP0",
+  "gpu": "NVIDIA GeForce RTX 5080"
+ },
+ "dataset": {
+  "data_yaml": "data.yaml",
+  "data_yaml_sha256": "6b16798f37866001a8bc2aa9980bf86fa909c80474ab2c4aa1e6d803d3fd0ac1",
+  "train": {
+   "list_lines": 10042,
+   "images": 10042,
+   "sha256": "df790242844c3c63664cb1b8578d62b0ee84b8b6a0138cb452a102d1f64e15bb"
+  },
+  "val": {
+   "list_lines": 2259,
+   "images": 2259,
+   "sha256": "ec46e3271a7a6c409d51270a159b48ba7ccc81fed5bd06ac7fb32a035cfaef4e"
+  }
+ },
+ "resumes": [],
+ "epochs_in_results_csv": 20,
+ "duration_min_guard": 20.27,
+ "epoch_s": [
+  81.1,
+  57.2,
+  57.3,
+  57.2,
+  57.2,
+  57.3,
+  57.3,
+  57.4,
+  57.4,
+  57.4,
+  57.4,
+  57.4,
+  57.3,
+  57.5,
+  57.4,
+  63.8,
+  55.9,
+  56.0,
+  56.0,
+  55.8
+ ],
+ "steady_state_epoch_s_mean": 57.4,
+ "guard": {
+  "cap_gb": 40.0,
+  "exit_code": 0,
+  "stopped_by_guard": null,
+  "job_peak_commit_gb": 36.883,
+  "ram_used_pct": 35.9,
+  "min_avail_gb": 59.93,
+  "job_rss_gb": 21.63,
+  "vram_mb": 7724.0
+ },
+ "io": {
+  "monitor_minutes": 20.26,
+  "peak_pages_per_sec": 49.383175,
+  "peak_pagefile_pct": 1.3,
+  "written_gb": {
+   "PhysicalDrive0": 0.0,
+   "PhysicalDrive1": 0.0,
+   "PhysicalDrive2": 0.0,
+   "PhysicalDrive3": 0.575,
+   "PhysicalDrive4": 1.292,
+   "PhysicalDrive5": 0.0
+  },
+  "peak_write_mb_s": {
+   "PhysicalDrive0": 0.0,
+   "PhysicalDrive1": 0.0,
+   "PhysicalDrive2": 0.0,
+   "PhysicalDrive3": 10.4,
+   "PhysicalDrive4": 5.6,
+   "PhysicalDrive5": 0.0
+  },
+  "disk_map": {
+   "PhysicalDrive3": "C: (pagefile)",
+   "PhysicalDrive4": "G: (runs, checkpoints)"
+  }
+ },
+ "gpu_cpu_1s": {
+  "samples": 804,
+  "gpu_util_pct": {
+   "median": 77.0,
+   "mean": 71.6,
+   "max": 90.0
+  },
+  "power_w": {
+   "median": 207.6,
+   "mean": 196.0,
+   "max": 213.97
+  },
+  "vram_mb": {
+   "median": 7724.0,
+   "mean": 7700.8,
+   "max": 7724.0
+  },
+  "cpu_pct": {
+   "median": 23.5,
+   "mean": 23.5,
+   "max": 37.3
+  }
+ },
+ "checkpoints": {
+  "verified_resume_copies": [
+   {
+    "epoch_completed": 18,
+    "sha256": "b0208b06ae64cbe22b1ca1693f63b1a06af7262488d755c8494f712409a5a2cc",
+    "bytes": 19173573,
+    "saved": "2026-12-01 21:32:20"
+   },
+   {
+    "epoch_completed": 19,
+    "sha256": "b58330fa9374796f4a0dd03f0a6b987f0596f8034a2a82f81246584f5e174871",
+    "bytes": 19173765,
+    "saved": "2026-12-01 21:33:16"
+   },
+   {
+    "epoch_completed": 20,
+    "sha256": "78849794867cab78e84d2038a72894b7bd4bc114601a028df4a26ea5077bb36d",
+    "bytes": 19173957,
+    "saved": "2026-12-01 21:34:12"
+   }
+  ],
+  "ultralytics_epoch_files": 20,
+  "done": {
+   "finished": "2026-12-01 21:34:22",
+   "frozen_base_unchanged": true,
+   "best.pt": "32124de9f3430103fe6eeee9d80c17dea2dd16f43c598f27bc79bf84367dd938",
+   "last.pt": "de25c55f71b147ef816fab95b2c44104b6882d470673b85269b88b4ee75f0902"
+  }
+ }
+}

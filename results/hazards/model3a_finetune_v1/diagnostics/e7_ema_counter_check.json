@@ -1,0 +1,111 @@
+{
+ "rule": "Ultralytics 8.4.220 BaseTrainer._do_train do_step / accumulate warm-up; EMA.update once per optimizer step",
+ "nb": 628,
+ "nw": 1884,
+ "acc0": 4,
+ "checks_against_stored_counters": {
+  "0": {
+   "stored": 471,
+   "simulated": 471,
+   "match": true
+  },
+  "5": {
+   "stored": 1386,
+   "simulated": 1386,
+   "match": true
+  },
+  "10": {
+   "stored": 2171,
+   "simulated": 2171,
+   "match": true
+  },
+  "15": {
+   "stored": 2956,
+   "simulated": 2956,
+   "match": true
+  },
+  "20": {
+   "stored": 3741,
+   "simulated": 3741,
+   "match": true
+  },
+  "25": {
+   "stored": 4526,
+   "simulated": 4526,
+   "match": true
+  },
+  "30": {
+   "stored": 5311,
+   "simulated": 5311,
+   "match": true
+  },
+  "35": {
+   "stored": 6096,
+   "simulated": 6096,
+   "match": true
+  },
+  "40": {
+   "stored": 6881,
+   "simulated": 6881,
+   "match": true
+  },
+  "45": {
+   "stored": 7666,
+   "simulated": 7666,
+   "match": true
+  },
+  "50": {
+   "stored": 8451,
+   "simulated": 8451,
+   "match": true
+  },
+  "55": {
+   "stored": 9236,
+   "simulated": 9236,
+   "match": true
+  },
+  "60": {
+   "stored": 10021,
+   "simulated": 10021,
+   "match": true
+  },
+  "65": {
+   "stored": 10806,
+   "simulated": 10806,
+   "match": true
+  },
+  "70": {
+   "stored": 11591,
+   "simulated": 11591,
+   "match": true
+  },
+  "75": {
+   "stored": 12376,
+   "simulated": 12376,
+   "match": true
+  },
+  "80": {
+   "stored": 13161,
+   "simulated": 13161,
+   "match": true
+  },
+  "85": {
+   "stored": 13946,
+   "simulated": 13946,
+   "match": true
+  },
+  "90": {
+   "stored": 14731,
+   "simulated": 14731,
+   "match": true
+  },
+  "95": {
+   "stored": 15516,
+   "simulated": 15516,
+   "match": true
+  }
+ },
+ "all_match": true,
+ "steps_per_epoch_after_warmup": 157,
+ "updates_after_epoch_84 (index 83, frozen E7 best.pt)": 13632
+}

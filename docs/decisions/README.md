@@ -48,6 +48,29 @@ before any held-out data was looked at; v4 frozen as the final research candidat
 v1-v4 frozen; v1 the deployed demonstration baseline, v2-v4 experimental and not approved for deployment.
 [`2026-11-30-models-1-2-interpretation.md`](2026-11-30-models-1-2-interpretation.md): Models 1 / 2 interpretation
 (crossing geometry, signal state over time, crossing mode, schedule) as the Python reference for the iPhone port; Proposed.
+[`2026-12-01-model3a-geomcheck-registration.md`](2026-12-01-model3a-geomcheck-registration.md): experimental Model 3A
+horizon check for short classes (outside PR #6), development result on the day walk, frozen candidate and held-out
+protocol.
+[`2026-12-01-demo-configuration-recommendation.md`](2026-12-01-demo-configuration-recommendation.md): recommended
+demonstration configuration (3A validated classes only, 3B diagnostic only, LiDAR v1 for level changes); accepted 2026-12-01.
+[`2026-12-01-model3-final-handoff.md`](2026-12-01-model3-final-handoff.md): final Model 3 integration handoff for the
+Mac agent (checkpoint hashes, configuration, announcement classes, representative segments, limitations, reports).
+[`2026-12-01-model3-finetune-feasibility.md`](2026-12-01-model3-finetune-feasibility.md): 3A / 3B targeted fine-tuning
+feasibility (data composition, failures vs data, annotation effort, proposed campaign) and the resumable training
+infrastructure with its interruption test; proposal, no training started.
+[`2026-12-01-model3a-finetune-registration.md`](2026-12-01-model3a-finetune-registration.md): registered arms 3A-N
+(hard negatives), 3A-X (oversized dog / bin exclusion) and 3A-NX from frozen E7: data, configuration, selection rule,
+independent evaluation on 2 December recordings; before training.
+[`2026-12-01-throughput-benchmark-plan.md`](2026-12-01-throughput-benchmark-plan.md): guarded throughput benchmark (results:
+`results/workstation/throughput_v2/`; batch 32 recommended for future campaigns).
+[`2026-12-01-model3a-optimisation-diagnostics-proposal.md`](2026-12-01-model3a-optimisation-diagnostics-proposal.md): four
+5-epoch diagnostics (momentum / bias warm-up, lr0 0.0005, EMA counter, exact continuation) of the fine-tuning
+regression; dry-run verified; not authorised.
+[`2026-12-01-model3-expanded-dataset-proposal.md`](2026-12-01-model3-expanded-dataset-proposal.md): curated-data
+campaign for 3A (GuideCaneOD's complementary incomplete labels, stone-bollard restoration, masked loss with
+same-mask mosaic, staged arms A0-B3) and a separate 3B proposal; for review.
+[`2026-12-01-model3a-stage-a-registration.md`](2026-12-01-model3a-stage-a-registration.md): Stage A pilot (A0 control,
+A1 corrected supervision with restored stone bollards), same-mask mosaic, masks both directions, evaluation, before training.
 
 **Branch reconciliation (2026-11-30):** `feat/hazards-foundation`'s shared evaluation partition ADR was numbered
 0007, like `main`'s Models 1 / 2 v1 ADR. Main's record keeps 0007; the partition ADR is now 0009. Handoffs written

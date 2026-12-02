@@ -1,0 +1,254 @@
+{
+ "reference": {
+  "events_before": 456,
+  "events_after": 438,
+  "short_class_events_before_after": {
+   "bollard": [
+    1,
+    1
+   ],
+   "cone_barrel": [
+    5,
+    4
+   ],
+   "dog": [
+    7,
+    2
+   ],
+   "fire_hydrant": [
+    5,
+    5
+   ],
+   "trash_bin": [
+    23,
+    11
+   ]
+  },
+  "other_class_events_kept": {
+   "reference_events": 415,
+   "variant_events": 415,
+   "matched_share": 1.0,
+   "matched_delay_mean_s": 0.0,
+   "matched_delay_p90_s": 0.0
+  },
+  "removed_short_events": [
+   [
+    33.4,
+    "dog",
+    "parking_lot"
+   ],
+   [
+    37.1,
+    "dog",
+    "parking_lot"
+   ],
+   [
+    54.8,
+    "dog",
+    "outdoor"
+   ],
+   [
+    66.1,
+    "dog",
+    "outdoor"
+   ],
+   [
+    68.1,
+    "dog",
+    "outdoor"
+   ],
+   [
+    76.6,
+    "dog",
+    "outdoor"
+   ],
+   [
+    565.4,
+    "trash_bin",
+    "indoor"
+   ],
+   [
+    571.6,
+    "trash_bin",
+    "indoor"
+   ],
+   [
+    601.2,
+    "trash_bin",
+    "indoor"
+   ],
+   [
+    612.0,
+    "trash_bin",
+    "indoor"
+   ],
+   [
+    630.8,
+    "trash_bin",
+    "indoor"
+   ],
+   [
+    635.5,
+    "cone_barrel",
+    "indoor"
+   ],
+   [
+    638.7,
+    "trash_bin",
+    "indoor"
+   ],
+   [
+    666.0,
+    "trash_bin",
+    "indoor"
+   ],
+   [
+    671.8,
+    "trash_bin",
+    "indoor"
+   ],
+   [
+    798.9,
+    "trash_bin",
+    "indoor"
+   ],
+   [
+    820.9,
+    "trash_bin",
+    "indoor"
+   ],
+   [
+    840.2,
+    "trash_bin",
+    "indoor"
+   ]
+  ],
+  "stale_eligible_after": 0
+ },
+ "rate_15_5": {
+  "events_before": 339,
+  "events_after": 321,
+  "short_class_events_before_after": {
+   "bollard": [
+    1,
+    1
+   ],
+   "cone_barrel": [
+    2,
+    1
+   ],
+   "dog": [
+    5,
+    1
+   ],
+   "fire_hydrant": [
+    4,
+    4
+   ],
+   "trash_bin": [
+    24,
+    11
+   ]
+  },
+  "other_class_events_kept": {
+   "reference_events": 303,
+   "variant_events": 303,
+   "matched_share": 1.0,
+   "matched_delay_mean_s": 0.0,
+   "matched_delay_p90_s": 0.0
+  },
+  "removed_short_events": [
+   [
+    44.4,
+    "dog",
+    "outdoor"
+   ],
+   [
+    57.4,
+    "dog",
+    "outdoor"
+   ],
+   [
+    69.3,
+    "dog",
+    "outdoor"
+   ],
+   [
+    76.6,
+    "dog",
+    "outdoor"
+   ],
+   [
+    565.4,
+    "trash_bin",
+    "indoor"
+   ],
+   [
+    571.7,
+    "trash_bin",
+    "indoor"
+   ],
+   [
+    601.3,
+    "trash_bin",
+    "indoor"
+   ],
+   [
+    612.0,
+    "trash_bin",
+    "indoor"
+   ],
+   [
+    630.8,
+    "trash_bin",
+    "indoor"
+   ],
+   [
+    633.0,
+    "trash_bin",
+    "indoor"
+   ],
+   [
+    635.8,
+    "cone_barrel",
+    "indoor"
+   ],
+   [
+    639.3,
+    "trash_bin",
+    "indoor"
+   ],
+   [
+    640.8,
+    "trash_bin",
+    "indoor"
+   ],
+   [
+    665.8,
+    "trash_bin",
+    "indoor"
+   ],
+   [
+    671.8,
+    "trash_bin",
+    "indoor"
+   ],
+   [
+    798.8,
+    "trash_bin",
+    "indoor"
+   ],
+   [
+    821.0,
+    "trash_bin",
+    "indoor"
+   ],
+   [
+    840.4,
+    "trash_bin",
+    "indoor"
+   ]
+  ],
+  "stale_eligible_after": 0
+ }
+}

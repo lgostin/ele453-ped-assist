@@ -1,0 +1,60 @@
+{
+ "reconciliation": {
+  "provenance_images": 7441,
+  "unique_wotr_uids": 7409,
+  "roadblock_boxes_on_provenance_images": {
+   "valid": 2038,
+   "invalid_or_out_of_bounds": 0
+  },
+  "breakdown": {
+   "test|in_prepared_view|B_sha256|images": 1128,
+   "test|in_prepared_view|B_sha256|invalid_roadblock_boxes": 0,
+   "test|in_prepared_view|B_sha256|valid_roadblock_boxes": 114,
+   "test|in_prepared_view|D_phash|images": 10,
+   "test|in_prepared_view|D_phash|invalid_roadblock_boxes": 0,
+   "test|in_prepared_view|D_phash|valid_roadblock_boxes": 0,
+   "train|in_prepared_view|B_sha256|images": 4554,
+   "train|in_prepared_view|B_sha256|invalid_roadblock_boxes": 0,
+   "train|in_prepared_view|B_sha256|valid_roadblock_boxes": 1217,
+   "train|in_prepared_view|D_phash|images": 11,
+   "train|in_prepared_view|D_phash|invalid_roadblock_boxes": 0,
+   "train|in_prepared_view|D_phash|valid_roadblock_boxes": 22,
+   "train|not_in_prepared_view|B_sha256|images": 635,
+   "train|not_in_prepared_view|B_sha256|invalid_roadblock_boxes": 0,
+   "train|not_in_prepared_view|B_sha256|valid_roadblock_boxes": 143,
+   "train|not_in_prepared_view|D_phash|images": 5,
+   "train|not_in_prepared_view|D_phash|invalid_roadblock_boxes": 0,
+   "train|not_in_prepared_view|D_phash|valid_roadblock_boxes": 0,
+   "val|in_prepared_view|B_sha256|images": 1096,
+   "val|in_prepared_view|B_sha256|invalid_roadblock_boxes": 0,
+   "val|in_prepared_view|B_sha256|valid_roadblock_boxes": 542,
+   "val|in_prepared_view|D_phash|images": 2,
+   "val|in_prepared_view|D_phash|invalid_roadblock_boxes": 0,
+   "val|in_prepared_view|D_phash|valid_roadblock_boxes": 0
+  }
+ },
+ "monitor_split": {
+  "m3a_general_wotr": {
+   "images": 1715,
+   "split": {
+    "train": 1563,
+    "val": 152
+   },
+   "groups": 1715,
+   "groups_straddling_split": 0,
+   "monitor_images_with_near_duplicate_in_train_dhash_le20_of_256": 0,
+   "pairs": []
+  },
+  "m3a_targeted_rod": {
+   "images": 765,
+   "split": {
+    "train": 692,
+    "val": 73
+   },
+   "groups": 745,
+   "groups_straddling_split": 0,
+   "monitor_images_with_near_duplicate_in_train_dhash_le20_of_256": 0,
+   "pairs": []
+  }
+ }
+}

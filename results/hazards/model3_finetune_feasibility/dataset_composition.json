@@ -1,0 +1,326 @@
+{
+ "hazards_3a/yolo_v2/train.txt": {
+  "list_lines": 10042,
+  "images": 10042,
+  "empty_images": 305,
+  "sources": {
+   "guidecane": 10042
+  },
+  "images_per_class": {
+   "vehicle": 4719,
+   "two_wheeler": 1665,
+   "bollard": 1144,
+   "pole": 4874,
+   "cone_barrel": 1361,
+   "stairs": 508,
+   "person": 3915,
+   "tree": 3477,
+   "barrier": 1294,
+   "trash_bin": 1029,
+   "dog": 605,
+   "fire_hydrant": 756
+  },
+  "boxes_per_class": {
+   "two_wheeler": 3975,
+   "vehicle": 13806,
+   "pole": 11619,
+   "cone_barrel": 4318,
+   "bollard": 3555,
+   "person": 11969,
+   "stairs": 600,
+   "tree": 7741,
+   "barrier": 2912,
+   "trash_bin": 1464,
+   "dog": 704,
+   "fire_hydrant": 787
+  },
+  "boxes_area_gt_30pct": {
+   "two_wheeler": 149,
+   "vehicle": 337,
+   "pole": 14,
+   "cone_barrel": 87,
+   "bollard": 0,
+   "person": 234,
+   "stairs": 43,
+   "tree": 19,
+   "barrier": 3,
+   "trash_bin": 299,
+   "dog": 198,
+   "fire_hydrant": 93
+  },
+  "boxes_height_gt_60pct": {
+   "two_wheeler": 149,
+   "vehicle": 332,
+   "pole": 2108,
+   "cone_barrel": 225,
+   "bollard": 4,
+   "person": 1122,
+   "stairs": 76,
+   "tree": 759,
+   "barrier": 12,
+   "trash_bin": 349,
+   "dog": 214,
+   "fire_hydrant": 179
+  },
+  "dark_share_sample": 0.03,
+  "dark_sample_n": 300
+ },
+ "hazards_3a/yolo_v2/val.txt": {
+  "list_lines": 2259,
+  "images": 2259,
+  "empty_images": 177,
+  "sources": {
+   "guidecane": 2259
+  },
+  "images_per_class": {
+   "pole": 1137,
+   "trash_bin": 373,
+   "two_wheeler": 383,
+   "tree": 622,
+   "cone_barrel": 386,
+   "vehicle": 1214,
+   "fire_hydrant": 190,
+   "person": 1056,
+   "stairs": 97,
+   "barrier": 232,
+   "bollard": 85,
+   "dog": 85
+  },
+  "boxes_per_class": {
+   "pole": 3174,
+   "person": 3132,
+   "two_wheeler": 1395,
+   "vehicle": 3510,
+   "cone_barrel": 1267,
+   "fire_hydrant": 202,
+   "tree": 2210,
+   "trash_bin": 422,
+   "stairs": 100,
+   "barrier": 622,
+   "bollard": 1236,
+   "dog": 116
+  },
+  "boxes_area_gt_30pct": {
+   "pole": 3,
+   "person": 21,
+   "two_wheeler": 5,
+   "vehicle": 105,
+   "cone_barrel": 11,
+   "fire_hydrant": 19,
+   "tree": 0,
+   "trash_bin": 6,
+   "stairs": 6,
+   "barrier": 0,
+   "bollard": 0,
+   "dog": 8
+  },
+  "boxes_height_gt_60pct": {
+   "pole": 317,
+   "person": 179,
+   "two_wheeler": 6,
+   "vehicle": 91,
+   "cone_barrel": 13,
+   "fire_hydrant": 31,
+   "tree": 43,
+   "trash_bin": 10,
+   "stairs": 8,
+   "barrier": 0,
+   "bollard": 0,
+   "dog": 10
+  },
+  "dark_share_sample": 0.017,
+  "dark_sample_n": 300
+ },
+ "hazards_3a/yolo_v2/test.txt": {
+  "list_lines": 2294,
+  "images": 2294,
+  "empty_images": 82,
+  "sources": {
+   "guidecane": 2294
+  },
+  "images_per_class": {
+   "vehicle": 1126,
+   "two_wheeler": 788,
+   "cone_barrel": 337,
+   "tree": 697,
+   "pole": 1058,
+   "person": 997,
+   "dog": 75,
+   "barrier": 198,
+   "fire_hydrant": 168,
+   "trash_bin": 344,
+   "stairs": 99,
+   "bollard": 100
+  },
+  "boxes_per_class": {
+   "two_wheeler": 1268,
+   "vehicle": 3441,
+   "cone_barrel": 1845,
+   "tree": 2285,
+   "pole": 3169,
+   "person": 3179,
+   "dog": 179,
+   "barrier": 619,
+   "fire_hydrant": 197,
+   "trash_bin": 422,
+   "stairs": 101,
+   "bollard": 936
+  },
+  "boxes_area_gt_30pct": {
+   "two_wheeler": 490,
+   "vehicle": 42,
+   "cone_barrel": 4,
+   "tree": 0,
+   "pole": 1,
+   "person": 25,
+   "dog": 15,
+   "barrier": 0,
+   "fire_hydrant": 10,
+   "trash_bin": 3,
+   "stairs": 1,
+   "bollard": 0
+  },
+  "boxes_height_gt_60pct": {
+   "two_wheeler": 449,
+   "vehicle": 51,
+   "cone_barrel": 5,
+   "tree": 52,
+   "pole": 314,
+   "person": 229,
+   "dog": 16,
+   "barrier": 1,
+   "fire_hydrant": 17,
+   "trash_bin": 9,
+   "stairs": 2,
+   "bollard": 0
+  },
+  "dark_share_sample": 0.03,
+  "dark_sample_n": 300
+ },
+ "hazards_3b/yolo_v2/train_v2a.txt": {
+  "list_lines": 3967,
+  "images": 2761,
+  "empty_images": 993,
+  "sources": {
+   "indian_footpath": 394,
+   "hrp4k": 2158,
+   "walkscapes": 209
+  },
+  "images_per_class": {
+   "surface_damage": 1768
+  },
+  "boxes_per_class": {
+   "surface_damage": 2838
+  },
+  "boxes_area_gt_30pct": {
+   "surface_damage": 158
+  },
+  "boxes_height_gt_60pct": {
+   "surface_damage": 156
+  },
+  "dark_share_sample": 0.003,
+  "dark_sample_n": 300
+ },
+ "hazards_3b/yolo_v2/val_indian_footpath.txt": {
+  "list_lines": 81,
+  "images": 81,
+  "empty_images": 0,
+  "sources": {
+   "indian_footpath": 81
+  },
+  "images_per_class": {
+   "surface_damage": 81
+  },
+  "boxes_per_class": {
+   "surface_damage": 112
+  },
+  "boxes_area_gt_30pct": {
+   "surface_damage": 31
+  },
+  "boxes_height_gt_60pct": {
+   "surface_damage": 31
+  },
+  "dark_share_sample": 0.012,
+  "dark_sample_n": 81
+ },
+ "hazards_3b/yolo_v2/val_hrp4k.txt": {
+  "list_lines": 851,
+  "images": 851,
+  "empty_images": 300,
+  "sources": {
+   "hrp4k": 851
+  },
+  "images_per_class": {
+   "surface_damage": 551
+  },
+  "boxes_per_class": {
+   "surface_damage": 907
+  },
+  "boxes_area_gt_30pct": {
+   "surface_damage": 0
+  },
+  "boxes_height_gt_60pct": {
+   "surface_damage": 0
+  },
+  "dark_share_sample": 0.007,
+  "dark_sample_n": 300
+ },
+ "hazards_3b/yolo_v2/val_walkscapes.txt": {
+  "list_lines": 143,
+  "images": 143,
+  "empty_images": 143,
+  "sources": {
+   "walkscapes": 143
+  },
+  "images_per_class": {},
+  "boxes_per_class": {},
+  "boxes_area_gt_30pct": {},
+  "boxes_height_gt_60pct": {},
+  "dark_share_sample": 0.0,
+  "dark_sample_n": 143
+ },
+ "hazards_3b/yolo_v2/test_indian_footpath.txt": {
+  "list_lines": 86,
+  "images": 86,
+  "empty_images": 0,
+  "sources": {
+   "indian_footpath": 86
+  },
+  "images_per_class": {
+   "surface_damage": 86
+  },
+  "boxes_per_class": {
+   "surface_damage": 116
+  },
+  "boxes_area_gt_30pct": {
+   "surface_damage": 35
+  },
+  "boxes_height_gt_60pct": {
+   "surface_damage": 32
+  },
+  "dark_share_sample": 0.012,
+  "dark_sample_n": 86
+ },
+ "hazards_3b/yolo_v2/test_hrp4k.txt": {
+  "list_lines": 836,
+  "images": 836,
+  "empty_images": 300,
+  "sources": {
+   "hrp4k": 836
+  },
+  "images_per_class": {
+   "surface_damage": 536
+  },
+  "boxes_per_class": {
+   "surface_damage": 788
+  },
+  "boxes_area_gt_30pct": {
+   "surface_damage": 0
+  },
+  "boxes_height_gt_60pct": {
+   "surface_damage": 0
+  },
+  "dark_share_sample": 0.0,
+  "dark_sample_n": 300
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "command": [
+  "python",
+  "scripts/guard_probe.py",
+  "0",
+  "400"
+ ],
+ "exit_code": 0,
+ "stopped_by_guard": null,
+ "job_mem_cap_gb": 0.25,
+ "job_peak_commit_gb": 0.417,
+ "peaks": {
+  "ram_used_pct": 10.8,
+  "min_avail_gb": 83.43,
+  "job_rss_gb": 0.05,
+  "vram_mb": 899.0
+ },
+ "minutes": 0.02
+}

@@ -1,0 +1,32 @@
+{
+ "train": {
+  "dog_images": 605,
+  "dog_images_coco": 577,
+  "dog_boxes": 704,
+  "dog_boxes_coco": 674,
+  "oversized_boxes": 198,
+  "oversized_boxes_coco": 198,
+  "images_with_oversized": 193,
+  "images_with_oversized_coco": 193
+ },
+ "val": {
+  "dog_images": 85,
+  "dog_images_coco": 31,
+  "dog_boxes": 116,
+  "dog_boxes_coco": 55,
+  "oversized_boxes": 8,
+  "oversized_boxes_coco": 8,
+  "images_with_oversized": 8,
+  "images_with_oversized_coco": 8
+ },
+ "test": {
+  "dog_images": 75,
+  "dog_images_coco": 65,
+  "dog_boxes": 179,
+  "dog_boxes_coco": 166,
+  "oversized_boxes": 15,
+  "oversized_boxes_coco": 14,
+  "images_with_oversized": 14,
+  "images_with_oversized_coco": 13
+ }
+}

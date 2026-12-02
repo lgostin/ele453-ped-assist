@@ -1,0 +1,107 @@
+{
+ "sha256sums": {
+  "verified": 6972,
+  "mismatched": [],
+  "missing": []
+ },
+ "candidates": {
+  "m3a_general_wotr": {
+   "manifest_rows": 1715,
+   "label_files": 1715,
+   "images": 1715,
+   "boxes": {
+    "pole": 1608,
+    "cone_barrel": 1841,
+    "person": 3513,
+    "vehicle": 2477,
+    "two_wheeler": 4085,
+    "tree": 2990,
+    "bollard": 1664,
+    "trash_bin": 9
+   },
+   "images_with_class": {
+    "pole": 785,
+    "vehicle": 827,
+    "two_wheeler": 1127,
+    "cone_barrel": 516,
+    "person": 967,
+    "tree": 851,
+    "bollard": 409,
+    "trash_bin": 8
+   },
+   "images_with_4plus_boxes": 1250,
+   "review_status": {
+    "automated_checks_only": 1715
+   },
+   "suggested_split": {
+    "train": 1563,
+    "val": 152
+   },
+   "annotated_classes": {
+    "person;two_wheeler;vehicle;dog;pole;cone_barrel;trash_bin;fire_hydrant;tree": 1715
+   }
+  },
+  "m3a_targeted_rod": {
+   "manifest_rows": 765,
+   "label_files": 765,
+   "images": 765,
+   "boxes": {
+    "stairs": 1194
+   },
+   "images_with_class": {
+    "stairs": 765
+   },
+   "images_with_4plus_boxes": 61,
+   "review_status": {
+    "awaiting_review": 765
+   },
+   "suggested_split": {
+    "train": 692,
+    "val": 73
+   },
+   "annotated_classes": {
+    "stairs": 765
+   }
+  },
+  "m3b_pcm_negatives": {
+   "manifest_rows": 309,
+   "label_files": 309,
+   "images": 309,
+   "boxes": {},
+   "images_with_class": {},
+   "images_with_4plus_boxes": 0,
+   "review_status": {
+    "automated_checks_only": 309
+   },
+   "suggested_split": {
+    "val": 19,
+    "train": 290
+   },
+   "annotated_classes": {
+    "surface_damage": 309
+   }
+  },
+  "m3b_pcm_potholes": {
+   "manifest_rows": 697,
+   "label_files": 697,
+   "images": 697,
+   "boxes": {
+    "surface_damage": 1130
+   },
+   "images_with_class": {
+    "surface_damage": 697
+   },
+   "images_with_4plus_boxes": 45,
+   "review_status": {
+    "automated_checks_only": 697
+   },
+   "suggested_split": {
+    "train": 663,
+    "val": 34
+   },
+   "annotated_classes": {
+    "surface_damage": 697
+   }
+  }
+ }
+}

@@ -1,0 +1,26 @@
+0 25460 0.0 frames/s
+1500 25460 46.5 frames/s
+3000 25460 48.9 frames/s
+4500 25460 50.0 frames/s
+6000 25460 50.4 frames/s
+7500 25460 50.9 frames/s
+9000 25460 50.9 frames/s
+10500 25460 51.1 frames/s
+12000 25460 51.1 frames/s
+13500 25460 51.1 frames/s
+15000 25460 51.1 frames/s
+16500 25460 51.3 frames/s
+{"time": "17:17:49", "ram_used_pct": 19.9, "ram_avail_gb": 74.9, "pagefile_pct": 0.0, "pages_per_sec": 0.988668, "vram_used_mb": 1008, "job_ram_gb": 0.0}
+OK to start a GPU job
+[resource_monitor] WARNING over budget: {'time': '17:24:02', 'ram_used_pct': 93.2, 'ram_avail_gb': 6.4, 'pagefile_pct': 0.0, 'pages_per_sec': 4988.336709, 'vram_used_mb': 1008, 'job_ram_gb': 2.0}
+[resource_monitor] WARNING over budget: {'time': '17:24:13', 'ram_used_pct': 100.0, 'ram_avail_gb': 0.0, 'pagefile_pct': 1.0, 'pages_per_sec': 28931.210946, 'vram_used_mb': 884, 'job_ram_gb': 1.9}
+18000 25460 47.0 frames/s
+[resource_monitor] WARNING over budget: {'time': '17:24:25', 'ram_used_pct': 99.9, 'ram_avail_gb': 0.1, 'pagefile_pct': 9.4, 'pages_per_sec': 81534.507961, 'vram_used_mb': 884, 'job_ram_gb': 1.7}
+[resource_monitor] WARNING over budget: {'time': '17:24:37', 'ram_used_pct': 100.0, 'ram_avail_gb': 0.0, 'pagefile_pct': 16.1, 'pages_per_sec': 427303.711943, 'vram_used_mb': 884, 'job_ram_gb': 0.9}
+[resource_monitor] heavy paging: job 22940 SUSPENDED
+[resource_monitor] {"command": "python artifacts/hazards/model3_rgb_audit/tools/audit_video.py --walk day --dets artifacts/hazards/model3_rgb_audit/dets_cuda_20261130-151440.jsonl --runs artifacts/hazards/model3_rgb_audit/runs_20261130-151440 --artifacts artifacts/hazards --out-dir artifacts/hazards/model3_rgb_audit/videos", "exit_code": null, "peaks": {"ram_used_pct": 100.0, "ram_avail_gb": 0.0, "pagefile_pct": 16.1, "pages_per_sec": 427303.711943, "vram_used_mb": 1008, "job_ram_gb": 2.0}, "suspended": true, "leftover_children": [2424, 22836, 30340, 38064, 39176, 39180, 39548]}
+19500 25460 29.5 frames/s
+21000 25460 30.4 frames/s
+22500 25460 31.2 frames/s
+24000 25460 32.0 frames/s
+done 25460 frames 782 s

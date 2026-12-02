@@ -1,0 +1,142 @@
+{
+ "families": {
+  "coco": {
+   "wotr_images": 4190,
+   "runs": null,
+   "val_wotr": 419,
+   "new_b2": 0,
+   "existing_train": 2589,
+   "test": 236
+  },
+  "who_john": {
+   "wotr_images": 1696,
+   "runs": 5,
+   "val_wotr": 29,
+   "new_b2": 0,
+   "existing_train": 21,
+   "test": 155
+  },
+  "who_sam": {
+   "wotr_images": 1479,
+   "runs": 41,
+   "val_wotr": 16,
+   "new_b2": 0,
+   "existing_train": 54,
+   "test": 37
+  },
+  "IMG_20221027": {
+   "wotr_images": 1082,
+   "runs": 12,
+   "val_wotr": 318,
+   "new_b2": 618,
+   "existing_train": 0,
+   "test": 0
+  },
+  "num7": {
+   "wotr_images": 1013,
+   "runs": 11,
+   "val_wotr": 88,
+   "new_b2": 215,
+   "existing_train": 651,
+   "test": 37
+  },
+  "who_heon": {
+   "wotr_images": 1000,
+   "runs": 4,
+   "val_wotr": 14,
+   "new_b2": 0,
+   "existing_train": 23,
+   "test": 24
+  },
+  "day_0524": {
+   "wotr_images": 986,
+   "runs": 1,
+   "val_wotr": 0,
+   "new_b2": 149,
+   "existing_train": 794,
+   "test": 0
+  },
+  "day_0518": {
+   "wotr_images": 848,
+   "runs": 1,
+   "val_wotr": 0,
+   "new_b2": 124,
+   "existing_train": 20,
+   "test": 545
+  },
+  "other": {
+   "wotr_images": 458,
+   "runs": null,
+   "val_wotr": 1,
+   "new_b2": 0,
+   "existing_train": 4,
+   "test": 52
+  },
+  "num6": {
+   "wotr_images": 438,
+   "runs": 289,
+   "val_wotr": 59,
+   "new_b2": 130,
+   "existing_train": 215,
+   "test": 3
+  },
+  "IMG_20221006": {
+   "wotr_images": 362,
+   "runs": 8,
+   "val_wotr": 72,
+   "new_b2": 249,
+   "existing_train": 7,
+   "test": 0
+  },
+  "num8": {
+   "wotr_images": 278,
+   "runs": 12,
+   "val_wotr": 10,
+   "new_b2": 67,
+   "existing_train": 158,
+   "test": 39
+  },
+  "day_0513": {
+   "wotr_images": 63,
+   "runs": 1,
+   "val_wotr": 51,
+   "new_b2": 8,
+   "existing_train": 4,
+   "test": 0
+  },
+  "IMG_20190903": {
+   "wotr_images": 18,
+   "runs": 6,
+   "val_wotr": 16,
+   "new_b2": 1,
+   "existing_train": 0,
+   "test": 0
+  },
+  "num9": {
+   "wotr_images": 16,
+   "runs": 2,
+   "val_wotr": 2,
+   "new_b2": 2,
+   "existing_train": 11,
+   "test": 0
+  },
+  "IMG_20190904": {
+   "wotr_images": 1,
+   "runs": 1,
+   "val_wotr": 1,
+   "new_b2": 0,
+   "existing_train": 0,
+   "test": 0
+  }
+ },
+ "val_wotr_images": 1096,
+ "new_images": 1563,
+ "existing_train_images": 4551,
+ "val_wotr_in_sequence_families": 676,
+ "val_wotr_sharing_a_run_with_existing_train": 284,
+ "val_wotr_sharing_a_run_with_new_b2": 553,
+ "val_wotr_sharing_a_run_with_either": 629,
+ "new_b2_in_sequence_families": 1563,
+ "new_b2_sharing_a_run_with_val": 1100,
+ "run_rule": "photo-number gap <= 10 (or <= 120 s for IMG_YYYYMMDD_HHMMSS) continues a run; COCO images are independent"
+}

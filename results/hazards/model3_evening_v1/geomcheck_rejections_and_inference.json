@@ -1,0 +1,132 @@
+{
+ "20261201-152305": {
+  "frames": 8349,
+  "rejected": 7,
+  "rejected_by_class": {
+   "dog": 7,
+   "fire_hydrant": 0,
+   "bollard": 0,
+   "cone_barrel": 0,
+   "trash_bin": 0
+  },
+  "check_ms_per_frame_mean_p95_max": [
+   0.0081,
+   0.0102,
+   0.3972
+  ],
+  "note": "time includes computing the gravity horizon, which the perception already does per frame"
+ },
+ "20261201-173734": {
+  "frames": 154,
+  "rejected": 0,
+  "rejected_by_class": {
+   "dog": 0,
+   "fire_hydrant": 0,
+   "bollard": 0,
+   "cone_barrel": 0,
+   "trash_bin": 0
+  },
+  "check_ms_per_frame_mean_p95_max": [
+   0.0083,
+   0.011,
+   0.1667
+  ],
+  "note": "time includes computing the gravity horizon, which the perception already does per frame"
+ },
+ "20261201-173740": {
+  "frames": 6781,
+  "rejected": 73,
+  "rejected_by_class": {
+   "dog": 41,
+   "fire_hydrant": 9,
+   "bollard": 1,
+   "cone_barrel": 2,
+   "trash_bin": 20
+  },
+  "check_ms_per_frame_mean_p95_max": [
+   0.008,
+   0.0115,
+   0.2355
+  ],
+  "note": "time includes computing the gravity horizon, which the perception already does per frame"
+ },
+ "inference": {
+  "20261201-152305": {
+   "exit_code": 0,
+   "job_peak_commit_gb": 3.385,
+   "peaks": {
+    "ram_used_pct": 13.8,
+    "min_avail_gb": 80.67,
+    "job_rss_gb": 1.75,
+    "vram_mb": 1286.0
+   },
+   "minutes": 2.85
+  },
+  "20261201-171451": {
+   "exit_code": 0,
+   "job_peak_commit_gb": 3.398,
+   "peaks": {
+    "ram_used_pct": 13.7,
+    "min_avail_gb": 80.72,
+    "job_rss_gb": 1.76,
+    "vram_mb": 1286.0
+   },
+   "minutes": 5.93
+  },
+  "20261201-173102": {
+   "exit_code": 0,
+   "job_peak_commit_gb": 3.333,
+   "peaks": {
+    "ram_used_pct": 13.5,
+    "min_avail_gb": 80.89,
+    "job_rss_gb": 1.67,
+    "vram_mb": 909.0
+   },
+   "minutes": 0.1
+  },
+  "20261201-173118": {
+   "exit_code": 0,
+   "job_peak_commit_gb": 3.36,
+   "peaks": {
+    "ram_used_pct": 13.5,
+    "min_avail_gb": 80.91,
+    "job_rss_gb": 1.7,
+    "vram_mb": 909.0
+   },
+   "minutes": 0.1
+  },
+  "20261201-173215": {
+   "exit_code": 1,
+   "job_peak_commit_gb": 3.29,
+   "peaks": {
+    "ram_used_pct": 13.7,
+    "min_avail_gb": 80.75,
+    "job_rss_gb": 1.72,
+    "vram_mb": 1286.0
+   },
+   "minutes": 1.88
+  },
+  "20261201-173734": {
+   "exit_code": 0,
+   "job_peak_commit_gb": 3.354,
+   "peaks": {
+    "ram_used_pct": 13.6,
+    "min_avail_gb": 80.83,
+    "job_rss_gb": 1.7,
+    "vram_mb": 909.0
+   },
+   "minutes": 0.14
+  },
+  "20261201-173740": {
+   "exit_code": 0,
+   "job_peak_commit_gb": 3.381,
+   "peaks": {
+    "ram_used_pct": 13.7,
+    "min_avail_gb": 80.73,
+    "job_rss_gb": 1.73,
+    "vram_mb": 1286.0
+   },
+   "minutes": 2.31
+  }
+ }
+}
