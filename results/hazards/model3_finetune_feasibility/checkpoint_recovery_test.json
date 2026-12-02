@@ -1,0 +1,23 @@
+{
+ "date": "2026-12-01",
+ "script": "models/hazards/finetune.py (with scripts/guarded_run.py passing PEDASSIST_GUARD_PID)",
+ "setup": {"data": "private copy (not links) of 512 train / 64 val images of hazards_3a/yolo_v2, fixed seed 7", "base": "copy of frozen 3A E7 (sha256 6c5b4431...)",
+           "args": {"epochs": 6, "imgsz": 320, "batch": 16, "workers": 2, "patience": 100, "close_mosaic": 2, "seed": 42, "deterministic": true, "save": true, "save_period": 1},
+           "guard": "--job-mem-gb 20 --gpu", "ultralytics": "8.4.220", "torch": "2.11.0+cu128", "gpu": "RTX 5080"},
+ "reference_uninterrupted": {"epochs_completed": 6, "minutes": 0.81, "verified_copies_written": 6, "job_peak_commit_gb": 9.486, "vram_mb_whole_gpu": 1922},
+ "steps": [
+  {"step": "start, stop requested once epoch 2 was verified (during epoch 3)", "result": "exit code 3 after the verified copy of epoch 3 (STOP.honoured_after_epoch_003); final_eval not run, so last.pt kept its optimizer"},
+  {"step": "resume", "result": "Ultralytics: resuming from resume/epoch_003.pt from epoch 4 to 6"},
+  {"step": "abrupt termination: guard process killed 2 s after epoch 4 was verified (mid epoch 5); its Job Object closed and ended the tree", "result": "0 processes of the run left; results.csv held epochs 1-4; no guard summary (guard killed); stale lock removed (preflight also accepts a lock whose pid is gone)"},
+  {"step": "resume", "result": "resuming from resume/epoch_004.pt from epoch 5 to 6; exit code 0; results.csv epochs 1 2 3 4 5 6, no duplicates; done.json written"},
+  {"step": "resume a finished run", "result": "refused (exit 1): run is finished; nothing to resume"},
+  {"step": "start over an existing run", "result": "refused (exit 1): run folder exists; use resume"},
+  {"step": "resume without the guard", "result": "refused (exit 1): run training commands through scripts/guarded_run.py"}
+ ],
+ "checkpoint_contents": {"resume/epoch_006.pt": "epoch 5 (0-based), optimizer, EMA, updates, AMP scaler, train_args (seed 42)", "weights/last.pt after finishing": "stripped by Ultralytics final_eval (no optimizer), as expected; the preserved copies stay resumable",
+                         "bytes_per_resumable_checkpoint": 12825347, "kept_verified_copies": 3},
+ "equivalence": {"epochs_1_3_vs_reference": "identical train box loss and val mAP50-95 (deterministic, same seed)",
+                 "epochs_4_6": "close but not identical (val mAP50-95 0.178 / 0.169 at epoch 6 on 64 images): Ultralytics reseeds on resume (seed + 2 + epoch) and stores optimizer and EMA state in fp16, so a resumed run is a valid continuation, not a bit-identical replay"},
+ "frozen_checkpoint_sha256_after": "6c5b443197cfd8c018fdd6978b0c1f3dcec7926ad5dd11721e36da276f374105 (unchanged)",
+ "not_tested": "an interruption in the middle of Ultralytics' own write of last.pt (covered by resuming only from verified copies; unit test: tampered and .tmp copies are skipped); the guard's resource-limit trigger itself (not provoked, per the no-exhaustion-test instruction; the kill uses the same Job Object termination path)"
+}

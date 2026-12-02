@@ -53,6 +53,9 @@ protocol.
 demonstration configuration (3A validated classes only, 3B diagnostic only, LiDAR v1 for level changes); accepted 2026-12-01.
 [`2026-12-01-model3-final-handoff.md`](2026-12-01-model3-final-handoff.md): final Model 3 integration handoff for the
 Mac agent (checkpoint hashes, configuration, announcement classes, representative segments, limitations, reports).
+[`2026-12-01-model3-finetune-feasibility.md`](2026-12-01-model3-finetune-feasibility.md): 3A / 3B targeted fine-tuning
+feasibility (data composition, failures vs data, annotation effort, proposed campaign) and the resumable training
+infrastructure with its interruption test; proposal, no training started.
 
 **Branch reconciliation (2026-11-30):** `feat/hazards-foundation`'s shared evaluation partition ADR was numbered
 0007, like `main`'s Models 1 / 2 v1 ADR. Main's record keeps 0007; the partition ADR is now 0009. Handoffs written

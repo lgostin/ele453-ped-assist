@@ -135,7 +135,8 @@ def main():
     LOCK.parent.mkdir(parents=True, exist_ok=True)
     LOCK.write_text(f"{os.getpid()} {' '.join(cmd)[:200]}")
     job = create_job(int(a.job_mem_gb * 2**30))
-    proc = subprocess.Popen(cmd, creationflags=CREATE_SUSPENDED)
+    # PEDASSIST_GUARD_PID lets a child check that it runs under this guard (models/hazards/finetune.py refuses otherwise)
+    proc = subprocess.Popen(cmd, creationflags=CREATE_SUSPENDED, env={**os.environ, "PEDASSIST_GUARD_PID": str(os.getpid())})
     if not k32.AssignProcessToJobObject(job, wt.HANDLE(proc._handle)):
         proc.kill()
         raise OSError(ctypes.get_last_error(), "AssignProcessToJobObject")

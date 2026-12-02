@@ -122,7 +122,8 @@ and grass.
 
 | report | location | commit |
 |---|---|---|
-| this handoff and the configuration | `docs/decisions/2026-12-01-demo-configuration-recommendation.md` | `792feca` |
+| this handoff | `docs/decisions/2026-12-01-model3-final-handoff.md` | `ee3b27f` |
+| the configuration | `docs/decisions/2026-12-01-demo-configuration-recommendation.md` | `792feca` |
 | held-out 1 December evening evaluation, 3A / 3B / geometric check | `results/hazards/model3_evening_v1/README.md` | `71db360` |
 | held-out review plan (fixed before predictions were read) | `results/hazards/model3_evening_v1/review_plan.json` | `22d2aa8` |
 | evening recordings: integrity, inventory, split | `docs/decisions/2026-12-01-evening-recordings-split.md` | `2864016` |
