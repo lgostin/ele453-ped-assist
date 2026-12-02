@@ -145,3 +145,47 @@ no such labels), the discrepancy is reported. The criteria are not changed.
   - dog, trash_bin and fire_hydrant on `val_wotr`;
   - person, vehicle and pole within 0.01 of A0.
 - **It is a pilot:** a 5-epoch result says whether the change is promising, not that it is final.
+
+## 7. Overnight campaign registration (2026-12-02 00:15, Daniel's approval; fixed before any of these runs start)
+
+**Runner:** `models/hazards/experiments/model3a_campaign.py`, with `plan_overnight.json` (copies in
+`results/hazards/model3a_expanded_v1/campaign/`, machine paths replaced by placeholders). The steps run one at a time,
+in this order:
+
+| step | run | requires | what |
+|---|---|---|---|
+| Phase 1 | A0 pilot evaluation and gate; A1 pilot, evaluation and gate | as §6 | as registered above |
+| 1 | `stage_a_a1` epochs 6–20 | A1 pilot gate | resume of the verified epoch-5 checkpoint into the same 20-epoch schedule (no restart); evaluation at 10, 15, 20; gate at 20 |
+| 2 | `stage_a_a0` epochs 6–20 | A0 pilot gate | the same, for the control |
+| 3 | `stage_b_b2`, 20 epochs | **both** A1 and A0 gates at epoch 20 | §2's configuration, seed 42, on `hazards_3a/yolo_v2_b2` |
+| 4 | `stage_a_a0_s43`, `stage_a_a1_s43`, 20 epochs each | A0 / A1 gate at epoch 20 | §2's configuration with **seed 43 for both** |
+
+**B2's data** (`hazards_3a/yolo_v2_b2`, `view_b2_accounting.json`):
+- **Images:** A1's 10,042 training images with the same labels, restored bollards and masks, **plus the 1,563 `train`
+  images** of the curated `m3a_general_wotr`. That makes 11,605 list lines, each image once.
+- **Boxes added:** person 3,210, two_wheeler 3,672, vehicle 2,257, pole 1,440, bollard 1,428 (stone; masked for
+  negatives), cone_barrel 1,712, tree 2,711, trash_bin 7.
+- **The new source `wotr`** has the same mask as `guidecane_wotr` and shares its mosaic group.
+- **The acquisition monitor split** (152 images) is **not** used.
+
+**Evaluation:** E7 and every listed epoch, EMA and raw weights, on the original val and the three corrected sets, by
+the same procedure.
+
+**Gates:** at epoch 20, the registered E7 gates on the original val, for EMA and raw weights.
+
+**Reported comparisons:**
+- A1 against A0;
+- B2 against A1;
+- each seed-43 run against its seed-42 run.
+- **Two seeds give no statistical significance;** the seed-43 runs only indicate run-to-run spread.
+
+**Not run tonight:** ROD and PCM training, new learning rates, longer schedules, the walking-footage sets, the monitor
+split. No checkpoint is promoted.
+
+**Evaluation-view fix (before any corrected-set result existed):**
+- **The bug:** `model3_training_view.link()` had stopped copying *empty* label files, so background images lacked
+  one. `val_3a.py` requires one per image, and the first A0 evaluation failed on `val_other`.
+- **The fix:** `link()` copies every existing label file again. The corrected evaluation view `yolo_v2_eval_v1` was
+  rebuilt; image and box counts are unchanged.
+- **The training views `yolo_v2_a0`, `_a1` and `_b2` were not rebuilt.** For Ultralytics a missing label file is the
+  same as an empty one (background), and all three views were built the same way, so they stay comparable.

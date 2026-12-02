@@ -49,7 +49,8 @@ def link(img, out_img_dir, out_lab_dir, name=None, extra=()):
     dst = out_img_dir / (name or img.name)
     os.link(img, dst)                                        # same file, no copy; never written to
     text = open(label_of(img)).read() if label_of(img).exists() else ""
-    if text or extra:
+    # an existing (even empty) label file is always copied: an empty file is an explicit background image
+    if label_of(img).exists() or extra:
         if text and not text.endswith("\n"):
             text += "\n"
         (out_lab_dir / dst.with_suffix(".txt").name).write_text(text + "".join(l + "\n" for l in extra))
@@ -87,7 +88,7 @@ def count(images):
     return {"images": len(images), "boxes": dict(per_box), "images_with_class": dict(per_img)}
 
 
-def build(source, out, exclude, add, repeat, prov=None, restore=False, masks=None):
+def build(source, out, exclude, add, repeat, prov=None, restore=False, masks=None, add_split=None):
     if out.exists():
         sys.exit(f"refused: {out} exists")
     restored = collections.Counter()
@@ -103,7 +104,11 @@ def build(source, out, exclude, add, repeat, prov=None, restore=False, masks=Non
         restored.update(images=bool(extra), boxes=len(extra))
         lines.append(link(im, out / "images" / "train", out / "labels" / "train", name, extra))
     added = sorted((add / "images").glob("*.jpg")) if add else []
-    added_links = [link(im, out / "images" / "train_iphone", out / "labels" / "train_iphone") for im in added]
+    if add and add_split:     # a curated candidate: only its manifest's `suggested_split == add_split` part (monitor stays out)
+        keep = {Path(r["image"]).name for r in csv.DictReader(open(add / "manifest.csv", encoding="utf-8")) if r["suggested_split"] == add_split}
+        added = [im for im in added if im.name in keep]
+    folder = f"train_{add.name}" if add_split else "train_iphone"
+    added_links = [link(im, out / "images" / folder, out / "labels" / folder) for im in added]
     lines += added_links * repeat
     val_lines = [link(im, out / "images" / "val", out / "labels" / "val") for im in val]
     (out / "train.txt").write_text("".join(p.as_posix() + "\n" for p in lines))
@@ -154,6 +159,7 @@ if __name__ == "__main__":
     ap.add_argument("--exclude-oversized", action="store_true")
     ap.add_argument("--add", type=Path)
     ap.add_argument("--repeat", type=int, default=3)
+    ap.add_argument("--add-split", help="with --add <curated candidate>: only its manifest rows of this suggested_split")
     ap.add_argument("--accounting", type=Path, required=True)
     ap.add_argument("--prefix-wotr", type=Path, help="provenance CSV: WOTR-derived train images get the source guidecane_wotr")
     ap.add_argument("--restore-bollards", type=Path, help="WOTR objects.csv: add stone-bollard boxes (byte-identical images)")
@@ -165,7 +171,7 @@ if __name__ == "__main__":
     else:
         prov = wotr_provenance(a.prefix_wotr, a.restore_bollards) if a.prefix_wotr else None
         masks = json.loads(a.masks.read_text()) if a.masks else None
-        acc = build(a.source, a.out, a.exclude_oversized, a.add, a.repeat, prov, bool(a.restore_bollards), masks)
+        acc = build(a.source, a.out, a.exclude_oversized, a.add, a.repeat, prov, bool(a.restore_bollards), masks, a.add_split)
     a.accounting.parent.mkdir(parents=True, exist_ok=True)
     a.accounting.write_text(json.dumps(acc, indent=1))
     print(json.dumps({k: v for k, v in acc.items() if k != "removed_images"}, indent=1))

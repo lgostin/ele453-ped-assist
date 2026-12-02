@@ -22,7 +22,7 @@ GATED = ("person", "vehicle", "pole")
 INCIDENTAL = ("person", "tree", "vehicle", "two_wheeler", "pole", "cone_barrel")   # boxes lost by 3A-X's exclusion
 
 
-def models(e7, runs, diag=(), extra_epochs=()):
+def models(e7, runs, diag=(), extra_epochs=(), only_epochs=()):
     yield "E7", e7
     for run in runs:
         for e in CANDIDATE_EPOCHS:
@@ -32,13 +32,15 @@ def models(e7, runs, diag=(), extra_epochs=()):
     for run in diag:                                          # every epoch: EMA (Ultralytics) and raw (finetune tracker)
         for raw in sorted((RUNS / run / "raw").glob("epoch_*.pt")):
             n = int(raw.stem.split("_")[1])
+            if only_epochs and n not in only_epochs:
+                continue
             yield f"{run}_ema_e{n}", RUNS / run / "weights" / f"epoch{n - 1}.pt"
             yield f"{run}_raw_e{n}", raw
 
 
-def run(e7, runs, data, out, diag=(), extra_epochs=()):
+def run(e7, runs, data, out, diag=(), extra_epochs=(), only_epochs=()):
     py = sys.executable
-    for tag, weights in models(e7, runs, diag, extra_epochs):
+    for tag, weights in models(e7, runs, diag, extra_epochs, only_epochs):
         dest = out / tag
         if (dest / "metrics_val.json").exists():
             continue                                         # resumable: finished evaluations are kept
@@ -108,5 +110,6 @@ if __name__ == "__main__":
     ap.add_argument("--save", type=Path)
     ap.add_argument("--diag", nargs="*", default=[], help="diagnostic runs: every epoch, EMA and raw weights")
     ap.add_argument("--extra-epochs", type=int, nargs="*", default=[], help="further epochs of --runs (1-based)")
+    ap.add_argument("--epochs", type=int, nargs="*", default=[], help="--diag: evaluate only these epochs (default all)")
     a = ap.parse_args()
-    run(a.e7, a.runs, a.data, a.out, a.diag, a.extra_epochs) if a.step == "run" else table(a.out, a.save)
+    run(a.e7, a.runs, a.data, a.out, a.diag, a.extra_epochs, a.epochs) if a.step == "run" else table(a.out, a.save)
