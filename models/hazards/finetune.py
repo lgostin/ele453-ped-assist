@@ -38,7 +38,8 @@ REPO = Path(__file__).resolve().parents[2]
 RUNS = REPO / "artifacts" / "runs" / "hazards_ft"
 CHECKPOINT_DRIVE = os.environ.get("PEDASSIST_CHECKPOINT_DRIVE", "G:")
 LOCK = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "pedassist" / "heavy_job.lock"
-KEEP, STOPPED = 3, 3
+KEEP, STOPPED, MISMATCH = 3, 3, 4
+sys.path.insert(0, str(Path(__file__).resolve().parent))      # finetune_checks.py beside this file
 REQUIRED_KEYS = ("epoch", "ema", "updates", "optimizer", "train_args")
 
 
@@ -147,15 +148,37 @@ def preserve(trainer):
         raise StopRequested(done)
 
 
-def train(model_path, **kwargs):
+def train(model_path, run_dir, registered=None, report="config_check.json", ema_updates=None, stop_after=None, dry=False, **kwargs):
+    """Train with verified checkpoints. Before the first step, `registered` arguments are compared with the effective
+    ones (a mismatch aborts) and the effective learning rates are recorded; `dry` stops right there."""
     from ultralytics import YOLO
+    import finetune_checks as fc
     model = YOLO(str(model_path))
-    model.add_callback("on_model_save", preserve)
+    if registered is not None:
+        model.add_callback("on_pretrain_routine_end", fc.make_check(registered, run_dir / report, ema_updates, dry))
+    if not dry:
+        model.add_callback("on_train_batch_end", fc.make_lr_trace(run_dir / "lr_trace.csv"))
+        model.add_callback("on_model_save", preserve)
+    if stop_after:
+        def stop_after_k(trainer):     # after preserve's verified copy: a planned stop, resumable like a STOP request
+            if trainer.epoch + 1 - trainer.start_epoch >= stop_after:
+                raise StopRequested(trainer.epoch + 1)
+        model.add_callback("on_model_save", stop_after_k)
     try:
         model.train(**kwargs)
     except StopRequested as e:
-        print(f"[finetune] stopped on request after epoch {e.args[0]}; resume with: finetune.py resume", flush=True)
+        print(f"[finetune] stopped after epoch {e.args[0]} (request or --stop-after); resumable with finetune.py resume", flush=True)
         sys.exit(STOPPED)
+    except fc.DryRunDone:
+        print(f"[finetune] dry run: configuration check written to {run_dir / report}; no training step taken", flush=True)
+    except fc.ConfigMismatch as e:
+        print(f"[finetune] refused: effective arguments differ from the registered ones: {e.args[0]}", flush=True)
+        sys.exit(MISMATCH)
+
+
+def fc_checked():
+    import finetune_checks as fc
+    return fc.CHECKED
 
 
 def trim_results(csv_path, epochs_done):
@@ -178,11 +201,14 @@ def finish(run_dir, manifest):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["start", "resume", "stop", "status"])
+    ap.add_argument("command", choices=["start", "check", "continue", "resume", "stop", "status"])
     ap.add_argument("--run", required=True)
-    ap.add_argument("--base", type=Path)
+    ap.add_argument("--base", type=Path, help="start / check: the frozen weights; continue: a full checkpoint with optimizer state")
     ap.add_argument("--base-sha256")
     ap.add_argument("--data", type=Path)
+    ap.add_argument("--ema-updates", type=int, help="start / check: set the new EMA's update counter (decay ramp) before step 1")
+    ap.add_argument("--stop-after", type=int, help="stop, resumably, after this many epochs of this invocation")
+    ap.add_argument("--dry", action="store_true", help="continue only: check the configuration and stop before step 1")
     for name, default in [("epochs", 20), ("imgsz", 960), ("batch", 16), ("workers", 6), ("patience", 10),
                           ("close_mosaic", 5), ("seed", 42)]:
         ap.add_argument(f"--{name}", type=int, default=default)
@@ -201,8 +227,11 @@ def main():
             sys.exit(f"refused: no unfinished run {a.run}")
         (run_dir / "STOP").write_text(time.strftime("%Y-%m-%d %H:%M:%S"))
         print("[finetune] stop requested: the run exits after its next verified checkpoint")
-    elif a.command == "start":
+    elif a.command in ("start", "check", "continue"):
         require_guard()
+        dry = a.command == "check" or a.dry
+        if dry:                                     # dry runs live apart, so `start` of the same name stays possible
+            run_dir = RUNS / "checks" / a.run
         if run_dir.exists():
             sys.exit(f"refused: {run_dir} exists; use resume")
         if not str(RUNS.resolve()).upper().startswith(CHECKPOINT_DRIVE.upper()):
@@ -210,20 +239,38 @@ def main():
         if sha256(a.base) != a.base_sha256:
             sys.exit("refused: the base checkpoint does not match --base-sha256")
         run_dir.mkdir(parents=True)
-        base_copy = run_dir / "base.pt"            # train from a copy: the frozen file is only ever read
+        base_copy = run_dir / ("base_state.pt" if a.command == "continue" else "base.pt")   # the source is only read
         shutil.copy2(a.base, base_copy)
         assert sha256(base_copy) == a.base_sha256
-        args = dict(data=str(a.data), epochs=a.epochs, imgsz=a.imgsz, batch=a.batch, workers=a.workers, patience=a.patience,
-                    close_mosaic=a.close_mosaic, seed=a.seed, deterministic=True, lr0=a.lr0, lrf=a.lrf, optimizer=a.optimizer,
-                    warmup_epochs=a.warmup_epochs, mosaic=a.mosaic, momentum=a.momentum, warmup_bias_lr=a.warmup_bias_lr,
-                    cache=False, amp=True, save=True, save_period=1,
-                    project=str(RUNS), name=a.run, exist_ok=True)
-        manifest = {"run": a.run, "created": time.strftime("%Y-%m-%d %H:%M:%S"), "command": sys.argv,
-                    "base": {"path": str(a.base.resolve()), "sha256": a.base_sha256}, "train_args": args,
-                    "environment": environment(), "dataset": dataset_manifest(a.data, run_dir / "dataset_manifest.tsv"), "resumes": []}
+        if a.command == "continue":
+            # Exact continuation: Ultralytics' own resume of a full checkpoint (optimizer, EMA and its counter, scaler,
+            # scheduler position, early-stop state and train_args), with only data, save_dir, patience and workers changed
+            import torch
+            ck = torch.load(base_copy, map_location="cpu", weights_only=False)
+            if any(ck.get(k) is None for k in REQUIRED_KEYS) or ck["epoch"] < 0:
+                sys.exit("refused: --base is not a full training checkpoint (stripped, or no optimizer state)")
+            registered = {**{k: ck["train_args"].get(k) for k in fc_checked()}, "patience": a.patience, "workers": a.workers}
+            args = dict(resume=True, data=str(a.data), save_dir=str(run_dir), patience=a.patience, workers=a.workers)
+            source = {"epoch_completed": ck["epoch"] + 1, "updates": ck["updates"]}
+            del ck
+        else:
+            args = dict(data=str(a.data), epochs=a.epochs, imgsz=a.imgsz, batch=a.batch, workers=a.workers, patience=a.patience,
+                        close_mosaic=a.close_mosaic, seed=a.seed, deterministic=True, lr0=a.lr0, lrf=a.lrf, optimizer=a.optimizer,
+                        warmup_epochs=a.warmup_epochs, mosaic=a.mosaic, momentum=a.momentum, warmup_bias_lr=a.warmup_bias_lr,
+                        cache=False, amp=True, save=True, save_period=1, project=str(run_dir.parent), name=run_dir.name,
+                        exist_ok=True)
+            registered = {k: v for k, v in args.items() if k in fc_checked()}
+            source = None
+        manifest = {"run": a.run, "command_kind": a.command, "created": time.strftime("%Y-%m-%d %H:%M:%S"), "command": sys.argv,
+                    "base": {"path": str(a.base.resolve()), "sha256": a.base_sha256, "state": source}, "train_args": args,
+                    "registered_checked": registered, "ema_updates_set": a.ema_updates, "stop_after": a.stop_after,
+                    "environment": environment(), "resumes": []}
+        if not dry:
+            manifest["dataset"] = dataset_manifest(a.data, run_dir / "dataset_manifest.tsv")
         write_json_atomic(run_dir / "run_manifest.json", manifest)
-        train(base_copy, **args)
-        finish(run_dir, manifest)
+        train(base_copy, run_dir, registered, ema_updates=a.ema_updates, stop_after=a.stop_after, dry=dry, **args)
+        if not dry:
+            finish(run_dir, manifest)
     else:
         require_guard()
         if (run_dir / "done.json").exists():
@@ -237,7 +284,8 @@ def main():
                                     "environment": environment()})
         write_json_atomic(run_dir / "run_manifest.json", manifest)
         trim_results(run_dir / "results.csv", meta["epoch_completed"])
-        train(ckpt, resume=True)
+        report = f"config_check_resume_{len(manifest['resumes'])}.json"
+        train(ckpt, run_dir, manifest.get("registered_checked"), report=report, stop_after=a.stop_after, resume=True)
         finish(run_dir, manifest)
 
 

@@ -27,7 +27,7 @@ leftover `python.exe` processes after every job.
 | model, input size | batch | images/s | job VRAM | GPU util (median) |
 |---|---|---|---|---|
 | yolov8n, 640 | **64** | 500 (batch 16: 377) | 8.1 GB (whole GPU ≤ 11.4 GB) | 90 % |
-| yolov8n, 960 | **16** (24 gains only 3 %) | 210 | 4.6 GB (whole GPU 7.5 GB) | 82 % |
+| yolov8n, 960 | **32** from 2026-12-01: about 225 images/s, whole GPU 10.3 GB, job commit 41.5 GB, 50.7 s per full epoch incl. val, against 57.4 s at batch 16 ([`throughput_v2`](../results/workstation/throughput_v2/README.md)). Previously 16 | 225 (16: 210) | 9.1 GB reserved (whole GPU 10.3 GB) | 91 % |
 
 With these settings the remaining idle GPU time is inside the training step (Python and kernel-launch overhead of a
 small network), so more workers or prefetching cannot raise it further.

@@ -59,6 +59,11 @@ infrastructure with its interruption test; proposal, no training started.
 [`2026-12-01-model3a-finetune-registration.md`](2026-12-01-model3a-finetune-registration.md): registered arms 3A-N
 (hard negatives), 3A-X (oversized dog / bin exclusion) and 3A-NX from frozen E7: data, configuration, selection rule,
 independent evaluation on 2 December recordings; before training.
+[`2026-12-01-throughput-benchmark-plan.md`](2026-12-01-throughput-benchmark-plan.md): guarded throughput benchmark (results:
+`results/workstation/throughput_v2/`; batch 32 recommended for future campaigns).
+[`2026-12-01-model3a-optimisation-diagnostics-proposal.md`](2026-12-01-model3a-optimisation-diagnostics-proposal.md): four
+5-epoch diagnostics (momentum / bias warm-up, lr0 0.0005, EMA counter, exact continuation) of the fine-tuning
+regression; dry-run verified; not authorised.
 
 **Branch reconciliation (2026-11-30):** `feat/hazards-foundation`'s shared evaluation partition ADR was numbered
 0007, like `main`'s Models 1 / 2 v1 ADR. Main's record keeps 0007; the partition ADR is now 0009. Handoffs written
