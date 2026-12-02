@@ -59,7 +59,7 @@ def run_one(a):
             super().__init__(*args, **kw)
     build.InfiniteDataLoader = Loader
 
-    rec = {"wait": [], "pre": [], "step": [], "gpu": [], "power": [], "opt": [], "val": [], "save": []}
+    rec = {"wait": [], "pre": [], "step": [], "gpu": [], "power": [], "opt": [], "val": [], "save": [], "per_epoch": []}
     t = {}
 
     def measuring(tr):
@@ -76,8 +76,21 @@ def run_one(a):
             torch.cuda.synchronize()
             if measuring(tr):
                 rec[key].append(time.perf_counter() - s)
+            if key in ("val", "save"):                   # per-epoch record of every epoch, warm-up included
+                t[f"{key}_epoch"] = t.get(f"{key}_epoch", 0.0) + time.perf_counter() - s
             return out
         setattr(tr, name, timed)
+
+    def train_end_any(tr):
+        torch.cuda.synchronize()                          # once per epoch
+        t["train_epoch"] = time.perf_counter() - t["start"]
+
+    def fit_epoch_end(tr):
+        v, s = t.pop("val_epoch", 0.0), t.pop("save_epoch", 0.0)
+        n = len(tr.train_loader.dataset)
+        rec["per_epoch"].append({"epoch": tr.epoch + 1, "train_s": round(t["train_epoch"], 2), "val_s": round(v, 2),
+                                 "save_s": round(s, 2), "total_s": round(t["train_epoch"] + v + s, 2),
+                                 "train_img_per_s": round(n / t["train_epoch"], 1)})
 
     def train_start(tr):
         # Per-batch synchronised timers slow training down, so they run only in the separate --profile pass
@@ -160,13 +173,21 @@ def run_one(a):
     model = YOLO(str(a.model))
     for event, fn in [("on_train_start", train_start), ("on_train_epoch_start", epoch_start),
                       ("on_train_batch_start", batch_start), ("on_train_batch_end", batch_end),
-                      ("on_train_epoch_end", epoch_end)]:
+                      ("on_train_epoch_end", train_end_any), ("on_train_epoch_end", epoch_end),
+                      ("on_fit_epoch_end", fit_epoch_end)]:
         model.add_callback(event, fn)
     cache = {"none": False, "disk": "disk"}[a.cache[0]]
     model.train(data=str(a.data), epochs=a.epochs, imgsz=a.imgsz, batch=a.batch[0], workers=a.workers[0],
                 mosaic=a.mosaic[0], fraction=a.fraction, cache=cache, val=a.val, plots=False, save=a.val,
                 seed=42, amp=bool(a.amp[0]), project=str(a.out / "runs"), name=a.tag, exist_ok=True, verbose=False)
     val_s, save_s = rec.pop("val"), rec.pop("save")
+    steady = [e for e in rec["per_epoch"] if e["epoch"] >= 2]       # epoch 1 is warm-up: never compared
+    if steady:
+        totals, rates = [e["total_s"] for e in steady], [e["train_img_per_s"] for e in steady]
+        rec["steady_state"] = {"epochs": len(steady), "total_s_mean": round(statistics.mean(totals), 2),
+                               "total_s_min": min(totals), "total_s_max": max(totals),
+                               "train_img_per_s_mean": round(statistics.mean(rates), 1),
+                               "train_img_per_s_spread": round(max(rates) - min(rates), 1)}
     if a.val:   # the measured epoch's validation and checkpoint write, and the whole epoch including them
         rec.update(val_s=round(sum(val_s), 2), save_s=round(sum(save_s), 2),
                    epoch_total_s=round(rec["epoch_s"] + sum(val_s) + sum(save_s), 2))

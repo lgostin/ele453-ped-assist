@@ -133,7 +133,11 @@ Ultralytics accumulates gradients up to a nominal batch of 64:
      reported.
 2. **Fast:** among the stable configurations, take the **smallest batch whose whole-epoch time (training, validation
    and checkpoint) is within 5 % of the fastest**, from the clean pass.
-3. **Batch 24:** recommend it only if it beats both 16 and 32 by more than 5 %, because it alone changes the effective
+3. **Warm-up excluded:** epoch 1 of every run is warm-up and is never compared. Steady state means the epochs from 2
+   on.
+   - **Confirmation:** the chosen configuration is re-run for **5 consecutive epochs**, and it is recommended only if
+     epochs 2–5 confirm the speed: mean, minimum and maximum of the whole-epoch time, and the spread of images/s.
+4. **Batch 24:** recommend it only if it beats both 16 and 32 by more than 5 %, because it alone changes the effective
    optimisation (§4).
 4. **Recording:** the recommendation, with the measured numbers, goes to `results/workstation/throughput_v2/`, and
    `docs/training-defaults.md` is updated only for future campaigns.
