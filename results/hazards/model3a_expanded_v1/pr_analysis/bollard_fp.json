@@ -1,0 +1,48 @@
+{
+ "val_other": {
+  "E7": {
+   "thin": 347,
+   "stocky": 13,
+   "also_e7_bollard": 360,
+   "tp": 1017,
+   "images_with_fp": 115
+  },
+  "A1": {
+   "thin": 332,
+   "stocky": 40,
+   "also_e7_bollard": 322,
+   "tp": 1006,
+   "images_with_fp": 119
+  },
+  "B2": {
+   "thin": 400,
+   "stocky": 52,
+   "also_e7_bollard": 370,
+   "tp": 1005,
+   "images_with_fp": 134
+  }
+ },
+ "val_wotr_restored": {
+  "E7": {
+   "thin": 8,
+   "stocky": 0,
+   "also_e7_bollard": 8,
+   "tp": 0,
+   "images_with_fp": 8
+  },
+  "A1": {
+   "thin": 98,
+   "stocky": 224,
+   "also_e7_bollard": 7,
+   "tp": 284,
+   "images_with_fp": 218
+  },
+  "B2": {
+   "thin": 404,
+   "stocky": 1596,
+   "also_e7_bollard": 7,
+   "tp": 437,
+   "images_with_fp": 534
+  }
+ }
+}
