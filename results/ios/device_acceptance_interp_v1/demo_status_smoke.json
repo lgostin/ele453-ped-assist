@@ -1,0 +1,110 @@
+{
+  "alerts" : [
+    {
+      "key" : "signal_unknown",
+      "message" : "Unable to confidently determine pedestrian signal state",
+      "t" : 79642.478334707994
+    }
+  ],
+  "camera" : "Camera running",
+  "camera_fps" : 30.000535029913628,
+  "capture_latency_ms" : 68.165208693244494,
+  "crossing" : false,
+  "crossing_reason" : "",
+  "footprint_mb" : 554.03373718261719,
+  "frames_missed_by_arkit" : 0,
+  "inference_skipped" : 104,
+  "interpretation_ms" : 0.060138514918441584,
+  "lidar" : {
+    "every" : 1,
+    "evidence_fraction" : 0.017391304347826087,
+    "ms_max" : 5.9072916628792882,
+    "ms_mean" : 0.32616048571071588,
+    "ms_p50" : 0.23420833167620003,
+    "ms_p95" : 0.60741667402908206,
+    "observations" : [
+
+    ],
+    "rate_hz" : 30.000523691762158,
+    "runs" : 2070,
+    "samples" : 600
+  },
+  "models" : {
+    "model1_lraspp_512" : {
+      "age_s" : 0.13134887535125017,
+      "crosswalk_fraction" : 0,
+      "enabled" : true,
+      "infer_ms" : 7.0157095153851197,
+      "rate_hz" : 2.9973250753746901,
+      "results" : 304,
+      "state" : "ready"
+    },
+    "model2_yolov8s_480x640" : {
+      "age_s" : 0.89800204236235004,
+      "boxes_latest" : 0,
+      "enabled" : true,
+      "infer_ms" : 9.2948941913391767,
+      "latest_classes" : [
+
+      ],
+      "rate_hz" : 1.7895550805134326,
+      "results" : 381,
+      "state" : "ready"
+    },
+    "model3" : {
+      "age_s" : 0.098016042349627241,
+      "classes" : [
+        "dog",
+        "dog",
+        "person"
+      ],
+      "eligible" : 0,
+      "expired" : 0,
+      "hazards" : 3,
+      "horizon" : "imu",
+      "in_path" : 0,
+      "ms" : 0.08637116260905367,
+      "pose_degraded" : false,
+      "pose_offset_m" : 0,
+      "pose_rejections" : 0,
+      "walking" : "unknown",
+      "walking_sd_deg" : 45
+    },
+    "model3a_e7_736x960" : {
+      "age_s" : 0.098016042349627241,
+      "boxes_latest" : 2,
+      "enabled" : true,
+      "infer_ms" : 19.768431484916391,
+      "latest_classes" : [
+        "dog",
+        "dog"
+      ],
+      "rate_hz" : 15.248423125397229,
+      "results" : 1036,
+      "state" : "ready"
+    },
+    "model3b_e3_480x640" : {
+      "age_s" : 0.13134887535125017,
+      "boxes_latest" : 0,
+      "enabled" : true,
+      "infer_ms" : 9.5248408141305205,
+      "latest_classes" : [
+
+      ],
+      "rate_hz" : 4.9972959635040244,
+      "results" : 346,
+      "state" : "ready"
+    }
+  },
+  "seconds_since_start" : 72.500301625012071,
+  "signal_speech_withheld" : 0,
+  "signal_state" : "none: no head",
+  "speech_gated" : 0,
+  "speech_gates" : [
+
+  ],
+  "speech_on" : false,
+  "thermal" : "fair",
+  "tracking" : "normal",
+  "unspoken_hazards" : 1
+}
