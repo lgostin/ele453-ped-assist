@@ -129,3 +129,22 @@ Nothing is ported.
   frozen in the reference first.
 - **Decision after the Windows spatial audit (2026-12-01): geometric verification is rejected and is not ported.**
   The colour check and the crosswalk-context gate are not decided. Only an adopted, frozen version is ported.
+- **The draft's interpretation types against the corrected fixtures** (throwaway worktree, simulator; nothing ported
+  to a branch). Two errors had to be corrected first:
+  - **Compile error:** a `(Bool, Double)` tuple comparison in `CrossingObserver`. Swift's `Bool` is not ordered; the
+    fix is to compare `on_path` as 0 / 1.
+  - **Bilinear sampling:** the draft rounded sample positions to 1/32 pixel, assuming OpenCV's fixed-point remap.
+    OpenCV 5.1, which the Mac reference runs, samples float maps exactly: within 8 × 10⁻⁸ of `cv2.remap`, against
+    0.024 for the 1/32 rule. With the 1/32 rule, `elongation` was off by up to 0.13 % and `confidence` by up to
+    0.0018 in 5 of the 6 crossing cases.
+
+  **Result after the two corrections: 0 mismatches** in:
+  - all 26 signal scenarios (557 runs, 8 `state_at` queries);
+  - the 6 crossing cases;
+  - the 3 context cases (9 queries);
+  - the 300-frame schedule (`InferenceRunner.isDue`).
+
+  The corrected interpretation files and the check are saved beside the original draft
+  (`pr7_port_interpretation_fixturecheck_5376743.patch`, git-ignored). The port can start from them once approved.
+  Still open: the runtime and alert-manager wiring, the replay of both walks with matched observations, and the
+  on-device cost measurement.
