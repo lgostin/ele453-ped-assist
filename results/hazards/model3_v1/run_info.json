@@ -1,0 +1,32 @@
+{
+  "branch": "feat/model3-integration from origin/main 7ea4908 (PR #4 merged); code as committed with these results",
+  "device": "AMD Ryzen 9 9950X3D, NVIDIA GeForce RTX 5080 16 GB; detection caches and the benchmark on the GPU (one process each, through scripts/resource_monitor.py --suspend); every spatial evaluation on the CPU (CUDA_VISIBLE_DEVICES=-1, cv2.setNumThreads(1))",
+  "libraries": {"python": "3.11.9", "opencv": "5.1.0", "numpy": "2.4.6", "torch": "2.11.0+cu128", "ultralytics": "8.4.220"},
+  "weights": "results/hazards/phase4_final/frozen_manifest.yaml; all four files verified (checkpoint_verification.json): 3A E7 6c5b4431..., 3B E3 f30719b5..., alternatives E1 7086d41d..., E4 eda4f16f...",
+  "detector_settings": "3A E7 imgsz 960, conf 0.25, NMS IoU 0.7; 3B E3 imgsz 640, conf 0.25, NMS IoU 0.5; max_det 300 (manifest operating points)",
+  "evidence": {
+    "synthetic": "spatial_scenes.SCENES (5 scenes x 3 seeds), simulated detector; schedule_synthetic.json",
+    "animated_stills_dev": "7 WalkScapes val photos animated by camera rotation (the v1 / v2 bases; 6 are E3 selection negatives); configurations chosen here",
+    "animated_stills_indep": "3 WalkScapes val photos E3 never saw, chosen by the v0 rule with horizon confidence >= 0.7 before any result; evaluated after the choice",
+    "real_images_static": "224 labelled WalkScapes val photos (3A never trained on WalkScapes); 81 IndianFootpath val photos (E3 selection data, not independent)",
+    "real_video": "none"
+  },
+  "commands": [
+    "python models/hazards/experiments/model3_verify.py --weights-dir <artifacts/weights/model3>",
+    "python scripts/resource_monitor.py --suspend --log artifacts/hazards/model3_v1/detect_resources.csv -- python models/hazards/experiments/model3_detect.py --weights-dir <artifacts/weights/model3> --device 0 --out artifacts/hazards/model3_v1",
+    "python models/hazards/experiments/model3_eval.py confidence --split dev --out results/hazards/model3_v1/confidence_dev.json",
+    "python models/hazards/experiments/model3_eval.py confidence --split indep --configs floor_0.35,split_0.25_0.35,split_0.25_0.35_pre_merge --out results/hazards/model3_v1/confidence_indep.json",
+    "python models/hazards/experiments/model3_eval.py schedule --split dev --out results/hazards/model3_v1/schedule_dev.json",
+    "python models/hazards/experiments/model3_eval.py schedule --split indep --out results/hazards/model3_v1/schedule_indep.json",
+    "python models/hazards/experiments/model3_schedule.py --seeds 3 --out results/hazards/model3_v1/schedule_synthetic.json",
+    "python models/hazards/experiments/spatial_eval.py --dets artifacts/hazards/model3_v1/det_3a_walkscapes_val.json --min-conf {0.35,0.25} --out artifacts/hazards/model3_v1/static_e7_{0.35,0.25}",
+    "python models/hazards/experiments/spatial_eval.py --dets artifacts/hazards/spatial/det_3a_walkscapes_val.json --min-conf 0.35 --out artifacts/hazards/model3_v1/static_v1_0.35",
+    "python models/hazards/experiments/model3_static.py --out results/hazards/model3_v1/static.json",
+    "python scripts/resource_monitor.py --suspend --log artifacts/hazards/model3_v1/benchmark_resources.csv -- python models/hazards/experiments/model3_benchmark.py --weights-dir <artifacts/weights/model3> --out results/hazards/model3_v1/benchmark.json",
+    "python models/hazards/experiments/model3_fixtures.py --out tests/fixtures/model3",
+    "python models/hazards/experiments/spatial_temporal.py --seeds 3 --configs v0,v1 --out artifacts/hazards/model3_v1/phase2_repro.json  (phase 2 v0 and v1 synthetic metrics reproduced exactly; the animated v2 configuration reproduces 80 identity switches and 0.52 duplicates per frame through the component)"
+  ],
+  "chosen_on_dev": {"track_conf": 0.25, "announce_conf": 0.35, "pre_merge": true, "min_hits": "3 (unchanged; 2 at low rates proposed, not adopted)"},
+  "resource_peaks": {"detection": "VRAM 1318 MB system-wide (929 MB before), RAM 19.5 %, job 1.5 GB", "benchmark": "VRAM 1378 MB system-wide (1011 MB before), RAM 20.2 %, job 2.2 GB"},
+  "not_used": "no held-out test partition (GuideCaneOD test, prepared/hazards_3b test lists), no training, no change to the frozen manifest or earlier results"
+}

@@ -2,7 +2,8 @@
 
 **Status:** Proposed (2026-11-29, Daniel; revised after the v1 prototype, and again after the phase 3 robustness work,
 see "Revision 2", and checked against the frozen Model 3 detectors, see "Compatibility with the frozen Model 3
-selection"). Needs team agreement. Nothing in `ped_assist/` has been changed.
+selection", and "Revision 3" for the integrated Model 3 component). Needs team agreement. Nothing in `ped_assist/`
+has been changed.
 
 ## Context
 
@@ -192,3 +193,68 @@ To resolve during integration (each changes behaviour that was measured with oth
    the iPhone recordings, for the 3B part of a re-evaluation.
 7. **Orientation.** The frame given to the detectors and to the spatial step must be the same (portrait rotated
    before detection, or boxes mapped back), and `focal_ratio` must come from the recorded intrinsics of that frame.
+
+## Revision 3 (phase 6B: the integrated Model 3 component, 2026-11-30)
+
+Component: `models/hazards/perception/` (interface in its README; local types, shared contracts unchanged).
+Evidence: `results/hazards/model3_v1/README.md`. Swift reference: `tests/fixtures/model3/`. Items 1, 2 and 3 of
+"Compatibility with the frozen Model 3 selection" are now measured. The proposal for the shared runtime becomes:
+
+1. **Detector configuration per model**, read from `results/hazards/phase4_final/frozen_manifest.yaml`:
+   - 3A: E7, imgsz 960, conf 0.25, NMS IoU 0.7.
+   - 3B: E3, imgsz 640, conf 0.25, NMS IoU 0.5.
+
+   The shared `UltralyticsDetector` has no `iou` argument (so it uses the predict default, 0.5), and the hazard configs use conf 0.35. The adapter needs an `iou` option, and the config needs the values above. The component's `FrozenDetector` does this locally.
+2. **Result states from the scheduler.** Every detector result carries one of three states:
+   - `ran`, with a possibly empty list;
+   - `skipped`;
+   - `failed`;
+
+   plus the capture time and frame id of the frame it ran on. A skipped run must never be passed as an empty list. Doing so cut in-path continuity from 0.96 to 0.75, and 9 of 45 objects were never eligible [synthetic, 3B every third frame].
+3. **Frame side channel**, all optional:
+   - per-frame intrinsics;
+   - gravity in camera coordinates;
+   - the visual-inertial pose: yaw, horizontal position, tracking valid;
+   - depth;
+   - the image motion if the platform measures it.
+
+   These are the `FrameInput` fields. This supersedes Revision 2 item 7 in detail, not in intent.
+4. **Hazard output** as in `perception/interface.py` `Hazard`:
+   - stable `track_id`, source, voted class with its share, confidence, original-frame box;
+   - contact state and footprint;
+   - distance in camera heights with its range, plus metres only with a known scale and its source;
+   - far edge (an upper bound for 3B);
+   - path state `in` / `out` / `uncertain` with the relevance range;
+   - `status` and `age_s`;
+   - `duplicate_of`;
+   - `eligible` / `newly_eligible` / `not_eligible`;
+
+   plus a per-frame `expired` list.
+5. **Announcement eligibility belongs to the component, speech to the alert manager.** Eligible means:
+   - observed on this frame;
+   - confirmed (3 matches);
+   - path `in`;
+   - matched detection ≥ 0.35;
+   - not a duplicate.
+
+   The alert manager keeps cooldowns (4 s per class group and side in the offline reference rule), phrases and cross-subsystem priority, and needs a decision on a phrase for `uncertain` hazards. Across every data type and schedule, nothing became eligible from a persisted, predicted or expired observation.
+6. **Spatial defaults changed by measured evidence.**
+   - The duplicate rule is also applied to each source's detections before tracking. With E7, identity switches fell 242 → 30 [animated stills, dev] and 89 → 4 [independent stills]; without it, an object was eligible again under a new track 25 times instead of 9.
+   - Tracking uses the whole frozen output (≥ 0.25); eligibility still needs ≥ 0.35.
+7. **Open: confirmation at low detector rates.** At 10 / 3 Hz with phone-like latencies, confirmation by 3 matches delays the first eligibility to 0.59 s [synthetic]. Two matches give 0.19 s with no added false or outside eligibility [synthetic], but more eligibility for objects absent from frame 0 on real detections [stills]. Proposed: confirmation by time (for example 2 matches ≥ 0.1 s apart for a model at ≤ 10 Hz). This is a team decision, and it should be checked on real recordings.
+8. **Budget [desktop, not iPhone]:**
+   - The spatial step takes 6.7 ms mean with the horizon given (one CPU thread, 540 × 960), and 10.4 ms with the vanishing-point horizon.
+   - 3A E7 + 3B E3 (every third frame) + spatial take 17.5 ms per frame on the RTX 5080 and 29.5 ms on 4 CPU threads.
+
+**Readiness for iPhone recording replay:**
+- **Ready:**
+  - every recorded stream has an input;
+  - `recording.py` converts ARKit's transform, tracking state and intrinsics (rotated with the image), tested on synthetic poses only;
+  - depth gives the camera height and metres;
+  - cached detections replay without inference (`model3_detect.py` / `model3_replay.py`).
+- **Missing:**
+  - the loader for the recorder's actual files, which waits for the iPhone format and should only build `recording.frame_input` records;
+  - gravity from CoreMotion (gravity is derived from the ARKit pose for now);
+  - the synchronisation check of the capture spec §3;
+  - ground truth from the walked path (§5);
+  - the principal-point offset, which is reported but not applied.

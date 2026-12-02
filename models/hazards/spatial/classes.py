@@ -42,6 +42,10 @@ PROFILES = {
     "truck": Profile(mobile=True, group="car"), "motorcycle": Profile(mobile=True, group="cycle"),
     "bicycle": Profile(mobile=True, group="cycle"),
     "traffic light": Profile("elevated"), "stop sign": Profile("elevated"), "parking meter": Profile("elevated"),
+    # Geometric observations from LiDAR depth (depth_hazards.py): the near edge of a level change lies on the ground.
+    # 3A's stairs class joins their group, so a staircase seen by both is one hazard, not two.
+    "elevation_drop": Profile("flat", group="level_change"), "elevation_rise": Profile("flat", group="level_change"),
+    "stairs": Profile(group="level_change"),
 }
 
 

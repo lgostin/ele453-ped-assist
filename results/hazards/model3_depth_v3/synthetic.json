@@ -1,0 +1,212 @@
+{
+ "S1 slope -0.15 noisy=False": {
+  "v1": [],
+  "v2": [],
+  "v3": []
+ },
+ "S1 slope -0.15 noisy=True": {
+  "v1": [],
+  "v2": [],
+  "v3": []
+ },
+ "S1 slope -0.2 noisy=False": {
+  "v1": [
+   1.0
+  ],
+  "v2": [],
+  "v3": []
+ },
+ "S1 slope -0.2 noisy=True": {
+  "v1": [
+   0.7,
+   0.9,
+   1.2
+  ],
+  "v2": [],
+  "v3": []
+ },
+ "S1 slope -0.25 noisy=False": {
+  "v1": [
+   0.9
+  ],
+  "v2": [],
+  "v3": []
+ },
+ "S1 slope -0.25 noisy=True": {
+  "v1": [
+   0.8
+  ],
+  "v2": [],
+  "v3": []
+ },
+ "S1 slope -0.3 noisy=False": {
+  "v1": [
+   0.8
+  ],
+  "v2": [
+   2.0
+  ],
+  "v3": []
+ },
+ "S1 slope -0.3 noisy=True": {
+  "v1": [
+   0.8
+  ],
+  "v2": [
+   0.8
+  ],
+  "v3": []
+ },
+ "S3 step_0.10m_crest_20pct": {
+  "v1": true,
+  "v2": true,
+  "v3": true
+ },
+ "S3 step_0.15m_crest_10pct": {
+  "v1": true,
+  "v2": true,
+  "v3": true
+ },
+ "S3 step_0.15m_crest_20pct": {
+  "v1": true,
+  "v2": true,
+  "v3": true
+ },
+ "S3 kerb_0.12m_below_20pct_foot": {
+  "v1": true,
+  "v2": true,
+  "v3": true
+ },
+ "S3 stairs_from_top_1.5m": {
+  "v1": true,
+  "v2": true,
+  "v3": true
+ },
+ "S3 stairs_from_top_2.0m": {
+  "v1": true,
+  "v2": true,
+  "v3": true
+ },
+ "S4 crest_20pct_at_1.8m noisy=False": {
+  "v1": [
+   2.2
+  ],
+  "v2": [],
+  "v3": []
+ },
+ "S4 crest_20pct_at_1.8m noisy=True": {
+  "v1": [
+   2.1,
+   2.3,
+   2.2,
+   2.7
+  ],
+  "v2": [],
+  "v3": []
+ },
+ "S4 crest_30pct_at_1.8m noisy=False": {
+  "v1": [
+   2.0
+  ],
+  "v2": [
+   2.0
+  ],
+  "v3": []
+ },
+ "S4 crest_30pct_at_1.8m noisy=True": {
+  "v1": [
+   2.0
+  ],
+  "v2": [
+   2.0
+  ],
+  "v3": []
+ },
+ "S4 crest_20pct_at_2.5m noisy=False": {
+  "v1": [
+   3.0
+  ],
+  "v2": [],
+  "v3": []
+ },
+ "S4 crest_20pct_at_2.5m noisy=True": {
+  "v1": [
+   2.7
+  ],
+  "v2": [],
+  "v3": []
+ },
+ "S4 crest_30pct_at_2.5m noisy=False": {
+  "v1": [
+   2.6
+  ],
+  "v2": [],
+  "v3": []
+ },
+ "S4 crest_30pct_at_2.5m noisy=True": {
+  "v1": [
+   2.5,
+   2.6,
+   2.7,
+   2.7
+  ],
+  "v2": [],
+  "v3": [
+   2.6
+  ]
+ },
+ "S4 sag_20pct_to_1.5m noisy=False": {
+  "v1": [],
+  "v2": [],
+  "v3": []
+ },
+ "S4 sag_20pct_to_1.5m noisy=True": {
+  "v1": [],
+  "v2": [],
+  "v3": []
+ },
+ "S4 sag_30pct_to_1.5m noisy=False": {
+  "v1": [
+   0.8
+  ],
+  "v2": [],
+  "v3": []
+ },
+ "S4 sag_30pct_to_1.5m noisy=True": {
+  "v1": [
+   0.8
+  ],
+  "v2": [],
+  "v3": []
+ },
+ "S5 kerb 0.12 at 2.5 (camera 1.05)": {
+  "v1": false,
+  "v2": false,
+  "v3": false
+ },
+ "S5 kerb 0.15 at 2.5 (camera 1.05)": {
+  "v1": true,
+  "v2": true,
+  "v3": true
+ },
+ "S5 kerb 0.12 at 3.0 (camera 1.05)": {
+  "v1": false,
+  "v2": false,
+  "v3": false
+ },
+ "S5 kerb 0.15 at 3.0 (camera 1.05)": {
+  "v1": true,
+  "v2": false,
+  "v3": true
+ },
+ "S5 kerb 0.12 at 3.5 (camera 1.05)": {
+  "v1": false,
+  "v2": false,
+  "v3": false
+ },
+ "S5 kerb 0.15 at 3.5 (camera 1.05)": {
+  "v1": false,
+  "v2": false,
+  "v3": false
+ }
+}

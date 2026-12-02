@@ -1,0 +1,75 @@
+{
+  "causal_prefix_check": true,
+  "threshold_m_s": 6.0,
+  "rejected_steps": 132,
+  "accepted_speed_m_s": {
+    "p99": 2.69,
+    "p99_9": 5.29,
+    "max": 5.9
+  },
+  "camera_rotation_deg_s_p99": 95.1,
+  "rejections_outside_385_425": [
+    {
+      "t": 285.87,
+      "speed_m_s": 7.97,
+      "rotation_deg_s": 31.7,
+      "walking_speed_m_s_around": 1.2
+    },
+    {
+      "t": 286.17,
+      "speed_m_s": 6.84,
+      "rotation_deg_s": 19.3,
+      "walking_speed_m_s_around": 1.2
+    },
+    {
+      "t": 290.04,
+      "speed_m_s": 11.6,
+      "rotation_deg_s": 55.3,
+      "walking_speed_m_s_around": 1.22
+    },
+    {
+      "t": 712.04,
+      "speed_m_s": 7.19,
+      "rotation_deg_s": 47.0,
+      "walking_speed_m_s_around": 1.14
+    },
+    {
+      "t": 720.34,
+      "speed_m_s": 6.19,
+      "rotation_deg_s": 66.2,
+      "walking_speed_m_s_around": 1.18
+    },
+    {
+      "t": 747.34,
+      "speed_m_s": 7.88,
+      "rotation_deg_s": 49.4,
+      "walking_speed_m_s_around": 1.34
+    }
+  ],
+  "heading_raw_vs_filtered_away_from_rejections_deg": {
+    "frames": 24101,
+    "max": 0.10747
+  },
+  "synthetic": {
+    "sharp_turn": {
+      "rejected_steps": 0,
+      "max_position_change_m": 0.0
+    },
+    "arm_swing": {
+      "rejected_steps": 1,
+      "max_position_change_m": 0.2034
+    },
+    "running": {
+      "rejected_steps": 0,
+      "max_position_change_m": 0.0
+    },
+    "sudden_stop": {
+      "rejected_steps": 0,
+      "max_position_change_m": 0.0
+    },
+    "relocalisation_0.3m": {
+      "rejected_steps": 1,
+      "max_position_change_m": 0.0
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "branch": "feat/model3-rgb-baseline from phase6b-checkpoint (eb61ee0); code as committed with these results",
+  "session": "20261130-151440 (iPhone 16 Pro, hand-held chest, 1920 x 1440 @ 30 fps, 848.6 s, 25,460 frames); development data only",
+  "recording_location": "<data root>/datasets/iphone_spatial/20261130-151440 (read only; never modified)",
+  "ios_tooling": "deployment/ios/recording.py and replay.py from origin/feat/ios-deployment 2da2d07, used from a detached read-only worktree of that commit (not merged, not copied)",
+  "device": "AMD Ryzen 9 9950X3D, NVIDIA GeForce RTX 5080; detection on the GPU (one process, scripts/resource_monitor.py --suspend); every replay on the CPU, one OpenCV thread, 3 processes at once",
+  "libraries": {"python": "3.11.9", "opencv": "5.1.0", "numpy": "2.4.6", "torch": "2.11.0+cu128", "ultralytics": "8.4.220"},
+  "weights": "frozen manifest: 3A E7 6c5b4431... (imgsz 960, conf 0.25, NMS 0.7), 3B E3 f30719b5... (imgsz 640, conf 0.25, NMS 0.5); verified by FrozenDetector at load",
+  "depth": "not read by any RGB baseline configuration (depth-assisted configurations are Phase 6C.4)",
+  "derived_private": {
+    "detection_cache": "artifacts/hazards/model3_rgb_v1/dets_20261130-151440.jsonl (boxes and numbers, git-ignored)",
+    "replay_outputs": "artifacts/hazards/model3_rgb_v1/runs/*.jsonl (git-ignored)",
+    "annotation_frames": "<data root>/derived/iphone_spatial/20261130-151440/model3_annotation_v1 (390 JPEGs, private, outside git and datasets/)",
+    "contact_sheets": "two low-resolution sheets for the segment boundaries, in a temporary folder only"
+  },
+  "commands": [
+    "python models/hazards/experiments/model3_recording_check.py --session <session> --ios-tools <deployment/ios> --out results/hazards/model3_rgb_v1/recording_check.json",
+    "python models/hazards/experiments/model3_walking_check.py --session <session> --ios-tools <deployment/ios> --out results/hazards/model3_rgb_v1/walking.json",
+    "python scripts/resource_monitor.py --suspend --log artifacts/hazards/model3_rgb_v1/detect_resources.csv -- python models/hazards/experiments/model3_ios_detect.py --session <session> --ios-tools <deployment/ios> --weights-dir <artifacts/weights/model3> --out artifacts/hazards/model3_rgb_v1/dets_20261130-151440.jsonl",
+    "python models/hazards/experiments/model3_ios_eval.py --session <session> --ios-tools <deployment/ios> --cache <dets.jsonl> --out artifacts/hazards/model3_rgb_v1/runs --config <each of model3_ios_eval.CONFIGS>",
+    "python models/hazards/experiments/model3_ios_metrics.py --runs artifacts/hazards/model3_rgb_v1/runs --cache <dets.jsonl> --out results/hazards/model3_rgb_v1/baseline.json",
+    "python models/hazards/experiments/model3_annotation.py select --session <session> --ios-tools <deployment/ios> --out results/hazards/model3_rgb_v1/annotation_subset.json",
+    "python models/hazards/experiments/model3_annotation.py export --session <session> --ios-tools <deployment/ios> --subset results/hazards/model3_rgb_v1/annotation_subset.json --out <data root>/derived/iphone_spatial/20261130-151440/model3_annotation_v1"
+  ],
+  "resource_peaks": {"detection": "VRAM 1363 MB system-wide (964 MB before), RAM 23.1 %, job 1.8 GB, 47.9 frames/s"},
+  "not_done": "no training, no held-out data, no depth, no accuracy (no annotations yet), no change to ped_assist/, deployment/ios or the frozen manifest"
+}

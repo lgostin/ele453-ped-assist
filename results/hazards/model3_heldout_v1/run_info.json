@@ -1,0 +1,25 @@
+{
+ "protocol": "docs/decisions/2026-12-01-heldout-comparative-amendment.md (8d7b07f)",
+ "frozen": "v1-v4 at 8d7b07f (detectors unchanged since 8604dfe); results/hazards/model3_depth_v4/frozen_candidate.json",
+ "sessions": "20261201-074027, 20261201-075216 (held out; run once)",
+ "order": ["manifests verified (results/hazards/model3_depth_v3/heldout/, then recording_check)", "grade profiles and contact sheets -> segment tables, committed at 8c768f9 before any detector", "RGB caches (GPU, resource monitor)", "depth caches v1-v4 (CPU)", "replays and evaluation", "event judgements by eye", "cost"],
+ "device": "AMD Ryzen 9 9950X3D; RTX 5080 for the RGB caches only (peaks: VRAM 1.3-1.4 GB, RAM 21 %), CPU one thread per process otherwise",
+ "ios_tooling": "deployment/ios from the iOS reference worktree (origin/feat/ios-deployment 2da2d07, read-only)",
+ "rgb_detectors": "frozen E7 / E3 (results/hazards/phase4_final/frozen_manifest.yaml), weights <artifacts/weights/model3>",
+ "derived_private": "artifacts/hazards/model3_heldout_v1/ (RGB and depth caches, replays, contact and event sheets; git-ignored; imagery not anonymised, never shared)",
+ "commands": [
+  "python models/hazards/experiments/model3_recording_check.py --session <s> --ios-tools <ios> --out results/hazards/model3_heldout_v1/recording_check_<s>.json",
+  "python models/hazards/experiments/model3_grade_profile.py --session <s> --ios-tools <ios> --out results/hazards/model3_heldout_v1/grade_<s>.json",
+  "python models/hazards/experiments/model3_contact_sheet.py --session <s> --ios-tools <ios> --every 5 | --every 1 --start a --end b --out artifacts/hazards/model3_heldout_v1/sheets/...",
+  "python scripts/resource_monitor.py --suspend --log <csv> -- python models/hazards/experiments/model3_ios_detect.py --session <s> --ios-tools <ios> --weights-dir <weights> --out artifacts/hazards/model3_heldout_v1/dets_<s>.jsonl",
+  "python models/hazards/experiments/model3_depth_detect.py --session <s> --ios-tools <ios> --detector v1|v2|v3|v4 --out artifacts/hazards/model3_heldout_v1/<s>/<v>/depth.jsonl",
+  "python models/hazards/experiments/model3_ios_eval.py --session <s> --ios-tools <ios> --cache <dets> --out <rgb runs> --config reference,rate_15_5",
+  "python models/hazards/experiments/model3_ios_eval.py --session <s> --ios-tools <ios> --cache <dets> --depth-cache <depth> --out <v runs> --config lidar_only,lidar_only_15hz,fused,fused_15_5_lidar15,fused_15_5_lidar30",
+  "python models/hazards/experiments/model3_depth_eval.py --session <s> --ios-tools <ios> --runs <v runs> --depth-cache <depth> --segments results/hazards/model3_heldout_v1/segments_<s>.json --out results/hazards/model3_heldout_v1/<s>_<v>_evaluation.json",
+  "python models/hazards/experiments/model3_heldout_compare.py --session <s> --ios-tools <ios> --segments <table> --grade <grade> --root artifacts/hazards/model3_heldout_v1/<s> --out results/hazards/model3_heldout_v1/<s>_comparison.json [--sheets <private folder>]",
+  "python models/hazards/experiments/model3_heldout_stair_trace.py > results/hazards/model3_heldout_v1/stair_top_trace.txt",
+  "python models/hazards/experiments/model3_depth_v3_cost.py --sessions <s1> <s2> --ios-tools <ios> --out results/hazards/model3_heldout_v1/cost.json"
+ ],
+ "deviation": "the comparison reports the registered corridor-only confirmation latency and, in addition, an any-position variant (events beside the path have no corridor run); added after the first run, before the results were written up",
+ "not_done": "no tuning, no criterion change, no v5, no Swift port, no deployment; the evening return walk is not used"
+}

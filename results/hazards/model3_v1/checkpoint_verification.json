@@ -1,0 +1,95 @@
+{
+  "manifest": "results/hazards/phase4_final/frozen_manifest.yaml",
+  "models": [
+    {
+      "id": "model3a_e7_960",
+      "file": "model3a_e7_960.pt",
+      "sha256": "6c5b443197cfd8c018fdd6978b0c1f3dcec7926ad5dd11721e36da276f374105",
+      "bytes": 6550826,
+      "imgsz": 960,
+      "conf": 0.25,
+      "iou": 0.7,
+      "max_det": 300,
+      "role": "selected",
+      "measured_sha256": "6c5b443197cfd8c018fdd6978b0c1f3dcec7926ad5dd11721e36da276f374105",
+      "checksum_ok": true,
+      "classes_ok": true,
+      "classes": [
+        "person",
+        "two_wheeler",
+        "vehicle",
+        "dog",
+        "pole",
+        "bollard",
+        "cone_barrel",
+        "barrier",
+        "stairs",
+        "trash_bin",
+        "fire_hydrant",
+        "tree"
+      ]
+    },
+    {
+      "id": "model3a_e1_640",
+      "file": "model3a_e1_640.pt",
+      "sha256": "7086d41d7a7102636ca2deac75f81230443dd103073aadcf47c30f905246cbb8",
+      "bytes": 6505962,
+      "imgsz": 640,
+      "conf": 0.25,
+      "iou": 0.7,
+      "max_det": 300,
+      "role": "alternative",
+      "measured_sha256": "7086d41d7a7102636ca2deac75f81230443dd103073aadcf47c30f905246cbb8",
+      "checksum_ok": true,
+      "classes_ok": true,
+      "classes": [
+        "person",
+        "two_wheeler",
+        "vehicle",
+        "dog",
+        "pole",
+        "bollard",
+        "cone_barrel",
+        "barrier",
+        "stairs",
+        "trash_bin",
+        "fire_hydrant",
+        "tree"
+      ]
+    },
+    {
+      "id": "model3b_e3_epoch70",
+      "file": "model3b_e3_epoch70.pt",
+      "sha256": "f30719b5a664c920f0a47a35f034cc66c6a333b93dd5ac807e23b6017f5bbc32",
+      "bytes": 6503072,
+      "imgsz": 640,
+      "conf": 0.25,
+      "iou": 0.5,
+      "max_det": 300,
+      "role": "selected",
+      "measured_sha256": "f30719b5a664c920f0a47a35f034cc66c6a333b93dd5ac807e23b6017f5bbc32",
+      "checksum_ok": true,
+      "classes_ok": true,
+      "classes": [
+        "surface_damage"
+      ]
+    },
+    {
+      "id": "model3b_e4_epoch30",
+      "file": "model3b_e4_epoch30.pt",
+      "sha256": "eda4f16f3f00308ef3ad31d315fd28094579d2dd878271fb0589ac54213bc1db",
+      "bytes": 6497952,
+      "imgsz": 640,
+      "conf": 0.25,
+      "iou": 0.5,
+      "max_det": 300,
+      "role": "alternative",
+      "measured_sha256": "eda4f16f3f00308ef3ad31d315fd28094579d2dd878271fb0589ac54213bc1db",
+      "checksum_ok": true,
+      "classes_ok": true,
+      "classes": [
+        "surface_damage"
+      ]
+    }
+  ]
+}

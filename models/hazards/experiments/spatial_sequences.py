@@ -52,11 +52,14 @@ def walk(t):
     return pitch, 2.5 * math.sin(2 * math.pi * t), 2 * math.cos(2 * math.pi * t) + 8 * math.sin(math.pi * t)
 
 
-def choose_bases(cfg, per_series=2):
+def choose_bases(cfg, per_series=2, exclude=(), min_vp_conf=0.9):
+    """exclude: photo names that may not be chosen (phase 6: E3's selection negatives and the earlier bases)."""
     cache = json.loads(DET_CACHE.read_text())
     chosen = {}
     for path, entry in sorted(cache["images"].items()):
         name = Path(path).name
+        if name in exclude:
+            continue
         series = name.rsplit("_", 1)[0]
         if len(chosen.get(series, [])) >= per_series:
             continue
@@ -66,7 +69,7 @@ def choose_bases(cfg, per_series=2):
         dets = [d for d in to_detections(entry) if d.conf >= 0.4]
         obs = [obsv.observe(d, hz, W, H, cfg, dets) for d in dets]
         vis = [o for o in obs if o.contact == "visible"]
-        if hz.conf >= 0.9 and sum(o.relevance == 1 for o in vis) >= 2 and sum(o.relevance == 0 for o in vis) >= 1:
+        if hz.conf >= min_vp_conf and sum(o.relevance == 1 for o in vis) >= 2 and sum(o.relevance == 0 for o in vis) >= 1:
             chosen.setdefault(series, []).append(name)
     return sorted(n for names in chosen.values() for n in names)
 

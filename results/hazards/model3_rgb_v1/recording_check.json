@@ -1,0 +1,209 @@
+{
+  "session": "20261130-151440",
+  "manifest": {
+    "listed": 50544,
+    "verified": 50544,
+    "mismatched": [],
+    "missing": [],
+    "unlisted": [],
+    "bytes": 3132302063
+  },
+  "conventions": {
+    "frames": 41,
+    "image_shape": [
+      "1440x1920"
+    ],
+    "K_diff_px": 0.0,
+    "gravity_diff_deg": 0.05411022352661227,
+    "yaw_diff_deg": 0.0,
+    "position_diff_m": 0.0,
+    "horizon_row_fraction_q05_50_95": [
+      0.299,
+      0.428,
+      0.503
+    ]
+  },
+  "poses": {
+    "frames": 25460,
+    "discontinuities": 133,
+    "spikes": 3,
+    "by_30s_window": {
+      "270": 3,
+      "390": 127,
+      "690": 1,
+      "720": 2
+    },
+    "step_m_max": 1.189,
+    "rotation_deg_max_at_jump": 3.59,
+    "rotation_deg_p99_all": 3.171,
+    "path_length_m": 1081.5,
+    "path_length_without_jumps_m": 1028.6,
+    "tracking_not_normal": 0,
+    "first_events": [
+      {
+        "t": 285.87,
+        "step_m": 0.268,
+        "rotation_deg": 1.06,
+        "spike": false
+      },
+      {
+        "t": 286.17,
+        "step_m": 0.23,
+        "rotation_deg": 0.64,
+        "spike": false
+      },
+      {
+        "t": 290.036,
+        "step_m": 0.387,
+        "rotation_deg": 1.84,
+        "spike": false
+      },
+      {
+        "t": 390.637,
+        "step_m": 0.239,
+        "rotation_deg": 2.34,
+        "spike": false
+      },
+      {
+        "t": 391.337,
+        "step_m": 0.277,
+        "rotation_deg": 1.28,
+        "spike": false
+      },
+      {
+        "t": 392.137,
+        "step_m": 0.358,
+        "rotation_deg": 0.37,
+        "spike": false
+      },
+      {
+        "t": 392.537,
+        "step_m": 0.294,
+        "rotation_deg": 0.72,
+        "spike": false
+      },
+      {
+        "t": 393.837,
+        "step_m": 0.321,
+        "rotation_deg": 1.31,
+        "spike": false
+      },
+      {
+        "t": 393.937,
+        "step_m": 0.236,
+        "rotation_deg": 0.67,
+        "spike": true
+      },
+      {
+        "t": 395.037,
+        "step_m": 0.359,
+        "rotation_deg": 1.91,
+        "spike": false
+      },
+      {
+        "t": 395.271,
+        "step_m": 0.467,
+        "rotation_deg": 0.68,
+        "spike": false
+      },
+      {
+        "t": 395.371,
+        "step_m": 0.254,
+        "rotation_deg": 0.48,
+        "spike": false
+      },
+      {
+        "t": 395.538,
+        "step_m": 0.295,
+        "rotation_deg": 1.4,
+        "spike": false
+      },
+      {
+        "t": 395.738,
+        "step_m": 0.242,
+        "rotation_deg": 2.22,
+        "spike": true
+      },
+      {
+        "t": 395.838,
+        "step_m": 0.424,
+        "rotation_deg": 0.64,
+        "spike": false
+      }
+    ],
+    "events_390_420": [
+      {
+        "t": 390.637,
+        "step_m": 0.239,
+        "rotation_deg": 2.34,
+        "spike": false
+      },
+      {
+        "t": 391.337,
+        "step_m": 0.277,
+        "rotation_deg": 1.28,
+        "spike": false
+      },
+      {
+        "t": 392.137,
+        "step_m": 0.358,
+        "rotation_deg": 0.37,
+        "spike": false
+      },
+      {
+        "t": 392.537,
+        "step_m": 0.294,
+        "rotation_deg": 0.72,
+        "spike": false
+      },
+      {
+        "t": 393.837,
+        "step_m": 0.321,
+        "rotation_deg": 1.31,
+        "spike": false
+      },
+      {
+        "t": 393.937,
+        "step_m": 0.236,
+        "rotation_deg": 0.67,
+        "spike": true
+      },
+      {
+        "t": 395.037,
+        "step_m": 0.359,
+        "rotation_deg": 1.91,
+        "spike": false
+      },
+      {
+        "t": 395.271,
+        "step_m": 0.467,
+        "rotation_deg": 0.68,
+        "spike": false
+      },
+      {
+        "t": 395.371,
+        "step_m": 0.254,
+        "rotation_deg": 0.48,
+        "spike": false
+      },
+      {
+        "t": 395.538,
+        "step_m": 0.295,
+        "rotation_deg": 1.4,
+        "spike": false
+      },
+      {
+        "t": 395.738,
+        "step_m": 0.242,
+        "rotation_deg": 2.22,
+        "spike": true
+      },
+      {
+        "t": 395.838,
+        "step_m": 0.424,
+        "rotation_deg": 0.64,
+        "spike": false
+      }
+    ]
+  }
+}

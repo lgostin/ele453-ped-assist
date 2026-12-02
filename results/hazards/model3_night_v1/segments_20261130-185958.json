@@ -1,0 +1,29 @@
+{
+ "session": "20261130-185958",
+ "method": "Identified by hand on 2026-11-30 from private low-resolution contact sheets (one brightened thumbnail every 5 s over the whole walk, every 1 s around each transition), before any detector output of this session was looked at. The direction of each staircase was checked against the ARKit camera height (a sensor reference, not a detector). Boundaries are good to about 1 s. Only the scene type is recorded, nothing about the location. Unlisted time is outdoor sidewalk or campus path (including a covered walkway at about 195-215 s).",
+ "segments": [
+  [0, 17, "indoor", "building lobby, out through glass doors at 16-17 s"],
+  [79, 90, "crossing", "brick crosswalk across a road"],
+  [96, 118, "crossing", "marked crosswalk at a signalised intersection"],
+  [143, 157, "stairs", "two short flights up beside a building (ascending; ARKit height +1.5 m)"],
+  [238, 248, "stairs", "long flight up with a handrail and a landing (ascending; +2.9 m)"],
+  [248, 259, "crossing", "road crossing between kerb ramps with tactile paving"],
+  [321, 353, "roadway", "walking on asphalt in a lane bounded by construction barriers; kerb down onto it at about 321 s"],
+  [356, 367, "crossing", "street crossing without markings; kerb up at about 365 s"],
+  [476, 487, "crossing", "marked crosswalk from a kerb ramp"],
+  [487, 495, "stairs", "short flight up (ascending; +0.9 m)"],
+  [515, 536, "roadway", "asphalt driveway"],
+  [536, 557, "parking_lot", "parking lot with parked cars along it"],
+  [557, 566, "stairs", "exterior stair down to an entrance (descending; ARKit height -1.2 m at 562-565 s)"],
+  [566, 590, "indoor", "entrance to the end of the recording"]
+ ],
+ "cases": {
+  "stairs_descent_night_01": {
+   "kind": "stairs_descent", "start_s": 560.0, "end_s": 566.0,
+   "seen": "exterior stair with railings, descending to an entrance door; the only descending staircase of the walk",
+   "use": "held-out: frozen evaluation only"
+  }
+ },
+ "pose_jump_windows": [],
+ "held_out": "This session was not used to set any parameter. If anything is tuned on it, it is no longer held-out data."
+}

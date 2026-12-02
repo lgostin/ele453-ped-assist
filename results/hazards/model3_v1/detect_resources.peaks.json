@@ -1,0 +1,14 @@
+{
+  "command": "python models/hazards/experiments/model3_detect.py --weights-dir <artifacts/weights/model3> --device 0 --out artifacts/hazards/model3_v1",
+  "exit_code": 0,
+  "peaks": {
+    "ram_used_pct": 19.5,
+    "ram_avail_gb": 75.3,
+    "pagefile_pct": 0.9,
+    "pages_per_sec": 1.997331,
+    "vram_used_mb": 1318,
+    "job_ram_gb": 1.5
+  },
+  "suspended": false,
+  "leftover_children": []
+}

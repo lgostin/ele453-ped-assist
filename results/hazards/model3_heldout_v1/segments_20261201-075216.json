@@ -1,0 +1,14 @@
+{
+ "session": "20261201-075216",
+ "method": "Identified by hand on 2026-12-01 after the v4 freeze (8d7b07f) and before any detector ran on this session. Sources: private contact sheets (one thumbnail every 5 s over the whole walk, every 1 s at 0-48, 92-116, 160-190 and 262-276 s) and the ARKit grade / height profile (grade_20261201-075216.json; a sensor reference, not truth). No detector output was used. Boundaries are good to about 1 s. Unlisted time is outdoor walkway, brick sidewalk or plaza. Only the scene type is recorded, nothing about the location.",
+ "segments": [
+  [0, 8, "indoor", "building lobby, out through glass doors at 6-8 s (ARKit -0.13 m at about 10.5 s, no step seen)"],
+  [14, 38, "stairs", "long exterior stair up with two landings (ascending; ARKit +4.4 m, +31 % median over the run 28.6-38.1 s)"],
+  [168, 181, "crossing", "entrance road crossing on a brick crosswalk level with the path; low edges at the asphalt"],
+  [272, 290, "indoor", "through glass doors (268-272 s, ARKit +0.1 m threshold, no step seen) to the end of the recording"]
+ ],
+ "cases": {},
+ "kerb_cases": "none on the walking path seen; no descending stair in this session (the stair at 14-38 s is ascending, evaluated for rises).",
+ "pose_jump_windows": [],
+ "held_out": "Held out for the LiDAR comparison of v1-v4; nothing is tuned on it."
+}

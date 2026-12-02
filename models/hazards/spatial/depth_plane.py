@@ -67,3 +67,26 @@ def ground_from_depth(depth, K, **kw):
     if n is None:
         return None, None, 0.0
     return horizon_from_plane(n, K, depth.shape[1]), abs(d), frac
+
+
+def confident_points(depth, confidence, K, min_conf=2, step=2):
+    """3-D camera-frame points (N x 3) and their pixels (N x 2, depth-map u, v) of the pixels whose sensor
+    confidence is at least min_conf (ARKit: 0 low, 1 medium, 2 high), on a grid of every step-th pixel."""
+    H, W = depth.shape
+    vs, us = np.mgrid[0:H:step, 0:W:step]
+    z, c = depth[vs, us], confidence[vs, us]
+    ok = np.isfinite(z) & (z > 0) & (c >= min_conf)
+    us, vs, z = us[ok], vs[ok], z[ok]
+    P = np.stack([(us - K[0, 2]) * z / K[0, 0], (vs - K[1, 2]) * z / K[1, 1], z], 1)
+    return P, np.stack([us, vs], 1)
+
+
+def gravity_frame(gravity):
+    """Rows (right, up, forward) of the rotation from camera to a gravity-aligned frame: up = -g, forward = the
+    camera's viewing axis projected on the horizontal plane, right = forward x up. A point P then has lateral
+    offset X = right . P, height Y = up . P above the camera (ground: Y ~ -camera height) and forward distance Z."""
+    up = -np.asarray(gravity, float) / np.linalg.norm(gravity)
+    ez = np.array([0.0, 0.0, 1.0])
+    forward = ez - (ez @ up) * up
+    forward /= np.linalg.norm(forward)
+    return np.stack([np.cross(forward, up), up, forward])
