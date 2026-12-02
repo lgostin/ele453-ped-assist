@@ -30,6 +30,7 @@ here changes the app, PR #6, the frozen checkpoints or thresholds.
 
 **Evidence:**
 - `results/hazards/model3_rgb_audit_v1/` (visual audit);
+- `results/hazards/model3_evening_v1/` (held-out evening evaluation, 3A / 3B / geometric check);
 - `results/hazards/model3_heldout_v1/` (LiDAR);
 - `docs/decisions/2026-12-01-lidar-final-freeze.md`;
 - `docs/decisions/2026-12-01-model3a-geomcheck-registration.md`.
@@ -47,8 +48,8 @@ here changes the app, PR #6, the frozen checkpoints or thresholds.
 
 ## Experimental, not deployed
 
-- **The geometric horizon check** (`model3a_geomcheck_v1`) is frozen and awaits its held-out evaluation. It is not
-  part of the demo unless that evaluation passes its registered criteria and Daniel approves.
+- **The geometric horizon check** (`model3a_geomcheck_v1`) is frozen. It failed held-out criterion 2
+  (`results/hazards/model3_evening_v1/`), so it is not part of the demo.
 - **LiDAR v2–v4** are research records only.
 
 ## Known limitations to state in the demo
