@@ -26,6 +26,9 @@
 
 ## 2. close_mosaic (decided by the diagnostic's registered rule)
 
+**Outcome (12:08, `results/hazards/model3a_expanded_v1/mosaic_diagnostic/`):** mosaic is the cause, so the first branch
+applies: close_mosaic 0, plan `stage_c_2026-12-02_cm0`.
+
 - **If the diagnostic concludes "mosaic is the cause":**
   - **C1:** `finetune.py continue` from A1's epoch-5 checkpoint with `--close-mosaic-override 0`, into a new run
     `stage_c_a1`.
