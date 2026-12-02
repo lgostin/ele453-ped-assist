@@ -64,6 +64,20 @@ crops (`<data root>/derived/model3a_review/bollard_fp_v1/`, see `../model3a_expa
 
 The registered review protocol is unchanged. The order below keeps independent and teacher-assisted judgments apart.
 
+**Two limits of these judgments:**
+- **Teacher-blind, not model-blind.**
+  - **What the reviewer sees:** the E7, A1 and B2 boxes are drawn on every clip, and the event class is listed. The
+    candidates' outputs may therefore influence the judgment.
+  - **What is blind:** only the teacher models' outputs.
+- **Selected events, not exhaustive annotation.**
+  - **What is judged:** `object_at_box` and the verdicts cover the object at each selected event box, plus any missed
+    object of the event's class there. They do not annotate the whole frame.
+  - **What it measures:** false and true detections on these events.
+  - **What it does not measure:** image-level annotation completeness, or recall over all objects.
+
+**After the lock:** the locked blind judgments are never changed. Any later teacher-assisted correction is recorded and
+reported separately (step 5).
+
 1. **Blind pass.** The reviewer fills in `review.csv`, using the verdicts and `object_at_box`.
    - **`object_at_box`:** the true class at the event box, or `none`. It is model-independent, so it also scores the
      teacher models.
