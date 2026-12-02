@@ -48,9 +48,21 @@ struct SpeechGates: Equatable {
     static let switchable = Capability.allCases.filter { $0 != .signal }
     static let hardDisabled: Set<Capability> = [.signal]
 
+    /// The only classes a hazard capability may ever speak (team selection after the Windows spatial audit,
+    /// 2026-12-01): 3A person and vehicle; pole as the only 3A obstacle candidate; LiDAR v1 drops and rises; no 3B
+    /// class (diagnostic view only). Other classes stay visual only, whatever their gate says. Capabilities that are
+    /// not class-based (Models 1 and 2) are not listed.
+    static let spokenClasses: [Capability: Set<String>] = [
+        .model3aPeopleVehicles: ["person", "vehicle"], .model3aObstacles: ["pole"], .model3bSurfaceDamage: [],
+        .lidarLevelChange: ["elevation_drop", "elevation_rise"],
+    ]
+
     private(set) var enabled: Set<Capability> = []
 
     func allows(_ c: Capability) -> Bool { enabled.contains(c) && !Self.hardDisabled.contains(c) }
+
+    /// A hazard class may be spoken only when its capability's gate is on and the class is selected for speech.
+    func allows(_ c: Capability, cls: String) -> Bool { allows(c) && (Self.spokenClasses[c]?.contains(cls) ?? true) }
 
     mutating func set(_ c: Capability, _ on: Bool) {
         guard !Self.hardDisabled.contains(c) else { return }
@@ -70,6 +82,9 @@ struct SpeechGates: Equatable {
     func describe(_ c: Capability) -> String {
         if Self.hardDisabled.contains(c) { return "HARD-DISABLED (logged, never spoken)" }
         if !allows(c) { return "off" }
-        return c.hasAgreedPhrase ? "ON (spoken when speech is on)" : "on, but no agreed phrase: silent"
+        let classes = Self.spokenClasses[c].map { $0.isEmpty ? " (no class selected for speech)" : " for "
+            + $0.sorted().joined(separator: ", ") } ?? ""
+        if Self.spokenClasses[c]?.isEmpty == true { return "on\(classes): silent" }
+        return c.hasAgreedPhrase ? "ON\(classes) (spoken when speech is on)" : "on\(classes), but no agreed phrase: silent"
     }
 }

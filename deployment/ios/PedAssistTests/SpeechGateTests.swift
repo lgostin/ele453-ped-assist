@@ -57,7 +57,8 @@ final class SpeechGateTests: XCTestCase {
             let unspoken = Dictionary(uniqueKeysWithValues: m.unspoken.map { ($0.cls, $0.reason) })
             for (cls, gate) in [("pole", Capability.model3aObstacles), ("surface_damage", .model3bSurfaceDamage),
                                 ("elevation_drop", .lidarLevelChange)] {
-                XCTAssertEqual(unspoken[cls], gate == c ? "no agreed phrase" : "gate off", "\(c): \(cls)")
+                let on = cls == "surface_damage" ? "class not selected for speech" : "no agreed phrase"
+                XCTAssertEqual(unspoken[cls], gate == c ? on : "gate off", "\(c): \(cls)")
             }
         }
     }
@@ -103,6 +104,33 @@ final class SpeechGateTests: XCTestCase {
         s.push([Alert(t: 5, priority: 3, message: "Person ahead", key: "person", capability: .model3aPeopleVehicles)])
         XCTAssertNotNil(s.tick(t: 5.1))
         XCTAssertEqual(s.gated, 1, "spoken now")
+    }
+
+    /// The audit's selection (2026-12-01): only 3A person and vehicle, the obstacle candidate pole and LiDAR drops /
+    /// rises may ever be spoken; every other class stays visual only even with every gate on.
+    func testSpokenClassesFollowTheAuditSelection() {
+        var gates = SpeechGates()
+        for c in Capability.allCases { gates.set(c, true) }
+        let m = AlertManager(gates: gates)
+        var said: [String] = []
+        for i in 0..<3 {
+            let hazards = [hazard("3a:7", "two_wheeler"), hazard("3a:8", "bollard", newly: i == 0),
+                           hazard("3a:9", "pole", newly: i == 0), hazard("3a:10", "stairs", newly: i == 0),
+                           hazard("3b:2", "surface_damage", source: "3b", newly: i == 0),
+                           hazard("lidar:2", "elevation_rise", source: "lidar", newly: i == 0)]
+            said += m.update(t: Double(i), hazards: hazards, frameHeight: 1920, infra: nil, frameWidth: 1440,
+                             crossing: nil).map(\.message)
+        }
+        XCTAssertEqual(said, [], "a two-wheeler is not a selected class; the others have no agreed phrase")
+        let reasons = Dictionary(uniqueKeysWithValues: m.unspoken.map { ($0.cls, $0.reason) })
+        XCTAssertEqual(reasons, ["bollard": "class not selected for speech", "pole": "no agreed phrase",
+                                 "stairs": "class not selected for speech", "surface_damage": "class not selected for speech",
+                                 "elevation_rise": "no agreed phrase"])
+        XCTAssertEqual(m.update(t: 5, hazards: [hazard("3a:11", "vehicle")], frameHeight: 1920, infra: nil,
+                                frameWidth: 1440, crossing: nil).map(\.message), ["Vehicle detected ahead"])
+        XCTAssertEqual(gates.describe(.model3aObstacles), "on for pole, but no agreed phrase: silent")
+        XCTAssertEqual(gates.describe(.model3bSurfaceDamage), "on (no class selected for speech): silent")
+        XCTAssertEqual(gates.describe(.model3aPeopleVehicles), "ON for person, vehicle (spoken when speech is on)")
     }
 
     func testLaunchArgumentsAndHazardMapping() {

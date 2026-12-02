@@ -25,6 +25,16 @@ on, by the panel or by a launch argument. They are logged for the developer view
 the speech switch and the other gates say. The app has no actionable crossing guidance at all: no phrase says to
 cross, and none says or implies "clear", "safe" or "no cars".
 
+**Spoken classes** (added after the Windows spatial audit, 2026-12-01). Each hazard capability may speak only its
+selected classes (`SpeechGates.spokenClasses`), whatever its gate says:
+- 3A people and vehicles: person and vehicle. A two-wheeler is no longer spoken.
+- 3A common obstacles: pole only, still silent for lack of a phrase.
+- 3B: none (diagnostic view only).
+- LiDAR v1: `elevation_drop` and `elevation_rise`, still silent for lack of a phrase.
+
+Every other class stays visual only. The developer view gives the reason a hazard is not spoken: "gate off",
+"class not selected for speech" or "no agreed phrase".
+
 **Independence.** A trigger of a disabled capability is ignored before it changes any announcement state or cooldown.
 For example, a Model 2 crossing seen while its gate is off does not start the 20 s "Crossing ahead" cooldown that a
 Model 1 crosswalk would then hit. The speaker checks the gate again before speaking. Tests:

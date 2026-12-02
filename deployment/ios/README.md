@@ -12,7 +12,7 @@ What has been verified, and what has not:
 |---|---|
 | Conversion + parity tooling | works on two **fixtures** (`results/ios/coreml_fixture_check_v1/`); no project checkpoint was on this Mac |
 | App build | simulator (iOS 26.2) and device (iOS SDK 27, arm64, unsigned) build without warnings |
-| Unit tests | 50 Swift tests pass on the simulator (2026-12-01, data tests included), plus `tests/deployment/` (pytest) |
+| Unit tests | 51 Swift tests pass on the simulator (2026-12-01, data tests included), plus `tests/deployment/` (pytest) |
 | App pipeline vs PyTorch | matches on the fixtures (simulator, CPU): see the results README |
 | Recorder | a synthetic 60-frame session written by `SessionRecorder` passes `recording.py`: every frame written, video frame *k* ↔ row `video_index` *k* checked by content, presentation times within 1 µs |
 | On a real iPhone | **not run**: the paired iPhone 16 Pro has Developer Mode off. Camera, ARKit, depth, real recording, sync check and on-device latency are untested |

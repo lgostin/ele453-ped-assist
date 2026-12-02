@@ -127,3 +127,5 @@ Nothing is ported.
 
   If the team adopts PR #8 (configuration E4), these become part of the port and of its fixtures. They should be
   frozen in the reference first.
+- **Decision after the Windows spatial audit (2026-12-01): geometric verification is rejected and is not ported.**
+  The colour check and the crosswalk-context gate are not decided. Only an adopted, frozen version is ported.

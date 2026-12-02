@@ -96,26 +96,31 @@ final class AlertManager {
     }
 
     private func hazardAlerts(_ hazards: [Hazard], _ H: Double, _ out: inout [Alert], _ t: Double, _ g: SpeechGates) {
-        if g.allows(.model3aPeopleVehicles) { peopleAndVehicles(hazards, H, &out, t) }
+        if g.allows(.model3aPeopleVehicles) { peopleAndVehicles(hazards, H, &out, t, g) }
         // Eligible hazards without an agreed phrase: listed for the developer view, never spoken
         for h in hazards where h.newlyEligible && h.cls != "person" && !Self.vehicles.contains(h.cls)
             && !announcedOther.contains(h.trackID) {
             announcedOther.insert(h.trackID)
-            let gate = g.allows(Capability.hazard(source: h.source, cls: h.cls))
-            unspoken.append((t, h.trackID, h.cls, gate ? "no agreed phrase" : "gate off"))
+            let c = Capability.hazard(source: h.source, cls: h.cls)
+            let reason = !g.allows(c) ? "gate off" : !g.allows(c, cls: h.cls) ? "class not selected for speech"
+                : "no agreed phrase"
+            unspoken.append((t, h.trackID, h.cls, reason))
             if unspoken.count > 50 { unspoken.removeFirst() }
         }
     }
 
-    private func peopleAndVehicles(_ hazards: [Hazard], _ H: Double, _ out: inout [Alert], _ t: Double) {
+    /// Person, crowd, person moved and vehicle, for the classes selected for speech (SpeechGates.spokenClasses):
+    /// a two-wheeler, for example, stays visual only.
+    private func peopleAndVehicles(_ hazards: [Hazard], _ H: Double, _ out: inout [Alert], _ t: Double, _ g: SpeechGates) {
         let c = Capability.model3aPeopleVehicles
-        for v in hazards where Self.vehicles.contains(v.cls) && v.status == "observed" && v.duplicateOf == nil {
+        for v in hazards where Self.vehicles.contains(v.cls) && g.allows(c, cls: v.cls) && v.status == "observed"
+            && v.duplicateOf == nil {
             // Vehicle direction alerts as in manager.py (not path-gated), from fresh observations only
             guard (v.box.y2 - v.box.y1) / H >= vehicleMinProx, vehicleDir[v.trackID] != v.side else { continue }
             vehicleDir[v.trackID] = v.side
             emit(&out, t, "vehicle", "vehicle:\(v.side)", track: v.trackID, dir: v.side, capability: c)
         }
-        let people = hazards.filter { $0.cls == "person" }
+        let people = g.allows(c, cls: "person") ? hazards.filter { $0.cls == "person" } : []
         let inPath = people.filter { $0.status == "observed" && $0.path == "in" && $0.duplicateOf == nil }
         if inPath.count >= crowdCount {
             emit(&out, t, "crowd", "crowd", capability: c)
