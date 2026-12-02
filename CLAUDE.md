@@ -34,6 +34,9 @@ Read `ARCHITECTURE.md` (what the system is, and what is agreed vs open) and `CON
 Daniel's desktop workstation has one 16 GB GPU and 94 GB of RAM shared with other work. Budgets there: GPU memory
 10–12 GB (at most 13 GB sustained), system RAM below 75 % (at most 85 %, keep 14 GB available). On other machines,
 keep the same rules with budgets scaled to that machine's GPU and RAM.
+Training and validation stay at 13 GB. The one exception is automatic annotation inference
+(`data/autoannot/scripts/guarded_infer.py`): 14 GB sustained, 15 GB at most, and only with exclusive heavy GPU access
+(`docs/decisions/2026-12-02-gpu-vram-policy.md`).
 
 - **One GPU experiment at a time**, each in its own Python process. Run it through
   `python scripts/resource_monitor.py --log <run>_resources.csv -- python <script> ...`: the monitor refuses to

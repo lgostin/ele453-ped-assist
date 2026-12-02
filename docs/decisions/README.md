@@ -118,6 +118,8 @@ capture-session-disjoint splits required for future WOTR experiments.
 annotation tooling (`data/autoannot/`): dependencies, tests, limitations; outside the runtime.
 [`2026-12-02-integration-candidate.md`](2026-12-02-integration-candidate.md): the integration branch
 `integration/final-2026-12-02`: branches, conflicts, validation, what stays out; for review before `main`.
+[`2026-12-02-gpu-vram-policy.md`](2026-12-02-gpu-vram-policy.md): VRAM limits (13 GB for training and validation;
+14 / 15 GB for annotation inference with exclusive GPU access only); the three resource tools stay separate.
 
 **Branch reconciliation (2026-11-30):** `feat/hazards-foundation`'s shared evaluation partition ADR was numbered
 0007, like `main`'s Models 1 / 2 v1 ADR. Main's record keeps 0007; the partition ADR is now 0009. Handoffs written

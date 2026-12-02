@@ -1,7 +1,8 @@
 # Integration candidate `integration/final-2026-12-02` (2026-12-02, for review before `main`)
 
 **Status:** candidate, pushed to `origin` for review. Nothing has been merged into `main`.
-- Merging into `main` needs Windows validation, a review, and Daniel's explicit approval.
+- Accepted by Daniel on 2 December 2026, pending Windows validation.
+- Merging into `main` needs Windows validation, a final pre-merge review, and Daniel's explicit approval.
 - Scope approved by Daniel on 2 December 2026.
 - Base: `main` at `7ea4908`. Every merge is a `--no-ff` merge commit, so each branch stays visible in the history.
 
@@ -72,16 +73,16 @@ template; the real `site.json` is git-ignored.
     hashes are of the Windows CRLF checkout.
   - None of the four files changed after the commits they were copied from.
 
-**Points for the reviewers (not changed here):**
-- **Three resource tools with overlapping purpose:**
-  - `scripts/resource_monitor.py` (project rule in `CLAUDE.md`);
-  - `scripts/guarded_run.py` (audit; Windows Job Objects);
-  - `models/signals/monitor_resources.py` (PR #8).
-
-  Consolidating them is an owner decision.
+**Points for the reviewers, and Daniel's decisions (2 December 2026):**
+- **Three resource tools with overlapping purpose:** `scripts/resource_monitor.py` (project rule in `CLAUDE.md`),
+  `scripts/guarded_run.py` (audit; Windows Job Objects) and `models/signals/monitor_resources.py` (PR #8).
+  **Decided:** all three are kept, not consolidated.
 - **VRAM ceiling:** `data/autoannot/scripts/guarded_infer.py` can raise the guard's whole-GPU VRAM ceiling for
-  inference ("2026-12-02 authorisation: 14 GB sustained, 15 GB hard ceiling"). `CLAUDE.md` says at most 13 GB
-  sustained. The template keeps 13 GB. Daniel should confirm the exception or align `CLAUDE.md`.
+  inference. **Decided:** training and validation stay at 13 GB; the earlier authorisation for annotation inference
+  (14 GB sustained, 15 GB at most) stands, only with exclusive heavy GPU access. Recorded in
+  `2026-12-02-gpu-vram-policy.md` and `CLAUDE.md`. The Windows validation of this branch uses 13 GB.
+- **The macOS path failure** (`test_missing_weights_are_skipped_not_loaded[artifacts\\missing\\best.pt]`):
+  **Decided:** fixed separately, with a minimal cross-platform fix and a regression test, on its own branch.
 - **Two fine-tuning entry points:** `models/signals/finetune.py` (Model 2) and `models/hazards/finetune.py`
   (Model 3A). They are separate by subsystem ownership.
 
@@ -134,7 +135,9 @@ There is no duplicated code to merge. The three tools have different inputs and 
 - the Swift recording copy-out (`PEDASSIST_RECORDING_OUT`). The recording folder was used only for the LiDAR replay,
   which reads the two development walks named in its replay files; no held-out session was read.
 
-Windows validation is handed to the workstation agent; its results are to be added here.
+Windows validation of `676dd4a` is assigned to the Windows spatial agent (handoff in
+`G:\Projects\IMGVID_Final\handoff\integration_validation_20261202\`, 13 GB VRAM limit). Its results are to be added
+here.
 
 ## Before merging into `main`
 
