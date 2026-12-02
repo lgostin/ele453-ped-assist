@@ -234,6 +234,7 @@ def main():
     ap.add_argument("--ema-updates", type=int, help="start / check: set the new EMA's update counter (decay ramp) before step 1")
     ap.add_argument("--stop-after", type=int, help="stop, resumably, after this many epochs of this invocation")
     ap.add_argument("--dry", action="store_true", help="continue only: check the configuration and stop before step 1")
+    ap.add_argument("--close-mosaic-override", type=int, help="continue only: replace the checkpoint's close_mosaic")
     for name, default in [("epochs", 20), ("imgsz", 960), ("batch", 16), ("workers", 6), ("patience", 10),
                           ("close_mosaic", 5), ("seed", 42)]:
         ap.add_argument(f"--{name}", type=int, default=default)
@@ -279,6 +280,8 @@ def main():
                           "save_period": 1}
             args = dict(resume=True, data=str(a.data), save_dir=str(run_dir), patience=a.patience, workers=a.workers,
                         save_period=1)
+            if a.close_mosaic_override is not None:      # a resume-overridable key (mosaic diagnostic); registered and checked
+                registered["close_mosaic"] = args["close_mosaic"] = a.close_mosaic_override
             source = {"epoch_completed": ck["epoch"] + 1, "updates": ck["updates"]}
             del ck
         else:
