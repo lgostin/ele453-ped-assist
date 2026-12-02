@@ -1,5 +1,30 @@
 # Recommendation: experimental demonstration configuration for Thursday 3 December (proposal, 2026-12-01)
 
+## Final update after the held-out evening evaluation (`results/hazards/model3_evening_v1/`)
+
+**Unchanged:** the configuration below still holds; the held-out results support it.
+
+**3A (person, vehicle, pole announced):**
+- day: 148 correct boxes, 0 false;
+- night: vehicles, people and poles are reliable at crossings.
+- **Caveats, observed on held-out data:**
+  - a car crossing directly ahead at night, motion-blurred, was missed;
+  - a pedestrian about 0.5 m away was missed once.
+- **Implication:** close-range RGB detection is not dependable, so the demo must not imply collision protection.
+
+**3A `stairs`:** better than on 30 November (both held-out flights boxed from a distance, 0.45–0.67), but it misses
+stairs at close range. Keep LiDAR v1 for level-change warnings.
+
+**3B:**
+- 2 of 11 held-out boxes were well placed on genuine damage, and 6 were false;
+- most of the genuine damage on the evening road was missed.
+- **Keep it diagnostic only, with no announcements.**
+
+**The geometric check `model3a_geomcheck_v1`:** **not qualified** on held-out data (it removed 2 of 18 false
+short-class announcements; registered criterion 2). **Do not include it.**
+- **Why it is not needed for the demo:** announcing only person, vehicle and pole already removes every `dog` and
+  `trash_bin` false announcement, without changing the detector.
+
 **Status:** recommendation to Daniel. The Mac agent receives the final deployment configuration separately; nothing
 here changes the app, PR #6, the frozen checkpoints or thresholds.
 

@@ -1,0 +1,181 @@
+{
+ "all_heldout": {
+  "frames_3a": 63,
+  "3a_totals": {
+   "correct": 283,
+   "fp": 2,
+   "wrong_class": 2,
+   "duplicate": 1,
+   "poor_loc": 0,
+   "indeterminate": 43
+  },
+  "3a_correct_by_class": {
+   "person": 119,
+   "vehicle": 65,
+   "pole": 53,
+   "fire_hydrant": 1,
+   "tree": 41,
+   "stairs": 3,
+   "trash_bin": 1
+  },
+  "3a_miss_frames_by_class": {
+   "vehicle": 6,
+   "pole": 1,
+   "stairs": 2,
+   "person": 1
+  },
+  "3a_in_path_misses": [
+   [
+    "173740",
+    156.0,
+    "stairs (steps directly ahead, in path)"
+   ],
+   [
+    "152305",
+    246.0,
+    "person (pedestrian about 0.5 m away at the left, in path)"
+   ],
+   [
+    "152305",
+    246.0,
+    "stairs (granite stair ahead, in path)"
+   ],
+   [
+    "173215",
+    85,
+    "vehicle (car crossing directly ahead, a few metres, motion-blurred, in path)"
+   ]
+  ],
+  "3b_box_verdicts": {
+   "indeterminate": 2,
+   "fp": 6,
+   "poor_loc": 1,
+   "correct": 2
+  },
+  "3b_damage_misses": [
+   [
+    "173215",
+    150.0,
+    "surface_damage (heavy alligator cracking in the road)"
+   ],
+   [
+    "173215",
+    171.0,
+    "surface_damage (broken, patched road surface)"
+   ],
+   [
+    "173215",
+    174.0,
+    "surface_damage (large broken patch with edges)"
+   ],
+   [
+    "173734",
+    3.0,
+    "surface_damage (displaced slab lip, minor)"
+   ]
+  ]
+ },
+ "night": {
+  "frames_3a": 40,
+  "3a_totals": {
+   "correct": 135,
+   "fp": 2,
+   "wrong_class": 2,
+   "duplicate": 1,
+   "poor_loc": 0,
+   "indeterminate": 19
+  },
+  "3a_correct_by_class": {
+   "person": 20,
+   "vehicle": 63,
+   "pole": 33,
+   "fire_hydrant": 1,
+   "tree": 16,
+   "stairs": 2
+  },
+  "3a_miss_frames_by_class": {
+   "vehicle": 6,
+   "pole": 1,
+   "stairs": 1
+  },
+  "3a_in_path_misses": [
+   [
+    "173740",
+    156.0,
+    "stairs (steps directly ahead, in path)"
+   ],
+   [
+    "173215",
+    85,
+    "vehicle (car crossing directly ahead, a few metres, motion-blurred, in path)"
+   ]
+  ],
+  "3b_box_verdicts": {
+   "indeterminate": 2,
+   "fp": 3,
+   "poor_loc": 1,
+   "correct": 2
+  },
+  "3b_damage_misses": [
+   [
+    "173215",
+    150.0,
+    "surface_damage (heavy alligator cracking in the road)"
+   ],
+   [
+    "173215",
+    171.0,
+    "surface_damage (broken, patched road surface)"
+   ],
+   [
+    "173215",
+    174.0,
+    "surface_damage (large broken patch with edges)"
+   ],
+   [
+    "173734",
+    3.0,
+    "surface_damage (displaced slab lip, minor)"
+   ]
+  ]
+ },
+ "day_152305": {
+  "frames_3a": 23,
+  "3a_totals": {
+   "correct": 148,
+   "fp": 0,
+   "wrong_class": 0,
+   "duplicate": 0,
+   "poor_loc": 0,
+   "indeterminate": 24
+  },
+  "3a_correct_by_class": {
+   "person": 99,
+   "pole": 20,
+   "tree": 25,
+   "vehicle": 2,
+   "stairs": 1,
+   "trash_bin": 1
+  },
+  "3a_miss_frames_by_class": {
+   "person": 1,
+   "stairs": 1
+  },
+  "3a_in_path_misses": [
+   [
+    "152305",
+    246.0,
+    "person (pedestrian about 0.5 m away at the left, in path)"
+   ],
+   [
+    "152305",
+    246.0,
+    "stairs (granite stair ahead, in path)"
+   ]
+  ],
+  "3b_box_verdicts": {
+   "fp": 3
+  },
+  "3b_damage_misses": []
+ }
+}
