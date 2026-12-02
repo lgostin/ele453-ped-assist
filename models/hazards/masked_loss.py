@@ -73,16 +73,17 @@ class MaskedDetectionLoss(v8DetectionLoss):
         return super().get_assigned_targets_and_loss(preds, batch, **kwargs)
 
 
-def check_no_mixing(args, masks: dict[str, torch.Tensor]) -> None:
-    on = [k for k in MIXING_ARGS if getattr(args, k, 0)]
+def check_no_mixing(args, masks: dict[str, torch.Tensor], grouped_mosaic: bool = False) -> None:
+    # grouped_mosaic: same_mask_mosaic.py keeps every mosaic sample within one mask, so mosaic is then safe
+    on = [k for k in MIXING_ARGS if getattr(args, k, 0) and not (k == "mosaic" and grouped_mosaic)]
     if on and len({tuple(m.tolist()) for m in masks.values()}) > 1:
         raise ValueError(f"{on} mix images from sources with different class masks; set them to 0")
 
 
-def attach(yolo, masks: dict[str, torch.Tensor]) -> None:
+def attach(yolo, masks: dict[str, torch.Tensor], grouped_mosaic: bool = False) -> None:
     """Make an Ultralytics YOLO object train with the masked loss (call before .train())."""
     def on_train_start(trainer):
-        check_no_mixing(trainer.args, masks)
+        check_no_mixing(trainer.args, masks, grouped_mosaic)
         model = unwrap_model(trainer.model)
         # the criterion lives only on the live model; checkpoints are saved from the EMA copy without it
         model.criterion = MaskedDetectionLoss(model, masks)

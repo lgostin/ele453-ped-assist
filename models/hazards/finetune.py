@@ -153,7 +153,9 @@ def train(model_path, run_dir, registered=None, report="config_check.json", ema_
     ones (a mismatch aborts) and the effective learning rates are recorded; `dry` stops right there."""
     from ultralytics import YOLO
     import finetune_checks as fc
+    from same_mask_mosaic import SameMaskTrainer
     model = YOLO(str(model_path))
+    supervision = attach_supervision(model, kwargs.get("data") or json.loads((run_dir / "run_manifest.json").read_text())["train_args"]["data"])
     if registered is not None:
         model.add_callback("on_pretrain_routine_end", fc.make_check(registered, run_dir / report, ema_updates, dry))
     if not dry:
@@ -167,8 +169,9 @@ def train(model_path, run_dir, registered=None, report="config_check.json", ema_
             if trainer.epoch + 1 - trainer.start_epoch >= stop_after:
                 raise StopRequested(trainer.epoch + 1)
         model.add_callback("on_model_save", stop_after_k)
+    print(f"[finetune] supervision: {supervision}", flush=True)
     try:
-        model.train(**kwargs)
+        model.train(trainer=SameMaskTrainer, **kwargs)   # plain DetectionTrainer unless data.yaml asks for mask groups
     except StopRequested as e:
         print(f"[finetune] stopped after epoch {e.args[0]} (request or --stop-after); resumable with finetune.py resume", flush=True)
         sys.exit(STOPPED)
@@ -177,6 +180,25 @@ def train(model_path, run_dir, registered=None, report="config_check.json", ema_
     except fc.ConfigMismatch as e:
         print(f"[finetune] refused: effective arguments differ from the registered ones: {e.args[0]}", flush=True)
         sys.exit(MISMATCH)
+
+
+def attach_supervision(model, data_yaml):
+    """Masked class loss when data.yaml has `exhaustive_classes_by_source`; same-mask mosaic when it has
+    `mosaic_masks_by_source`. Sources that share a mosaic group must share a loss mask, or mosaic would mix masks."""
+    import yaml
+    data = yaml.safe_load(open(data_yaml))
+    loss_masks, groups = data.get("exhaustive_classes_by_source"), data.get("mosaic_masks_by_source")
+    if loss_masks:
+        from masked_loss import attach, exhaustive_masks
+        if groups:
+            by_group = {}
+            for source, classes in groups.items():
+                by_group.setdefault(tuple(sorted(classes)), set()).add(tuple(sorted(loss_masks[source])))
+            if any(len(v) > 1 for v in by_group.values()):
+                sys.exit("refused: a mosaic group mixes sources with different loss masks")
+        attach(model, exhaustive_masks(data), grouped_mosaic=bool(groups))
+    return {"masked_loss": bool(loss_masks), "same_mask_mosaic": bool(groups),
+            "mosaic_groups": len({tuple(sorted(c)) for c in groups.values()}) if groups else 1}
 
 
 def fc_checked():

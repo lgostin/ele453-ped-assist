@@ -67,6 +67,8 @@ regression; dry-run verified; not authorised.
 [`2026-12-01-model3-expanded-dataset-proposal.md`](2026-12-01-model3-expanded-dataset-proposal.md): curated-data
 campaign for 3A (GuideCaneOD's complementary incomplete labels, stone-bollard restoration, masked loss with
 same-mask mosaic, staged arms A0-B3) and a separate 3B proposal; for review.
+[`2026-12-01-model3a-stage-a-registration.md`](2026-12-01-model3a-stage-a-registration.md): Stage A pilot (A0 control,
+A1 corrected supervision with restored stone bollards), same-mask mosaic, masks both directions, evaluation, before training.
 
 **Branch reconciliation (2026-11-30):** `feat/hazards-foundation`'s shared evaluation partition ADR was numbered
 0007, like `main`'s Models 1 / 2 v1 ADR. Main's record keeps 0007; the partition ADR is now 0009. Handoffs written

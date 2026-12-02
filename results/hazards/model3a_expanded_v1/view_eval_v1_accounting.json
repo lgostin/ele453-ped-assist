@@ -1,0 +1,87 @@
+{
+ "source_view": "yolo_v2",
+ "view": "yolo_v2_eval_v1",
+ "sets": {
+  "val_wotr": {
+   "images": 1098,
+   "boxes": {
+    "pole": 1616,
+    "person": 2252,
+    "two_wheeler": 1320,
+    "vehicle": 2474,
+    "cone_barrel": 837,
+    "fire_hydrant": 202,
+    "tree": 1432,
+    "trash_bin": 422,
+    "dog": 116
+   },
+   "images_with_class": {
+    "pole": 643,
+    "person": 576,
+    "two_wheeler": 338,
+    "vehicle": 680,
+    "cone_barrel": 230,
+    "trash_bin": 373,
+    "fire_hydrant": 190,
+    "tree": 401,
+    "dog": 85
+   }
+  },
+  "val_other": {
+   "images": 1161,
+   "boxes": {
+    "pole": 1558,
+    "tree": 778,
+    "person": 880,
+    "two_wheeler": 75,
+    "vehicle": 1036,
+    "cone_barrel": 430,
+    "stairs": 100,
+    "barrier": 622,
+    "bollard": 1236
+   },
+   "images_with_class": {
+    "tree": 221,
+    "pole": 494,
+    "person": 480,
+    "two_wheeler": 45,
+    "vehicle": 534,
+    "cone_barrel": 156,
+    "stairs": 97,
+    "barrier": 232,
+    "bollard": 85
+   }
+  },
+  "val_wotr_restored": {
+   "images": 1098,
+   "boxes": {
+    "pole": 1616,
+    "person": 2252,
+    "two_wheeler": 1320,
+    "vehicle": 2474,
+    "cone_barrel": 837,
+    "fire_hydrant": 202,
+    "tree": 1432,
+    "trash_bin": 422,
+    "bollard": 542,
+    "dog": 116
+   },
+   "images_with_class": {
+    "pole": 643,
+    "person": 576,
+    "two_wheeler": 338,
+    "vehicle": 680,
+    "cone_barrel": 230,
+    "trash_bin": 373,
+    "fire_hydrant": 190,
+    "tree": 401,
+    "bollard": 143,
+    "dog": 85
+   }
+  }
+ },
+ "restored_bollards_val": {
+  "images": 143,
+  "boxes": 542
+ }
+}
