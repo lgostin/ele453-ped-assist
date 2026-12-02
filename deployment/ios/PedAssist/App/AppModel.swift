@@ -55,6 +55,8 @@ final class AppModel {
     var crossing = false                       // crossing mode of the Model 1 / 2 scheduler
     var unspokenCount = 0                      // eligible hazards without an agreed phrase (not spoken)
     var speechOn = false { didSet { speaker.speechOn = speechOn } }
+    /// Runtime speech gates, all off at every launch unless "-speech-gates a,b" names some (SpeechGates)
+    private(set) var speechGates = SpeechGates.fromArguments(ProcessInfo.processInfo.arguments)
     @ObservationIgnored let runtime: UnifiedRuntime          // inference queue only
     @ObservationIgnored let speaker = Speaker()              // main thread
     @ObservationIgnored let pipelineLog = PipelineLog()      // "-pipeline-log" only (measurement)
@@ -131,6 +133,8 @@ final class AppModel {
             let mask = Self.maskImage(result)
             DispatchQueue.main.async { self.store(result, mask: mask) }
         }
+        speaker.gates = speechGates
+        runtime.alerts.setGates(speechGates)
         inference.loadModels()
         UIDevice.current.isBatteryMonitoringEnabled = true
         timer = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { [weak self] _ in self?.refresh() }
@@ -318,6 +322,13 @@ final class AppModel {
 
     @ObservationIgnored private var demoStarted: TimeInterval?
 
+    /// Switches one speech gate; the others are untouched (a hard-disabled capability stays off).
+    func setGate(_ c: Capability, _ on: Bool) {
+        speechGates.set(c, on)
+        speaker.gates = speechGates
+        runtime.alerts.setGates(speechGates)
+    }
+
     func startDemo() {
         demoStarted = now
         // Auto-Lock would send the app to the background, which stops the camera and every model
@@ -382,7 +393,9 @@ final class AppModel {
                                      "tracking": tracking, "thermal": thermal,
                                      "footprint_mb": footprintMB, "frames_missed_by_arkit": framesMissedByARKit,
                                      "inference_skipped": inferenceSkipped, "lidar": lidar.summary, "models": models,
-                                     "crossing": crossing, "speech_on": speechOn, "signal_speech_withheld": speaker.withheld, "unspoken_hazards": unspokenCount,
+                                     "crossing": crossing, "speech_on": speechOn, "signal_speech_withheld": speaker.withheld,
+                                     "speech_gates": SpeechGates.switchable.filter { speechGates.allows($0) }.map(\.rawValue),
+                                     "speech_gated": speaker.gated, "unspoken_hazards": unspokenCount,
                                      "alerts": alertLog.suffix(10).map { ["t": $0.t, "message": $0.message, "key": $0.key] }]
         let dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("Diagnostics")
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)

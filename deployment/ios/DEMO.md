@@ -87,6 +87,8 @@ eligible), "Vehicle detected to your left / ahead / to your right", "Crowded are
 bundled, crossing, signal and pushbutton phrases. Obstacles, stairs and LiDAR level changes have no agreed phrase and
 are never spoken (the panel counts them). Nothing is ever said about an absence. If speech is switched on for the
 demonstration, keep the volume moderate and explain that it is a developer alert stream, not guidance.
+Builds from `feat/ios-speech-gates` on (none installed yet) also need each capability's own speech gate, all off at
+launch: with speech on and no gate on, nothing is spoken (`docs/decisions/2026-12-01-ios-speech-gates.md`).
 
 ## Known limits (say them if asked)
 

@@ -12,7 +12,7 @@ What has been verified, and what has not:
 |---|---|
 | Conversion + parity tooling | works on two **fixtures** (`results/ios/coreml_fixture_check_v1/`); no project checkpoint was on this Mac |
 | App build | simulator (iOS 26.2) and device (iOS SDK 27, arm64, unsigned) build without warnings |
-| Unit tests | 23 Swift tests pass on the simulator, plus `tests/deployment/` (pytest) |
+| Unit tests | 50 Swift tests pass on the simulator (2026-12-01, data tests included), plus `tests/deployment/` (pytest) |
 | App pipeline vs PyTorch | matches on the fixtures (simulator, CPU): see the results README |
 | Recorder | a synthetic 60-frame session written by `SessionRecorder` passes `recording.py`: every frame written, video frame *k* ↔ row `video_index` *k* checked by content, presentation times within 1 µs |
 | On a real iPhone | **not run**: the paired iPhone 16 Pro has Developer Mode off. Camera, ARKit, depth, real recording, sync check and on-device latency are untested |
@@ -205,7 +205,13 @@ crossing), from `CrossingScheduler`. The overlay colours signal classes (WALK gr
 orange, button cyan, vehicle lights dashed as context only) and shows Model 1's mask with its valid-pixel fraction.
 Their interpretation is still the provisional scaffold (`UnifiedRuntime`), to be replaced by a port of Lola's
 reference (`docs/decisions/2026-12-01-pr7-swift-integration-plan.md`); **signal alerts are logged but never spoken**
-(`Speaker.signalSpeech = false`), whatever the speech switch says.
+(`Speaker.signalSpeech = false`, hard-disabled), whatever the speech switch and the speech gates say.
+
+**Speech gates** (`Alerts/SpeechGates.swift`, `docs/decisions/2026-12-01-ios-speech-gates.md`): every spoken
+capability has its own runtime gate, all off at launch: Model 1 crosswalk, Model 2 crossing, Model 2 pushbutton, 3A
+people and vehicles, 3A common obstacles, 3B surface damage, LiDAR level changes. Speech says nothing until both the
+speech switch and the capability's gate are on (panel, "Speech gates"; or `-speech-gates name,name` for measurements).
+The last three have no agreed phrase and stay silent even when on.
 
 **Replacing Model 2** (e.g. the masked-loss retrain) changes data, not code:
 1. Put the new `best.pt` at a new path, e.g. `artifacts/weights/signals/<run>/best.pt`.

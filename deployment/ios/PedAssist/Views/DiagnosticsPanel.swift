@@ -72,11 +72,26 @@ struct DiagnosticsPanel: View {
             Toggle(isOn: Binding(get: { model.speechOn }, set: { model.speechOn = $0 })) {
                 Text("Speech (agreed phrases only)").bold()
             }
+            DisclosureGroup("Speech gates (\(SpeechGates.switchable.filter { model.speechGates.allows($0) }.count) of "
+                            + "\(SpeechGates.switchable.count) on; each is independent)") { gateRows }
+                .tint(.white)
             Text("Crossing mode \(model.crossing ? "ON (Model 1 5 Hz, Model 2 7.5 Hz)" : "off (3 Hz, 1 Hz)") · "
                  + "\(model.unspokenCount) hazards without an agreed phrase")
             ForEach(Array(model.alertLog.suffix(4).enumerated()), id: \.offset) { _, a in
                 Text(String(format: "%.1f s ago: %@", model.now - a.t, a.message)).foregroundStyle(.yellow)
             }
+        }
+    }
+
+    /// The effective speech configuration: one toggle per capability, and the hard-disabled signal speech.
+    private var gateRows: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            ForEach(SpeechGates.switchable, id: \.self) { c in
+                Toggle(isOn: Binding(get: { model.speechGates.allows(c) }, set: { model.setGate(c, $0) })) {
+                    Text("\(c.label): \(model.speechGates.describe(c))")
+                }
+            }
+            Text("\(Capability.signal.label): \(model.speechGates.describe(.signal))").foregroundStyle(.orange)
         }
     }
 

@@ -43,6 +43,9 @@ phrases only, ADR 0008 gating, speech off by default) and the provisional Model 
 them before the candidate is frozen.
 [`2026-12-01-pr7-swift-integration-plan.md`](2026-12-01-pr7-swift-integration-plan.md): review of PR #7 (Models 1 / 2
 interpretation, `137b3ba`) and the plan to port it to Swift once the pending corrections are in; nothing ported yet.
+[`2026-12-01-ios-speech-gates.md`](2026-12-01-ios-speech-gates.md): seven independent runtime speech gates on the
+iPhone, all off by default, pedestrian signal speech hard-disabled; why hazard speech is silent (no agreed phrase);
+the integration path to the final configuration.
 
 **Branch reconciliation (2026-11-30):** `feat/hazards-foundation`'s shared evaluation partition ADR was numbered
 0007, like `main`'s Models 1 / 2 v1 ADR. Main's record keeps 0007; the partition ADR is now 0009. Handoffs written

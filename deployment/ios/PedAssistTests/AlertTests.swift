@@ -5,6 +5,13 @@ import XCTest
 /// observed, confirmed, in-path, non-duplicate hazards, once per track; nothing from stale, uncertain, duplicate or
 /// expired hazards; no phrase for classes without an agreed one; signal vote and APS preference as manager.py.
 final class AlertTests: XCTestCase {
+    /// Every switchable gate on: the alert rules as they were before the gates (SpeechGateTests covers the gates)
+    static var allGates: SpeechGates {
+        var g = SpeechGates()
+        for c in Capability.allCases { g.set(c, true) }
+        return g
+    }
+
     func testPhrasesEqualPythonWhitelist() throws {
         let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "alerts_allowed_messages", withExtension: "json"))
         let py = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
@@ -32,7 +39,7 @@ final class AlertTests: XCTestCase {
     }
 
     func testPersonAnnouncedOnceOnlyWhenEligible() {
-        let m = AlertManager()
+        let m = AlertManager(gates: Self.allGates)
         XCTAssertEqual(step(m, 0, [hazard("3a:1", "person", status: "persisted")]), [])
         XCTAssertEqual(step(m, 0.1, [hazard("3a:1", "person", path: "uncertain")]), [])
         XCTAssertEqual(step(m, 0.2, [hazard("3a:1", "person", duplicateOf: "3a:2")]), [])
@@ -45,7 +52,7 @@ final class AlertTests: XCTestCase {
     }
 
     func testVehiclesByDirectionFromFreshObservationsOnly() {
-        let m = AlertManager()
+        let m = AlertManager(gates: Self.allGates)
         XCTAssertEqual(step(m, 0, [hazard("3a:4", "vehicle", status: "predicted", side: "left")]), [])
         XCTAssertEqual(step(m, 0.1, [hazard("3a:4", "vehicle", path: "out", side: "left", boxHeight: 50)]), [], "tiny / far")
         XCTAssertEqual(step(m, 0.2, [hazard("3a:4", "vehicle", path: "out", side: "left")]), ["Vehicle detected to your left"])
@@ -54,7 +61,7 @@ final class AlertTests: XCTestCase {
     }
 
     func testCrowdAndUnspokenClasses() {
-        let m = AlertManager()
+        let m = AlertManager(gates: Self.allGates)
         let people = (1...4).map { hazard("3a:\($0)", "person") }
         XCTAssertEqual(step(m, 0, people), ["Crowded area ahead"])
         // Level changes, obstacles and stairs have no agreed phrase: never spoken, counted for the developer view
@@ -64,7 +71,7 @@ final class AlertTests: XCTestCase {
     }
 
     func testSignalVoteAndApsPreference() {
-        let m = AlertManager()
+        let m = AlertManager(gates: Self.allGates)
         let walk = [InfraTrack(id: 1, cls: "ped_go", meanConf: 0.8, box: Box(x1: 600, y1: 300, x2: 700, y2: 400))]
         var said: [String] = []
         for i in 0..<20 { said += step(m, Double(i) * 0.125, infra: walk) }
@@ -72,14 +79,14 @@ final class AlertTests: XCTestCase {
                        "committed once, only with a full 15-run window")
         XCTAssertEqual(said.filter { $0 == "Crossing ahead" }.count, 1)
         // Disagreeing runs give the uncertainty phrase, never a guess
-        let m2 = AlertManager()
+        let m2 = AlertManager(gates: Self.allGates)
         let stop = [InfraTrack(id: 2, cls: "ped_stop", meanConf: 0.8, box: walk[0].box)]
         said = []
         for i in 0..<16 { said += step(m2, Double(i) * 0.125, infra: i % 2 == 0 ? walk : stop) }
         XCTAssert(said.contains("Unable to confidently determine pedestrian signal state"))
         XCTAssertFalse(said.contains("Pedestrian walk signal detected"))
         // A confirmed pushbutton is preferred: no signal vote within 2 s of it
-        let m3 = AlertManager()
+        let m3 = AlertManager(gates: Self.allGates)
         let button = InfraTrack(id: 3, cls: "aps_button", meanConf: 0.7, box: Box(x1: 1100, y1: 900, x2: 1200, y2: 1000))
         said = []
         for i in 0..<20 { said += step(m3, Double(i) * 0.125, infra: walk + [button]) }
