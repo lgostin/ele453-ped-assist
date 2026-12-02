@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """First-pass walking review (about 50 events), drawn from the existing E7 / A1 / B2 caches and replays (no inference).
 
-Rule, fixed before drawing (seed 453), over the development walks; `review` events are after-cooldown events:
+Rule, fixed before drawing (seed 453), over the development walks; `review` events are after-cooldown events.
+Strata are drawn in table order, and an event within 1.5 s of an item already chosen in the same walk is skipped:
 
 | stratum | events | at most |
 |---|---|---|
@@ -56,19 +57,26 @@ def box_misses(e7, b2, t0):
 
 def draw(gated, runs, times, rng, misses):
     lacks = lambda e, o: not present(e, runs[o], times[o])
-    pick = lambda items, n: rng.sample(items, min(n, len(items)))
+    chosen = []
+
+    def pick(items, n):
+        """Random draw that skips events within 1.5 s of an item already chosen in this walk (one moment, one item)."""
+        out = []
+        for e in rng.sample(items, len(items)):
+            if len(out) < n and all(abs(e["t"] - t) >= 1.5 for t in chosen):
+                out.append(e)
+                chosen.append(e["t"])
+        return out
     bol = [e for e in gated["B2"] if e["cls"] == "bollard" and lacks(e, "E7")]
     stocky = [e for e in bol if e["box"][3] - e["box"][1] < 2 * (e["box"][2] - e["box"][0])]
     thin = [e for e in bol if e not in stocky]
     s = {"new_bollard": pick(stocky, 3) + pick(thin, 2),
          "close_miss": pick([e for e in gated["E7"] if e["cls"] in ("person", "vehicle") and area(e["box"]) >= 0.10 and lacks(e, "B2")], 4),
          "removed_ff": pick([e for e in gated["E7"] if e["cls"] in ("dog", "trash_bin") and ff(e["box"]) and lacks(e, "B2")], 3)}
-    st = [(m, e) for m in ("E7", "A1", "B2") for e in gated[m] if e["cls"] == "stairs"]
-    dis = [(m, e) for m, e in st if any(lacks(e, o) for o in ("E7", "A1", "B2") if o != m)]
-    rest = [x for x in st if x not in dis]
-    s["stairs"] = [e for _, e in pick(dis, 3)] or [e for _, e in pick(rest, 3)]
-    if len(s["stairs"]) < 3:
-        s["stairs"] += [e for _, e in pick(rest, 3 - len(s["stairs"]))]
+    st = [{**e, "model": m} for m in ("E7", "A1", "B2") for e in gated[m] if e["cls"] == "stairs"]
+    dis = [e for e in st if any(lacks(e, o) for o in ("E7", "A1", "B2") if o != e["model"])]
+    s["stairs"] = pick(dis, 3)
+    s["stairs"] += pick([e for e in st if e not in dis], 3 - len(s["stairs"]))
     s["close_miss_box"] = pick(misses, 3)
     s["agree"] = pick([e for e in gated["E7"] if not lacks(e, "A1") and not lacks(e, "B2")], 2)
     source = {"new_bollard": "B2", "close_miss": "E7", "removed_ff": "E7", "stairs": "any", "close_miss_box": "E7", "agree": "all"}

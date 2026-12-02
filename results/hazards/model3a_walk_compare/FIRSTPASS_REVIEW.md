@@ -1,4 +1,4 @@
-# First-pass walking review (51 events) and annotation definitions (2026-12-02)
+# First-pass walking review (49 events) and annotation definitions (2026-12-02)
 
 **What it replaces:**
 - **Today:** the registered 560-item review set (`walk_disagreements_v1`) is too large before the presentation.
@@ -16,10 +16,10 @@
 | stratum | day | night | Chipotle | total | what it tests |
 |---|---|---|---|---|---|
 | `new_bollard` (B2 bollard events absent in E7; 3 stocky + 2 thin per walk) | 5 | 5 | 5 | 15 | new false or true bollard announcements |
-| `close_miss` (E7 person / vehicle events ≥ 10 % of the frame, absent in B2) | 0 | 1 | 2 | 3 | missed close-range announcements |
+| `close_miss` (E7 person / vehicle events ≥ 10 % of the frame, absent in B2) | 0 | 1 | 1 | 2 | missed close-range announcements |
 | `close_miss_box` (E7 person / vehicle boxes ≥ 10 % at conf ≥ 0.35 with no B2 box; episodes ≥ 1 s apart; of 17 / 24 / 10) | 3 | 3 | 3 | 9 | close-range misses at detector level |
 | `removed_ff` (E7 frame-filling dog / trash_bin events absent in B2) | 3 | 3 | 3 | 9 | whether B2 removed false or true objects |
-| `stairs` (stairs events, disagreements first) | 3 | 3 | 3 | 9 | stair detection |
+| `stairs` (stairs events, disagreements first) | 3 | 3 | 2 | 8 | stair detection |
 | `agree` (random events present in all three) | 2 | 2 | 2 | 6 | precision of agreed events |
 
 **Time needed:** about 25–35 minutes, at 30–40 s per item. With it, about 15 minutes for the 90 bollard validation
