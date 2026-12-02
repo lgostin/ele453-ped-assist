@@ -1,0 +1,13 @@
+{
+ "session": "20261201-171451",
+ "method": "Transcribed from the visual inventory in docs/decisions/2026-12-01-evening-recordings-split.md (private contact sheets every 5 s, 2 s or 0.75 s at transitions; no model output was looked at). Boundaries are approximate (about 2-5 s). Unlisted time is outdoor sidewalk.",
+ "segments": [
+  [35, 45, "stairs", "descending steps with rails"],
+  [160, 180, "stairs", "descending steps with rails"],
+  [215, 245, "stairs", "stairs beside the path"],
+  [376, 428, "crossing", "signalised crossing at a pedestrian head"],
+  [480, 593, "storefront", "storefront strip with sandwich boards, parked cars, poles"]
+ ],
+ "cases": {},
+ "pose_jump_windows": []
+}

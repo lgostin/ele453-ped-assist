@@ -1,0 +1,150 @@
+{
+ "session": "20261201-173118",
+ "segments_table": "segments_20261201-173118.json",
+ "detections": {
+  "E7": {
+   "outdoor": {
+    "frames": 91,
+    "per_frame": {
+     "vehicle": 2.1099,
+     "person": 1.0549,
+     "pole": 0.5055,
+     "trash_bin": 0.3187
+    },
+    "frame_filling_boxes": {},
+    "bollard_thin_per_frame": 0.0,
+    "bollard_stocky_per_frame": 0.0,
+    "median_conf_vehicle": 0.82,
+    "median_conf_person": 0.869
+   }
+  },
+  "A1": {
+   "outdoor": {
+    "frames": 91,
+    "per_frame": {
+     "vehicle": 2.0549,
+     "person": 1.0549,
+     "pole": 0.5165,
+     "trash_bin": 0.1868,
+     "bollard": 0.2088
+    },
+    "frame_filling_boxes": {},
+    "bollard_thin_per_frame": 0.011,
+    "bollard_stocky_per_frame": 0.1978,
+    "median_conf_vehicle": 0.825,
+    "median_conf_person": 0.865
+   }
+  },
+  "B2": {
+   "outdoor": {
+    "frames": 91,
+    "per_frame": {
+     "vehicle": 2.033,
+     "person": 1.0549,
+     "pole": 0.4615,
+     "bollard": 0.5824,
+     "trash_bin": 0.1209
+    },
+    "frame_filling_boxes": {},
+    "bollard_thin_per_frame": 0.044,
+    "bollard_stocky_per_frame": 0.5385,
+    "median_conf_vehicle": 0.825,
+    "median_conf_person": 0.867
+   }
+  }
+ },
+ "events": {
+  "E7": {
+   "minutes": 0.05,
+   "eligible": 4,
+   "after_cooldown": 4,
+   "after_cooldown_per_min": 79.12,
+   "after_cooldown_by_class": {
+    "person": 1,
+    "trash_bin": 1,
+    "vehicle": 1,
+    "pole": 1
+   },
+   "frame_filling_after_cooldown_by_class": {},
+   "after_cooldown_by_segment": {
+    "outdoor": 4
+   }
+  },
+  "A1": {
+   "minutes": 0.05,
+   "eligible": 5,
+   "after_cooldown": 5,
+   "after_cooldown_per_min": 98.9,
+   "after_cooldown_by_class": {
+    "person": 1,
+    "vehicle": 1,
+    "bollard": 1,
+    "trash_bin": 1,
+    "pole": 1
+   },
+   "frame_filling_after_cooldown_by_class": {},
+   "after_cooldown_by_segment": {
+    "outdoor": 5
+   }
+  },
+  "B2": {
+   "minutes": 0.05,
+   "eligible": 5,
+   "after_cooldown": 5,
+   "after_cooldown_per_min": 98.9,
+   "after_cooldown_by_class": {
+    "person": 1,
+    "vehicle": 1,
+    "bollard": 1,
+    "trash_bin": 1,
+    "pole": 1
+   },
+   "frame_filling_after_cooldown_by_class": {},
+   "after_cooldown_by_segment": {
+    "outdoor": 5
+   }
+  }
+ },
+ "disagreements": {
+  "E7_not_in_A1": {
+   "n": 1,
+   "by_class": {
+    "trash_bin": 1
+   },
+   "frame_filling": 0
+  },
+  "E7_not_in_B2": {
+   "n": 1,
+   "by_class": {
+    "trash_bin": 1
+   },
+   "frame_filling": 0
+  },
+  "A1_not_in_E7": {
+   "n": 1,
+   "by_class": {
+    "bollard": 1
+   },
+   "frame_filling": 0
+  },
+  "A1_not_in_B2": {
+   "n": 0,
+   "by_class": {},
+   "frame_filling": 0
+  },
+  "B2_not_in_E7": {
+   "n": 1,
+   "by_class": {
+    "bollard": 1
+   },
+   "frame_filling": 0
+  },
+  "B2_not_in_A1": {
+   "n": 1,
+   "by_class": {
+    "bollard": 1
+   },
+   "frame_filling": 0
+  }
+ }
+}
