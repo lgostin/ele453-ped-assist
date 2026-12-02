@@ -1,0 +1,78 @@
+
+=== llmdet: speed / resources (public proxy-3A, 160 images)
+variant                  ms/img  img/s    pre     fwd   post      util         W   CPU%  ded MB shr MB  rsv MB
+llmdet_g1_bb              504.7   1.98    8.2   463.2   33.1     85/97   256/269    698   10452     82   10144
+llmdet_g2_bb              871.5   1.15    8.3   814.9   48.1     90/99   251/267    445   10340     82   10032
+llmdet_g4_bb             1593.8   0.63    8.2  1518.7   66.6     92/99   250/260    287   10014     82    9706
+llmdet_g4_bb_bf16        1278.0   0.78    8.1  1202.4   67.1     89/98   218/227    338    9900     82    9592
+llmdet_g4_bb_tf32        1413.0   0.71    8.0  1339.0   65.6     91/99   224/233    314   10014     82    9706
+llmdet_g4_pre            1854.3   0.54    8.3  1778.9   66.9     92/99   263/276    260   10014     82    9706
+llmdet_ref               1882.0   0.53   34.2  1781.1   66.6     91/99   259/271    744   10014     82    9706
+
+--- llmdet: per-class AP50 / R@P50 (public proxy; GT is sparse for pole and tree)
+variant                    barrier     bollard   cone_barr      person        pole      stairs        tree   two_wheel     vehicle   mAP50
+llmdet_g1_bb            0.01/0.00   0.00/0.00   0.80/0.92   0.26/0.00   0.05/0.00   0.13/0.06   0.10/0.04   0.29/0.35   0.60/0.71    0.250
+llmdet_g2_bb            0.01/0.00   0.00/0.00   0.76/0.86   0.48/0.41   0.05/0.00   0.10/0.00   0.07/0.03   0.29/0.23   0.66/0.79    0.270
+llmdet_g4_bb            0.01/0.00   0.01/0.00   0.86/0.95   0.55/0.79   0.05/0.00   0.21/0.12   0.04/0.00   0.26/0.23   0.67/0.85    0.297
+llmdet_g4_bb_bf16       0.01/0.00   0.01/0.00   0.86/0.95   0.56/0.79   0.05/0.00   0.20/0.12   0.04/0.00   0.29/0.23   0.67/0.86    0.299
+llmdet_g4_bb_tf32       0.01/0.00   0.01/0.00   0.86/0.95   0.56/0.79   0.05/0.00   0.22/0.12   0.04/0.00   0.25/0.23   0.66/0.85    0.296
+llmdet_g4_pre           0.01/0.00   0.01/0.00   0.86/0.95   0.55/0.79   0.05/0.00   0.21/0.12   0.04/0.00   0.26/0.23   0.67/0.85    0.297
+llmdet_ref              0.01/0.00   0.01/0.00   0.86/0.95   0.55/0.79   0.05/0.00   0.21/0.12   0.04/0.00   0.26/0.23   0.67/0.85    0.297
+--- llmdet: small-object recall at best F1 (n_small)
+llmdet_g1_bb            0.00(  7)  0.00(125)  0.64( 69)  0.52( 23)  0.00( 24)   nan(  0)  0.03( 40)   nan(  0)  0.38( 45)
+llmdet_g2_bb            0.00(  7)  0.01(125)  0.61( 69)  0.56( 23)  0.04( 24)   nan(  0)  0.03( 40)   nan(  0)  0.44( 45)
+llmdet_g4_bb            0.43(  7)  0.02(125)  0.75( 69)  0.52( 23)  0.00( 24)   nan(  0)  0.00( 40)   nan(  0)  0.56( 45)
+llmdet_g4_bb_bf16       0.29(  7)  0.02(125)  0.75( 69)  0.52( 23)  0.04( 24)   nan(  0)  0.00( 40)   nan(  0)  0.58( 45)
+llmdet_g4_bb_tf32       0.43(  7)  0.02(125)  0.78( 69)  0.52( 23)  0.00( 24)   nan(  0)  0.00( 40)   nan(  0)  0.56( 45)
+llmdet_g4_pre           0.43(  7)  0.02(125)  0.75( 69)  0.52( 23)  0.00( 24)   nan(  0)  0.00( 40)   nan(  0)  0.56( 45)
+llmdet_ref              0.43(  7)  0.02(125)  0.75( 69)  0.52( 23)  0.00( 24)   nan(  0)  0.00( 40)   nan(  0)  0.56( 45)
+--- llmdet: agreement with llmdet_ref (reference boxes with score >= 0.2)
+llmdet_g1_bb           {"images_set_identical": "0 / 160", "ref_boxes": 9722, "kept": 0.5801, "iou_mean": 0.921, "dscore_mean": 0.0987, "dscore_p95": 0.3024, "dscore_max": 0.7403, "new": 1710, "identical": "0 / 5640"}
+llmdet_g2_bb           {"images_set_identical": "0 / 160", "ref_boxes": 9722, "kept": 0.7209, "iou_mean": 0.9488, "dscore_mean": 0.0621, "dscore_p95": 0.2124, "dscore_max": 0.7444, "new": 1328, "identical": "0 / 7009"}
+llmdet_g4_bb           {"images_set_identical": "160 / 160", "ref_boxes": 9722, "kept": 1.0, "iou_mean": 1.0, "dscore_mean": 0.0001, "dscore_p95": 0.0, "dscore_max": 0.4385, "new": 0, "identical": "9718 / 9722"}
+llmdet_g4_bb_bf16      {"images_set_identical": "0 / 160", "ref_boxes": 9722, "kept": 0.9782, "iou_mean": 0.9911, "dscore_mean": 0.0093, "dscore_p95": 0.0235, "dscore_max": 0.7041, "new": 166, "identical": "0 / 9510"}
+llmdet_g4_bb_tf32      {"images_set_identical": "0 / 160", "ref_boxes": 9722, "kept": 0.9911, "iou_mean": 0.9972, "dscore_mean": 0.0035, "dscore_p95": 0.0087, "dscore_max": 0.5481, "new": 67, "identical": "4 / 9635"}
+llmdet_g4_pre          {"images_set_identical": "160 / 160", "ref_boxes": 9722, "kept": 1.0, "iou_mean": 1.0, "dscore_mean": 0.0001, "dscore_p95": 0.0, "dscore_max": 0.4385, "new": 0, "identical": "9718 / 9722"}
+
+=== yoloe: speed / resources (public proxy-3A, 160 images)
+variant                  ms/img  img/s    pre     fwd   post      util         W   CPU%  ded MB shr MB  rsv MB
+yoloe_1600                 47.9  20.87    2.6    40.0    2.5     58/74   198/226      0    2042     82    1734
+yoloe_1920                 65.4  15.29    3.5    55.6    3.2     65/80   209/242      0    2640     82    2334
+yoloe_b8                   48.9  20.47    2.0    43.0    1.9     67/84   224/262      0   10772     82   10464
+yoloe_fp16                 28.9  34.58    1.2    23.1    2.1     41/50   158/186    725    1188     82     880
+yoloe_ref                  39.3  25.43    1.2    27.0    8.6     45/66   159/206   None    1676     82    1370
+yoloe_t2                  161.6   6.19    8.1   134.2    8.6     70/77   210/227    785    1676     82    1370
+
+--- yoloe: per-class AP50 / R@P50 (public proxy; GT is sparse for pole and tree)
+variant                    barrier     bollard   cone_barr      person        pole      stairs        tree   two_wheel     vehicle   mAP50
+yoloe_1600              0.01/0.00   0.00/0.00   0.82/0.90   0.50/0.59   0.07/0.03   0.19/0.19   0.03/0.02   0.33/0.06   0.54/0.84    0.276
+yoloe_1920              0.01/0.00   0.03/0.01   0.78/0.87   0.42/0.22   0.08/0.02   0.15/0.12   0.02/0.00   0.25/0.06   0.48/0.65    0.247
+yoloe_b8                0.02/0.00   0.01/0.00   0.80/0.87   0.53/0.51   0.03/0.02   0.12/0.06   0.04/0.05   0.33/0.06   0.54/0.74    0.268
+yoloe_fp16              0.01/0.00   0.00/0.00   0.80/0.87   0.58/0.60   0.03/0.02   0.10/0.12   0.03/0.03   0.43/0.35   0.56/0.76    0.284
+yoloe_ref               0.01/0.00   0.00/0.00   0.80/0.87   0.57/0.61   0.03/0.02   0.10/0.12   0.03/0.03   0.43/0.35   0.56/0.76    0.283
+yoloe_t2                0.01/0.00   0.01/0.00   0.76/0.84   0.51/0.43   0.07/0.02   0.09/0.06   0.01/0.00   0.31/0.12   0.48/0.47    0.250
+--- yoloe: small-object recall at best F1 (n_small)
+yoloe_1600              0.00(  7)  0.00(125)  0.85( 69)  0.65( 23)  0.00( 24)   nan(  0)  0.00( 40)   nan(  0)  0.80( 45)
+yoloe_1920              0.14(  7)  0.07(125)  0.71( 69)  0.65( 23)  0.00( 24)   nan(  0)  0.00( 40)   nan(  0)  0.71( 45)
+yoloe_b8                0.00(  7)  0.00(125)  0.75( 69)  0.56( 23)  0.00( 24)   nan(  0)  0.00( 40)   nan(  0)  0.64( 45)
+yoloe_fp16              0.00(  7)  0.00(125)  0.81( 69)  0.56( 23)  0.00( 24)   nan(  0)  0.00( 40)   nan(  0)  0.64( 45)
+yoloe_ref               0.00(  7)  0.00(125)  0.81( 69)  0.56( 23)  0.00( 24)   nan(  0)  0.00( 40)   nan(  0)  0.64( 45)
+yoloe_t2                0.00(  7)  0.00(125)  0.74( 69)  0.52( 23)  0.04( 24)   nan(  0)  0.00( 40)   nan(  0)  0.44( 45)
+--- yoloe: agreement with yoloe_ref (reference boxes with score >= 0.2)
+yoloe_1600             {"images_set_identical": "2 / 160", "ref_boxes": 1225, "kept": 0.9167, "iou_mean": 0.9315, "dscore_mean": 0.0935, "dscore_p95": 0.2662, "dscore_max": 0.6831, "new": 122, "identical": "0 / 1123"}
+yoloe_1920             {"images_set_identical": "1 / 160", "ref_boxes": 1225, "kept": 0.8661, "iou_mean": 0.9118, "dscore_mean": 0.1238, "dscore_p95": 0.3433, "dscore_max": 0.7991, "new": 278, "identical": "0 / 1061"}
+yoloe_b8               {"images_set_identical": "2 / 160", "ref_boxes": 1225, "kept": 0.9755, "iou_mean": 0.971, "dscore_mean": 0.0427, "dscore_p95": 0.1548, "dscore_max": 0.6731, "new": 39, "identical": "3 / 1195"}
+yoloe_fp16             {"images_set_identical": "2 / 160", "ref_boxes": 1225, "kept": 0.9984, "iou_mean": 0.9832, "dscore_mean": 0.0013, "dscore_p95": 0.0037, "dscore_max": 0.0233, "new": 1, "identical": "0 / 1223"}
+yoloe_t2               {"images_set_identical": "2 / 160", "ref_boxes": 1225, "kept": 0.9927, "iou_mean": 0.9539, "dscore_mean": 0.0537, "dscore_p95": 0.288, "dscore_max": 0.6121, "new": 949, "identical": "705 / 1216"}
+
+=== Qwen classifier (377 public GT crops, frozen prompt and mapping)
+qwen_Qwen3-VL-2B-Instruct_b1     259.5 ms/crop  batch 1  util 29/33  W 97  CPU 1316  ded 4666 MB  shared 82 MB
+                               false_walk 0 / 223  dw_as_walk 0 / 71  readable_acc 1.0  abstain 0.911  unreadable_abst 34 / 36  veh_rej 116 / 116
+qwen_Qwen3-VL-2B-Instruct_b8      44.7 ms/crop  batch 8  util 50/46  W 140  CPU 563  ded 5616 MB  shared 82 MB
+                               false_walk 0 / 223  dw_as_walk 0 / 71  readable_acc 1.0  abstain 0.924  unreadable_abst 34 / 36  veh_rej 115 / 116
+qwen_Qwen3-VL-4B-Instruct_b1     199.8 ms/crop  batch 1  util 41/46  W 125  CPU 1505  ded 9356 MB  shared 82 MB
+                               false_walk 12 / 223  dw_as_walk 1 / 71  readable_acc 0.963  abstain 0.04  unreadable_abst 8 / 36  veh_rej 102 / 116
+qwen_Qwen3-VL-4B-Instruct_b8      48.6 ms/crop  batch 8  util 62/70  W 182  CPU 724  ded 10206 MB  shared 82 MB
+                               false_walk 13 / 223  dw_as_walk 1 / 71  readable_acc 0.958  abstain 0.04  unreadable_abst 6 / 36  veh_rej 101 / 116
+state agreement qwen_Qwen3-VL-2B-Instruct_b8 vs qwen_Qwen3-VL-2B-Instruct_b1: 372 / 377
+state agreement qwen_Qwen3-VL-4B-Instruct_b8 vs qwen_Qwen3-VL-4B-Instruct_b1: 371 / 377

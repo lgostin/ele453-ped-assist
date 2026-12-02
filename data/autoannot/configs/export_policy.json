@@ -1,0 +1,55 @@
+{
+ "note": "Per-class proposal policy for export_proposals.py (2026-12-02). Chosen from PUBLIC proxy-3A metrics only (runs/proxy3a/eval.json), never from our footage. YOLOE-26x is the primary bulk annotator; LLMDet-large is added where its proxy AP is clearly higher (vehicle 0.67 vs 0.56, stairs 0.22 vs 0.10). Classes with near-zero proxy AP for both teachers (pole, tree, bollard, barrier) are proposed only where both teachers agree (proxy: bollard precision 0.05 -> 0.31, pole 0.07 -> 0.13), so the reviewer is not flooded; most of those objects must be drawn by the reviewer. dog, trash_bin, fire_hydrant have no proxy labels: YOLOE only, default threshold.",
+ "default": {
+  "teachers": [
+   "yoloe-26x"
+  ],
+  "min_agree": 1
+ },
+ "classes": {
+  "vehicle": {
+   "teachers": [
+    "yoloe-26x",
+    "llmdet-large"
+   ],
+   "min_agree": 1
+  },
+  "stairs": {
+   "teachers": [
+    "yoloe-26x",
+    "llmdet-large"
+   ],
+   "min_agree": 1
+  },
+  "pole": {
+   "teachers": [
+    "yoloe-26x",
+    "llmdet-large"
+   ],
+   "min_agree": 2
+  },
+  "tree": {
+   "teachers": [
+    "yoloe-26x",
+    "llmdet-large"
+   ],
+   "min_agree": 2
+  },
+  "bollard": {
+   "teachers": [
+    "yoloe-26x",
+    "llmdet-large"
+   ],
+   "min_agree": 2
+  },
+  "barrier": {
+   "teachers": [
+    "yoloe-26x",
+    "llmdet-large"
+   ],
+   "min_agree": 2
+  }
+ },
+ "status": "PROVISIONAL proposal-generation configuration (accepted 2026-12-02). Not an annotation standard.",
+ "warning": "A class with min_agree 2 is SPARSELY proposed: missing proposals are NOT verified negatives, and an image is never fully annotated for any class until a person sets verified_all_classes. Pseudo-labels in candidates_unverified/ must not be used as exhaustive labels for masked or unmasked training."
+}

@@ -1,0 +1,6 @@
+{
+ "note": "Development vs held-out sessions per ele453-spatial docs/decisions/2026-12-01-evening-recordings-split.md and the spatial agent's protocol. Auto-annotation runs only on development sessions. Adding a session requires a person's decision.",
+ "development": ["20261130-151440", "20261130-185958", "20261201-171451", "20261201-173102", "20261201-173118"],
+ "held_out": ["20261201-074027", "20261201-075216", "20261201-152305", "20261201-173740", "20261201-173215", "20261201-173734"],
+ "held_out_prefixes": ["20261202-"]
+}
