@@ -67,6 +67,28 @@ touching the registered run.
 - peak reserved VRAM and whole-GPU VRAM;
 - job peak commit, system RAM, paging peak, disk GB written and CPU utilisation.
 
+## 2a. Revision (2026-12-01, Daniel): priorities and two separate passes
+
+**Order:**
+1. Batch scaling at 16, 24 and 32.
+2. GPU kernel execution and idle-time analysis.
+3. Training-step and validation throughput.
+4. Data loading and caching, only if the profile points there.
+
+**AMP-off (row 4):** optional, and run last if at all.
+
+**Two separate passes per batch, so that instrumentation does not lower the measured throughput:**
+- **Clean pass:**
+  - **What it times:** no per-batch CUDA synchronisation. Only the epoch, validation and checkpoint write are timed,
+    with one synchronisation each per epoch.
+  - **Data-loader wait:** the time the CPU blocks on the loader.
+  - **Counts:** these numbers are the throughput results.
+- **Profile pass (`--profile`):**
+  - **What it times:** synchronised timers for transfer, optimizer step and the whole step.
+  - **Kernel window:** a `torch.profiler` window over 20 batches, recording total GPU kernel time against wall time
+    (the GPU busy share, and so its idle share) and the 8 most expensive kernels.
+  - **Purpose:** it explains the clean numbers, but is never used as one.
+
 ## 3. Resource limits (unchanged)
 
 **Limits:**
@@ -103,10 +125,14 @@ Ultralytics accumulates gradients up to a nominal batch of 64:
 ## 5. Recommendation rule (fixed before measuring)
 
 **Pick the fastest stable configuration,** not the one with the highest utilisation:
-1. **Stable:** no guard intervention, no out-of-memory, whole-GPU VRAM at most 11 GB (the workstation rule, leaving
-   room for the desktop), job commit at most 80 % of the cap (38 GB), and no paging burst above the existing threshold.
+1. **Stable:** no guard intervention, no out-of-memory, and no paging burst above the existing threshold.
+   - **Hard limits** (unchanged): 13 GB VRAM and 48 GB commit.
+   - **Preferred targets** (revised by Daniel): whole-GPU VRAM at most **12 GB** and job commit at most **44 GB**.
+   - **Not disqualifying:** a configuration over a preferred target but within the hard limits is not ruled out. Its
+     margin to each target and limit, and the variation of VRAM and commit across training and validation, are
+     reported.
 2. **Fast:** among the stable configurations, take the **smallest batch whose whole-epoch time (training, validation
-   and checkpoint) is within 5 % of the fastest**.
+   and checkpoint) is within 5 % of the fastest**, from the clean pass.
 3. **Batch 24:** recommend it only if it beats both 16 and 32 by more than 5 %, because it alone changes the effective
    optimisation (§4).
 4. **Recording:** the recommendation, with the measured numbers, goes to `results/workstation/throughput_v2/`, and

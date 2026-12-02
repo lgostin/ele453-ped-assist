@@ -80,10 +80,34 @@ def run_one(a):
         setattr(tr, name, timed)
 
     def train_start(tr):
-        timer(tr, "preprocess_batch", "pre")            # CPU -> GPU copy and normalisation
-        timer(tr, "optimizer_step", "opt")              # unscale, clip, optimizer and EMA update
-        timer(tr, "validate", "val")
+        # Per-batch synchronised timers slow training down, so they run only in the separate --profile pass
+        if a.profile:
+            timer(tr, "preprocess_batch", "pre")        # CPU -> GPU copy and normalisation
+            timer(tr, "optimizer_step", "opt")          # unscale, clip, optimizer and EMA update
+        timer(tr, "validate", "val")                    # one synchronisation per epoch: negligible
         timer(tr, "save_model", "save")                 # checkpoint serialisation
+
+    def kernel_window(tr):
+        # torch.profiler over batches 15-34 of the measured epoch: GPU kernel time against wall time
+        if not (a.profile and measuring(tr)):
+            return
+        k = len(rec["step"])
+        if k == 15:
+            torch.cuda.synchronize()
+            t["prof_start"] = time.perf_counter()
+            t["prof"] = torch.profiler.profile(activities=[torch.profiler.ProfilerActivity.CPU, torch.profiler.ProfilerActivity.CUDA])
+            t["prof"].__enter__()
+        elif k == 35 and "prof" in t:
+            torch.cuda.synchronize()
+            wall = time.perf_counter() - t["prof_start"]
+            t["prof"].__exit__(None, None, None)
+            events = [e for e in t["prof"].key_averages() if e.device_type.name == "CUDA"]
+            kernel_us = sum(e.self_device_time_total for e in events)
+            top = sorted(events, key=lambda e: -e.self_device_time_total)[:8]
+            rec["kernels"] = {"batches": 20, "wall_ms": round(1000 * wall, 1), "gpu_kernel_ms": round(kernel_us / 1000, 1),
+                              "gpu_busy_share": round(kernel_us / 1e6 / wall, 3),
+                              "top": [{"name": e.key[:80], "ms": round(e.self_device_time_total / 1000, 1), "calls": e.count} for e in top]}
+            del t["prof"]
 
     def epoch_start(tr):
         if measuring(tr):
@@ -97,10 +121,12 @@ def run_one(a):
             rec["wait"].append(t["batch"] - t["last"])
 
     def batch_end(tr):
-        torch.cuda.synchronize()
+        if a.profile:
+            torch.cuda.synchronize()
         t["last"] = time.perf_counter()
         if measuring(tr):
             rec["step"].append(t["last"] - t["batch"])
+            kernel_window(tr)
 
     def epoch_end(tr):
         if not measuring(tr):
@@ -116,12 +142,15 @@ def run_one(a):
         wait, opt, pre, step = rec.pop("wait"), rec.pop("opt"), rec.pop("pre"), rec.pop("step")
         power = rec.pop("power")
         # An optimizer step happens only every `accumulate` batches: spread its time over the batches
-        opt_per_batch = sum(opt) / len(step) if step else None
+        opt_per_batch = sum(opt) / len(step) if (step and opt) else None
+        if not a.profile:            # clean pass: CPU-side step times are not GPU times without synchronisation
+            step, pre = [], []
         rec.update(images=n, epoch_s=round(seconds, 2), img_per_s=round(n / seconds, 1),
                    loader_img_per_s=round(n / loader_s, 1), wait_share=round(sum(wait) / seconds, 3),
                    wait_ms=ms(wait), wait_ms_mean=round(1000 * statistics.mean(wait), 2), pre_ms=ms(pre),
                    step_ms=ms(step), opt_ms_per_step=ms(opt), opt_ms_per_batch=round(1000 * opt_per_batch, 2) if step else None,
-                   fwd_bwd_ms_est=round(1000 * (statistics.median(step) - statistics.median(pre) - opt_per_batch), 2) if step else None,
+                   fwd_bwd_ms_est=round(1000 * (statistics.median(step) - statistics.median(pre) - opt_per_batch), 2) if (step and opt) else None,
+                   profiled=a.profile,
                    optimizer_steps=len(opt), accumulate=tr.accumulate,
                    gpu_util_mean=round(statistics.mean(rec["gpu"]), 1), gpu_util_median=statistics.median(rec.pop("gpu")),
                    power_w_mean=round(statistics.mean(power), 1) if power else None, batch_used=tr.batch_size,
@@ -152,13 +181,13 @@ def sweep(a):
     rows = []
     for b, w, pf, pin, mos, cache, amp in itertools.product(a.batch, a.workers, a.prefetch, a.pin_memory, a.mosaic,
                                                             a.cache, a.amp):
-        tag = f"b{b}_w{w}_pf{pf}_pin{pin}_m{mos}_c{cache}_amp{amp}_{a.imgsz}"
+        tag = f"b{b}_w{w}_pf{pf}_pin{pin}_m{mos}_c{cache}_amp{amp}_{a.imgsz}" + ("_prof" if a.profile else "")
         log = a.out / f"{tag}_resources.csv"
         one = [sys.executable, str(Path(__file__).resolve()), "--one", "--tag", tag, "--data", str(a.data),
                "--model", str(a.model), "--imgsz", str(a.imgsz), "--epochs", str(a.epochs), "--fraction",
                str(a.fraction), "--max-vram-mb", str(a.max_vram_mb), "--out", str(a.out), "--batch", str(b),
                "--workers", str(w), "--prefetch", str(pf), "--pin-memory", str(pin), "--mosaic", str(mos),
-               "--cache", cache, "--amp", str(amp)] + (["--val"] if a.val else [])
+               "--cache", cache, "--amp", str(amp)] + (["--val"] if a.val else []) + (["--profile"] if a.profile else [])
         monitor = None
         if a.guard_cap:   # the mandatory Job Object guard, with paging / disk / GPU-power records beside each job
             cmd = [sys.executable, "scripts/guarded_run.py", "--job-mem-gb", str(a.guard_cap), "--gpu", "--log", str(log), "--"] + one
@@ -214,6 +243,9 @@ def main():
     ap.add_argument("--amp", type=int, nargs="+", default=[1], choices=[0, 1])
     ap.add_argument("--val", action="store_true", help="validate and save each epoch; time both in the measured epoch")
     ap.add_argument("--guard-cap", type=float, help="run each configuration under scripts/guarded_run.py with this cap (GB)")
+    ap.add_argument("--profile", action="store_true",
+                    help="instrumented pass: synchronised per-batch timers and a torch.profiler window (slower; "
+                         "use a separate pass without it for throughput)")
     ap.add_argument("--out", type=Path, default=REPO_ROOT / "artifacts" / "runs" / "throughput")
     ap.add_argument("--one", action="store_true", help=argparse.SUPPRESS)
     ap.add_argument("--tag", help=argparse.SUPPRESS)
