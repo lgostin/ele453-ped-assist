@@ -1,0 +1,235 @@
+[
+  {
+    "folder": "log",
+    "meta": {
+      "arguments": [
+        "-demo",
+        "-pipeline-log",
+        "-pipeline-seconds",
+        "60"
+      ],
+      "camera_video_format": "1920x1440@30",
+      "device_model": "iPhone15,2",
+      "finished": false,
+      "force_crossing": false,
+      "lidar_every": 1,
+      "load_ms": {},
+      "models": {
+        "model1_lraspp_512": "available",
+        "model2_yolov8s_480x640": "available",
+        "model3a_e7_736x960": "available",
+        "model3b_e3_480x640": "available"
+      },
+      "os_version": "27.2.1"
+    },
+    "warmup_s": 5.0,
+    "span_s": 54.3,
+    "models": {
+      "lidar": {
+        "outcomes": {
+          "ran": 681,
+          "skipped": 933
+        },
+        "every_frames": 1,
+        "nominal_hz": 30.0,
+        "actual_hz": 29.72,
+        "delayed_runs": 1,
+        "delayed_fraction": 0.0006,
+        "delay_frames": {
+          "p50": 1.0,
+          "p95": 1.0,
+          "max": 1.0,
+          "mean": 1.0
+        },
+        "capture_to_result_ms": {
+          "p50": 64.18,
+          "p95": 87.83,
+          "max": 145.3,
+          "mean": 59.05
+        },
+        "inference_ms": {
+          "p50": 0.27,
+          "p95": 1.74,
+          "max": 10.36,
+          "mean": 0.69
+        },
+        "total_ms": {
+          "p50": 0.27,
+          "p95": 1.74,
+          "max": 10.36,
+          "mean": 0.69
+        }
+      },
+      "model1_lraspp_512": {
+        "outcomes": {
+          "completed": 174
+        },
+        "every_frames": 10,
+        "nominal_hz": 3.0,
+        "actual_hz": 3.2,
+        "delayed_runs": 0,
+        "delayed_fraction": 0.0,
+        "delay_frames": {},
+        "capture_to_result_ms": {
+          "p50": 84.55,
+          "p95": 96.26,
+          "max": 134.91,
+          "mean": 77.79
+        },
+        "inference_ms": {
+          "p50": 3.85,
+          "p95": 5.34,
+          "max": 18.69,
+          "mean": 3.99
+        },
+        "total_ms": {
+          "p50": 10.89,
+          "p95": 13.23,
+          "max": 37.2,
+          "mean": 11.01
+        }
+      },
+      "model2_yolov8s_480x640": {
+        "outcomes": {
+          "completed": 94
+        },
+        "every_frames": 30,
+        "nominal_hz": 1.0,
+        "actual_hz": 1.73,
+        "delayed_runs": 2,
+        "delayed_fraction": 0.0213,
+        "delay_frames": {
+          "p50": 17.5,
+          "p95": 17.95,
+          "max": 18.0,
+          "mean": 17.5
+        },
+        "capture_to_result_ms": {
+          "p50": 73.56,
+          "p95": 92.15,
+          "max": 95.37,
+          "mean": 71.76
+        },
+        "inference_ms": {
+          "p50": 6.66,
+          "p95": 7.94,
+          "max": 8.21,
+          "mean": 6.67
+        },
+        "total_ms": {
+          "p50": 9.35,
+          "p95": 11.35,
+          "max": 14.24,
+          "mean": 9.35
+        }
+      },
+      "model3a_e7_736x960": {
+        "outcomes": {
+          "completed": 808
+        },
+        "every_frames": 2,
+        "nominal_hz": 15.0,
+        "actual_hz": 14.88,
+        "delayed_runs": 0,
+        "delayed_fraction": 0.0,
+        "delay_frames": {},
+        "capture_to_result_ms": {
+          "p50": 74.77,
+          "p95": 78.72,
+          "max": 109.87,
+          "mean": 62.26
+        },
+        "inference_ms": {
+          "p50": 10.22,
+          "p95": 12.56,
+          "max": 21.92,
+          "mean": 10.47
+        },
+        "total_ms": {
+          "p50": 13.46,
+          "p95": 16.4,
+          "max": 32.35,
+          "mean": 13.72
+        }
+      },
+      "model3b_e3_480x640": {
+        "outcomes": {
+          "completed": 270
+        },
+        "every_frames": 6,
+        "nominal_hz": 5.0,
+        "actual_hz": 4.97,
+        "delayed_runs": 0,
+        "delayed_fraction": 0.0,
+        "delay_frames": {},
+        "capture_to_result_ms": {
+          "p50": 70.63,
+          "p95": 85.17,
+          "max": 88.18,
+          "mean": 68.52
+        },
+        "inference_ms": {
+          "p50": 4.42,
+          "p95": 5.77,
+          "max": 7.91,
+          "mean": 4.63
+        },
+        "total_ms": {
+          "p50": 6.19,
+          "p95": 7.85,
+          "max": 10.65,
+          "mean": 6.34
+        }
+      }
+    },
+    "frames": {
+      "processed": 1629,
+      "worker_busy_fraction": 0.314,
+      "capture_to_done_ms": {
+        "p50": 64.24,
+        "p95": 87.98,
+        "max": 145.38,
+        "mean": 59.22
+      },
+      "work_ms": {
+        "p50": 12.25,
+        "p95": 27.49,
+        "max": 80.31,
+        "mean": 10.48
+      }
+    },
+    "samples": {
+      "camera_delivery_hz": 30.0,
+      "camera_longest_stall_s": 0.0,
+      "camera_fps_display": {
+        "p5": 30.0,
+        "p50": 30.0,
+        "max": 30.0,
+        "mean": 30.0
+      },
+      "arkit_missed_during": 0,
+      "worker_skipped_during": 1,
+      "camera_frames_during": 1605,
+      "footprint_mb": {
+        "p50": 322.6,
+        "p95": 344.46,
+        "max": 361.8,
+        "mean": 323.52
+      },
+      "available_mb_min": 2710.2,
+      "thermal_fraction": {
+        "nominal": 1.0
+      },
+      "thermal_first_last": [
+        "nominal",
+        "nominal"
+      ],
+      "crossing_fraction": 0.111,
+      "battery_first_last": [
+        0.8,
+        0.8
+      ],
+      "charging": true
+    }
+  }
+]

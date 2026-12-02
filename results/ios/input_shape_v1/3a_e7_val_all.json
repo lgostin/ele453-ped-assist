@@ -1,0 +1,120 @@
+{
+ "weights_id": "model3a_e7_960",
+ "images": 2259,
+ "image_source": "val_all.txt",
+ "conf": 0.25,
+ "nms_iou": 0.7,
+ "variants": {
+  "torch_rect": {
+   "mAP50": 0.653,
+   "per_class_AP50": {
+    "person": 0.7269,
+    "two_wheeler": 0.6299,
+    "vehicle": 0.7582,
+    "dog": 0.5017,
+    "pole": 0.6224,
+    "bollard": 0.8165,
+    "cone_barrel": 0.7945,
+    "barrier": 0.6202,
+    "stairs": 0.4291,
+    "trash_bin": 0.6562,
+    "fire_hydrant": 0.6307,
+    "tree": 0.6493
+   },
+   "boxes": 17386,
+   "precision_at_0.25": 0.6361,
+   "recall_at_0.25": 0.7156,
+   "detections_at_0.25": 19560
+  },
+  "torch_square": {
+   "mAP50": 0.6552,
+   "per_class_AP50": {
+    "person": 0.7282,
+    "two_wheeler": 0.6364,
+    "vehicle": 0.7555,
+    "dog": 0.5228,
+    "pole": 0.6186,
+    "bollard": 0.8185,
+    "cone_barrel": 0.7902,
+    "barrier": 0.6146,
+    "stairs": 0.4392,
+    "trash_bin": 0.6542,
+    "fire_hydrant": 0.6355,
+    "tree": 0.6483
+   },
+   "boxes": 17386,
+   "precision_at_0.25": 0.6355,
+   "recall_at_0.25": 0.7157,
+   "detections_at_0.25": 19579,
+   "agreement_with_torch_rect": {
+    "boxes_a": 19560,
+    "boxes_b": 19579,
+    "matched": 18055,
+    "class_agreement": 0.9963445029077818,
+    "mean_iou": 0.9444012901697266,
+    "p05_iou": 0.8347710141114049,
+    "min_iou": 0.5013121393170508,
+    "mean_dconf": 0.049954664321359726,
+    "p95_dconf": 0.19809311628341675,
+    "max_dconf": 0.9236952066421509,
+    "threshold_crossings": 3174,
+    "no_counterpart": 23,
+    "images_with_different_reports": 1359
+   }
+  },
+  "coreml:model3a_e7_960": {
+   "mAP50": 0.6543,
+   "per_class_AP50": {
+    "person": 0.727,
+    "two_wheeler": 0.6341,
+    "vehicle": 0.7545,
+    "dog": 0.5238,
+    "pole": 0.6177,
+    "bollard": 0.8173,
+    "cone_barrel": 0.7881,
+    "barrier": 0.6165,
+    "stairs": 0.4382,
+    "trash_bin": 0.6534,
+    "fire_hydrant": 0.6317,
+    "tree": 0.6498
+   },
+   "boxes": 17386,
+   "precision_at_0.25": 0.6318,
+   "recall_at_0.25": 0.7175,
+   "detections_at_0.25": 19743,
+   "agreement_with_torch_rect": {
+    "boxes_a": 19560,
+    "boxes_b": 19743,
+    "matched": 18087,
+    "class_agreement": 0.9955216453806601,
+    "mean_iou": 0.9388132170030586,
+    "p05_iou": 0.8297006690580395,
+    "min_iou": 0.5113100197813935,
+    "mean_dconf": 0.05062518642215714,
+    "p95_dconf": 0.20066881030797956,
+    "max_dconf": 0.9243366122245789,
+    "threshold_crossings": 3232,
+    "no_counterpart": 24,
+    "images_with_different_reports": 1368
+   }
+  }
+ },
+ "paired_bootstrap_mAP50": {
+  "torch_square minus torch_rect": {
+   "diff": 0.0022,
+   "ci95": [
+    -0.0032,
+    0.0068
+   ],
+   "resamples": 1000
+  },
+  "coreml:model3a_e7_960 minus torch_rect": {
+   "diff": 0.0014,
+   "ci95": [
+    -0.0039,
+    0.0062
+   ],
+   "resamples": 1000
+  }
+ }
+}

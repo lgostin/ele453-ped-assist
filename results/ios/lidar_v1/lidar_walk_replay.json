@@ -1,0 +1,26 @@
+{
+  "20261130-151440" : {
+    "first_difference" : "none",
+    "frames" : 5054,
+    "geometry_ms_simulator" : {
+      "max" : 21.350916678784415,
+      "mean" : 10.417736446409187,
+      "p95" : 13.670291664311662
+    },
+    "identical" : 5054,
+    "no_evidence" : 426,
+    "observations" : 37
+  },
+  "20261130-185958" : {
+    "first_difference" : "none",
+    "frames" : 3523,
+    "geometry_ms_simulator" : {
+      "max" : 29.023249982856214,
+      "mean" : 11.642878358512405,
+      "p95" : 16.088958334876224
+    },
+    "identical" : 3523,
+    "no_evidence" : 158,
+    "observations" : 130
+  }
+}

@@ -56,3 +56,6 @@ xcuserdata/
 *.xcuserstate
 *.ipa
 *.dSYM/
+# per-developer signing (team id, bundle id) and the macOS Core ML conversion venv
+deployment/ios/Config/Signing.local.xcconfig
+.venv-coreml/

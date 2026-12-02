@@ -1,0 +1,79 @@
+{
+ "weights_id": "model3b_e3_epoch70",
+ "images": 56,
+ "image_source": "val_walkscapes_portrait_3x4_local.txt",
+ "conf": 0.25,
+ "nms_iou": 0.5,
+ "variants": {
+  "torch_rect": {
+   "boxes": 0,
+   "detections_at_0.25": 1,
+   "images_with_detection_at_0.25": 1,
+   "images": 56
+  },
+  "torch_square": {
+   "boxes": 0,
+   "detections_at_0.25": 1,
+   "images_with_detection_at_0.25": 1,
+   "images": 56,
+   "agreement_with_torch_rect": {
+    "boxes_a": 1,
+    "boxes_b": 1,
+    "matched": 1,
+    "class_agreement": 1.0,
+    "mean_iou": 0.9825296790209472,
+    "p05_iou": 0.9825296790209472,
+    "min_iou": 0.9825296790209472,
+    "mean_dconf": 0.2682799994945526,
+    "p95_dconf": 0.2682799994945526,
+    "max_dconf": 0.2682799994945526,
+    "threshold_crossings": 0,
+    "no_counterpart": 0,
+    "images_with_different_reports": 0
+   }
+  },
+  "coreml:model3b_e3_epoch70": {
+   "boxes": 0,
+   "detections_at_0.25": 1,
+   "images_with_detection_at_0.25": 1,
+   "images": 56,
+   "agreement_with_torch_rect": {
+    "boxes_a": 1,
+    "boxes_b": 1,
+    "matched": 1,
+    "class_agreement": 1.0,
+    "mean_iou": 0.9819145399571232,
+    "p05_iou": 0.9819145399571232,
+    "min_iou": 0.9819145399571232,
+    "mean_dconf": 0.25141018629074097,
+    "p95_dconf": 0.25141018629074097,
+    "max_dconf": 0.25141018629074097,
+    "threshold_crossings": 0,
+    "no_counterpart": 0,
+    "images_with_different_reports": 0
+   }
+  },
+  "coreml:model3b_e3_480x640": {
+   "boxes": 0,
+   "detections_at_0.25": 1,
+   "images_with_detection_at_0.25": 1,
+   "images": 56,
+   "agreement_with_torch_rect": {
+    "boxes_a": 1,
+    "boxes_b": 1,
+    "matched": 1,
+    "class_agreement": 1.0,
+    "mean_iou": 0.9997279018957618,
+    "p05_iou": 0.9997279018957618,
+    "min_iou": 0.9997279018957618,
+    "mean_dconf": 0.004339873790740967,
+    "p95_dconf": 0.004339873790740967,
+    "max_dconf": 0.004339873790740967,
+    "threshold_crossings": 0,
+    "no_counterpart": 0,
+    "images_with_different_reports": 0
+   }
+  }
+ },
+ "paired_bootstrap_mAP50": {}
+}

@@ -1,0 +1,454 @@
+{
+ "source": "ped_assist/alerts/hazard_announcements.py (deployment/ios/make_hazard_fixture.py)",
+ "scenarios": {
+  "all_gates_off": {
+   "gates": [],
+   "frames": [
+    {
+     "t": 0.0,
+     "hazards": [
+      {
+       "track_id": "lidar:1",
+       "source": "lidar",
+       "cls": "elevation_drop",
+       "newly_eligible": true
+      },
+      {
+       "track_id": "3a:1",
+       "source": "3a",
+       "cls": "pole",
+       "newly_eligible": true
+      }
+     ],
+     "spoken": [],
+     "silent": [
+      {
+       "track_id": "lidar:1",
+       "reason": "gate off"
+      },
+      {
+       "track_id": "3a:1",
+       "reason": "gate off"
+      }
+     ]
+    }
+   ]
+  },
+  "drop_once_per_track": {
+   "gates": [
+    "lidar-level-change"
+   ],
+   "frames": [
+    {
+     "t": 0.0,
+     "hazards": [
+      {
+       "track_id": "lidar:1",
+       "source": "lidar",
+       "cls": "elevation_drop",
+       "newly_eligible": true
+      }
+     ],
+     "spoken": [
+      {
+       "t": 0.0,
+       "priority": 1,
+       "message": "Drop ahead",
+       "key": "level_drop",
+       "track_id": "lidar:1",
+       "reason": ""
+      }
+     ],
+     "silent": []
+    },
+    {
+     "t": 0.1,
+     "hazards": [
+      {
+       "track_id": "lidar:1",
+       "source": "lidar",
+       "cls": "elevation_drop",
+       "newly_eligible": false
+      }
+     ],
+     "spoken": [],
+     "silent": []
+    },
+    {
+     "t": 5.0,
+     "hazards": [
+      {
+       "track_id": "lidar:1",
+       "source": "lidar",
+       "cls": "elevation_drop",
+       "newly_eligible": true
+      }
+     ],
+     "spoken": [],
+     "silent": []
+    }
+   ]
+  },
+  "drop_cooldown_4s": {
+   "gates": [
+    "lidar-level-change"
+   ],
+   "frames": [
+    {
+     "t": 0.0,
+     "hazards": [
+      {
+       "track_id": "lidar:1",
+       "source": "lidar",
+       "cls": "elevation_drop",
+       "newly_eligible": true
+      }
+     ],
+     "spoken": [
+      {
+       "t": 0.0,
+       "priority": 1,
+       "message": "Drop ahead",
+       "key": "level_drop",
+       "track_id": "lidar:1",
+       "reason": ""
+      }
+     ],
+     "silent": []
+    },
+    {
+     "t": 2.0,
+     "hazards": [
+      {
+       "track_id": "lidar:2",
+       "source": "lidar",
+       "cls": "elevation_drop",
+       "newly_eligible": true
+      }
+     ],
+     "spoken": [],
+     "silent": [
+      {
+       "track_id": "lidar:2",
+       "reason": "cooldown"
+      }
+     ]
+    },
+    {
+     "t": 4.0,
+     "hazards": [
+      {
+       "track_id": "lidar:3",
+       "source": "lidar",
+       "cls": "elevation_drop",
+       "newly_eligible": true
+      }
+     ],
+     "spoken": [
+      {
+       "t": 4.0,
+       "priority": 1,
+       "message": "Drop ahead",
+       "key": "level_drop",
+       "track_id": "lidar:3",
+       "reason": ""
+      }
+     ],
+     "silent": []
+    }
+   ]
+  },
+  "rise_has_its_own_cooldown": {
+   "gates": [
+    "lidar-level-change"
+   ],
+   "frames": [
+    {
+     "t": 0.0,
+     "hazards": [
+      {
+       "track_id": "lidar:1",
+       "source": "lidar",
+       "cls": "elevation_drop",
+       "newly_eligible": true
+      }
+     ],
+     "spoken": [
+      {
+       "t": 0.0,
+       "priority": 1,
+       "message": "Drop ahead",
+       "key": "level_drop",
+       "track_id": "lidar:1",
+       "reason": ""
+      }
+     ],
+     "silent": []
+    },
+    {
+     "t": 1.0,
+     "hazards": [
+      {
+       "track_id": "lidar:2",
+       "source": "lidar",
+       "cls": "elevation_rise",
+       "newly_eligible": true
+      }
+     ],
+     "spoken": [
+      {
+       "t": 1.0,
+       "priority": 1,
+       "message": "Raised surface ahead",
+       "key": "level_rise",
+       "track_id": "lidar:2",
+       "reason": ""
+      }
+     ],
+     "silent": []
+    }
+   ]
+  },
+  "pole_cooldown_8s": {
+   "gates": [
+    "model3a-obstacles"
+   ],
+   "frames": [
+    {
+     "t": 0.0,
+     "hazards": [
+      {
+       "track_id": "3a:1",
+       "source": "3a",
+       "cls": "pole",
+       "newly_eligible": true
+      }
+     ],
+     "spoken": [
+      {
+       "t": 0.0,
+       "priority": 3,
+       "message": "Pole ahead",
+       "key": "pole",
+       "track_id": "3a:1",
+       "reason": ""
+      }
+     ],
+     "silent": []
+    },
+    {
+     "t": 7.9,
+     "hazards": [
+      {
+       "track_id": "3a:2",
+       "source": "3a",
+       "cls": "pole",
+       "newly_eligible": true
+      }
+     ],
+     "spoken": [],
+     "silent": [
+      {
+       "track_id": "3a:2",
+       "reason": "cooldown"
+      }
+     ]
+    },
+    {
+     "t": 8.0,
+     "hazards": [
+      {
+       "track_id": "3a:3",
+       "source": "3a",
+       "cls": "pole",
+       "newly_eligible": true
+      }
+     ],
+     "spoken": [
+      {
+       "t": 8.0,
+       "priority": 3,
+       "message": "Pole ahead",
+       "key": "pole",
+       "track_id": "3a:3",
+       "reason": ""
+      }
+     ],
+     "silent": []
+    }
+   ]
+  },
+  "only_selected_classes": {
+   "gates": [
+    "lidar-level-change",
+    "model3a-obstacles",
+    "model3b-surface-damage"
+   ],
+   "frames": [
+    {
+     "t": 0.0,
+     "hazards": [
+      {
+       "track_id": "3a:1",
+       "source": "3a",
+       "cls": "bollard",
+       "newly_eligible": true
+      },
+      {
+       "track_id": "3a:2",
+       "source": "3a",
+       "cls": "stairs",
+       "newly_eligible": true
+      },
+      {
+       "track_id": "3a:3",
+       "source": "3a",
+       "cls": "tree",
+       "newly_eligible": true
+      },
+      {
+       "track_id": "3b:1",
+       "source": "3b",
+       "cls": "surface_damage",
+       "newly_eligible": true
+      },
+      {
+       "track_id": "3a:4",
+       "source": "3a",
+       "cls": "pole",
+       "newly_eligible": true
+      },
+      {
+       "track_id": "lidar:1",
+       "source": "lidar",
+       "cls": "elevation_rise",
+       "newly_eligible": true
+      }
+     ],
+     "spoken": [
+      {
+       "t": 0.0,
+       "priority": 3,
+       "message": "Pole ahead",
+       "key": "pole",
+       "track_id": "3a:4",
+       "reason": ""
+      },
+      {
+       "t": 0.0,
+       "priority": 1,
+       "message": "Raised surface ahead",
+       "key": "level_rise",
+       "track_id": "lidar:1",
+       "reason": ""
+      }
+     ],
+     "silent": [
+      {
+       "track_id": "3a:1",
+       "reason": "class not selected for speech"
+      },
+      {
+       "track_id": "3a:2",
+       "reason": "class not selected for speech"
+      },
+      {
+       "track_id": "3a:3",
+       "reason": "class not selected for speech"
+      },
+      {
+       "track_id": "3b:1",
+       "reason": "class not selected for speech"
+      }
+     ]
+    }
+   ]
+  },
+  "gates_are_independent": {
+   "gates": [
+    "lidar-level-change"
+   ],
+   "frames": [
+    {
+     "t": 0.0,
+     "hazards": [
+      {
+       "track_id": "3a:1",
+       "source": "3a",
+       "cls": "pole",
+       "newly_eligible": true
+      },
+      {
+       "track_id": "lidar:1",
+       "source": "lidar",
+       "cls": "elevation_drop",
+       "newly_eligible": true
+      }
+     ],
+     "spoken": [
+      {
+       "t": 0.0,
+       "priority": 1,
+       "message": "Drop ahead",
+       "key": "level_drop",
+       "track_id": "lidar:1",
+       "reason": ""
+      }
+     ],
+     "silent": [
+      {
+       "track_id": "3a:1",
+       "reason": "gate off"
+      }
+     ]
+    },
+    {
+     "t": 10.0,
+     "hazards": [
+      {
+       "track_id": "3a:2",
+       "source": "3a",
+       "cls": "pole",
+       "newly_eligible": true
+      }
+     ],
+     "spoken": [],
+     "silent": [
+      {
+       "track_id": "3a:2",
+       "reason": "gate off"
+      }
+     ]
+    }
+   ]
+  },
+  "not_eligible_never_spoken": {
+   "gates": [
+    "lidar-level-change",
+    "model3a-obstacles",
+    "model3b-surface-damage"
+   ],
+   "frames": [
+    {
+     "t": 0.0,
+     "hazards": [
+      {
+       "track_id": "lidar:1",
+       "source": "lidar",
+       "cls": "elevation_drop",
+       "newly_eligible": false
+      },
+      {
+       "track_id": "3a:1",
+       "source": "3a",
+       "cls": "pole",
+       "newly_eligible": false
+      }
+     ],
+     "spoken": [],
+     "silent": []
+    }
+   ]
+  }
+ }
+}

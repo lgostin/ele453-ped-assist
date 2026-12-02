@@ -1,0 +1,2775 @@
+{
+ "device_model": "iPhone17,1",
+ "os_version": "27.0.1",
+ "camera_video_format": "1920x1440@30",
+ "aborted": null,
+ "segments": [
+  {
+   "index": 0,
+   "label": "model3a_e7_960 [all]",
+   "compute_units": "all",
+   "depth": true,
+   "record": false,
+   "duration_s": 15,
+   "errors": {},
+   "models": {
+    "model3a_e7_960": {
+     "load_ms": 741.3,
+     "first_inference_ms": 42.6,
+     "pre_ms": {
+      "mean": 5.98,
+      "median": 5.91,
+      "p95": 7.75,
+      "p99": 8.79,
+      "n": 356
+     },
+     "infer_ms": {
+      "mean": 26.53,
+      "median": 26.16,
+      "p95": 32.44,
+      "p99": 33.7,
+      "n": 356
+     },
+     "post_ms": {
+      "mean": 0.02,
+      "median": 0.01,
+      "p95": 0.02,
+      "p99": 0.06,
+      "n": 356
+     },
+     "compute_ms": {
+      "mean": 32.53,
+      "median": 32.28,
+      "p95": 38.87,
+      "p99": 39.61,
+      "n": 356
+     },
+     "capture_to_start_ms": {
+      "mean": 64.95,
+      "median": 63.6,
+      "p95": 73.68,
+      "p99": 77.87,
+      "n": 356
+     },
+     "end_to_end_ms": {
+      "mean": 97.48,
+      "median": 97.07,
+      "p95": 107.14,
+      "p99": 111.08,
+      "n": 356
+     },
+     "rate_hz": 29.21,
+     "target_hz": 30.0,
+     "requested": 447,
+     "executed": 447,
+     "skipped": 0
+    }
+   },
+   "thermal": {
+    "first": "nominal",
+    "last": "nominal",
+    "worst": "nominal"
+   },
+   "footprint_mb": {
+    "median": 403.6,
+    "max": 423.0
+   },
+   "camera_fps_median": 30.0,
+   "arkit_missed": 8,
+   "battery": {
+    "start": 0.4,
+    "end": 0.4,
+    "charging": true
+   }
+  },
+  {
+   "index": 1,
+   "label": "model3a_e7_736x960 [all]",
+   "compute_units": "all",
+   "depth": true,
+   "record": false,
+   "duration_s": 15,
+   "errors": {},
+   "models": {
+    "model3a_e7_736x960": {
+     "load_ms": 714.7,
+     "first_inference_ms": 20.4,
+     "pre_ms": {
+      "mean": 7.36,
+      "median": 7.22,
+      "p95": 8.64,
+      "p99": 10.63,
+      "n": 365
+     },
+     "infer_ms": {
+      "mean": 18.5,
+      "median": 18.32,
+      "p95": 23.92,
+      "p99": 25.89,
+      "n": 365
+     },
+     "post_ms": {
+      "mean": 0.04,
+      "median": 0.02,
+      "p95": 0.04,
+      "p99": 0.41,
+      "n": 365
+     },
+     "compute_ms": {
+      "mean": 25.9,
+      "median": 25.72,
+      "p95": 31.46,
+      "p99": 33.24,
+      "n": 365
+     },
+     "capture_to_start_ms": {
+      "mean": 61.76,
+      "median": 61.69,
+      "p95": 61.96,
+      "p99": 62.96,
+      "n": 365
+     },
+     "end_to_end_ms": {
+      "mean": 87.67,
+      "median": 87.43,
+      "p95": 93.32,
+      "p99": 95.07,
+      "n": 365
+     },
+     "rate_hz": 29.79,
+     "target_hz": 30.0,
+     "requested": 457,
+     "executed": 457,
+     "skipped": 0
+    }
+   },
+   "thermal": {
+    "first": "nominal",
+    "last": "nominal",
+    "worst": "nominal"
+   },
+   "footprint_mb": {
+    "median": 376.9,
+    "max": 391.0
+   },
+   "camera_fps_median": 30.0,
+   "arkit_missed": 0,
+   "battery": {
+    "start": 0.4,
+    "end": 0.4,
+    "charging": true
+   }
+  },
+  {
+   "index": 2,
+   "label": "model3a_e7_736x960 [all]",
+   "compute_units": "all",
+   "depth": true,
+   "record": false,
+   "duration_s": 15,
+   "errors": {},
+   "models": {
+    "model3a_e7_736x960": {
+     "load_ms": 52.2,
+     "first_inference_ms": 24.7,
+     "pre_ms": {
+      "mean": 6.92,
+      "median": 6.59,
+      "p95": 8.74,
+      "p99": 9.42,
+      "n": 370
+     },
+     "infer_ms": {
+      "mean": 18.75,
+      "median": 18.19,
+      "p95": 25.08,
+      "p99": 27.32,
+      "n": 370
+     },
+     "post_ms": {
+      "mean": 0.03,
+      "median": 0.02,
+      "p95": 0.04,
+      "p99": 0.09,
+      "n": 370
+     },
+     "compute_ms": {
+      "mean": 25.69,
+      "median": 25.52,
+      "p95": 31.19,
+      "p99": 33.38,
+      "n": 370
+     },
+     "capture_to_start_ms": {
+      "mean": 61.96,
+      "median": 61.87,
+      "p95": 62.35,
+      "p99": 63.55,
+      "n": 370
+     },
+     "end_to_end_ms": {
+      "mean": 87.67,
+      "median": 87.49,
+      "p95": 93.06,
+      "p99": 95.37,
+      "n": 370
+     },
+     "rate_hz": 29.8,
+     "target_hz": 30.0,
+     "requested": 462,
+     "executed": 462,
+     "skipped": 0
+    }
+   },
+   "thermal": {
+    "first": "nominal",
+    "last": "nominal",
+    "worst": "nominal"
+   },
+   "footprint_mb": {
+    "median": 386.3,
+    "max": 388.8
+   },
+   "camera_fps_median": 30.0,
+   "arkit_missed": 0,
+   "battery": {
+    "start": 0.4,
+    "end": 0.4,
+    "charging": true
+   }
+  },
+  {
+   "index": 3,
+   "label": "model3a_e7_960 [all]",
+   "compute_units": "all",
+   "depth": true,
+   "record": false,
+   "duration_s": 15,
+   "errors": {},
+   "models": {
+    "model3a_e7_960": {
+     "load_ms": 55.5,
+     "first_inference_ms": 34.4,
+     "pre_ms": {
+      "mean": 5.77,
+      "median": 5.83,
+      "p95": 7.12,
+      "p99": 8.03,
+      "n": 369
+     },
+     "infer_ms": {
+      "mean": 25.54,
+      "median": 25.23,
+      "p95": 32.82,
+      "p99": 34.0,
+      "n": 369
+     },
+     "post_ms": {
+      "mean": 0.02,
+      "median": 0.02,
+      "p95": 0.03,
+      "p99": 0.05,
+      "n": 369
+     },
+     "compute_ms": {
+      "mean": 31.33,
+      "median": 31.46,
+      "p95": 38.67,
+      "p99": 39.99,
+      "n": 369
+     },
+     "capture_to_start_ms": {
+      "mean": 63.77,
+      "median": 62.28,
+      "p95": 68.55,
+      "p99": 75.67,
+      "n": 369
+     },
+     "end_to_end_ms": {
+      "mean": 95.1,
+      "median": 95.44,
+      "p95": 101.88,
+      "p99": 110.5,
+      "n": 369
+     },
+     "rate_hz": 29.74,
+     "target_hz": 30.0,
+     "requested": 461,
+     "executed": 461,
+     "skipped": 0
+    }
+   },
+   "thermal": {
+    "first": "nominal",
+    "last": "nominal",
+    "worst": "nominal"
+   },
+   "footprint_mb": {
+    "median": 402.5,
+    "max": 429.0
+   },
+   "camera_fps_median": 30.0,
+   "arkit_missed": 1,
+   "battery": {
+    "start": 0.4,
+    "end": 0.4,
+    "charging": true
+   }
+  },
+  {
+   "index": 4,
+   "label": "model3b_e3_epoch70 [all]",
+   "compute_units": "all",
+   "depth": true,
+   "record": false,
+   "duration_s": 15,
+   "errors": {},
+   "models": {
+    "model3b_e3_epoch70": {
+     "load_ms": 633.2,
+     "first_inference_ms": 9.3,
+     "pre_ms": {
+      "mean": 6.08,
+      "median": 6.01,
+      "p95": 7.39,
+      "p99": 8.04,
+      "n": 368
+     },
+     "infer_ms": {
+      "mean": 8.34,
+      "median": 8.2,
+      "p95": 10.27,
+      "p99": 11.36,
+      "n": 368
+     },
+     "post_ms": {
+      "mean": 0.03,
+      "median": 0.02,
+      "p95": 0.05,
+      "p99": 0.11,
+      "n": 368
+     },
+     "compute_ms": {
+      "mean": 14.45,
+      "median": 14.34,
+      "p95": 16.92,
+      "p99": 18.46,
+      "n": 368
+     },
+     "capture_to_start_ms": {
+      "mean": 62.32,
+      "median": 62.23,
+      "p95": 62.87,
+      "p99": 64.19,
+      "n": 368
+     },
+     "end_to_end_ms": {
+      "mean": 76.78,
+      "median": 76.57,
+      "p95": 79.41,
+      "p99": 80.92,
+      "n": 368
+     },
+     "rate_hz": 29.84,
+     "target_hz": 30.0,
+     "requested": 460,
+     "executed": 460,
+     "skipped": 0
+    }
+   },
+   "thermal": {
+    "first": "nominal",
+    "last": "nominal",
+    "worst": "nominal"
+   },
+   "footprint_mb": {
+    "median": 288.4,
+    "max": 299.8
+   },
+   "camera_fps_median": 30.0,
+   "arkit_missed": 0,
+   "battery": {
+    "start": 0.4,
+    "end": 0.4,
+    "charging": true
+   }
+  },
+  {
+   "index": 5,
+   "label": "model3b_e3_480x640 [all]",
+   "compute_units": "all",
+   "depth": true,
+   "record": false,
+   "duration_s": 15,
+   "errors": {},
+   "models": {
+    "model3b_e3_480x640": {
+     "load_ms": 646.6,
+     "first_inference_ms": 9.7,
+     "pre_ms": {
+      "mean": 5.97,
+      "median": 5.9,
+      "p95": 7.38,
+      "p99": 8.26,
+      "n": 368
+     },
+     "infer_ms": {
+      "mean": 9.06,
+      "median": 8.83,
+      "p95": 11.45,
+      "p99": 12.22,
+      "n": 368
+     },
+     "post_ms": {
+      "mean": 0.03,
+      "median": 0.02,
+      "p95": 0.04,
+      "p99": 0.17,
+      "n": 368
+     },
+     "compute_ms": {
+      "mean": 15.06,
+      "median": 14.66,
+      "p95": 17.84,
+      "p99": 18.6,
+      "n": 368
+     },
+     "capture_to_start_ms": {
+      "mean": 62.66,
+      "median": 62.45,
+      "p95": 64.02,
+      "p99": 65.57,
+      "n": 368
+     },
+     "end_to_end_ms": {
+      "mean": 77.73,
+      "median": 77.35,
+      "p95": 80.81,
+      "p99": 81.6,
+      "n": 368
+     },
+     "rate_hz": 29.82,
+     "target_hz": 30.0,
+     "requested": 460,
+     "executed": 460,
+     "skipped": 0
+    }
+   },
+   "thermal": {
+    "first": "nominal",
+    "last": "nominal",
+    "worst": "nominal"
+   },
+   "footprint_mb": {
+    "median": 304.0,
+    "max": 326.1
+   },
+   "camera_fps_median": 30.0,
+   "arkit_missed": 0,
+   "battery": {
+    "start": 0.4,
+    "end": 0.4,
+    "charging": true
+   }
+  },
+  {
+   "index": 6,
+   "label": "model3b_e3_480x640 [all]",
+   "compute_units": "all",
+   "depth": true,
+   "record": false,
+   "duration_s": 15,
+   "errors": {},
+   "models": {
+    "model3b_e3_480x640": {
+     "load_ms": 49.9,
+     "first_inference_ms": 12.5,
+     "pre_ms": {
+      "mean": 6.31,
+      "median": 6.04,
+      "p95": 7.88,
+      "p99": 9.42,
+      "n": 371
+     },
+     "infer_ms": {
+      "mean": 8.45,
+      "median": 8.38,
+      "p95": 10.38,
+      "p99": 11.77,
+      "n": 371
+     },
+     "post_ms": {
+      "mean": 0.03,
+      "median": 0.02,
+      "p95": 0.04,
+      "p99": 0.12,
+      "n": 371
+     },
+     "compute_ms": {
+      "mean": 14.78,
+      "median": 14.63,
+      "p95": 17.71,
+      "p99": 19.53,
+      "n": 371
+     },
+     "capture_to_start_ms": {
+      "mean": 62.85,
+      "median": 62.57,
+      "p95": 64.87,
+      "p99": 66.68,
+      "n": 371
+     },
+     "end_to_end_ms": {
+      "mean": 77.65,
+      "median": 77.3,
+      "p95": 81.81,
+      "p99": 83.49,
+      "n": 371
+     },
+     "rate_hz": 29.84,
+     "target_hz": 30.0,
+     "requested": 463,
+     "executed": 463,
+     "skipped": 0
+    }
+   },
+   "thermal": {
+    "first": "nominal",
+    "last": "nominal",
+    "worst": "nominal"
+   },
+   "footprint_mb": {
+    "median": 304.2,
+    "max": 306.2
+   },
+   "camera_fps_median": 30.0,
+   "arkit_missed": 0,
+   "battery": {
+    "start": 0.4,
+    "end": 0.4,
+    "charging": true
+   }
+  },
+  {
+   "index": 7,
+   "label": "model3b_e3_epoch70 [all]",
+   "compute_units": "all",
+   "depth": true,
+   "record": false,
+   "duration_s": 15,
+   "errors": {},
+   "models": {
+    "model3b_e3_epoch70": {
+     "load_ms": 51.6,
+     "first_inference_ms": 10.4,
+     "pre_ms": {
+      "mean": 6.73,
+      "median": 6.44,
+      "p95": 8.85,
+      "p99": 10.41,
+      "n": 371
+     },
+     "infer_ms": {
+      "mean": 7.74,
+      "median": 7.84,
+      "p95": 9.14,
+      "p99": 11.38,
+      "n": 371
+     },
+     "post_ms": {
+      "mean": 0.03,
+      "median": 0.02,
+      "p95": 0.04,
+      "p99": 0.05,
+      "n": 371
+     },
+     "compute_ms": {
+      "mean": 14.5,
+      "median": 14.26,
+      "p95": 16.95,
+      "p99": 18.53,
+      "n": 371
+     },
+     "capture_to_start_ms": {
+      "mean": 62.82,
+      "median": 62.72,
+      "p95": 63.46,
+      "p99": 64.41,
+      "n": 371
+     },
+     "end_to_end_ms": {
+      "mean": 77.33,
+      "median": 77.01,
+      "p95": 79.91,
+      "p99": 82.15,
+      "n": 371
+     },
+     "rate_hz": 29.84,
+     "target_hz": 30.0,
+     "requested": 463,
+     "executed": 463,
+     "skipped": 0
+    }
+   },
+   "thermal": {
+    "first": "nominal",
+    "last": "nominal",
+    "worst": "nominal"
+   },
+   "footprint_mb": {
+    "median": 290.1,
+    "max": 292.3
+   },
+   "camera_fps_median": 30.0,
+   "arkit_missed": 0,
+   "battery": {
+    "start": 0.4,
+    "end": 0.4,
+    "charging": true
+   }
+  },
+  {
+   "index": 8,
+   "label": "model3a_e7_960 [cpuAndNeuralEngine]",
+   "compute_units": "cpuAndNeuralEngine",
+   "depth": true,
+   "record": false,
+   "duration_s": 15,
+   "errors": {},
+   "models": {
+    "model3a_e7_960": {
+     "load_ms": 665.0,
+     "first_inference_ms": 32.6,
+     "pre_ms": {
+      "mean": 5.95,
+      "median": 5.9,
+      "p95": 7.17,
+      "p99": 8.65,
+      "n": 367
+     },
+     "infer_ms": {
+      "mean": 20.96,
+      "median": 20.79,
+      "p95": 26.6,
+      "p99": 29.75,
+      "n": 367
+     },
+     "post_ms": {
+      "mean": 0.03,
+      "median": 0.02,
+      "p95": 0.04,
+      "p99": 0.22,
+      "n": 367
+     },
+     "compute_ms": {
+      "mean": 26.95,
+      "median": 27.04,
+      "p95": 33.3,
+      "p99": 35.68,
+      "n": 367
+     },
+     "capture_to_start_ms": {
+      "mean": 62.91,
+      "median": 62.83,
+      "p95": 63.14,
+      "p99": 65.36,
+      "n": 367
+     },
+     "end_to_end_ms": {
+      "mean": 89.86,
+      "median": 89.91,
+      "p95": 96.09,
+      "p99": 98.58,
+      "n": 367
+     },
+     "rate_hz": 29.82,
+     "target_hz": 30.0,
+     "requested": 459,
+     "executed": 459,
+     "skipped": 0
+    }
+   },
+   "thermal": {
+    "first": "nominal",
+    "last": "nominal",
+    "worst": "nominal"
+   },
+   "footprint_mb": {
+    "median": 380.0,
+    "max": 399.4
+   },
+   "camera_fps_median": 30.0,
+   "arkit_missed": 0,
+   "battery": {
+    "start": 0.4,
+    "end": 0.4,
+    "charging": true
+   }
+  },
+  {
+   "index": 9,
+   "label": "model3a_e7_736x960 [cpuAndNeuralEngine]",
+   "compute_units": "cpuAndNeuralEngine",
+   "depth": true,
+   "record": false,
+   "duration_s": 15,
+   "errors": {},
+   "models": {
+    "model3a_e7_736x960": {
+     "load_ms": 729.9,
+     "first_inference_ms": 17.3,
+     "pre_ms": {
+      "mean": 5.65,
+      "median": 5.72,
+      "p95": 6.48,
+      "p99": 6.84,
+      "n": 365
+     },
+     "infer_ms": {
+      "mean": 19.05,
+      "median": 18.28,
+      "p95": 24.89,
+      "p99": 26.53,
+      "n": 365
+     },
+     "post_ms": {
+      "mean": 0.02,
+      "median": 0.02,
+      "p95": 0.05,
+      "p99": 0.07,
+      "n": 365
+     },
+     "compute_ms": {
+      "mean": 24.73,
+      "median": 23.97,
+      "p95": 30.59,
+      "p99": 32.16,
+      "n": 365
+     },
+     "capture_to_start_ms": {
+      "mean": 62.99,
+      "median": 62.98,
+      "p95": 63.12,
+      "p99": 63.25,
+      "n": 365
+     },
+     "end_to_end_ms": {
+      "mean": 87.74,
+      "median": 87.0,
+      "p95": 93.56,
+      "p99": 95.17,
+      "n": 365
+     },
+     "rate_hz": 29.8,
+     "target_hz": 30.0,
+     "requested": 457,
+     "executed": 457,
+     "skipped": 0
+    }
+   },
+   "thermal": {
+    "first": "nominal",
+    "last": "nominal",
+    "worst": "nominal"
+   },
+   "footprint_mb": {
+    "median": 358.1,
+    "max": 360.8
+   },
+   "camera_fps_median": 30.0,
+   "arkit_missed": 0,
+   "battery": {
+    "start": 0.4,
+    "end": 0.4,
+    "charging": true
+   }
+  },
+  {
+   "index": 10,
+   "label": "model3b_e3_epoch70 [cpuAndNeuralEngine]",
+   "compute_units": "cpuAndNeuralEngine",
+   "depth": true,
+   "record": false,
+   "duration_s": 15,
+   "errors": {},
+   "models": {
+    "model3b_e3_epoch70": {
+     "load_ms": 660.2,
+     "first_inference_ms": 8.7,
+     "pre_ms": {
+      "mean": 5.37,
+      "median": 5.27,
+      "p95": 6.43,
+      "p99": 8.38,
+      "n": 368
+     },
+     "infer_ms": {
+      "mean": 8.03,
+      "median": 8.16,
+      "p95": 10.26,
+      "p99": 11.52,
+      "n": 368
+     },
+     "post_ms": {
+      "mean": 0.03,
+      "median": 0.02,
+      "p95": 0.05,
+      "p99": 0.16,
+      "n": 368
+     },
+     "compute_ms": {
+      "mean": 13.43,
+      "median": 13.47,
+      "p95": 16.09,
+      "p99": 17.54,
+      "n": 368
+     },
+     "capture_to_start_ms": {
+      "mean": 63.28,
+      "median": 63.18,
+      "p95": 63.79,
+      "p99": 65.7,
+      "n": 368
+     },
+     "end_to_end_ms": {
+      "mean": 76.72,
+      "median": 76.7,
+      "p95": 79.48,
+      "p99": 80.98,
+      "n": 368
+     },
+     "rate_hz": 29.88,
+     "target_hz": 30.0,
+     "requested": 460,
+     "executed": 460,
+     "skipped": 0
+    }
+   },
+   "thermal": {
+    "first": "nominal",
+    "last": "nominal",
+    "worst": "nominal"
+   },
+   "footprint_mb": {
+    "median": 284.9,
+    "max": 287.5
+   },
+   "camera_fps_median": 30.0,
+   "arkit_missed": 0,
+   "battery": {
+    "start": 0.4,
+    "end": 0.4,
+    "charging": true
+   }
+  },
+  {
+   "index": 11,
+   "label": "model3b_e3_480x640 [cpuAndNeuralEngine]",
+   "compute_units": "cpuAndNeuralEngine",
+   "depth": true,
+   "record": false,
+   "duration_s": 15,
+   "errors": {},
+   "models": {
+    "model3b_e3_480x640": {
+     "load_ms": 648.3,
+     "first_inference_ms": 9.1,
+     "pre_ms": {
+      "mean": 5.6,
+      "median": 5.39,
+      "p95": 7.04,
+      "p99": 8.52,
+      "n": 368
+     },
+     "infer_ms": {
+      "mean": 8.25,
+      "median": 8.18,
+      "p95": 10.32,
+      "p99": 11.87,
+      "n": 368
+     },
+     "post_ms": {
+      "mean": 0.03,
+      "median": 0.02,
+      "p95": 0.05,
+      "p99": 0.13,
+      "n": 368
+     },
+     "compute_ms": {
+      "mean": 13.87,
+      "median": 13.61,
+      "p95": 16.56,
+      "p99": 18.42,
+      "n": 368
+     },
+     "capture_to_start_ms": {
+      "mean": 63.73,
+      "median": 63.45,
+      "p95": 65.36,
+      "p99": 67.19,
+      "n": 368
+     },
+     "end_to_end_ms": {
+      "mean": 77.62,
+      "median": 77.24,
+      "p95": 80.95,
+      "p99": 82.6,
+      "n": 368
+     },
+     "rate_hz": 29.83,
+     "target_hz": 30.0,
+     "requested": 460,
+     "executed": 460,
+     "skipped": 0
+    }
+   },
+   "thermal": {
+    "first": "nominal",
+    "last": "fair",
+    "worst": "fair"
+   },
+   "footprint_mb": {
+    "median": 301.2,
+    "max": 304.3
+   },
+   "camera_fps_median": 30.0,
+   "arkit_missed": 0,
+   "battery": {
+    "start": 0.4,
+    "end": 0.4,
+    "charging": true
+   }
+  },
+  {
+   "index": 12,
+   "label": "model3a_e7_960 [cpuAndGPU]",
+   "compute_units": "cpuAndGPU",
+   "depth": true,
+   "record": false,
+   "duration_s": 15,
+   "errors": {},
+   "models": {
+    "model3a_e7_960": {
+     "load_ms": 103.8,
+     "first_inference_ms": 59.8,
+     "pre_ms": {
+      "mean": 3.89,
+      "median": 3.66,
+      "p95": 5.4,
+      "p99": 7.04,
+      "n": 368
+     },
+     "infer_ms": {
+      "mean": 17.68,
+      "median": 17.52,
+      "p95": 19.07,
+      "p99": 21.64,
+      "n": 368
+     },
+     "post_ms": {
+      "mean": 0.02,
+      "median": 0.02,
+      "p95": 0.03,
+      "p99": 0.05,
+      "n": 368
+     },
+     "compute_ms": {
+      "mean": 21.59,
+      "median": 21.46,
+      "p95": 23.52,
+      "p99": 24.82,
+      "n": 368
+     },
+     "capture_to_start_ms": {
+      "mean": 63.65,
+      "median": 63.56,
+      "p95": 64.02,
+      "p99": 65.87,
+      "n": 368
+     },
+     "end_to_end_ms": {
+      "mean": 85.26,
+      "median": 85.14,
+      "p95": 87.25,
+      "p99": 88.68,
+      "n": 368
+     },
+     "rate_hz": 29.83,
+     "target_hz": 30.0,
+     "requested": 460,
+     "executed": 460,
+     "skipped": 0
+    }
+   },
+   "thermal": {
+    "first": "fair",
+    "last": "fair",
+    "worst": "fair"
+   },
+   "footprint_mb": {
+    "median": 350.8,
+    "max": 371.9
+   },
+   "camera_fps_median": 30.0,
+   "arkit_missed": 0,
+   "battery": {
+    "start": 0.4,
+    "end": 0.4,
+    "charging": true
+   }
+  },
+  {
+   "index": 13,
+   "label": "model3a_e7_736x960 [cpuAndGPU]",
+   "compute_units": "cpuAndGPU",
+   "depth": true,
+   "record": false,
+   "duration_s": 15,
+   "errors": {},
+   "models": {
+    "model3a_e7_736x960": {
+     "load_ms": 119.6,
+     "first_inference_ms": 50.5,
+     "pre_ms": {
+      "mean": 6.73,
+      "median": 6.53,
+      "p95": 8.41,
+      "p99": 10.08,
+      "n": 219
+     },
+     "infer_ms": {
+      "mean": 47.73,
+      "median": 48.04,
+      "p95": 50.08,
+      "p99": 51.61,
+      "n": 219
+     },
+     "post_ms": {
+      "mean": 0.03,
+      "median": 0.03,
+      "p95": 0.05,
+      "p99": 0.09,
+      "n": 219
+     },
+     "compute_ms": {
+      "mean": 54.48,
+      "median": 54.74,
+      "p95": 57.1,
+      "p99": 58.72,
+      "n": 219
+     },
+     "capture_to_start_ms": {
+      "mean": 80.25,
+      "median": 81.08,
+      "p95": 96.72,
+      "p99": 98.2,
+      "n": 219
+     },
+     "end_to_end_ms": {
+      "mean": 134.75,
+      "median": 136.22,
+      "p95": 150.98,
+      "p99": 153.66,
+      "n": 219
+     },
+     "rate_hz": 17.79,
+     "target_hz": 30.0,
+     "requested": 421,
+     "executed": 311,
+     "skipped": 110
+    }
+   },
+   "thermal": {
+    "first": "fair",
+    "last": "fair",
+    "worst": "fair"
+   },
+   "footprint_mb": {
+    "median": 331.8,
+    "max": 353.6
+   },
+   "camera_fps_median": 28.13,
+   "arkit_missed": 37,
+   "battery": {
+    "start": 0.4,
+    "end": 0.4,
+    "charging": true
+   }
+  },
+  {
+   "index": 14,
+   "label": "model3b_e3_epoch70 [cpuAndGPU]",
+   "compute_units": "cpuAndGPU",
+   "depth": true,
+   "record": false,
+   "duration_s": 15,
+   "errors": {},
+   "models": {
+    "model3b_e3_epoch70": {
+     "load_ms": 106.5,
+     "first_inference_ms": 54.7,
+     "pre_ms": {
+      "mean": 6.49,
+      "median": 6.38,
+      "p95": 7.99,
+      "p99": 9.44,
+      "n": 308
+     },
+     "infer_ms": {
+      "mean": 30.61,
+      "median": 30.53,
+      "p95": 32.77,
+      "p99": 35.33,
+      "n": 308
+     },
+     "post_ms": {
+      "mean": 0.03,
+      "median": 0.02,
+      "p95": 0.05,
+      "p99": 0.09,
+      "n": 308
+     },
+     "compute_ms": {
+      "mean": 37.13,
+      "median": 37.0,
+      "p95": 39.65,
+      "p99": 42.59,
+      "n": 308
+     },
+     "capture_to_start_ms": {
+      "mean": 78.48,
+      "median": 76.85,
+      "p95": 96.87,
+      "p99": 99.16,
+      "n": 308
+     },
+     "end_to_end_ms": {
+      "mean": 115.62,
+      "median": 113.46,
+      "p95": 133.69,
+      "p99": 135.82,
+      "n": 308
+     },
+     "rate_hz": 24.94,
+     "target_hz": 30.0,
+     "requested": 405,
+     "executed": 386,
+     "skipped": 19
+    }
+   },
+   "thermal": {
+    "first": "fair",
+    "last": "fair",
+    "worst": "fair"
+   },
+   "footprint_mb": {
+    "median": 308.7,
+    "max": 331.7
+   },
+   "camera_fps_median": 26.47,
+   "arkit_missed": 54,
+   "battery": {
+    "start": 0.4,
+    "end": 0.4,
+    "charging": true
+   }
+  },
+  {
+   "index": 15,
+   "label": "model3b_e3_480x640 [cpuAndGPU]",
+   "compute_units": "cpuAndGPU",
+   "depth": true,
+   "record": false,
+   "duration_s": 15,
+   "errors": {},
+   "models": {
+    "model3b_e3_480x640": {
+     "load_ms": 108.0,
+     "first_inference_ms": 35.8,
+     "pre_ms": {
+      "mean": 4.77,
+      "median": 4.68,
+      "p95": 5.8,
+      "p99": 6.28,
+      "n": 368
+     },
+     "infer_ms": {
+      "mean": 15.35,
+      "median": 15.05,
+      "p95": 20.76,
+      "p99": 23.39,
+      "n": 368
+     },
+     "post_ms": {
+      "mean": 0.02,
+      "median": 0.02,
+      "p95": 0.03,
+      "p99": 0.07,
+      "n": 368
+     },
+     "compute_ms": {
+      "mean": 20.14,
+      "median": 19.67,
+      "p95": 26.56,
+      "p99": 28.65,
+      "n": 368
+     },
+     "capture_to_start_ms": {
+      "mean": 64.43,
+      "median": 64.4,
+      "p95": 64.7,
+      "p99": 65.24,
+      "n": 368
+     },
+     "end_to_end_ms": {
+      "mean": 84.58,
+      "median": 84.1,
+      "p95": 91.13,
+      "p99": 93.05,
+      "n": 368
+     },
+     "rate_hz": 29.84,
+     "target_hz": 30.0,
+     "requested": 460,
+     "executed": 460,
+     "skipped": 0
+    }
+   },
+   "thermal": {
+    "first": "fair",
+    "last": "fair",
+    "worst": "fair"
+   },
+   "footprint_mb": {
+    "median": 299.1,
+    "max": 301.4
+   },
+   "camera_fps_median": 30.0,
+   "arkit_missed": 0,
+   "battery": {
+    "start": 0.4,
+    "end": 0.4,
+    "charging": true
+   }
+  },
+  {
+   "index": 16,
+   "label": "model3a_e7_960 [cpuOnly]",
+   "compute_units": "cpuOnly",
+   "depth": true,
+   "record": false,
+   "duration_s": 15,
+   "errors": {},
+   "models": {
+    "model3a_e7_960": {
+     "load_ms": 90.5,
+     "first_inference_ms": 36.9,
+     "pre_ms": {
+      "mean": 2.91,
+      "median": 2.92,
+      "p95": 3.13,
+      "p99": 3.32,
+      "n": 369
+     },
+     "infer_ms": {
+      "mean": 23.21,
+      "median": 23.22,
+      "p95": 24.6,
+      "p99": 25.94,
+      "n": 369
+     },
+     "post_ms": {
+      "mean": 0.01,
+      "median": 0.01,
+      "p95": 0.01,
+      "p99": 0.01,
+      "n": 369
+     },
+     "compute_ms": {
+      "mean": 26.13,
+      "median": 26.14,
+      "p95": 27.63,
+      "p99": 28.87,
+      "n": 369
+     },
+     "capture_to_start_ms": {
+      "mean": 64.52,
+      "median": 64.53,
+      "p95": 64.69,
+      "p99": 64.72,
+      "n": 369
+     },
+     "end_to_end_ms": {
+      "mean": 90.66,
+      "median": 90.7,
+      "p95": 92.22,
+      "p99": 93.42,
+      "n": 369
+     },
+     "rate_hz": 29.83,
+     "target_hz": 30.0,
+     "requested": 461,
+     "executed": 461,
+     "skipped": 0
+    }
+   },
+   "thermal": {
+    "first": "fair",
+    "last": "fair",
+    "worst": "fair"
+   },
+   "footprint_mb": {
+    "median": 316.1,
+    "max": 328.4
+   },
+   "camera_fps_median": 30.0,
+   "arkit_missed": 0,
+   "battery": {
+    "start": 0.4,
+    "end": 0.4,
+    "charging": true
+   }
+  },
+  {
+   "index": 17,
+   "label": "model3a_e7_736x960 [cpuOnly]",
+   "compute_units": "cpuOnly",
+   "depth": true,
+   "record": false,
+   "duration_s": 15,
+   "errors": {},
+   "models": {
+    "model3a_e7_736x960": {
+     "load_ms": 71.1,
+     "first_inference_ms": 26.2,
+     "pre_ms": {
+      "mean": 3.15,
+      "median": 3.01,
+      "p95": 4.04,
+      "p99": 5.09,
+      "n": 361
+     },
+     "infer_ms": {
+      "mean": 24.67,
+      "median": 23.25,
+      "p95": 31.13,
+      "p99": 43.98,
+      "n": 361
+     },
+     "post_ms": {
+      "mean": 0.01,
+      "median": 0.01,
+      "p95": 0.02,
+      "p99": 0.02,
+      "n": 361
+     },
+     "compute_ms": {
+      "mean": 27.83,
+      "median": 26.35,
+      "p95": 34.39,
+      "p99": 48.21,
+      "n": 361
+     },
+     "capture_to_start_ms": {
+      "mean": 66.62,
+      "median": 65.04,
+      "p95": 79.22,
+      "p99": 94.43,
+      "n": 361
+     },
+     "end_to_end_ms": {
+      "mean": 94.45,
+      "median": 91.39,
+      "p95": 115.41,
+      "p99": 129.85,
+      "n": 361
+     },
+     "rate_hz": 29.11,
+     "target_hz": 30.0,
+     "requested": 459,
+     "executed": 453,
+     "skipped": 6
+    }
+   },
+   "thermal": {
+    "first": "fair",
+    "last": "fair",
+    "worst": "fair"
+   },
+   "footprint_mb": {
+    "median": 310.5,
+    "max": 315.7
+   },
+   "camera_fps_median": 30.0,
+   "arkit_missed": 3,
+   "battery": {
+    "start": 0.4,
+    "end": 0.4,
+    "charging": true
+   }
+  },
+  {
+   "index": 18,
+   "label": "model3b_e3_epoch70 [cpuOnly]",
+   "compute_units": "cpuOnly",
+   "depth": true,
+   "record": false,
+   "duration_s": 15,
+   "errors": {},
+   "models": {
+    "model3b_e3_epoch70": {
+     "load_ms": 78.8,
+     "first_inference_ms": 21.7,
+     "pre_ms": {
+      "mean": 2.79,
+      "median": 2.74,
+      "p95": 3.31,
+      "p99": 4.28,
+      "n": 370
+     },
+     "infer_ms": {
+      "mean": 11.56,
+      "median": 11.37,
+      "p95": 12.79,
+      "p99": 16.71,
+      "n": 370
+     },
+     "post_ms": {
+      "mean": 0.01,
+      "median": 0.01,
+      "p95": 0.01,
+      "p99": 0.02,
+      "n": 370
+     },
+     "compute_ms": {
+      "mean": 14.37,
+      "median": 14.11,
+      "p95": 16.17,
+      "p99": 19.29,
+      "n": 370
+     },
+     "capture_to_start_ms": {
+      "mean": 65.63,
+      "median": 65.63,
+      "p95": 65.87,
+      "p99": 65.95,
+      "n": 370
+     },
+     "end_to_end_ms": {
+      "mean": 80.0,
+      "median": 79.79,
+      "p95": 81.66,
+      "p99": 84.7,
+      "n": 370
+     },
+     "rate_hz": 29.88,
+     "target_hz": 30.0,
+     "requested": 462,
+     "executed": 462,
+     "skipped": 0
+    }
+   },
+   "thermal": {
+    "first": "fair",
+    "last": "serious",
+    "worst": "serious"
+   },
+   "footprint_mb": {
+    "median": 302.7,
+    "max": 311.5
+   },
+   "camera_fps_median": 30.0,
+   "arkit_missed": 0,
+   "battery": {
+    "start": 0.4,
+    "end": 0.4,
+    "charging": true
+   }
+  },
+  {
+   "index": 19,
+   "label": "model3b_e3_480x640 [cpuOnly]",
+   "compute_units": "cpuOnly",
+   "depth": true,
+   "record": false,
+   "duration_s": 15,
+   "errors": {},
+   "models": {
+    "model3b_e3_480x640": {
+     "load_ms": 73.9,
+     "first_inference_ms": 12.5,
+     "pre_ms": {
+      "mean": 3.39,
+      "median": 3.4,
+      "p95": 3.86,
+      "p99": 4.04,
+      "n": 370
+     },
+     "infer_ms": {
+      "mean": 9.38,
+      "median": 9.36,
+      "p95": 9.9,
+      "p99": 10.18,
+      "n": 370
+     },
+     "post_ms": {
+      "mean": 0.01,
+      "median": 0.01,
+      "p95": 0.01,
+      "p99": 0.01,
+      "n": 370
+     },
+     "compute_ms": {
+      "mean": 12.78,
+      "median": 12.75,
+      "p95": 13.43,
+      "p99": 13.89,
+      "n": 370
+     },
+     "capture_to_start_ms": {
+      "mean": 66.22,
+      "median": 66.22,
+      "p95": 66.4,
+      "p99": 66.46,
+      "n": 370
+     },
+     "end_to_end_ms": {
+      "mean": 79.0,
+      "median": 78.99,
+      "p95": 79.66,
+      "p99": 80.09,
+      "n": 370
+     },
+     "rate_hz": 29.81,
+     "target_hz": 30.0,
+     "requested": 462,
+     "executed": 462,
+     "skipped": 0
+    }
+   },
+   "thermal": {
+    "first": "serious",
+    "last": "serious",
+    "worst": "serious"
+   },
+   "footprint_mb": {
+    "median": 299.0,
+    "max": 303.3
+   },
+   "camera_fps_median": 30.0,
+   "arkit_missed": 0,
+   "battery": {
+    "start": 0.4,
+    "end": 0.4,
+    "charging": true
+   }
+  },
+  {
+   "index": 20,
+   "label": "model3a_e1_640 [all]",
+   "compute_units": "all",
+   "depth": true,
+   "record": false,
+   "duration_s": 15,
+   "errors": {},
+   "models": {
+    "model3a_e1_640": {
+     "load_ms": 814.7,
+     "first_inference_ms": 7.0,
+     "pre_ms": {
+      "mean": 6.02,
+      "median": 5.83,
+      "p95": 7.86,
+      "p99": 9.24,
+      "n": 363
+     },
+     "infer_ms": {
+      "mean": 8.44,
+      "median": 8.35,
+      "p95": 10.97,
+      "p99": 12.48,
+      "n": 363
+     },
+     "post_ms": {
+      "mean": 0.03,
+      "median": 0.02,
+      "p95": 0.05,
+      "p99": 0.05,
+      "n": 363
+     },
+     "compute_ms": {
+      "mean": 14.49,
+      "median": 14.33,
+      "p95": 17.4,
+      "p99": 19.02,
+      "n": 363
+     },
+     "capture_to_start_ms": {
+      "mean": 66.85,
+      "median": 66.82,
+      "p95": 66.96,
+      "p99": 67.19,
+      "n": 363
+     },
+     "end_to_end_ms": {
+      "mean": 81.35,
+      "median": 81.13,
+      "p95": 84.38,
+      "p99": 85.95,
+      "n": 363
+     },
+     "rate_hz": 29.81,
+     "target_hz": 30.0,
+     "requested": 455,
+     "executed": 455,
+     "skipped": 0
+    }
+   },
+   "thermal": {
+    "first": "serious",
+    "last": "serious",
+    "worst": "serious"
+   },
+   "footprint_mb": {
+    "median": 294.7,
+    "max": 298.5
+   },
+   "camera_fps_median": 30.0,
+   "arkit_missed": 0,
+   "battery": {
+    "start": 0.4,
+    "end": 0.4,
+    "charging": true
+   }
+  },
+  {
+   "index": 21,
+   "label": "model3a_e1_480x640 [all]",
+   "compute_units": "all",
+   "depth": true,
+   "record": false,
+   "duration_s": 15,
+   "errors": {},
+   "models": {
+    "model3a_e1_480x640": {
+     "load_ms": 694.8,
+     "first_inference_ms": 8.3,
+     "pre_ms": {
+      "mean": 5.69,
+      "median": 5.64,
+      "p95": 6.45,
+      "p99": 8.22,
+      "n": 367
+     },
+     "infer_ms": {
+      "mean": 8.81,
+      "median": 8.71,
+      "p95": 10.78,
+      "p99": 12.38,
+      "n": 367
+     },
+     "post_ms": {
+      "mean": 0.02,
+      "median": 0.02,
+      "p95": 0.03,
+      "p99": 0.06,
+      "n": 367
+     },
+     "compute_ms": {
+      "mean": 14.52,
+      "median": 14.39,
+      "p95": 16.93,
+      "p99": 18.68,
+      "n": 367
+     },
+     "capture_to_start_ms": {
+      "mean": 67.11,
+      "median": 67.11,
+      "p95": 67.25,
+      "p99": 67.37,
+      "n": 367
+     },
+     "end_to_end_ms": {
+      "mean": 81.64,
+      "median": 81.52,
+      "p95": 84.14,
+      "p99": 85.72,
+      "n": 367
+     },
+     "rate_hz": 29.86,
+     "target_hz": 30.0,
+     "requested": 459,
+     "executed": 459,
+     "skipped": 0
+    }
+   },
+   "thermal": {
+    "first": "serious",
+    "last": "serious",
+    "worst": "serious"
+   },
+   "footprint_mb": {
+    "median": 310.8,
+    "max": 332.5
+   },
+   "camera_fps_median": 30.0,
+   "arkit_missed": 0,
+   "battery": {
+    "start": 0.4,
+    "end": 0.4,
+    "charging": true
+   }
+  },
+  {
+   "index": 22,
+   "label": "model3b_e4_epoch30 [all]",
+   "compute_units": "all",
+   "depth": true,
+   "record": false,
+   "duration_s": 15,
+   "errors": {},
+   "models": {
+    "model3b_e4_epoch30": {
+     "load_ms": 793.2,
+     "first_inference_ms": 6.0,
+     "pre_ms": {
+      "mean": 5.67,
+      "median": 5.7,
+      "p95": 6.4,
+      "p99": 7.4,
+      "n": 364
+     },
+     "infer_ms": {
+      "mean": 8.0,
+      "median": 7.96,
+      "p95": 10.23,
+      "p99": 12.04,
+      "n": 364
+     },
+     "post_ms": {
+      "mean": 0.03,
+      "median": 0.02,
+      "p95": 0.04,
+      "p99": 0.1,
+      "n": 364
+     },
+     "compute_ms": {
+      "mean": 13.7,
+      "median": 13.71,
+      "p95": 16.72,
+      "p99": 18.42,
+      "n": 364
+     },
+     "capture_to_start_ms": {
+      "mean": 67.49,
+      "median": 67.45,
+      "p95": 67.62,
+      "p99": 67.72,
+      "n": 364
+     },
+     "end_to_end_ms": {
+      "mean": 81.2,
+      "median": 81.18,
+      "p95": 84.31,
+      "p99": 87.0,
+      "n": 364
+     },
+     "rate_hz": 29.85,
+     "target_hz": 30.0,
+     "requested": 456,
+     "executed": 456,
+     "skipped": 0
+    }
+   },
+   "thermal": {
+    "first": "serious",
+    "last": "serious",
+    "worst": "serious"
+   },
+   "footprint_mb": {
+    "median": 294.4,
+    "max": 316.0
+   },
+   "camera_fps_median": 30.0,
+   "arkit_missed": 0,
+   "battery": {
+    "start": 0.4,
+    "end": 0.4,
+    "charging": true
+   }
+  },
+  {
+   "index": 23,
+   "label": "model3b_e4_480x640 [all]",
+   "compute_units": "all",
+   "depth": true,
+   "record": false,
+   "duration_s": 15,
+   "errors": {},
+   "models": {
+    "model3b_e4_480x640": {
+     "load_ms": 723.2,
+     "first_inference_ms": 12.0,
+     "pre_ms": {
+      "mean": 6.19,
+      "median": 6.22,
+      "p95": 7.2,
+      "p99": 8.42,
+      "n": 366
+     },
+     "infer_ms": {
+      "mean": 9.54,
+      "median": 9.47,
+      "p95": 12.39,
+      "p99": 15.83,
+      "n": 366
+     },
+     "post_ms": {
+      "mean": 0.05,
+      "median": 0.02,
+      "p95": 0.07,
+      "p99": 0.14,
+      "n": 366
+     },
+     "compute_ms": {
+      "mean": 15.78,
+      "median": 15.79,
+      "p95": 19.09,
+      "p99": 22.54,
+      "n": 366
+     },
+     "capture_to_start_ms": {
+      "mean": 67.83,
+      "median": 67.82,
+      "p95": 68.01,
+      "p99": 68.16,
+      "n": 366
+     },
+     "end_to_end_ms": {
+      "mean": 83.62,
+      "median": 83.64,
+      "p95": 86.92,
+      "p99": 90.27,
+      "n": 366
+     },
+     "rate_hz": 29.85,
+     "target_hz": 30.0,
+     "requested": 458,
+     "executed": 458,
+     "skipped": 0
+    }
+   },
+   "thermal": {
+    "first": "serious",
+    "last": "serious",
+    "worst": "serious"
+   },
+   "footprint_mb": {
+    "median": 312.5,
+    "max": 331.8
+   },
+   "camera_fps_median": 30.0,
+   "arkit_missed": 0,
+   "battery": {
+    "start": 0.4,
+    "end": 0.4,
+    "charging": true
+   }
+  },
+  {
+   "index": 24,
+   "label": "model3a_e7_960 saturation",
+   "compute_units": "all",
+   "depth": true,
+   "record": false,
+   "duration_s": 15,
+   "errors": {},
+   "models": {
+    "model3a_e7_960": {
+     "load_ms": 60.9,
+     "first_inference_ms": 42.7,
+     "pre_ms": null,
+     "infer_ms": null,
+     "post_ms": null,
+     "compute_ms": null,
+     "capture_to_start_ms": null,
+     "end_to_end_ms": null,
+     "rate_hz": 0.0,
+     "target_hz": "max",
+     "requested": 10,
+     "executed": 515,
+     "skipped": -505
+    }
+   },
+   "thermal": {
+    "first": "serious",
+    "last": "serious",
+    "worst": "serious"
+   },
+   "footprint_mb": {
+    "median": 409.6,
+    "max": 432.5
+   },
+   "camera_fps_median": 30.0,
+   "arkit_missed": 0,
+   "battery": {
+    "start": 0.4,
+    "end": 0.4,
+    "charging": true
+   }
+  },
+  {
+   "index": 25,
+   "label": "model3a_e7_736x960 saturation",
+   "compute_units": "all",
+   "depth": true,
+   "record": false,
+   "duration_s": 15,
+   "errors": {},
+   "models": {
+    "model3a_e7_736x960": {
+     "load_ms": 48.9,
+     "first_inference_ms": 23.4,
+     "pre_ms": null,
+     "infer_ms": null,
+     "post_ms": null,
+     "compute_ms": null,
+     "capture_to_start_ms": null,
+     "end_to_end_ms": null,
+     "rate_hz": 0.0,
+     "target_hz": "max",
+     "requested": 10,
+     "executed": 733,
+     "skipped": -723
+    }
+   },
+   "thermal": {
+    "first": "serious",
+    "last": "serious",
+    "worst": "serious"
+   },
+   "footprint_mb": {
+    "median": 379.4,
+    "max": 402.1
+   },
+   "camera_fps_median": 0.96,
+   "arkit_missed": 0,
+   "battery": {
+    "start": 0.4,
+    "end": 0.4,
+    "charging": true
+   }
+  },
+  {
+   "index": 26,
+   "label": "model3b_e3_epoch70 saturation",
+   "compute_units": "all",
+   "depth": true,
+   "record": false,
+   "duration_s": 15,
+   "errors": {},
+   "models": {
+    "model3b_e3_epoch70": {
+     "load_ms": 51.9,
+     "first_inference_ms": 11.0,
+     "pre_ms": null,
+     "infer_ms": null,
+     "post_ms": null,
+     "compute_ms": null,
+     "capture_to_start_ms": null,
+     "end_to_end_ms": null,
+     "rate_hz": 0.0,
+     "target_hz": "max",
+     "requested": 10,
+     "executed": 1765,
+     "skipped": -1755
+    }
+   },
+   "thermal": {
+    "first": "serious",
+    "last": "serious",
+    "worst": "serious"
+   },
+   "footprint_mb": {
+    "median": 321.9,
+    "max": 328.2
+   },
+   "camera_fps_median": 0.96,
+   "arkit_missed": 0,
+   "battery": {
+    "start": 0.4,
+    "end": 0.4,
+    "charging": true
+   }
+  },
+  {
+   "index": 27,
+   "label": "model3b_e3_480x640 saturation",
+   "compute_units": "all",
+   "depth": true,
+   "record": false,
+   "duration_s": 15,
+   "errors": {},
+   "models": {
+    "model3b_e3_480x640": {
+     "load_ms": 31.0,
+     "first_inference_ms": 10.3,
+     "pre_ms": null,
+     "infer_ms": null,
+     "post_ms": null,
+     "compute_ms": null,
+     "capture_to_start_ms": null,
+     "end_to_end_ms": null,
+     "rate_hz": 0.0,
+     "target_hz": "max",
+     "requested": 10,
+     "executed": 1034,
+     "skipped": -1024
+    }
+   },
+   "thermal": {
+    "first": "serious",
+    "last": "serious",
+    "worst": "serious"
+   },
+   "footprint_mb": {
+    "median": 334.4,
+    "max": 343.3
+   },
+   "camera_fps_median": 0.49,
+   "arkit_missed": 0,
+   "battery": {
+    "start": 0.4,
+    "end": 0.4,
+    "charging": true
+   }
+  },
+  {
+   "index": 28,
+   "label": "model3a_e7_736x960 15 Hz + model3b_e3_480x640 5 Hz",
+   "compute_units": "all",
+   "depth": true,
+   "record": false,
+   "duration_s": 60,
+   "errors": {},
+   "models": {
+    "model3a_e7_736x960": {
+     "load_ms": 46.6,
+     "first_inference_ms": 24.4,
+     "pre_ms": {
+      "mean": 6.73,
+      "median": 6.7,
+      "p95": 8.26,
+      "p99": 8.92,
+      "n": 830
+     },
+     "infer_ms": {
+      "mean": 21.74,
+      "median": 22.05,
+      "p95": 25.0,
+      "p99": 25.98,
+      "n": 830
+     },
+     "post_ms": {
+      "mean": 0.03,
+      "median": 0.02,
+      "p95": 0.04,
+      "p99": 0.12,
+      "n": 830
+     },
+     "compute_ms": {
+      "mean": 28.5,
+      "median": 28.62,
+      "p95": 32.68,
+      "p99": 33.54,
+      "n": 830
+     },
+     "capture_to_start_ms": {
+      "mean": 69.45,
+      "median": 69.46,
+      "p95": 69.79,
+      "p99": 70.71,
+      "n": 830
+     },
+     "end_to_end_ms": {
+      "mean": 97.95,
+      "median": 98.06,
+      "p95": 102.08,
+      "p99": 103.32,
+      "n": 830
+     },
+     "rate_hz": 14.99,
+     "target_hz": 15.0,
+     "requested": 906,
+     "executed": 906,
+     "skipped": 0
+    },
+    "model3b_e3_480x640": {
+     "load_ms": 25.6,
+     "first_inference_ms": 8.2,
+     "pre_ms": {
+      "mean": 2.87,
+      "median": 2.7,
+      "p95": 4.0,
+      "p99": 4.6,
+      "n": 277
+     },
+     "infer_ms": {
+      "mean": 6.65,
+      "median": 6.57,
+      "p95": 8.36,
+      "p99": 8.93,
+      "n": 277
+     },
+     "post_ms": {
+      "mean": 0.02,
+      "median": 0.02,
+      "p95": 0.03,
+      "p99": 0.08,
+      "n": 277
+     },
+     "compute_ms": {
+      "mean": 9.55,
+      "median": 9.41,
+      "p95": 11.89,
+      "p99": 12.86,
+      "n": 277
+     },
+     "capture_to_start_ms": {
+      "mean": 98.78,
+      "median": 99.05,
+      "p95": 101.0,
+      "p99": 102.28,
+      "n": 277
+     },
+     "end_to_end_ms": {
+      "mean": 108.34,
+      "median": 108.06,
+      "p95": 112.1,
+      "p99": 113.94,
+      "n": 277
+     },
+     "rate_hz": 5.0,
+     "target_hz": 5.0,
+     "requested": 302,
+     "executed": 302,
+     "skipped": 0
+    }
+   },
+   "thermal": {
+    "first": "serious",
+    "last": "serious",
+    "worst": "serious"
+   },
+   "footprint_mb": {
+    "median": 411.5,
+    "max": 413.3
+   },
+   "camera_fps_median": 30.0,
+   "arkit_missed": 0,
+   "battery": {
+    "start": 0.4,
+    "end": 0.45,
+    "charging": true
+   }
+  },
+  {
+   "index": 29,
+   "label": "model3a_e7_960 15 Hz + model3b_e3_epoch70 5 Hz",
+   "compute_units": "all",
+   "depth": true,
+   "record": false,
+   "duration_s": 60,
+   "errors": {},
+   "models": {
+    "model3a_e7_960": {
+     "load_ms": 57.5,
+     "first_inference_ms": 30.8,
+     "pre_ms": {
+      "mean": 7.18,
+      "median": 7.13,
+      "p95": 8.49,
+      "p99": 9.94,
+      "n": 830
+     },
+     "infer_ms": {
+      "mean": 28.54,
+      "median": 28.78,
+      "p95": 31.84,
+      "p99": 33.02,
+      "n": 830
+     },
+     "post_ms": {
+      "mean": 0.02,
+      "median": 0.02,
+      "p95": 0.03,
+      "p99": 0.08,
+      "n": 830
+     },
+     "compute_ms": {
+      "mean": 35.73,
+      "median": 35.89,
+      "p95": 39.2,
+      "p99": 40.16,
+      "n": 830
+     },
+     "capture_to_start_ms": {
+      "mean": 69.96,
+      "median": 69.93,
+      "p95": 70.25,
+      "p99": 70.6,
+      "n": 830
+     },
+     "end_to_end_ms": {
+      "mean": 105.7,
+      "median": 105.88,
+      "p95": 109.2,
+      "p99": 110.38,
+      "n": 830
+     },
+     "rate_hz": 14.98,
+     "target_hz": 15.0,
+     "requested": 906,
+     "executed": 906,
+     "skipped": 0
+    },
+    "model3b_e3_epoch70": {
+     "load_ms": 23.4,
+     "first_inference_ms": 8.8,
+     "pre_ms": {
+      "mean": 3.36,
+      "median": 3.41,
+      "p95": 4.2,
+      "p99": 4.71,
+      "n": 277
+     },
+     "infer_ms": {
+      "mean": 6.7,
+      "median": 6.64,
+      "p95": 8.03,
+      "p99": 9.24,
+      "n": 277
+     },
+     "post_ms": {
+      "mean": 0.03,
+      "median": 0.02,
+      "p95": 0.04,
+      "p99": 0.07,
+      "n": 277
+     },
+     "compute_ms": {
+      "mean": 10.09,
+      "median": 10.11,
+      "p95": 11.85,
+      "p99": 13.39,
+      "n": 277
+     },
+     "capture_to_start_ms": {
+      "mean": 105.73,
+      "median": 106.21,
+      "p95": 109.06,
+      "p99": 110.53,
+      "n": 277
+     },
+     "end_to_end_ms": {
+      "mean": 115.83,
+      "median": 116.19,
+      "p95": 119.53,
+      "p99": 121.87,
+      "n": 277
+     },
+     "rate_hz": 5.0,
+     "target_hz": 5.0,
+     "requested": 302,
+     "executed": 302,
+     "skipped": 0
+    }
+   },
+   "thermal": {
+    "first": "serious",
+    "last": "serious",
+    "worst": "serious"
+   },
+   "footprint_mb": {
+    "median": 431.2,
+    "max": 438.0
+   },
+   "camera_fps_median": 30.0,
+   "arkit_missed": 0,
+   "battery": {
+    "start": 0.45,
+    "end": 0.45,
+    "charging": true
+   }
+  },
+  {
+   "index": 30,
+   "label": "model3a_e7_736x960 15 Hz + model3b_e3_480x640 5 Hz, no LiDAR",
+   "compute_units": "all",
+   "depth": false,
+   "record": false,
+   "duration_s": 60,
+   "errors": {},
+   "models": {
+    "model3a_e7_736x960": {
+     "load_ms": 53.1,
+     "first_inference_ms": 17.7,
+     "pre_ms": {
+      "mean": 7.2,
+      "median": 7.17,
+      "p95": 9.49,
+      "p99": 10.57,
+      "n": 829
+     },
+     "infer_ms": {
+      "mean": 19.46,
+      "median": 19.61,
+      "p95": 24.23,
+      "p99": 26.09,
+      "n": 829
+     },
+     "post_ms": {
+      "mean": 0.03,
+      "median": 0.02,
+      "p95": 0.04,
+      "p99": 0.08,
+      "n": 829
+     },
+     "compute_ms": {
+      "mean": 26.69,
+      "median": 26.54,
+      "p95": 31.61,
+      "p99": 33.4,
+      "n": 829
+     },
+     "capture_to_start_ms": {
+      "mean": 68.84,
+      "median": 70.45,
+      "p95": 71.2,
+      "p99": 72.59,
+      "n": 829
+     },
+     "end_to_end_ms": {
+      "mean": 95.54,
+      "median": 96.84,
+      "p95": 102.2,
+      "p99": 103.74,
+      "n": 829
+     },
+     "rate_hz": 14.98,
+     "target_hz": 15.0,
+     "requested": 905,
+     "executed": 905,
+     "skipped": 0
+    },
+    "model3b_e3_480x640": {
+     "load_ms": 23.2,
+     "first_inference_ms": 7.3,
+     "pre_ms": {
+      "mean": 3.24,
+      "median": 3.4,
+      "p95": 3.9,
+      "p99": 4.04,
+      "n": 276
+     },
+     "infer_ms": {
+      "mean": 7.08,
+      "median": 7.16,
+      "p95": 8.82,
+      "p99": 9.92,
+      "n": 276
+     },
+     "post_ms": {
+      "mean": 0.02,
+      "median": 0.02,
+      "p95": 0.03,
+      "p99": 0.08,
+      "n": 276
+     },
+     "compute_ms": {
+      "mean": 10.34,
+      "median": 10.65,
+      "p95": 12.56,
+      "p99": 13.63,
+      "n": 276
+     },
+     "capture_to_start_ms": {
+      "mean": 93.14,
+      "median": 94.31,
+      "p95": 96.89,
+      "p99": 97.51,
+      "n": 276
+     },
+     "end_to_end_ms": {
+      "mean": 103.49,
+      "median": 104.65,
+      "p95": 108.3,
+      "p99": 109.48,
+      "n": 276
+     },
+     "rate_hz": 4.99,
+     "target_hz": 5.0,
+     "requested": 302,
+     "executed": 302,
+     "skipped": 0
+    }
+   },
+   "thermal": {
+    "first": "serious",
+    "last": "fair",
+    "worst": "serious"
+   },
+   "footprint_mb": {
+    "median": 397.7,
+    "max": 424.2
+   },
+   "camera_fps_median": 30.0,
+   "arkit_missed": 0,
+   "battery": {
+    "start": 0.45,
+    "end": 0.45,
+    "charging": true
+   }
+  },
+  {
+   "index": 31,
+   "label": "model3a_e7_736x960 15 Hz + model3b_e3_480x640 5 Hz, recording",
+   "compute_units": "all",
+   "depth": true,
+   "record": true,
+   "duration_s": 60,
+   "errors": {},
+   "models": {
+    "model3a_e7_736x960": {
+     "load_ms": 72.5,
+     "first_inference_ms": 15.7,
+     "pre_ms": {
+      "mean": 4.7,
+      "median": 4.65,
+      "p95": 5.39,
+      "p99": 5.68,
+      "n": 830
+     },
+     "infer_ms": {
+      "mean": 13.65,
+      "median": 13.02,
+      "p95": 19.11,
+      "p99": 20.71,
+      "n": 830
+     },
+     "post_ms": {
+      "mean": 0.01,
+      "median": 0.01,
+      "p95": 0.02,
+      "p99": 0.03,
+      "n": 830
+     },
+     "compute_ms": {
+      "mean": 18.36,
+      "median": 17.71,
+      "p95": 23.97,
+      "p99": 25.3,
+      "n": 830
+     },
+     "capture_to_start_ms": {
+      "mean": 71.16,
+      "median": 71.14,
+      "p95": 71.52,
+      "p99": 71.67,
+      "n": 830
+     },
+     "end_to_end_ms": {
+      "mean": 89.52,
+      "median": 88.86,
+      "p95": 95.34,
+      "p99": 96.8,
+      "n": 830
+     },
+     "rate_hz": 14.98,
+     "target_hz": 15.0,
+     "requested": 906,
+     "executed": 906,
+     "skipped": 0
+    },
+    "model3b_e3_480x640": {
+     "load_ms": 26.1,
+     "first_inference_ms": 6.9,
+     "pre_ms": {
+      "mean": 2.53,
+      "median": 2.46,
+      "p95": 4.17,
+      "p99": 4.4,
+      "n": 277
+     },
+     "infer_ms": {
+      "mean": 4.41,
+      "median": 4.31,
+      "p95": 5.99,
+      "p99": 6.59,
+      "n": 277
+     },
+     "post_ms": {
+      "mean": 0.01,
+      "median": 0.01,
+      "p95": 0.01,
+      "p99": 0.01,
+      "n": 277
+     },
+     "compute_ms": {
+      "mean": 6.94,
+      "median": 6.96,
+      "p95": 9.8,
+      "p99": 10.67,
+      "n": 277
+     },
+     "capture_to_start_ms": {
+      "mean": 88.01,
+      "median": 87.11,
+      "p95": 93.72,
+      "p99": 94.72,
+      "n": 277
+     },
+     "end_to_end_ms": {
+      "mean": 94.95,
+      "median": 94.38,
+      "p95": 102.93,
+      "p99": 104.49,
+      "n": 277
+     },
+     "rate_hz": 5.0,
+     "target_hz": 5.0,
+     "requested": 302,
+     "executed": 302,
+     "skipped": 0
+    }
+   },
+   "thermal": {
+    "first": "fair",
+    "last": "fair",
+    "worst": "fair"
+   },
+   "footprint_mb": {
+    "median": 409.3,
+    "max": 469.1
+   },
+   "camera_fps_median": 30.0,
+   "arkit_missed": 0,
+   "battery": {
+    "start": 0.45,
+    "end": 0.45,
+    "charging": true
+   }
+  },
+  {
+   "index": 32,
+   "label": "model3a_e7_736x960 15 Hz + model3b_e3_480x640 5 Hz, sustained",
+   "compute_units": "all",
+   "depth": true,
+   "record": false,
+   "duration_s": 300,
+   "errors": {},
+   "models": {
+    "model3a_e7_736x960": {
+     "load_ms": 35.9,
+     "first_inference_ms": 21.7,
+     "pre_ms": {
+      "mean": 6.88,
+      "median": 6.81,
+      "p95": 8.75,
+      "p99": 10.5,
+      "n": 4430
+     },
+     "infer_ms": {
+      "mean": 20.66,
+      "median": 20.52,
+      "p95": 24.38,
+      "p99": 26.03,
+      "n": 4430
+     },
+     "post_ms": {
+      "mean": 0.02,
+      "median": 0.02,
+      "p95": 0.03,
+      "p99": 0.07,
+      "n": 4430
+     },
+     "compute_ms": {
+      "mean": 27.57,
+      "median": 27.63,
+      "p95": 31.24,
+      "p99": 32.82,
+      "n": 4430
+     },
+     "capture_to_start_ms": {
+      "mean": 72.45,
+      "median": 72.41,
+      "p95": 73.39,
+      "p99": 75.02,
+      "n": 4430
+     },
+     "end_to_end_ms": {
+      "mean": 100.03,
+      "median": 100.12,
+      "p95": 103.53,
+      "p99": 105.31,
+      "n": 4430
+     },
+     "rate_hz": 15.0,
+     "target_hz": 15.0,
+     "requested": 4506,
+     "executed": 4506,
+     "skipped": 0
+    },
+    "model3b_e3_480x640": {
+     "load_ms": 23.6,
+     "first_inference_ms": 13.1,
+     "pre_ms": {
+      "mean": 2.86,
+      "median": 2.92,
+      "p95": 3.68,
+      "p99": 4.53,
+      "n": 1477
+     },
+     "infer_ms": {
+      "mean": 7.07,
+      "median": 7.11,
+      "p95": 9.07,
+      "p99": 10.56,
+      "n": 1477
+     },
+     "post_ms": {
+      "mean": 0.02,
+      "median": 0.02,
+      "p95": 0.03,
+      "p99": 0.06,
+      "n": 1477
+     },
+     "compute_ms": {
+      "mean": 9.95,
+      "median": 10.12,
+      "p95": 12.54,
+      "p99": 13.95,
+      "n": 1477
+     },
+     "capture_to_start_ms": {
+      "mean": 98.76,
+      "median": 98.9,
+      "p95": 101.75,
+      "p99": 103.28,
+      "n": 1477
+     },
+     "end_to_end_ms": {
+      "mean": 108.72,
+      "median": 109.14,
+      "p95": 113.02,
+      "p99": 115.3,
+      "n": 1477
+     },
+     "rate_hz": 5.0,
+     "target_hz": 5.0,
+     "requested": 1502,
+     "executed": 1502,
+     "skipped": 0
+    }
+   },
+   "thermal": {
+    "first": "fair",
+    "last": "fair",
+    "worst": "fair"
+   },
+   "footprint_mb": {
+    "median": 409.3,
+    "max": 431.3
+   },
+   "camera_fps_median": 30.0,
+   "arkit_missed": 0,
+   "battery": {
+    "start": 0.45,
+    "end": 0.45,
+    "charging": true
+   },
+   "per_minute": [
+    {
+     "model": "model3a_e7_736x960",
+     "minute": 0,
+     "results": 901,
+     "infer_median_ms": 21.12,
+     "end_to_end_median_ms": 100.2,
+     "thermal_worst": "fair"
+    },
+    {
+     "model": "model3a_e7_736x960",
+     "minute": 1,
+     "results": 900,
+     "infer_median_ms": 20.77,
+     "end_to_end_median_ms": 100.1,
+     "thermal_worst": "fair"
+    },
+    {
+     "model": "model3a_e7_736x960",
+     "minute": 2,
+     "results": 900,
+     "infer_median_ms": 20.23,
+     "end_to_end_median_ms": 99.8,
+     "thermal_worst": "fair"
+    },
+    {
+     "model": "model3a_e7_736x960",
+     "minute": 3,
+     "results": 900,
+     "infer_median_ms": 20.39,
+     "end_to_end_median_ms": 100.3,
+     "thermal_worst": "fair"
+    },
+    {
+     "model": "model3a_e7_736x960",
+     "minute": 4,
+     "results": 829,
+     "infer_median_ms": 20.35,
+     "end_to_end_median_ms": 100.1,
+     "thermal_worst": "fair"
+    },
+    {
+     "model": "model3b_e3_480x640",
+     "minute": 0,
+     "results": 301,
+     "infer_median_ms": 6.42,
+     "end_to_end_median_ms": 107.0,
+     "thermal_worst": "fair"
+    },
+    {
+     "model": "model3b_e3_480x640",
+     "minute": 1,
+     "results": 300,
+     "infer_median_ms": 7.46,
+     "end_to_end_median_ms": 109.1,
+     "thermal_worst": "fair"
+    },
+    {
+     "model": "model3b_e3_480x640",
+     "minute": 2,
+     "results": 300,
+     "infer_median_ms": 6.85,
+     "end_to_end_median_ms": 108.4,
+     "thermal_worst": "fair"
+    },
+    {
+     "model": "model3b_e3_480x640",
+     "minute": 3,
+     "results": 300,
+     "infer_median_ms": 7.3,
+     "end_to_end_median_ms": 109.9,
+     "thermal_worst": "fair"
+    },
+    {
+     "model": "model3b_e3_480x640",
+     "minute": 4,
+     "results": 276,
+     "infer_median_ms": 7.63,
+     "end_to_end_median_ms": 110.4,
+     "thermal_worst": "fair"
+    }
+   ]
+  }
+ ]
+}

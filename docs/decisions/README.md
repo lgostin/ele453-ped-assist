@@ -71,6 +71,31 @@ campaign for 3A (GuideCaneOD's complementary incomplete labels, stone-bollard re
 same-mask mosaic, staged arms A0-B3) and a separate 3B proposal; for review.
 [`2026-12-01-model3a-stage-a-registration.md`](2026-12-01-model3a-stage-a-registration.md): Stage A pilot (A0 control,
 A1 corrected supervision with restored stone bollards), same-mask mosaic, masks both directions, evaluation, before training.
+[`2026-11-30-ios-foundation-handoff.md`](2026-11-30-ios-foundation-handoff.md): iPhone deployment foundation (ARKit
+acquisition, recorder, Core ML tooling, diagnostics app); weights still to transfer, device not yet run.
+[`2026-11-30-ios-runtime-integration.md`](2026-11-30-ios-runtime-integration.md): Model 3 component ported to Swift
+(11 fixtures replay); proposed LiDAR geometric-hazard interface and Models 1 / 2 integration needs.
+[`2026-11-30-night-walk-handoff.md`](2026-11-30-night-walk-handoff.md): night walk 20261130-185958 on Windows
+(SHA-256 verified), anomalies, no inference logged.
+[`2026-11-30-ios-alerts-and-scheduler.md`](2026-11-30-ios-alerts-and-scheduler.md): unified alert manager (agreed
+phrases only, ADR 0008 gating, speech off by default) and the provisional Model 1 / 2 crossing scheduler; proposals.
+[`2026-12-01-heldout-morning-walks.md`](2026-12-01-heldout-morning-walks.md): **held-out** iPhone sessions
+`20261201-074027` and `20261201-075216` for the next LiDAR iteration; no hazard inspection, tuning or selection on
+them before the candidate is frozen.
+[`2026-12-01-pr7-swift-integration-plan.md`](2026-12-01-pr7-swift-integration-plan.md): review of PR #7 (Models 1 / 2
+interpretation, `137b3ba`) and the plan to port it to Swift once the pending corrections are in; nothing ported yet.
+[`2026-12-01-ios-speech-gates.md`](2026-12-01-ios-speech-gates.md): seven independent runtime speech gates on the
+iPhone, all off by default, pedestrian signal speech hard-disabled; why hazard speech is silent (no agreed phrase);
+the integration path to the final configuration.
+[`2026-12-01-hazard-announcement-proposal.md`](2026-12-01-hazard-announcement-proposal.md): **proposal, not
+implemented**: after the Windows spatial audit, spoken classes limited to 3A person, vehicle and pole and LiDAR
+drops / rises ("Step down ahead", "Step up ahead", "Pole ahead" proposed); eligibility unchanged, once per track, no
+side or distance; the demonstration implies no collision avoidance or navigation safety.
+**Implemented (2026-12-01):** the PR #7 interpretation port (`feat/ios-interpretation-port`, parity in
+`results/ios/interpretation_port_v1/`) and the approved hazard phrases "Drop ahead", "Raised surface ahead", "Pole ahead"
+behind their gates.
+[`2026-12-01-branch-merge-order.md`](2026-12-01-branch-merge-order.md): branch dependencies and the recommended merge
+order (PR #6, PR #7, spatial visualization, iOS last); simulated merge clean except this index.
 
 **Branch reconciliation (2026-11-30):** `feat/hazards-foundation`'s shared evaluation partition ADR was numbered
 0007, like `main`'s Models 1 / 2 v1 ADR. Main's record keeps 0007; the partition ADR is now 0009. Handoffs written

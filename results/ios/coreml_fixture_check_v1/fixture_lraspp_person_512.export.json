@@ -1,0 +1,28 @@
+{
+  "id": "fixture_lraspp_person_512",
+  "task": "segment",
+  "imgsz": 512,
+  "classes": [
+    "background",
+    "person"
+  ],
+  "conf": null,
+  "iou": null,
+  "source_sha256": "4ba24a554699d4888f9fd5820aa773c4ad05f559f96b0467ba6d63327c2dc0a9",
+  "source_file": "artifacts/weights/fixtures/lraspp_person_512.pt",
+  "versions": {
+    "python": "3.12.11",
+    "torch": "2.11.0",
+    "ultralytics": "8.4.220",
+    "coremltools": "9.0"
+  },
+  "state": "exported",
+  "mlpackage": "artifacts/exports/coreml/fixture_lraspp_person_512.mlpackage",
+  "inputs": [
+    "name: \"image\" type {   imageType {     width: 512     height: 512     colorSpace: RGB   } } "
+  ],
+  "outputs": [
+    "logits"
+  ],
+  "precision": "float16 compute (ML program default)"
+}
