@@ -108,6 +108,74 @@ class TestSessionGate(unittest.TestCase):
         self.assertIsNone(lola_signals.allowed("20261201-171451"))
 
 
+class TestModel2Windows(unittest.TestCase):
+    """--window: only the seven listed Model 2 development WALK windows; session ids come from Lola's intervals.json."""
+
+    def intervals(self, spec):
+        p = TMP / "intervals.json"; p.write_text(json.dumps(spec)); return p
+
+    def test_listed_window_resolves(self):
+        p = self.intervals({"walk7": {"session": "20261202-093816", "onsets": ["02:07", "03:31"]}})
+        self.assertEqual(lola_signals.window("walk7_03m31", p), ("20261202-093816", 201.0, 241.0))
+
+    def test_refusals(self):
+        cases = [
+            ("walk4_01m00", {"walk4": {"session": "20261202-092337", "onsets": ["01:00"]}}),       # not a listed window
+            ("walk7_03m31", {"walk7": {"session": "20261202-092337", "onsets": ["03:31"]}}),       # held-out session
+            ("walk7_03m31", {"walk7": {"session": "20261202-093816", "onsets": ["02:07"]}}),       # onset not annotated
+            ("walk7_03m31", {"walk7": {"session": "20261201-074027", "onsets": ["03:31"]}}),       # held out (1 Dec)
+            ("walk7_03m31", {"walk7": {"session": "20261130-151440", "onsets": ["03:31"]}}),       # not a 2 Dec walk
+            ("walk7_03m31", {}),                                                                   # walk missing
+        ]
+        for name, spec in cases:
+            with self.assertRaises(SystemExit, msg=f"{name} {spec}"):
+                lola_signals.window(name, self.intervals(spec))
+
+    def test_seven_windows_listed(self):
+        cfg = json.loads((TOOL / "configs" / "m2_dev_windows.json").read_text())
+        self.assertEqual(len(cfg["windows"]), 7)
+        self.assertFalse({w["walk"] for w in cfg["windows"]} & set(cfg["held_out_walks"]))
+
+
+class TestCandidateV2D(unittest.TestCase):
+    """Experimental candidate D is opt-in, hash-checked, and identical to the benchmarked crop_variants variant D."""
+
+    @classmethod
+    def setUpClass(cls):
+        # classify_signals (the frozen v1 crop and prompt) imports torch / transformers at module level for its GPU
+        # main(); the functions under test need neither, so stand-ins are used when they are not installed.
+        import types
+        for mod, names in (("torch", ()), ("transformers", ("AutoModelForImageTextToText", "AutoProcessor"))):
+            try:
+                __import__(mod)
+            except ImportError:
+                stub = types.ModuleType(mod)
+                for n in names:
+                    setattr(stub, n, None)
+                sys.modules[mod] = stub
+
+    def test_hashes_and_v1_untouched(self):
+        import signal_classifier_v2d as V
+        self.assertEqual(V.check(), [])
+        cfg = json.loads((TOOL / "configs" / "signal_classifier_candidate_v2D.json").read_text())
+        self.assertIn("EXPERIMENTAL", cfg["status"])
+        self.assertEqual(cfg["configuration"]["prompt"], V.d_prompt())
+
+    def test_identical_to_benchmarked_variant(self):
+        from PIL import Image
+        import crop_variants
+        import signal_classifier_v2d as V
+        rng = np.random.default_rng(7)
+        img = Image.fromarray((rng.random((480, 640, 3)) * 255).astype("uint8"))
+        for xyxy in ([300.0, 200.0, 330.0, 260.0], [5.0, 5.0, 25.0, 60.0], [600.0, 400.0, 639.0, 479.0]):
+            a, pa = V.d_input(img, xyxy); b, pb = crop_variants.make_input("D", img, xyxy)
+            self.assertEqual(pa, pb)
+            self.assertTrue(np.array_equal(np.asarray(a), np.asarray(b)))
+
+    def test_default_classifier_is_v1(self):
+        self.assertEqual(lola_signals.CLASSIFIERS["v1"], ("scripts/classify_signals.py", "signal_classifier_frozen_v1"))
+
+
 class TestModel3AProposalPolicy(unittest.TestCase):
     policy = json.loads((TOOL / "configs" / "export_policy.json").read_text())
 

@@ -3,8 +3,10 @@ keyboard reviewer. Everything runs locally; nothing is uploaded. Output labels a
 
   <python> scripts/lola_signals.py --list                       development sessions found under data_root, durations
   <python> scripts/lola_signals.py --session 20261201-171451 --start 370 --end 430 [--out <dir>]
+  <python> scripts/lola_signals.py --window walk7_03m31 --intervals <your intervals.json>   (listed Model 2 WALK windows)
+  [--classifier v2d-candidate]   EXPERIMENTAL candidate D instead of the frozen v1 (default); separate _v2d output folder
   (<python> = the interpreter named "python" in site.json, or any Python with psutil; default --out is
-   <out_root>/<session>_<start>_<end>_mr; machine-specific paths and limits come from site.json)
+   <out_root>/<session>_<start>_<end>_mr or <out_root>/<window>_<session>_mr; paths and limits come from site.json)
 
 --mode multirate (default; review with scripts/signal_track_review.py, see docs/LOLA_SIGNALS.md):
   1. extract   decode the window once at --fps (default 10; canonical 1440x1920)      -> frames/, frames.csv
@@ -29,7 +31,7 @@ keyboard reviewer. Everything runs locally; nothing is uploaded. Output labels a
 Re-running skips finished stages. Review afterwards with scripts/signal_review.py (see docs/LOLA_SIGNALS.md).
 
 Only sessions listed in configs/dev_sessions.json are accepted; held-out sessions and any 2 December recording are
-refused. Known limitation (public proxy): a false-positive housing next to a lit WALK figure is often classified WALK,
+refused, except the seven Model 2 development WALK windows listed in configs/m2_dev_windows.json (--window). Known limitation (public proxy): a false-positive housing next to a lit WALK figure is often classified WALK,
 because the crop context includes the neighbouring signal; every proposal must be checked by a person.
 """
 import argparse, csv, json, os, subprocess, sys
@@ -51,6 +53,34 @@ def allowed(session):
         sys.exit(f"REFUSED: {session} is held out ({cfg['note']})")
     if session not in cfg["development"]:
         sys.exit(f"REFUSED: {session} is not a listed development session (configs/dev_sessions.json)")
+
+
+def window(name, intervals_path):
+    """(session, start, end) of a listed Model 2 development WALK window (configs/m2_dev_windows.json). The session id
+    comes from Lola's own intervals.json; the onset must be one she annotated there. Held-out walks are refused."""
+    cfg = json.loads((ROOT / "configs" / "m2_dev_windows.json").read_text(encoding="utf-8"))
+    w = next((x for x in cfg["windows"] if x["name"] == name), None)
+    if w is None:
+        sys.exit(f"REFUSED: {name} is not a listed window; listed: {', '.join(x['name'] for x in cfg['windows'])}")
+    iv = json.loads(Path(intervals_path).read_text(encoding="utf-8"))
+    spec = iv.get(w["walk"])
+    if not spec:
+        sys.exit(f"REFUSED: {w['walk']} not in {intervals_path}")
+    s = spec["session"]
+    dev = json.loads((ROOT / "configs" / "dev_sessions.json").read_text())
+    if w["walk"] in cfg["held_out_walks"] or s in cfg["held_out_walks"].values() or s in dev["held_out"]:
+        sys.exit(f"REFUSED: {w['walk']} ({s}) is held out")
+    if not s.startswith(cfg["session_prefix"]):
+        sys.exit(f"REFUSED: {s} is not a {cfg['session_prefix']}* recording")
+    if w["onset"] not in spec.get("onsets", []):
+        sys.exit(f"REFUSED: onset {w['onset']} is not an annotated WALK onset of {w['walk']} in {intervals_path}")
+    m, sec = w["onset"].split(":")
+    t0 = int(m) * 60 + int(sec)
+    return s, float(max(0, t0 - cfg["pre_s"])), float(t0 + cfg["post_s"])
+
+
+CLASSIFIERS = {"v1": ("scripts/classify_signals.py", "signal_classifier_frozen_v1"),
+               "v2d-candidate": ("scripts/signal_classifier_v2d.py", "signal_classifier_candidate_v2D")}
 
 
 def env():
@@ -272,6 +302,16 @@ def multirate(a):
                                           "--min-score", str(a.min_score)], gpu=False)
     if subprocess.run([PY, "-I", "scripts/check_frozen.py"], cwd=ROOT).returncode:
         sys.exit("frozen classifier code changed: refusing to label")
+    script, cls_name = CLASSIFIERS[a.classifier]
+    if a.classifier != "v1" and subprocess.run([PY, "-I", script, "--check"], cwd=ROOT).returncode:
+        sys.exit(f"{cls_name} code differs from its registered hashes: refusing to label")
+    mark = mr / "classifier.json"                  # one classifier per output folder: states are never mixed
+    if mark.exists() and json.loads(mark.read_text())["classifier_config"] != cls_name:
+        sys.exit(f"{mr} holds states of {json.loads(mark.read_text())['classifier_config']}: use another --out")
+    if not mark.exists():
+        if (mr / "states.jsonl").exists() and a.classifier != "v1":    # older folders without a record are all v1
+            sys.exit(f"{mr} already holds v1 states: use another --out")
+        mark.write_text(json.dumps({"classifier_config": cls_name}))
     sm = lambda *x: subprocess.run([PY, "-I", "scripts/signal_multirate.py", *x, "--out", str(mr)], cwd=ROOT, check=True)
     if not (mr / "cls_round0.jsonl").exists():
         sm("sample", "--period", str(a.period))
@@ -279,7 +319,7 @@ def multirate(a):
         rounds = sorted(mr.glob("cls_round*.jsonl"), key=lambda p: int(p.stem[9:]))
         last = rounds[-1]
         if last.stat().st_size:
-            guarded(a.out / "logs" / f"classify_{last.stem}", ["scripts/classify_signals.py", "--boxes", str(last),
+            guarded(a.out / "logs" / f"classify_{last.stem}", [script, "--boxes", str(last),
                                                              "--out", str(mr / "states.jsonl")])
         else:
             break
@@ -287,7 +327,7 @@ def multirate(a):
     sm("intervals")
     uncertainty(mr)
     json.dump({"session": a.session, "start": a.start, "end": a.end, "fps": a.fps, "det_every": a.det_every, "tiles": a.tiles,
-               "min_score": a.min_score, "period": a.period, "classifier_config": "signal_classifier_frozen_v1",
+               "min_score": a.min_score, "period": a.period, "classifier_config": cls_name, **({"window": a.window} if a.window else {}),
                "verification": "unverified_pseudo_label (until signal_track_review.py)"},
               open(mr / "run_config.json", "w"), indent=1)
     print(f"ready for review: signal_track_review.py review --dir {mr}")
@@ -307,14 +347,31 @@ def main():
     ap.add_argument("--tiles", type=int, default=0, help="detector tiles (0 = full frame only, the provisional configuration; "
                                                          "2x2 tiles raised false WALKs with the current crop/classifier)")
     ap.add_argument("--min-score", type=float, default=0.22, help="housing threshold (proxy best-F1 of LLMDet-large)")
+    ap.add_argument("--window", help="a listed Model 2 development WALK window (configs/m2_dev_windows.json), e.g. walk7_03m31; "
+                                     "needs --intervals; replaces --session/--start/--end")
+    ap.add_argument("--intervals", type=Path, help="with --window: your intervals.json (walk -> session, annotated WALK onsets)")
+    ap.add_argument("--classifier", choices=sorted(CLASSIFIERS), default="v1",
+                    help="v1 = frozen classifier v1 (default, established); v2d-candidate = EXPERIMENTAL candidate D "
+                         "(configs/signal_classifier_candidate_v2D.json), not validated on own recordings or flashing signals")
     ap.add_argument("--stage", choices=["extract"], help=argparse.SUPPRESS)       # internal: run one stage in-process
     a = ap.parse_args()
     if a.list:
         return list_sessions()
-    if a.session is None or a.start is None or a.end is None:
-        ap.error("--session, --start and --end are required (or --list)")
-    allowed(a.session)
-    a.out = a.out or site_paths.path("out_root") / f"{a.session}_{a.start:g}_{a.end:g}_{'mr' if a.mode == 'multirate' else 'frames'}"
+    if a.window:
+        if a.session or a.start is not None or a.end is not None or not a.intervals:
+            ap.error("--window needs --intervals and replaces --session/--start/--end")
+        if a.mode != "multirate":
+            ap.error("--window is for --mode multirate")
+        a.session, a.start, a.end = window(a.window, a.intervals)
+    elif a.session is None or a.start is None or a.end is None:
+        ap.error("--session, --start and --end are required (or --window, or --list)")
+    else:
+        allowed(a.session)
+    if a.classifier != "v1" and a.mode != "multirate":
+        ap.error("--classifier v2d-candidate is for --mode multirate")
+    tag = f"{a.window}_{a.session}" if a.window else f"{a.session}_{a.start:g}_{a.end:g}"
+    suffix = ("mr" if a.mode == "multirate" else "frames") + ("" if a.classifier == "v1" else "_v2d")
+    a.out = a.out or site_paths.path("out_root") / f"{tag}_{suffix}"
     a.fps = a.fps or (10.0 if a.mode == "multirate" else 2.0)
     if a.stage == "extract":
         return extract(a.session, a.start, a.end, a.fps, a.out)
@@ -322,8 +379,9 @@ def main():
     a.out.mkdir(parents=True, exist_ok=True)
     me = str(Path(__file__).resolve())
     if not (a.out / "frames.csv").exists():
-        guarded(a.out / "logs" / "extract", [me, "--session", a.session, "--start", str(a.start), "--end", str(a.end),
-                                            "--fps", str(a.fps), "--out", str(a.out), "--stage", "extract"], gpu=False)
+        where = ["--window", a.window, "--intervals", str(Path(a.intervals).resolve())] if a.window else \
+            ["--session", a.session, "--start", str(a.start), "--end", str(a.end)]
+        guarded(a.out / "logs" / "extract", [me, *where, "--fps", str(a.fps), "--out", str(a.out), "--stage", "extract"], gpu=False)
     if a.mode == "multirate":
         return multirate(a)
     if not (a.out / "det" / "summary.json").exists():

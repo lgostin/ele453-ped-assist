@@ -363,6 +363,8 @@ def export(d, out):
     (out / "labels.txt").write_text("".join(c + "\n" for c in M2_ALL))
     (out / "flags.txt").write_text("verified_all_signal_classes\n")
     complete = {f for f, v in rv["complete"].items() if v.get("verified")}
+    rc = d / "run_config.json"                          # which classifier proposed the states the reviewer checked
+    proposer = json.loads(rc.read_text()).get("classifier_config", "signal_classifier_frozen_v1") if rc.exists() else "unknown"
     for f in sorted(set(per) | complete):              # verified-complete frames with no signal are valid negatives
         shapes = list(per.get(f, []))
         man = rv["complete"].get(f, {}).get("manual")
@@ -378,7 +380,8 @@ def export(d, out):
         (out / "provenance").mkdir(exist_ok=True)
         (out / "provenance" / f"{name}.json").write_text(json.dumps({
             "recording": sess, "frame_id": int(fid), "t_s": times.get(f), "verification": "human_verified_track_review"
-            if f in complete else "human_verified_boxes_not_exhaustive", "review": str((d / "track_review.json").as_posix())}, indent=1))
+            if f in complete else "human_verified_boxes_not_exhaustive", "review": str((d / "track_review.json").as_posix()),
+            "proposal_classifier": proposer}, indent=1))
         (out / f"{name}.json").write_text(json.dumps({"version": "5.5.0", "flags": {"verified_all_signal_classes": f in complete},
                                                       "shapes": shapes, "imagePath": dst.name, "imageData": None,
                                                       "imageHeight": h, "imageWidth": w}, indent=1))

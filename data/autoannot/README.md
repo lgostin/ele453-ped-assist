@@ -21,7 +21,9 @@ local machine: no image is sent to an external service.
 |---|---|
 | `scripts/` | the tool (see the table below) |
 | `configs/models.json`, `model_files.json` | pinned Hugging Face revisions; per-file sizes and SHA-256 of the large weight files |
-| `configs/signal_classifier_frozen_v1.json` | hashes of the frozen classifier's prompt, state mapping and crop; checked before every labelling run |
+| `configs/signal_classifier_frozen_v1.json` | hashes of the frozen classifier's prompt, state mapping and crop; checked before every labelling run. v1 is the established default |
+| `configs/signal_classifier_candidate_v2D.json` | **experimental, opt-in** candidate D (magenta target box): exact configuration, code hashes, public benchmark results, acceptance criteria and what is still unvalidated (own recordings, flashing signals) |
+| `configs/m2_dev_windows.json` | the seven Model 2 development WALK windows the F2 tracker could not recover (`exp/m2-f1-f2`); the only 2 December times `lola_signals.py --window` accepts |
 | `configs/prompts.json` | teacher prompt vocabulary (Model 3A hazards and signals) |
 | `configs/thresholds.json`, `export_policy.json` | Model 3A per-teacher, per-class thresholds and the class-specific proposal policy (chosen on the public proxy only) |
 | `configs/dev_sessions.json` | development vs held-out recordings; held-out and 2 December sessions are refused |
@@ -38,8 +40,8 @@ Benchmark result files: [`results/autoannot/`](../../results/autoannot/README.md
 
 | Area | Scripts |
 |---|---|
-| Model 2 driver | `lola_signals.py` (decode → detect → track → classify → intervals → hints; resumable; `--list`) |
-| Teachers | `teachers.py` (LLMDet-large, YOLOE-26x, …; full frame or tiles), `classify_signals.py` (frozen v1 classifier), `classify_batched.py` (throughput variant, not used for labels) |
+| Model 2 driver | `lola_signals.py` (decode → detect → track → classify → intervals → hints; resumable; `--list`; `--window` for the listed windows; `--classifier v1` (default) or `v2d-candidate`) |
+| Teachers | `teachers.py` (LLMDet-large, YOLOE-26x, …; full frame or tiles), `classify_signals.py` (frozen v1 classifier), `signal_classifier_v2d.py` (experimental candidate D, opt-in), `classify_batched.py` (throughput variant, not used for labels) |
 | Multi-rate tracking | `signal_multirate.py` (`track`, `sample`, `refine`, `intervals`), `signal_track.py` |
 | Review | `run_review.py` (wrapper: `tracks`, `baseline`, `stats`, `export`), `signal_track_review.py`, `signal_baseline.py`, `review_stats.py`, `signal_review.py` (`--mode frames` only) |
 | Export | `signal_export_verified.py` (Model 2 verified YOLO), `export_proposals.py` (Model 3A proposals) |
@@ -195,7 +197,10 @@ The GPU and real-data smoke tests are `selftest.py --gpu` and the 10 s window ab
   - overall false WALK fell from 4.7 % to 3.5 %;
   - readable accuracy fell 1.8 points.
 
-  D is a candidate for a v2 freeze, not adopted. **The frozen classifier v1 is unchanged.**
+  D is kept as a separately selectable experimental candidate (`--classifier v2d-candidate`, separate `_v2d` output
+  folders, provenance recorded). It has not been validated on our own recordings or on flashing pedestrian signals,
+  and adopting it as a frozen v2 needs Daniel's decision. **The frozen classifier v1 is unchanged and stays the
+  default.**
 - **Flashing DON'T WALK is tested by simulation only.** It stays visible, but 3–5 % of dark frames are filled as
   steady DON'T WALK at the 0.5 s period. Review key `F` settles a flashing run in one key
   (`reports/FLASHING_SIM.md`).

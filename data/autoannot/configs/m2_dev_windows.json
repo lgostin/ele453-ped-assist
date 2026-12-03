@@ -1,0 +1,17 @@
+{
+ "note": "Model 2 development WALK windows that lola_signals.py may process with --window, on Lola's machine only. Source: branch exp/m2-f1-f2, results/m2_f2/f2_manifest.json 'not_recovered' (the seven development intervals whose positives the F2 tracker could not recover). These 2 December walks are Model 2 DEVELOPMENT under Lola's split registered before any training frame was built (held out: walk4, walk6, walk16). This list opens ONLY these seven windows, ONLY in lola_signals.py (Model 2): every other 2 December session or time stays refused, and the 2 December hold-out of the Model 3 / LiDAR protocol is unchanged. Session ids are read from Lola's own intervals.json (human-annotated WALK onsets), which stays private on her machine.",
+ "source": "exp/m2-f1-f2 4e30c13 results/m2_f2/f2_manifest.json",
+ "held_out_walks": {"walk4": "20261202-092337", "walk6": "20261202-093322", "walk16": "20261202-101430"},
+ "session_prefix": "20261202-",
+ "pre_s": 10,
+ "post_s": 30,
+ "windows": [
+  {"name": "walk5_03m07", "walk": "walk5", "onset": "03:07"},
+  {"name": "walk7_03m31", "walk": "walk7", "onset": "03:31"},
+  {"name": "walk7_05m36", "walk": "walk7", "onset": "05:36"},
+  {"name": "walk13_00m49", "walk": "walk13", "onset": "00:49"},
+  {"name": "walk14_02m00", "walk": "walk14", "onset": "02:00", "note": "WALK part (the F2 positives from this interval were DON'T WALK only)"},
+  {"name": "walk17_01m37", "walk": "walk17", "onset": "01:37"},
+  {"name": "walk17_03m40", "walk": "walk17", "onset": "03:40"}
+ ]
+}
