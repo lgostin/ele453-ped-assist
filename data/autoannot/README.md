@@ -215,5 +215,14 @@ The GPU and real-data smoke tests are `selftest.py --gpu` and the 10 s window ab
 - **Optimistic proxy figures.** The classifier prompt was chosen after seeing proxy results.
 - **Model 3A teachers miss small static hazards.** Proxy AP is below 0.05 for pole, tree, bollard and barrier.
   These classes need manual drawing.
+- **Environment reproducibility (outstanding, not fixed).** In a minimal CPU venv (numpy 2.4.4, opencv-python
+  4.13.0.92, torch 2.11.0+cpu), 6 of the crossing cases in `tests/models/test_interpretation_fixtures.py` regenerate
+  with a different `expected.confidence` from the committed fixtures, by up to 0.0018 (for example 0.9174 against
+  0.9175, and 0.9725 against 0.9743). The cases are `ahead_aligned`, `angled_30deg`, `camera_turned_15deg`,
+  `off_to_the_right`, `under_the_user` and `walking_unknown`. The tests pass in the project venv (numpy 2.4.6,
+  opencv-python 5.1.0.95). The cause has not been isolated; differing library versions are the likely source, but
+  that has not been confirmed. The fixtures and tolerances were deliberately left unchanged. Run those tests in the
+  project environment until the dependency pins are reconciled. This does not affect the annotation tool, which does
+  not use these modules.
 - **Windows only.** The guard uses Windows Job Objects. Tested on an RTX 5080 16 GB; the RTX 5060 Ti 16 GB is
   expected to be 2–2.5× slower, and `selftest.py --gpu` measures the factor.
