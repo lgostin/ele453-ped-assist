@@ -68,12 +68,16 @@ def env_checks():
 
 def path_checks():
     import site_paths
-    for k in ("data_root", "decoder_dir", "guard", "labelme_python", "labelme_launcher", "python", "out_root"):
+    for k in ("data_root", "decoder_dir", "guard", "labelme_python", "labelme_launcher", "python", "hf_home"):
         try:
             p = site_paths.path(k)
         except KeyError:
             check(f"site.json {k}", False, "missing key"); continue
-        check(f"site.json {k}", p.exists(), str(p), warn=k in ("data_root", "out_root"))
+        check(f"site.json {k}", p.exists(), str(p), warn=k == "data_root")
+        if site_paths.outside_checkout(k):
+            check(f"site.json {k} inside this checkout", False, f"{p} is outside {site_paths.repo_root()}: remove the key "
+                  "from site.json to use this checkout's own file")
+    check("site.json out_root (created if missing)", site_paths.ensure_dir("out_root").is_dir(), str(site_paths.path("out_root")))
     sys.path.insert(0, str(site_paths.path("decoder_dir")))
     try:
         import recording, replay  # noqa: F401
@@ -94,12 +98,19 @@ def model_checks():
     from huggingface_hub import try_to_load_from_cache
     bad, cfg = check_frozen.check()
     check("frozen classifier v1 code", not bad, "prompt, mapping and crop hashes match" if not bad else f"MISMATCH {bad}")
-    os.environ.setdefault("HF_HOME", str(ROOT / "cache" / "hf"))
+    import site_paths
+    hub = site_paths.path("hf_home") / "hub"                       # the model cache named in site.json (hf_home)
+    want = json.loads((ROOT / "configs" / "model_files.json").read_text())
     for repo, rev in model_pins.PINS.items():
         if repo == "note":
             continue
-        hit = try_to_load_from_cache(repo, "config.json", revision=rev, cache_dir=str(Path(os.environ["HF_HOME"]) / "hub"))
-        check(f"model {repo}@{rev[:12]} downloaded", isinstance(hit, str), hit if isinstance(hit, str) else "not in cache: run scripts/fetch_models.py")
+        hit = try_to_load_from_cache(repo, "config.json", revision=rev, cache_dir=str(hub))
+        check(f"model {repo}@{rev[:12]} downloaded", isinstance(hit, str), hit if isinstance(hit, str) else
+              f"not in {hub}: set hf_home in site.json to an existing cache, or run scripts/fetch_models.py")
+        if isinstance(hit, str):                                    # sizes here; SHA-256: fetch_models.py --verify-only
+            snap = Path(hit).parent
+            bad = [n for n, f in want[repo]["files"].items() if not (snap / n).exists() or (snap / n).stat().st_size != f["bytes"]]
+            check(f"model {repo} files match pinned sizes", not bad, f"{len(want[repo]['files'])} files" if not bad else f"wrong or missing: {bad}")
 
 
 def synthetic_frames(n=20):
@@ -168,13 +179,11 @@ def gpu_checks():
     import site_paths
     ref = json.loads((ROOT / "configs" / "reference_timing.json").read_text())
     py = str(site_paths.path("python"))
-    env = dict(os.environ, HF_HOME=str(ROOT / "cache" / "hf"), PYTHONUTF8="1", HF_HUB_DISABLE_TELEMETRY="1")
-    if site_paths.value("hf_offline"):
-        env["HF_HUB_OFFLINE"] = "1"
+    env = site_paths.tool_env()                  # same model cache (site.json hf_home) and caches as lola_signals.py
 
     def guarded(name, args):
         log = OUT / name; log.mkdir(parents=True, exist_ok=True)
-        cmd = [sys.executable, str(ROOT / "scripts" / "guarded_infer.py"), "--max-vram-gb", str(site_paths.value("max_vram_gb", 13)),
+        cmd = [sys.executable, "-I", str(ROOT / "scripts" / "guarded_infer.py"), "--max-vram-gb", str(site_paths.value("max_vram_gb", 13)),
                "--shared-limit-mb", "512", "--", "--gpu", "--job-mem-gb", str(site_paths.value("gpu_job_mem_gb", 24)),
                "--log", str(log / "guard.csv"), "--", py, "-I", *args]
         t = time.time(); r = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True)

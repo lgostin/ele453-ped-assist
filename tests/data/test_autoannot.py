@@ -269,6 +269,94 @@ class TestPipelineEndToEnd(unittest.TestCase):
         self.assertTrue((d / "stats.json").exists())
 
 
+def site_probe(site: dict, code: str) -> dict:
+    """Run `code` (which prints JSON) in a fresh interpreter whose site_paths reads `site` (site_paths reads at import)."""
+    p = TMP / f"site_{abs(hash(json.dumps(site, sort_keys=True)))}.json"; p.write_text(json.dumps(site))
+    r = subprocess.run([sys.executable, "-I", "-c", f"import sys, json; sys.path.insert(0, {str(SCRIPTS)!r}); import site_paths\n{code}"],
+                       capture_output=True, text=True, env=dict(os.environ, PEDASSIST_SITE=str(p)), timeout=60)
+    assert r.returncode == 0, r.stderr[-500:]
+    return json.loads(r.stdout.strip().splitlines()[-1])
+
+
+class TestPortability(unittest.TestCase):
+    """Integration validation 2026-12-02: worktree portability, model cache location, isolated-mode guard, output dirs."""
+
+    def test_repository_dependencies_default_to_this_checkout(self):
+        got = site_probe({"data_root": str(TMP)}, "print(json.dumps({k: str(site_paths.path(k)) for k in site_paths.REPO_KEYS}))")
+        self.assertEqual(Path(got["guard"]), (REPO / "scripts" / "guarded_run.py").resolve())
+        self.assertEqual(Path(got["labelme_launcher"]), (REPO / "scripts" / "labelme_isolated.py").resolve())
+        self.assertEqual(Path(got["decoder_dir"]), (REPO / "deployment" / "ios").resolve())
+        self.assertEqual(Path(got["review_repo"]), REPO.resolve())
+
+    def test_example_site_resolves_inside_the_checkout(self):
+        ex = json.loads((TOOL / "site.example.json").read_text())
+        got = site_probe(ex, "print(json.dumps({k: site_paths.outside_checkout(k) for k in site_paths.REPO_KEYS}))")
+        self.assertEqual(got, {k: False for k in got}, "site.example.json must not point outside the checkout")
+
+    def test_foreign_checkout_is_detected(self):
+        if not (REPO / ".git").exists():
+            self.skipTest("not a git checkout")
+        got = site_probe({"guard": str(TMP / "other_checkout" / "scripts" / "guarded_run.py")},
+                         "print(json.dumps(site_paths.outside_checkout('guard')))")
+        self.assertTrue(got)
+
+    def test_model_cache_from_site_file(self):
+        ext = TMP / "external_hf_cache"
+        got = site_probe({"hf_home": str(ext), "hf_offline": True},
+                         "e = site_paths.tool_env({}); print(json.dumps([e['HF_HOME'], e.get('HF_HUB_OFFLINE'), e['TMP']]))")
+        self.assertEqual(Path(got[0]), ext)
+        self.assertEqual(got[1], "1")
+        self.assertTrue(Path(got[2]).is_dir(), "temporary folder is created for the child jobs")
+        default = site_probe({}, "print(json.dumps(site_paths.tool_env({})['HF_HOME']))")
+        self.assertEqual(Path(default), (TOOL / "cache" / "hf").resolve())
+
+    def test_verify_only_never_downloads(self):
+        try:
+            import huggingface_hub  # noqa: F401
+        except ImportError:
+            self.skipTest("huggingface_hub not installed in this environment")
+        p = TMP / "site_verify.json"; p.write_text(json.dumps({"hf_home": str(TMP / "empty_hf_cache")}))
+        r = subprocess.run([sys.executable, "-I", str(SCRIPTS / "fetch_models.py"), "--verify-only"], capture_output=True, text=True,
+                           env=dict(os.environ, PEDASSIST_SITE=str(p)), timeout=120)
+        self.assertEqual(r.returncode, 1, "an empty cache must fail verification")
+        self.assertIn("not in this cache", r.stdout)
+        self.assertFalse(any((TMP / "empty_hf_cache").rglob("*.safetensors")), "nothing may be downloaded")
+
+    def test_output_folder_created(self):
+        out = TMP / "new_out_root" / "nested"
+        got = site_probe({"out_root": str(out)}, "print(json.dumps(str(site_paths.ensure_dir('out_root'))))")
+        self.assertTrue(Path(got).is_dir())
+
+    def test_psutil_pinned(self):
+        req = (TOOL / "requirements.txt").read_text()
+        self.assertRegex(req, r"(?m)^psutil==\d+\.\d+\.\d+$")
+
+    def test_guard_runs_in_isolated_mode(self):
+        """Every guard launch passes -I, so a psutil found only in user site-packages cannot mask a missing install."""
+        import run_review
+        calls = []
+
+        class Done:
+            returncode = 0
+
+        def fake_run(cmd, **kw):
+            calls.append(cmd); return Done()
+        saved = lola_signals.subprocess.run, run_review.subprocess.run
+        lola_signals.subprocess.run = run_review.subprocess.run = fake_run
+        try:
+            lola_signals.guarded(TMP / "g1", ["scripts/x.py"], gpu=True)
+            lola_signals.guarded(TMP / "g2", ["scripts/x.py"], gpu=False)
+            run_review.light(TMP / "g3.csv", ["scripts/x.py"])
+        finally:
+            lola_signals.subprocess.run, run_review.subprocess.run = saved
+        self.assertEqual(len(calls), 3)
+        for cmd in calls:
+            self.assertEqual(cmd[1], "-I", cmd)
+        src = (SCRIPTS / "selftest.py").read_text(encoding="utf-8")
+        self.assertIn('[sys.executable, "-I", str(ROOT / "scripts" / "guarded_infer.py")', src)
+        self.assertNotIn('HF_HOME=str(ROOT / "cache" / "hf")', src, "selftest must use site.json hf_home")
+
+
 class TestNoPrivateArtifacts(unittest.TestCase):
     """Regression guard: the tool folder holds code, configs and text summaries only."""
     BAD_EXT = {".jpg", ".jpeg", ".png", ".heic", ".mov", ".mp4", ".npz", ".npy", ".pt", ".pth", ".safetensors", ".bin", ".zip"}
