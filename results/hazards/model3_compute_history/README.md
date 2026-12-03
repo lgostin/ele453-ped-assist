@@ -35,8 +35,9 @@
 - **Models 1 / 2:** 17 runs, about 13.7 h, on Lola's RTX 5060 Ti.
 - **Model 3:** 38 runs, 11.8 h, on the RTX 5080.
 - **Total:** **55 training runs, about 25.5 GPU hours.**
-- **Same basis:** both figures are measured training time from the runs' `results.csv` / history records. Calibration,
-  evaluation and inference are excluded from both.
+- **Basis:** both figures exclude calibration, evaluation and inference.
+  - **Model 3 and the YOLO runs of Models 1 / 2:** the `results.csv` time column.
+  - **Model 1 (segmentation):** timed in Lola's audit from log file times, which include data loading.
 
 ## By phase (measured training loop / job wall time)
 
