@@ -28,4 +28,4 @@ Alternatively mark the backslash case Windows-only, if Windows-style paths are n
 **Fixed on its own branch (2026-12-02, decided by Daniel):** `fix/runtime-path-portability` (from `main`). `load_detectors`
 uses `ntpath.dirname`, which splits on both separators on every OS; `test_only_bare_model_names_reach_the_loader`
 covers a bare name and both path styles. With it, `main` passes 110 / 110 and a trial merge with
-`integration/final-2026-12-02` passes 526, with 11 skips, 5 expected failures and no failures, on macOS. Not merged yet.
+`integration/final-2026-12-02` passes 526, with 11 skips, 5 expected failures and no failures, on macOS. Merged into `integration/final-2026-12-02` as step 9; not in `main` yet.
