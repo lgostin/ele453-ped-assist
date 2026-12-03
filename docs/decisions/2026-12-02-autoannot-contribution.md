@@ -84,3 +84,39 @@ the GPU checks. These tests cannot run in CI because they need a GPU, the models
 - **Model 3A proposals for pole, tree, bollard and barrier are sparse** (proxy AP < 0.05): agreement only, and the
   reviewer must draw most of them.
 - **Windows only**, because the guard uses Windows Job Objects.
+
+## Follow-up (same day): candidate D preserved, the seven F2 windows, package checksum
+
+**v1 is unchanged and stays the default.**
+- `signal_classifier_frozen_v1.json` and the v1 code are byte-identical.
+- The default output was re-run on the 10 s smoke window and is identical after path normalisation.
+
+**Candidate D (`signal_classifier_candidate_v2D`) is preserved as an experimental, opt-in classifier.**
+- How to select it: `lola_signals.py --classifier v2d-candidate`.
+- Code: `data/autoannot/scripts/signal_classifier_v2d.py`.
+- Configuration: `data/autoannot/configs/signal_classifier_candidate_v2D.json` holds the exact configuration, code
+  and prompt hashes, the public benchmark results and the pre-registered acceptance criteria.
+- It is not validated on own recordings or on flashing pedestrian signals. Freezing it as v2 is Daniel's decision.
+- **Safeguards:**
+  - its image and prompt are identical to the benchmarked variant (checked on 40 public boxes and by the tests);
+  - output goes to separate `_v2d` folders;
+  - the tool refuses to mix v1 and candidate states in one folder;
+  - the export provenance records `proposal_classifier`.
+
+**The seven development WALK windows are open to `lola_signals.py --window` only.**
+- These are the windows the F2 tracker could not recover: `exp/m2-f1-f2`, `results/m2_f2/f2_manifest.json`
+  `not_recovered`.
+- They are listed in `data/autoannot/configs/m2_dev_windows.json`. Each window runs from onset − 10 s to onset + 30 s.
+- Session ids come from Lola's private `intervals.json`.
+- **Still refused:** walk4, walk6 and walk16, and every other 2 December session or time. The Model 3 / LiDAR
+  hold-out of the 2 December walks is unchanged.
+- None of these windows was processed on the workstation.
+
+**Lola package `lola_m2_annot_v1.zip`:** 41 files, 100,270 bytes, sha256
+`ebfb154e28fa1b1231723ad767dce67a032f1678be1640f95360d3915934e9e8`.
+- It was verified by unpacking it over a fresh install: MANIFEST matches, and `selftest.py --gpu` passes 44 / 44.
+- It is delivered outside git.
+
+**Tests:** 126 passed (`python -m pytest -q`, clean CPU environment).
+
+**Still outstanding:** human annotation review and the measured labour saving.

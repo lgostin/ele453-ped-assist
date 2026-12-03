@@ -126,6 +126,84 @@ Each GPU stage runs as its own guarded job, one at a time. Logs are in `logs\<st
 - `--det-every`, `--fps`, `--tiles` and `--min-score` are documented in `docs\LOLA_SIGNALS.md`. Leave them at their
   defaults unless Daniel agrees, because the defaults are the provisional validated configuration.
 
+## 5a. Your seven dropped development WALK windows
+
+These are the seven development intervals that the F2 tracker could not recover, listed in `exp/m2-f1-f2`,
+`results/m2_f2/f2_manifest.json` (`not_recovered`):
+
+| Window | Walk | WALK onset |
+|---|---|---|
+| `walk5_03m07` | walk5 | 03:07 |
+| `walk7_03m31` | walk7 | 03:31 |
+| `walk7_05m36` | walk7 | 05:36 |
+| `walk13_00m49` | walk13 | 00:49 |
+| `walk14_02m00` | walk14 | 02:00 (the WALK part) |
+| `walk17_01m37` | walk17 | 01:37 |
+| `walk17_03m40` | walk17 | 03:40 |
+
+**How the windows are defined** (`configs\m2_dev_windows.json`):
+- Each window runs from 10 s before the onset to 30 s after it (40 s): the end of the DON'T WALK wait, the WALK onset,
+  and the WALK / countdown phase.
+- The tool reads each walk's session id from **your own `intervals.json`** (the human-annotated WALK onsets used by
+  `propose_signal_boxes.py`). The onset must be listed there.
+
+**What the tool refuses:**
+- walk4, walk6 and walk16 (your held-out intersections);
+- every other 2 December session or time;
+- any window not in this list.
+
+**Setup:** `data_root` in `site.json` must be the folder that holds the 2 December session folders.
+
+**Run all seven**, one after the other (each GPU stage is its own guarded job):
+
+```powershell
+$iv = "C:\path\to\your\intervals.json"        # EDIT: your intervals.json
+$windows = "walk5_03m07","walk7_03m31","walk7_05m36","walk13_00m49","walk14_02m00","walk17_01m37","walk17_03m40"
+foreach ($w in $windows) {
+  .\.venv\Scripts\python.exe scripts\lola_signals.py --window $w --intervals $iv
+  if ($LASTEXITCODE) { Write-Host "stopped at $w"; break }
+}
+```
+
+- Each window goes to `work\<window>_<session>_mr\`, for example `work\walk7_03m31_20261202-093816_mr\`.
+- **Time:** expect about 10–15 min per window on the RTX 5060 Ti, so about 1.5–2 h for all seven.
+- **If the run stops:** fix the cause (see section 6) and start the same loop again. Finished windows and stages are
+  skipped.
+
+**Then review each window** (section 7 and `REVIEW.md`):
+
+```powershell
+foreach ($w in $windows) {
+  $mr = (Get-ChildItem work -Directory -Filter "${w}_*_mr" | Select-Object -First 1).FullName + "\mr"
+  .\.venv\Scripts\python.exe scripts\run_review.py tracks --dir $mr
+}
+.\.venv\Scripts\python.exe scripts\run_review.py baseline --dir <one window's mr folder>   # timed from-scratch sample, one window is enough
+.\.venv\Scripts\python.exe scripts\run_review.py stats    --dir <each window's mr folder>
+.\.venv\Scripts\python.exe scripts\run_review.py export   --dir <each window's mr folder> --to work\verified_yolo_f2_windows
+```
+
+**These outputs are private:** frames, proposals and verified labels stay on your machine and never go into git or
+the package. Only `review_stats.json` (counts and times) is meant to be sent to Daniel.
+
+## 5b. Experimental classifier candidate D (opt-in, not the default)
+
+`--classifier v2d-candidate` classifies with candidate D instead of the frozen v1: the same crop with a magenta box
+round the target, and a prompt that points at the box. Everything else is v1 (same model, revision, decoding and
+state mapping).
+
+**What we know so far:**
+- **Public images only.** On those, it halved WALK on false-positive boxes next to a WALK signal (63 % → 33 %) and
+  lowered overall false WALK (4.7 % → 3.5 %), at 1.8 points of readable accuracy.
+- **Not validated** on our own recordings or on flashing signals.
+- Details: `configs\signal_classifier_candidate_v2D.json`.
+
+**Output is kept apart:**
+- It goes to a separate `..._mr_v2d` folder.
+- The tool refuses to put v1 and candidate states in the same folder.
+- The export provenance records which classifier proposed the states.
+
+**Use v1 for your labels.** Run the candidate only if Daniel asks for a side-by-side comparison.
+
 ## 6. Resuming and recovery
 
 - **Every stage is resumable.** Run the same command again and finished stages are skipped:
@@ -167,8 +245,8 @@ See `REVIEW.md`. In short:
 
 | Path | Contents |
 |---|---|
-| `scripts\` | the tool. Inference is identical to release m2_annot_v1, apart from the paths moved into `site.json` and the pinned model revisions; the review, baseline, stats and self-test tools were added for the handoff |
-| `configs\` | the frozen classifier v1 (hash-checked before every run), model pins and file hashes, the prompt vocabulary, the development / held-out session list, reference timings, the Model 3A export policy |
+| `scripts\` | the tool. Default (v1) inference is identical to release m2_annot_v1, apart from the paths moved into `site.json` and the pinned model revisions. Added for the handoff: the review, baseline, stats and self-test tools, `--window` for the seven listed windows, and the opt-in candidate classifier `signal_classifier_v2d.py` |
+| `configs\` | the frozen classifier v1 (hash-checked before every run); the experimental candidate v2D (opt-in, hash-checked); the seven Model 2 windows (`m2_dev_windows.json`); model pins and file hashes; the prompt vocabulary; the development / held-out session list; reference timings; the Model 3A export policy |
 | `docs\LOLA_SIGNALS.md` | pipeline details and measured quality |
 | `docs\REVIEW.md` | review instructions and what is recorded |
 | `reports\` | public benchmark, profiling, optimisation and simulation summaries |
