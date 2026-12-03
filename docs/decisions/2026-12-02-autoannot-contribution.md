@@ -121,3 +121,18 @@ the GPU checks. These tests cannot run in CI because they need a GPU, the models
 **Tests:** 126 passed (`python -m pytest -q`, clean CPU environment).
 
 **Still outstanding:** human annotation review and the measured labour saving.
+
+**Environment-reproducibility limitation (outstanding).** In a minimal CPU venv, 6 crossing cases of
+`tests/models/test_interpretation_fixtures.py` regenerate with `expected.confidence` off by up to 0.0018. They pass in
+the project venv. Fixtures and tolerances are unchanged; details in `data/autoannot/README.md` "Known limitations".
+
+**Lola package replaced by `lola_m2_annot_v1.1.zip`** (delivered outside git). It carries the portability repair
+(c3bab1a) and the onset − 10 s .. + 20 s windows. The frozen classifier v1, the candidate v2D and the model pins are
+unchanged. `lola_m2_annot_v1.zip` is archived on the workstation. The new zip is 41 files, 103,419 bytes, sha256
+`4b739a10d96ec97f11d5467cbb1bbce6fdce3b7c9e15a6b651984badb1e75980`. Upgrade steps are in the package README section 0.
+- It was verified by a fresh install from the zip, reusing the existing model cache through `hf_home`. The MANIFEST
+  matches and `fetch_models.py --verify-only` passes. `selftest.py` passes 44 / 44 and `selftest.py --gpu` passes
+  47 / 47 at the 13 GB ceiling.
+- The seven windows give onset − 10 s .. + 20 s. The held-out walk sessions, the 1 December held-out sessions,
+  non-2-December sessions, unannotated onsets, unlisted windows and direct `--session 20261202-*` are all refused:
+  28 / 28 checks, run with dummy session ids and no recording access.
