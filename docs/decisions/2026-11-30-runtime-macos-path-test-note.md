@@ -24,3 +24,8 @@ The test asserts that a Windows-style relative path is skipped on every platform
 `if ("/" in w or "\\" in w) and not os.path.exists(w)`, or `ntpath.dirname(w)` (which splits on both on every OS).
 Alternatively mark the backslash case Windows-only, if Windows-style paths are not meant to work elsewhere. Then
 `python -m pytest -q` should report 0 failures on macOS (109 tests at the time of writing).
+
+**Fixed on its own branch (2026-12-02, decided by Daniel):** `fix/runtime-path-portability` (from `main`). `load_detectors`
+uses `ntpath.dirname`, which splits on both separators on every OS; `test_only_bare_model_names_reach_the_loader`
+covers a bare name and both path styles. With it, `main` passes 110 / 110 and a trial merge with
+`integration/final-2026-12-02` passes 526, with 11 skips, 5 expected failures and no failures, on macOS. Not merged yet.
