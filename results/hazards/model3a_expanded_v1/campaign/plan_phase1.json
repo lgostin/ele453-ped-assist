@@ -1,0 +1,109 @@
+{
+ "name": "Stage A pilots (authorised)",
+ "e7": "<ped-assist checkout>/artifacts/weights/model3/model3a_e7_960.pt",
+ "e7_sha256": "6c5b443197cfd8c018fdd6978b0c1f3dcec7926ad5dd11721e36da276f374105",
+ "eval_root": "<repo>/artifacts/hazards/stage_a_eval",
+ "eval_sets": {
+  "original": "<data root>/prepared/hazards_3a/yolo_v2_c1/data.yaml",
+  "val_other": "<data root>/prepared/hazards_3a/yolo_v2_eval_v1/data_val_other.yaml",
+  "val_wotr": "<data root>/prepared/hazards_3a/yolo_v2_eval_v1/data_val_wotr.yaml",
+  "val_wotr_restored": "<data root>/prepared/hazards_3a/yolo_v2_eval_v1/data_val_wotr_restored.yaml"
+ },
+ "steps": [
+  {
+   "id": "a0_pilot_eval",
+   "kind": "eval",
+   "run": "stage_a_a0",
+   "epochs": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "a0_pilot_gate",
+   "kind": "gate",
+   "run": "stage_a_a0",
+   "epoch": 5,
+   "requires": [
+    "a0_pilot_eval"
+   ]
+  },
+  {
+   "id": "a1_pilot",
+   "kind": "train",
+   "view": "<data root>/prepared/hazards_3a/yolo_v2_a1",
+   "view_accounting": "<repo>/results/hazards/model3a_expanded_v1/view_a1_accounting.json",
+   "args": [
+    "start",
+    "--run",
+    "stage_a_a1",
+    "--base",
+    "<ped-assist checkout>/artifacts/weights/model3/model3a_e7_960.pt",
+    "--base-sha256",
+    "6c5b443197cfd8c018fdd6978b0c1f3dcec7926ad5dd11721e36da276f374105",
+    "--data",
+    "<data root>/prepared/hazards_3a/yolo_v2_a1/data.yaml",
+    "--seed",
+    "42",
+    "--epochs",
+    "20",
+    "--imgsz",
+    "960",
+    "--batch",
+    "32",
+    "--workers",
+    "4",
+    "--patience",
+    "0",
+    "--close_mosaic",
+    "5",
+    "--optimizer",
+    "MuSGD",
+    "--lr0",
+    "0.0005",
+    "--lrf",
+    "0.1",
+    "--warmup_epochs",
+    "1",
+    "--mosaic",
+    "1.0",
+    "--momentum",
+    "0.9",
+    "--warmup_bias_lr",
+    "0.0",
+    "--stop-after",
+    "5"
+   ],
+   "requires": [
+    "a0_pilot_gate"
+   ]
+  },
+  {
+   "id": "a1_pilot_eval",
+   "kind": "eval",
+   "run": "stage_a_a1",
+   "epochs": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "requires": [
+    "a1_pilot"
+   ]
+  },
+  {
+   "id": "a1_pilot_gate",
+   "kind": "gate",
+   "run": "stage_a_a1",
+   "epoch": 5,
+   "requires": [
+    "a1_pilot_eval"
+   ]
+  }
+ ]
+}

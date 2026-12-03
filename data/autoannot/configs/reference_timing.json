@@ -1,0 +1,5 @@
+{"machine": "RTX 5080 16 GB, driver 616.92, torch 2.11.0+cu128 (2026-12-02)",
+ "llmdet_ms_per_frame": 400, "qwen_ms_per_crop": 190,
+ "chipotle_60s_window_minutes": {"detect": 1.0, "track_cpu": 2.3, "classify": 4.4, "total_after_decode": 8},
+ "peak": {"whole_gpu_vram_mb": 10094, "job_commit_gb": 12.93},
+ "source": "derived/autoannot/lola/20261201-171451_370_430_mr logs; runs/multirate/dense_det/summary.json"}

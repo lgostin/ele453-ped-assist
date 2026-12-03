@@ -1,0 +1,298 @@
+{
+ "a0_pilot_eval": {
+  "status": "passed",
+  "minutes": 13.8,
+  "details": {
+   "original": 0,
+   "val_other": 0,
+   "val_wotr": 0,
+   "val_wotr_restored": 0,
+   "missing": []
+  },
+  "finished": "2026-12-02 00:30:36"
+ },
+ "a0_pilot_gate": {
+  "status": "passed",
+  "minutes": 0.0,
+  "details": {
+   "ema": {
+    "mAP50_95": 0.408,
+    "vs_E7": -0.0013,
+    "checks": {
+     "mAP50_95": true,
+     "person": true,
+     "vehicle": true,
+     "pole": true
+    },
+    "per_class_vs_E7": {
+     "person": -0.0035,
+     "vehicle": -0.0029,
+     "pole": -0.0032,
+     "stairs": -0.0094,
+     "barrier": 0.0003,
+     "bollard": 0.0035,
+     "dog": 0.0056,
+     "trash_bin": -0.0011,
+     "fire_hydrant": 0.0057
+    }
+   },
+   "raw": {
+    "mAP50_95": 0.4082,
+    "vs_E7": -0.0011,
+    "checks": {
+     "mAP50_95": true,
+     "person": true,
+     "vehicle": true,
+     "pole": true
+    },
+    "per_class_vs_E7": {
+     "person": -0.0036,
+     "vehicle": -0.0033,
+     "pole": -0.003,
+     "stairs": -0.0075,
+     "barrier": 0.0003,
+     "bollard": 0.0041,
+     "dog": 0.0046,
+     "trash_bin": -0.0013,
+     "fire_hydrant": 0.0067
+    }
+   }
+  },
+  "finished": "2026-12-02 00:30:36"
+ },
+ "a1_pilot": {
+  "status": "passed",
+  "minutes": 6.3,
+  "details": {
+   "exit_code": 3,
+   "run": "stage_a_a1",
+   "guard": {
+    "stopped_by_guard": null,
+    "job_peak_commit_gb": 42.203,
+    "minutes": 6.03,
+    "peaks": {
+     "ram_used_pct": 45.6,
+     "min_avail_gb": 50.94,
+     "job_rss_gb": 25.96,
+     "vram_mb": 11328.0
+    }
+   }
+  },
+  "finished": "2026-12-02 00:36:52"
+ },
+ "a1_pilot_eval": {
+  "status": "passed",
+  "minutes": 18.5,
+  "details": {
+   "original": 0,
+   "val_other": 0,
+   "val_wotr": 0,
+   "val_wotr_restored": 0,
+   "missing": []
+  },
+  "finished": "2026-12-02 00:55:20"
+ },
+ "a1_pilot_gate": {
+  "status": "failed_gate",
+  "minutes": 0.0,
+  "details": {
+   "ema": {
+    "mAP50_95": 0.3966,
+    "vs_E7": -0.0127,
+    "checks": {
+     "mAP50_95": false,
+     "person": true,
+     "vehicle": true,
+     "pole": true
+    },
+    "per_class_vs_E7": {
+     "person": -0.0042,
+     "vehicle": -0.0025,
+     "pole": -0.0034,
+     "stairs": -0.0068,
+     "barrier": -0.0008,
+     "bollard": -0.1183,
+     "dog": -0.0037,
+     "trash_bin": -0.0014,
+     "fire_hydrant": 0.0046
+    }
+   },
+   "raw": {
+    "mAP50_95": 0.3969,
+    "vs_E7": -0.0124,
+    "checks": {
+     "mAP50_95": false,
+     "person": true,
+     "vehicle": true,
+     "pole": true
+    },
+    "per_class_vs_E7": {
+     "person": -0.0041,
+     "vehicle": -0.003,
+     "pole": -0.0033,
+     "stairs": -0.0054,
+     "barrier": -0.0009,
+     "bollard": -0.117,
+     "dog": -0.0035,
+     "trash_bin": -0.0012,
+     "fire_hydrant": 0.0059
+    }
+   }
+  },
+  "finished": "2026-12-02 00:55:20"
+ },
+ "a1_full": {
+  "status": "skipped",
+  "because": [
+   "a1_pilot_gate"
+  ]
+ },
+ "a1_full_eval": {
+  "status": "skipped",
+  "because": [
+   "a1_full"
+  ]
+ },
+ "a1_full_gate": {
+  "status": "skipped",
+  "because": [
+   "a1_full_eval"
+  ]
+ },
+ "a0_full": {
+  "status": "passed",
+  "minutes": 14.8,
+  "details": {
+   "exit_code": 0,
+   "run": "stage_a_a0",
+   "guard": {
+    "stopped_by_guard": null,
+    "job_peak_commit_gb": 42.38,
+    "minutes": 14.71,
+    "peaks": {
+     "ram_used_pct": 46.1,
+     "min_avail_gb": 50.46,
+     "job_rss_gb": 26.22,
+     "vram_mb": 10786.0
+    }
+   }
+  },
+  "finished": "2026-12-02 01:10:09"
+ },
+ "a0_full_eval": {
+  "status": "passed",
+  "minutes": 11.2,
+  "details": {
+   "original": 0,
+   "val_other": 0,
+   "val_wotr": 0,
+   "val_wotr_restored": 0,
+   "missing": []
+  },
+  "finished": "2026-12-02 01:21:20"
+ },
+ "a0_full_gate": {
+  "status": "failed_gate",
+  "minutes": 0.0,
+  "details": {
+   "ema": {
+    "mAP50_95": 0.4028,
+    "vs_E7": -0.0065,
+    "checks": {
+     "mAP50_95": false,
+     "person": true,
+     "vehicle": true,
+     "pole": false
+    },
+    "per_class_vs_E7": {
+     "person": -0.0087,
+     "vehicle": -0.0049,
+     "pole": -0.0133,
+     "stairs": 0.0072,
+     "barrier": -0.0027,
+     "bollard": -0.0078,
+     "dog": -0.036,
+     "trash_bin": -0.0056,
+     "fire_hydrant": 0.0043
+    }
+   },
+   "raw": {
+    "mAP50_95": 0.4032,
+    "vs_E7": -0.0061,
+    "checks": {
+     "mAP50_95": false,
+     "person": true,
+     "vehicle": true,
+     "pole": false
+    },
+    "per_class_vs_E7": {
+     "person": -0.0087,
+     "vehicle": -0.0041,
+     "pole": -0.0125,
+     "stairs": 0.0081,
+     "barrier": -0.0033,
+     "bollard": -0.0078,
+     "dog": -0.0354,
+     "trash_bin": -0.0056,
+     "fire_hydrant": 0.0072
+    }
+   }
+  },
+  "finished": "2026-12-02 01:21:20"
+ },
+ "b2_full": {
+  "status": "skipped",
+  "because": [
+   "a1_full_gate",
+   "a0_full_gate"
+  ]
+ },
+ "b2_full_eval": {
+  "status": "skipped",
+  "because": [
+   "b2_full"
+  ]
+ },
+ "b2_full_gate": {
+  "status": "skipped",
+  "because": [
+   "b2_full_eval"
+  ]
+ },
+ "a0_seed43": {
+  "status": "skipped",
+  "because": [
+   "a0_full_gate"
+  ]
+ },
+ "a0_seed43_eval": {
+  "status": "skipped",
+  "because": [
+   "a0_seed43"
+  ]
+ },
+ "a0_seed43_gate": {
+  "status": "skipped",
+  "because": [
+   "a0_seed43_eval"
+  ]
+ },
+ "a1_seed43": {
+  "status": "skipped",
+  "because": [
+   "a1_full_gate"
+  ]
+ },
+ "a1_seed43_eval": {
+  "status": "skipped",
+  "because": [
+   "a1_seed43"
+  ]
+ },
+ "a1_seed43_gate": {
+  "status": "skipped",
+  "because": [
+   "a1_seed43_eval"
+  ]
+ }
+}

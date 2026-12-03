@@ -1,0 +1,72 @@
+{
+  "tag": "b16_w4_pf4_pin1_m1.0_cnone_amp1_960",
+  "batch": 16,
+  "workers": 4,
+  "prefetch": 4,
+  "pin_memory": 1,
+  "mosaic": 1.0,
+  "imgsz": 960,
+  "fraction": 0.5,
+  "model": "model3a_e7_960.pt",
+  "cache": "none",
+  "amp": 1,
+  "val": true,
+  "per_epoch": [
+    {
+      "epoch": 1,
+      "train_s": 46.79,
+      "val_s": 19.78,
+      "save_s": 0.38,
+      "total_s": 66.95,
+      "train_img_per_s": 107.3
+    },
+    {
+      "epoch": 2,
+      "train_s": 23.84,
+      "val_s": 6.26,
+      "save_s": 0.2,
+      "total_s": 30.3,
+      "train_img_per_s": 210.6
+    },
+    {
+      "epoch": 3,
+      "train_s": 23.84,
+      "val_s": 0.0,
+      "save_s": 0.0,
+      "total_s": 23.84,
+      "train_img_per_s": 210.6
+    }
+  ],
+  "images": 5021,
+  "epoch_s": 23.84,
+  "img_per_s": 210.6,
+  "loader_img_per_s": 338.6,
+  "wait_share": 0.004,
+  "wait_ms": 0.25,
+  "wait_ms_mean": 0.27,
+  "pre_ms": null,
+  "step_ms": null,
+  "opt_ms_per_step": null,
+  "opt_ms_per_batch": null,
+  "fwd_bwd_ms_est": null,
+  "profiled": false,
+  "optimizer_steps": 0,
+  "accumulate": 4,
+  "gpu_util_mean": 81.4,
+  "gpu_util_median": 83.0,
+  "power_w_mean": 207.7,
+  "batch_used": 16,
+  "workers_used": 4,
+  "max_reserved_mb": 6234,
+  "steady_state": {
+    "epochs": 2,
+    "total_s_mean": 27.07,
+    "total_s_min": 23.84,
+    "total_s_max": 30.3,
+    "train_img_per_s_mean": 210.6,
+    "train_img_per_s_spread": 0.0
+  },
+  "val_s": 6.26,
+  "save_s": 0.2,
+  "epoch_total_s": 30.31
+}

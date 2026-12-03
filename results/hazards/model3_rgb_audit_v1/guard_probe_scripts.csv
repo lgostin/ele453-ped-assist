@@ -1,0 +1,2 @@
+time,ram_used_pct,avail_gb,swap_pct,job_processes,job_rss_gb,job_peak_commit_gb,vram_mb
+18:14:38,10.8,83.4,1.6,6,0.05,0.42,899.0

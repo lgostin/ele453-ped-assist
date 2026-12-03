@@ -1,0 +1,159 @@
+{
+ "session": "20261201-173102",
+ "segments_table": "segments_20261201-173102.json",
+ "detections": {
+  "E7": {
+   "outdoor": {
+    "frames": 87,
+    "per_frame": {
+     "vehicle": 0.908,
+     "tree": 0.092,
+     "pole": 0.0575,
+     "trash_bin": 0.0115,
+     "person": 0.023,
+     "two_wheeler": 0.0575
+    },
+    "frame_filling_boxes": {
+     "vehicle": 31
+    },
+    "bollard_thin_per_frame": 0.0,
+    "bollard_stocky_per_frame": 0.0,
+    "median_conf_vehicle": 0.469,
+    "median_conf_person": 0.418
+   }
+  },
+  "A1": {
+   "outdoor": {
+    "frames": 87,
+    "per_frame": {
+     "vehicle": 0.8276,
+     "tree": 0.1264,
+     "pole": 0.046,
+     "trash_bin": 0.0115,
+     "person": 0.0345,
+     "two_wheeler": 0.046,
+     "bollard": 0.1149
+    },
+    "frame_filling_boxes": {
+     "vehicle": 27,
+     "two_wheeler": 1
+    },
+    "bollard_thin_per_frame": 0.0115,
+    "bollard_stocky_per_frame": 0.1034,
+    "median_conf_vehicle": 0.476,
+    "median_conf_person": 0.314
+   }
+  },
+  "B2": {
+   "outdoor": {
+    "frames": 87,
+    "per_frame": {
+     "tree": 0.1379,
+     "vehicle": 0.7471,
+     "two_wheeler": 0.1609,
+     "pole": 0.046,
+     "bollard": 0.3333,
+     "trash_bin": 0.0115,
+     "person": 0.023
+    },
+    "frame_filling_boxes": {
+     "vehicle": 24,
+     "two_wheeler": 1
+    },
+    "bollard_thin_per_frame": 0.0,
+    "bollard_stocky_per_frame": 0.3333,
+    "median_conf_vehicle": 0.47,
+    "median_conf_person": 0.402
+   }
+  }
+ },
+ "events": {
+  "E7": {
+   "minutes": 0.05,
+   "eligible": 1,
+   "after_cooldown": 1,
+   "after_cooldown_per_min": 20.69,
+   "after_cooldown_by_class": {
+    "vehicle": 1
+   },
+   "frame_filling_after_cooldown_by_class": {},
+   "after_cooldown_by_segment": {
+    "outdoor": 1
+   }
+  },
+  "A1": {
+   "minutes": 0.05,
+   "eligible": 2,
+   "after_cooldown": 2,
+   "after_cooldown_per_min": 41.38,
+   "after_cooldown_by_class": {
+    "vehicle": 2
+   },
+   "frame_filling_after_cooldown_by_class": {
+    "vehicle": 1
+   },
+   "after_cooldown_by_segment": {
+    "outdoor": 2
+   }
+  },
+  "B2": {
+   "minutes": 0.05,
+   "eligible": 3,
+   "after_cooldown": 3,
+   "after_cooldown_per_min": 62.07,
+   "after_cooldown_by_class": {
+    "two_wheeler": 1,
+    "bollard": 1,
+    "vehicle": 1
+   },
+   "frame_filling_after_cooldown_by_class": {
+    "vehicle": 1
+   },
+   "after_cooldown_by_segment": {
+    "outdoor": 3
+   }
+  }
+ },
+ "disagreements": {
+  "E7_not_in_A1": {
+   "n": 0,
+   "by_class": {},
+   "frame_filling": 0
+  },
+  "E7_not_in_B2": {
+   "n": 0,
+   "by_class": {},
+   "frame_filling": 0
+  },
+  "A1_not_in_E7": {
+   "n": 1,
+   "by_class": {
+    "vehicle": 1
+   },
+   "frame_filling": 0
+  },
+  "A1_not_in_B2": {
+   "n": 1,
+   "by_class": {
+    "vehicle": 1
+   },
+   "frame_filling": 0
+  },
+  "B2_not_in_E7": {
+   "n": 2,
+   "by_class": {
+    "two_wheeler": 1,
+    "bollard": 1
+   },
+   "frame_filling": 0
+  },
+  "B2_not_in_A1": {
+   "n": 2,
+   "by_class": {
+    "two_wheeler": 1,
+    "bollard": 1
+   },
+   "frame_filling": 0
+  }
+ }
+}

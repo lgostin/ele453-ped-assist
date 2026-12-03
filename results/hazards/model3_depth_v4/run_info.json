@@ -1,0 +1,18 @@
+{
+ "detector": "models/hazards/spatial/depth_hazards_v4.py, DEPTH_V4 (iteration 4); v1, v2 and v3 unchanged",
+ "registered": "docs/decisions/2026-12-01-lidar-v4-registration.md (0078990)",
+ "sessions": "20261130-151440 (day) and 20261130-185958 (night), development data",
+ "device": "AMD Ryzen 9 9950X3D, CPU only, one thread per process; no GPU",
+ "ios_tooling": "deployment/ios from the iOS reference worktree (origin/feat/ios-deployment 2da2d07, read-only)",
+ "derived_private": "artifacts/hazards/model3_depth_v4/{iter4,hybrid}/{day,night}/ (git-ignored). The depth caches there are named depth_v3.jsonl because the shared evaluation script expects that name; their header records the detector (v4, or hybrid H)",
+ "commands": [
+  "python -m pytest tests/models/test_depth_hazards_v4.py",
+  "python models/hazards/experiments/model3_depth_v4_diagnose.py --ios-tools <deployment/ios> --data <iphone_spatial> --out results/hazards/model3_depth_v4/diagnosis.json",
+  "python models/hazards/experiments/model3_depth_detect.py --session <session> --ios-tools <deployment/ios> --detector v4 --out <cache>",
+  "python models/hazards/experiments/model3_depth_hybrid.py synthetic --out results/hazards/model3_depth_v4/hybrid_synthetic.json",
+  "python models/hazards/experiments/model3_depth_hybrid.py detect --session <session> --ios-tools <deployment/ios> --out <cache>",
+  "python models/hazards/experiments/model3_ios_eval.py / model3_depth_eval.py / model3_depth_compare.py as in results/hazards/model3_depth_v3/run_info.json",
+  "python models/hazards/experiments/model3_depth_v3_cost.py --sessions <day> <night> --ios-tools <deployment/ios> --out results/hazards/model3_depth_v4/cost.json"
+ ],
+ "not_done": "no held-out detection, frames or poses looked at; no training, deployment, Swift port, or change to v1-v3 or shared interfaces"
+}

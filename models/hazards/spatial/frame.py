@@ -38,17 +38,21 @@ CLASS_VOTES = 15        # detections in a track's class vote
 
 def new_state(W, H, cfg: geo.SpatialConfig, horizon_mode="vp_smooth", motion_comp=True, ground=True,
               persistence=True, prediction=True, horizon_period=1, merge=True, groups=True, footprint="profile",
-              max_age_s=trk.TRACKING["max_age_s"]):
+              max_age_s=trk.TRACKING["max_age_s"], pre_merge=False, min_hits=None):
     """horizon_mode: prior | vp (raw per frame) | vp_smooth | external (set state["horizon"] yourself).
 
     persistence, prediction, merge and groups False give the v0 behaviour: frame-count expiry, missed tracks not
     reported, no motion prediction, overlapping duplicates kept, association only within a class.
     footprint: box | profile (contact profile from the ground region; needs ground=True).
+    pre_merge: apply the duplicate rule to each source's detections before tracking too (phase 6: with 3A's NMS IoU
+    0.7, overlapping boxes on one object otherwise grow parallel tracks whose reported identity alternates).
+    min_hits: {source: matches before a track is confirmed}; default the shared tracker's 3.
     """
     prior = geo.prior_horizon(W, H, cfg)
     return {"cfg": cfg, "W": W, "H": H, "mode": horizon_mode, "motion_comp": motion_comp, "ground": ground,
             "persistence": persistence, "prediction": prediction, "horizon_period": horizon_period, "merge": merge,
-            "groups": groups, "footprint": footprint, "max_age_s": max_age_s,
+            "groups": groups, "footprint": footprint, "max_age_s": max_age_s, "pre_merge": pre_merge,
+            "min_hits": min_hits or {},
             "prior": prior, "horizon": prior, "trackers": {}, "log": trk.new_motion_log(), "prev_gray": None,
             "frame": 0}
 
@@ -78,8 +82,11 @@ def _track(state, detections, t, dx, dy):
     for source, (dets, t_det) in _by_source(detections, t).items():
         if source not in trackers:
             trackers[source] = trk.new_tracker() if state["persistence"] else IoUTracker()
+            trackers[source].min_hits = state.get("min_hits", {}).get(source, trackers[source].min_hits)
         tracker = trackers[source]
         aligned = trk.align(list(dets), t_det, state["log"])
+        if state.get("pre_merge"):
+            aligned = suppress_duplicates(aligned)
         # Association within class groups: a bollard that the detector calls a cone the next frame stays one track
         grouped = [replace(d, cls=classes.group(d.cls)) for d in aligned] if state["groups"] else aligned
         original = {id(g): d.cls for g, d in zip(grouped, aligned)}
@@ -121,6 +128,22 @@ def status(track, state):
     return "predicted" if state["prediction"] and classes.profile(voted_class(track)[0]).mobile else "persisted"
 
 
+def overlapping(a, b, iou_min=0.5, cover_min=0.8):
+    """The duplicate rule: IoU >= iou_min, or the smaller box lies >= cover_min inside the larger."""
+    inter = max(0.0, min(a[2], b[2]) - max(a[0], b[0])) * max(0.0, min(a[3], b[3]) - max(a[1], b[1]))
+    smaller = min((a[2] - a[0]) * (a[3] - a[1]), (b[2] - b[0]) * (b[3] - b[1]))
+    return iou(a, b) >= iou_min or inter >= cover_min * smaller
+
+
+def suppress_duplicates(dets):
+    """Detections of one source without the less confident one of each overlapping same-group pair."""
+    kept = []
+    for d in sorted(dets, key=lambda d: -d.conf):
+        if not any(classes.group(k.cls) == classes.group(d.cls) and overlapping(k.xyxy, d.xyxy) for k in kept):
+            kept.append(d)
+    return kept
+
+
 def merge_duplicates(items, iou_min=0.5, cover_min=0.8):
     """Split items into kept hazards and duplicates of a kept one (same class, IoU >= iou_min, or the smaller box
     lies >= cover_min inside the larger). A detector often leaves two overlapping boxes on one large object; they
@@ -128,13 +151,9 @@ def merge_duplicates(items, iou_min=0.5, cover_min=0.8):
     kept, duplicates = [], []
     order = lambda it: (it["status"] != "observed", -it["track"].hits, it["source"], it["track"].id)
     for it in sorted(items, key=order):
-        a = it["box"]
         for k in kept:
-            b = k["box"]
-            inter = max(0.0, min(a[2], b[2]) - max(a[0], b[0])) * max(0.0, min(a[3], b[3]) - max(a[1], b[1]))
-            smaller = min((a[2] - a[0]) * (a[3] - a[1]), (b[2] - b[0]) * (b[3] - b[1]))
             same = classes.group(k["obs"].cls) == classes.group(it["obs"].cls)
-            if same and (iou(a, b) >= iou_min or inter >= cover_min * smaller):
+            if same and overlapping(it["box"], k["box"], iou_min, cover_min):
                 duplicates.append(dict(it, duplicate_of=(k["source"], k["track"].id)))
                 break
         else:
@@ -142,8 +161,10 @@ def merge_duplicates(items, iou_min=0.5, cover_min=0.8):
     return kept, duplicates
 
 
-def step(state, image, detections, t):
-    """Update the state with one frame and its detections; returns the frame result and stage timings (ms)."""
+def step(state, image, detections, t, shift=None):
+    """Update the state with one frame and its detections; returns the frame result and stage timings (ms).
+    shift: the image motion since the previous frame (dx, dy) when it is known already (replay, gyroscope);
+    otherwise phase correlation on the image measures it (motion_comp)."""
     cfg, W, H = state["cfg"], state["W"], state["H"]
     ms, t0 = {}, time.perf_counter()
     if state["mode"] in ("vp", "vp_smooth") and state["frame"] % state["horizon_period"] == 0:
@@ -152,7 +173,10 @@ def step(state, image, detections, t):
     state["frame"] += 1
     hz = state["horizon"]
     t1 = time.perf_counter()
-    dx, dy = _camera_motion(state, image) if state["motion_comp"] else (0.0, 0.0)
+    if shift is not None:
+        dx, dy = shift
+    else:
+        dx, dy = _camera_motion(state, image) if state["motion_comp"] else (0.0, 0.0)
     trk.log_motion(state["log"], t, dx, dy)
     reported, updated, expired = _track(state, detections, t, dx, dy)
     t2 = time.perf_counter()

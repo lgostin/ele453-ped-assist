@@ -1,0 +1,102 @@
+{
+ "session": "20261130-151440",
+ "rate_hz": 5.0,
+ "frames": 4212,
+ "frames_with_reference": 3852,
+ "device": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD (AMD64), one thread",
+ "python": "3.11.9",
+ "numpy": "2.4.6",
+ "opencv": "5.1.0",
+ "ms_per_stage": {
+  "points": {
+   "mean": 0.244,
+   "median": 0.234,
+   "p95": 0.325,
+   "p99": 0.386,
+   "max": 0.588
+  },
+  "reference": {
+   "mean": 0.135,
+   "median": 0.128,
+   "p95": 0.18,
+   "p99": 0.219,
+   "max": 7.184
+  },
+  "grid": {
+   "mean": 7.445,
+   "median": 7.55,
+   "p95": 10.154,
+   "p99": 12.748,
+   "max": 15.071
+  },
+  "edges": {
+   "mean": 2.602,
+   "median": 2.619,
+   "p95": 3.892,
+   "p99": 4.713,
+   "max": 5.83
+  },
+  "components": {
+   "mean": 0.053,
+   "median": 0.05,
+   "p95": 0.072,
+   "p99": 0.09,
+   "max": 0.314
+  },
+  "observations": {
+   "mean": 0.001,
+   "median": 0.001,
+   "p95": 0.001,
+   "p99": 0.002,
+   "max": 0.101
+  },
+  "total": {
+   "mean": 9.617,
+   "median": 10.417,
+   "p95": 14.057,
+   "p99": 17.376,
+   "max": 20.088
+  }
+ },
+ "cpu_share_at_rate_mean_p95": [
+  0.0481,
+  0.0703
+ ],
+ "work_per_frame": {
+  "points": {
+   "mean": 6280.714,
+   "median": 6292.5,
+   "p95": 8847.35,
+   "p99": 9912.26,
+   "max": 11168.0
+  },
+  "cells": {
+   "mean": 378.797,
+   "median": 425.0,
+   "p95": 500.0,
+   "p99": 526.0,
+   "max": 608.0
+  },
+  "column_steps": {
+   "mean": 357.765,
+   "median": 401.0,
+   "p95": 476.0,
+   "p99": 502.0,
+   "max": 584.0
+  }
+ },
+ "peak_alloc_mb_per_frame": {
+  "mean": 0.594,
+  "median": 0.599,
+  "p95": 0.758,
+  "p99": 0.803,
+  "max": 0.929
+ },
+ "png_read_ms_not_on_phone": {
+  "mean": 1.183,
+  "median": 1.148,
+  "p95": 1.492,
+  "p99": 1.731,
+  "max": 4.167
+ }
+}

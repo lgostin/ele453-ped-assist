@@ -1,0 +1,20 @@
+{
+ "new_m3a_general_wotr_train": {
+  "images": 1563,
+  "gap_0": 0,
+  "share_gap_le_3": 0.236,
+  "share_gap_le_10": 0.542,
+  "share_gap_le_30": 0.763,
+  "share_gap_le_100": 0.82,
+  "median_gap": 8
+ },
+ "existing_guidecane_wotr_train": {
+  "images": 4565,
+  "gap_0": 0,
+  "share_gap_le_3": 0.178,
+  "share_gap_le_10": 0.429,
+  "share_gap_le_30": 0.672,
+  "share_gap_le_100": 0.791,
+  "median_gap": 14
+ }
+}

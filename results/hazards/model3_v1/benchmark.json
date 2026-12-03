@@ -1,0 +1,685 @@
+{
+  "cpu_threads": 4,
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "gpu/e7_e3/540x960": {
+    "3a_preprocess": {
+      "mean": 0.544,
+      "p95": 0.768,
+      "n": 300
+    },
+    "3a_inference": {
+      "mean": 3.745,
+      "p95": 4.407,
+      "n": 300
+    },
+    "3a_postprocess": {
+      "mean": 0.9,
+      "p95": 1.073,
+      "n": 300
+    },
+    "3a_wrapper": {
+      "mean": 0.353,
+      "p95": 0.469,
+      "n": 300
+    },
+    "3a_total": {
+      "mean": 5.543,
+      "p95": 6.717,
+      "n": 300
+    },
+    "3b_preprocess": {
+      "mean": 0.493,
+      "p95": 0.636,
+      "n": 100
+    },
+    "3b_inference": {
+      "mean": 3.644,
+      "p95": 4.306,
+      "n": 100
+    },
+    "3b_postprocess": {
+      "mean": 0.297,
+      "p95": 0.392,
+      "n": 100
+    },
+    "3b_wrapper": {
+      "mean": 0.184,
+      "p95": 0.237,
+      "n": 100
+    },
+    "3b_total": {
+      "mean": 4.618,
+      "p95": 5.808,
+      "n": 100
+    },
+    "spatial": {
+      "mean": 10.42,
+      "p95": 11.882,
+      "n": 300
+    },
+    "spatial_tracking": {
+      "mean": 1.223,
+      "p95": 1.341,
+      "n": 300
+    },
+    "spatial_ground": {
+      "mean": 2.411,
+      "p95": 2.748,
+      "n": 300
+    },
+    "spatial_geometry": {
+      "mean": 2.815,
+      "p95": 3.929,
+      "n": 300
+    },
+    "frame_total": {
+      "mean": 17.525,
+      "p95": 22.018,
+      "n": 300
+    },
+    "frames_per_s": 57.06,
+    "effective_hz": {
+      "3a": 57.06,
+      "3b": 19.02
+    },
+    "process_cpu_percent_of_one_core": 100.1,
+    "process_rss_gb": 2.08,
+    "torch_peak_allocated_mb": 52.6,
+    "torch_peak_reserved_mb": 70.0
+  },
+  "gpu/e7_e3/1080x1920": {
+    "3a_preprocess": {
+      "mean": 1.874,
+      "p95": 2.951,
+      "n": 300
+    },
+    "3a_inference": {
+      "mean": 4.358,
+      "p95": 4.983,
+      "n": 300
+    },
+    "3a_postprocess": {
+      "mean": 1.008,
+      "p95": 1.195,
+      "n": 300
+    },
+    "3a_wrapper": {
+      "mean": 0.409,
+      "p95": 0.515,
+      "n": 300
+    },
+    "3a_total": {
+      "mean": 7.649,
+      "p95": 9.129,
+      "n": 300
+    },
+    "3b_preprocess": {
+      "mean": 1.093,
+      "p95": 1.432,
+      "n": 100
+    },
+    "3b_inference": {
+      "mean": 4.061,
+      "p95": 4.794,
+      "n": 100
+    },
+    "3b_postprocess": {
+      "mean": 0.291,
+      "p95": 0.41,
+      "n": 100
+    },
+    "3b_wrapper": {
+      "mean": 0.208,
+      "p95": 0.259,
+      "n": 100
+    },
+    "3b_total": {
+      "mean": 5.654,
+      "p95": 6.59,
+      "n": 100
+    },
+    "spatial": {
+      "mean": 16.153,
+      "p95": 17.372,
+      "n": 300
+    },
+    "spatial_tracking": {
+      "mean": 3.036,
+      "p95": 3.325,
+      "n": 300
+    },
+    "spatial_ground": {
+      "mean": 4.314,
+      "p95": 4.801,
+      "n": 300
+    },
+    "spatial_geometry": {
+      "mean": 2.748,
+      "p95": 3.667,
+      "n": 300
+    },
+    "frame_total": {
+      "mean": 25.713,
+      "p95": 30.549,
+      "n": 300
+    },
+    "frames_per_s": 38.89,
+    "effective_hz": {
+      "3a": 38.89,
+      "3b": 12.96
+    },
+    "process_cpu_percent_of_one_core": 99.9,
+    "process_rss_gb": 2.08,
+    "torch_peak_allocated_mb": 52.6,
+    "torch_peak_reserved_mb": 70.0
+  },
+  "gpu/e1_e4/540x960": {
+    "3a_preprocess": {
+      "mean": 1.092,
+      "p95": 2.337,
+      "n": 300
+    },
+    "3a_inference": {
+      "mean": 4.039,
+      "p95": 4.583,
+      "n": 300
+    },
+    "3a_postprocess": {
+      "mean": 0.896,
+      "p95": 1.112,
+      "n": 300
+    },
+    "3a_wrapper": {
+      "mean": 0.351,
+      "p95": 0.476,
+      "n": 300
+    },
+    "3a_total": {
+      "mean": 6.378,
+      "p95": 8.139,
+      "n": 300
+    },
+    "3b_preprocess": {
+      "mean": 0.827,
+      "p95": 0.935,
+      "n": 100
+    },
+    "3b_inference": {
+      "mean": 3.835,
+      "p95": 4.265,
+      "n": 100
+    },
+    "3b_postprocess": {
+      "mean": 0.254,
+      "p95": 0.31,
+      "n": 100
+    },
+    "3b_wrapper": {
+      "mean": 0.182,
+      "p95": 0.231,
+      "n": 100
+    },
+    "3b_total": {
+      "mean": 5.099,
+      "p95": 5.614,
+      "n": 100
+    },
+    "spatial": {
+      "mean": 10.761,
+      "p95": 11.962,
+      "n": 300
+    },
+    "spatial_tracking": {
+      "mean": 1.227,
+      "p95": 1.406,
+      "n": 300
+    },
+    "spatial_ground": {
+      "mean": 2.434,
+      "p95": 2.768,
+      "n": 300
+    },
+    "spatial_geometry": {
+      "mean": 3.109,
+      "p95": 4.148,
+      "n": 300
+    },
+    "frame_total": {
+      "mean": 18.863,
+      "p95": 23.503,
+      "n": 300
+    },
+    "frames_per_s": 53.01,
+    "effective_hz": {
+      "3a": 53.01,
+      "3b": 17.67
+    },
+    "process_cpu_percent_of_one_core": 99.4,
+    "process_rss_gb": 2.09,
+    "torch_peak_allocated_mb": 60.6,
+    "torch_peak_reserved_mb": 72.0
+  },
+  "gpu/e1_e4/1080x1920": {
+    "3a_preprocess": {
+      "mean": 1.357,
+      "p95": 2.752,
+      "n": 300
+    },
+    "3a_inference": {
+      "mean": 4.187,
+      "p95": 4.679,
+      "n": 300
+    },
+    "3a_postprocess": {
+      "mean": 0.984,
+      "p95": 1.291,
+      "n": 300
+    },
+    "3a_wrapper": {
+      "mean": 0.402,
+      "p95": 0.507,
+      "n": 300
+    },
+    "3a_total": {
+      "mean": 6.93,
+      "p95": 8.308,
+      "n": 300
+    },
+    "3b_preprocess": {
+      "mean": 1.001,
+      "p95": 1.151,
+      "n": 100
+    },
+    "3b_inference": {
+      "mean": 3.909,
+      "p95": 4.407,
+      "n": 100
+    },
+    "3b_postprocess": {
+      "mean": 0.263,
+      "p95": 0.353,
+      "n": 100
+    },
+    "3b_wrapper": {
+      "mean": 0.196,
+      "p95": 0.24,
+      "n": 100
+    },
+    "3b_total": {
+      "mean": 5.37,
+      "p95": 6.013,
+      "n": 100
+    },
+    "spatial": {
+      "mean": 16.425,
+      "p95": 17.506,
+      "n": 300
+    },
+    "spatial_tracking": {
+      "mean": 3.049,
+      "p95": 3.342,
+      "n": 300
+    },
+    "spatial_ground": {
+      "mean": 4.257,
+      "p95": 4.587,
+      "n": 300
+    },
+    "spatial_geometry": {
+      "mean": 3.14,
+      "p95": 4.152,
+      "n": 300
+    },
+    "frame_total": {
+      "mean": 25.172,
+      "p95": 29.602,
+      "n": 300
+    },
+    "frames_per_s": 39.72,
+    "effective_hz": {
+      "3a": 39.72,
+      "3b": 13.24
+    },
+    "process_cpu_percent_of_one_core": 99.3,
+    "process_rss_gb": 2.09,
+    "torch_peak_allocated_mb": 60.6,
+    "torch_peak_reserved_mb": 72.0
+  },
+  "cpu/e7_e3/540x960": {
+    "3a_preprocess": {
+      "mean": 0.701,
+      "p95": 0.823,
+      "n": 100
+    },
+    "3a_inference": {
+      "mean": 13.178,
+      "p95": 16.292,
+      "n": 100
+    },
+    "3a_postprocess": {
+      "mean": 0.435,
+      "p95": 0.504,
+      "n": 100
+    },
+    "3a_wrapper": {
+      "mean": 0.292,
+      "p95": 0.387,
+      "n": 100
+    },
+    "3a_total": {
+      "mean": 14.606,
+      "p95": 17.784,
+      "n": 100
+    },
+    "3b_preprocess": {
+      "mean": 0.604,
+      "p95": 0.759,
+      "n": 34
+    },
+    "3b_inference": {
+      "mean": 8.747,
+      "p95": 10.376,
+      "n": 34
+    },
+    "3b_postprocess": {
+      "mean": 0.263,
+      "p95": 0.311,
+      "n": 34
+    },
+    "3b_wrapper": {
+      "mean": 0.279,
+      "p95": 0.331,
+      "n": 34
+    },
+    "3b_total": {
+      "mean": 9.892,
+      "p95": 11.837,
+      "n": 34
+    },
+    "spatial": {
+      "mean": 11.536,
+      "p95": 13.222,
+      "n": 100
+    },
+    "spatial_tracking": {
+      "mean": 1.356,
+      "p95": 1.509,
+      "n": 100
+    },
+    "spatial_ground": {
+      "mean": 2.646,
+      "p95": 2.913,
+      "n": 100
+    },
+    "spatial_geometry": {
+      "mean": 2.904,
+      "p95": 4.129,
+      "n": 100
+    },
+    "frame_total": {
+      "mean": 29.539,
+      "p95": 38.73,
+      "n": 100
+    },
+    "frames_per_s": 33.85,
+    "effective_hz": {
+      "3a": 33.85,
+      "3b": 11.28
+    },
+    "process_cpu_percent_of_one_core": 792.9,
+    "process_rss_gb": 2.16
+  },
+  "cpu/e7_e3/1080x1920": {
+    "3a_preprocess": {
+      "mean": 1.337,
+      "p95": 1.569,
+      "n": 100
+    },
+    "3a_inference": {
+      "mean": 13.751,
+      "p95": 16.602,
+      "n": 100
+    },
+    "3a_postprocess": {
+      "mean": 0.437,
+      "p95": 0.509,
+      "n": 100
+    },
+    "3a_wrapper": {
+      "mean": 0.286,
+      "p95": 0.318,
+      "n": 100
+    },
+    "3a_total": {
+      "mean": 15.811,
+      "p95": 18.672,
+      "n": 100
+    },
+    "3b_preprocess": {
+      "mean": 0.825,
+      "p95": 0.967,
+      "n": 34
+    },
+    "3b_inference": {
+      "mean": 8.181,
+      "p95": 10.549,
+      "n": 34
+    },
+    "3b_postprocess": {
+      "mean": 0.257,
+      "p95": 0.312,
+      "n": 34
+    },
+    "3b_wrapper": {
+      "mean": 0.235,
+      "p95": 0.266,
+      "n": 34
+    },
+    "3b_total": {
+      "mean": 9.497,
+      "p95": 12.078,
+      "n": 34
+    },
+    "spatial": {
+      "mean": 17.276,
+      "p95": 20.549,
+      "n": 100
+    },
+    "spatial_tracking": {
+      "mean": 3.284,
+      "p95": 4.048,
+      "n": 100
+    },
+    "spatial_ground": {
+      "mean": 4.526,
+      "p95": 4.979,
+      "n": 100
+    },
+    "spatial_geometry": {
+      "mean": 2.805,
+      "p95": 3.883,
+      "n": 100
+    },
+    "frame_total": {
+      "mean": 36.349,
+      "p95": 46.767,
+      "n": 100
+    },
+    "frames_per_s": 27.51,
+    "effective_hz": {
+      "3a": 27.51,
+      "3b": 9.17
+    },
+    "process_cpu_percent_of_one_core": 799.9,
+    "process_rss_gb": 2.16
+  },
+  "cpu/e1_e4/540x960": {
+    "3a_preprocess": {
+      "mean": 0.574,
+      "p95": 0.684,
+      "n": 100
+    },
+    "3a_inference": {
+      "mean": 8.17,
+      "p95": 10.171,
+      "n": 100
+    },
+    "3a_postprocess": {
+      "mean": 0.396,
+      "p95": 0.465,
+      "n": 100
+    },
+    "3a_wrapper": {
+      "mean": 0.249,
+      "p95": 0.283,
+      "n": 100
+    },
+    "3a_total": {
+      "mean": 9.389,
+      "p95": 11.526,
+      "n": 100
+    },
+    "3b_preprocess": {
+      "mean": 0.57,
+      "p95": 0.704,
+      "n": 34
+    },
+    "3b_inference": {
+      "mean": 7.885,
+      "p95": 9.429,
+      "n": 34
+    },
+    "3b_postprocess": {
+      "mean": 0.255,
+      "p95": 0.343,
+      "n": 34
+    },
+    "3b_wrapper": {
+      "mean": 0.222,
+      "p95": 0.263,
+      "n": 34
+    },
+    "3b_total": {
+      "mean": 8.932,
+      "p95": 10.508,
+      "n": 34
+    },
+    "spatial": {
+      "mean": 11.663,
+      "p95": 13.63,
+      "n": 100
+    },
+    "spatial_tracking": {
+      "mean": 1.343,
+      "p95": 1.522,
+      "n": 100
+    },
+    "spatial_ground": {
+      "mean": 2.62,
+      "p95": 3.061,
+      "n": 100
+    },
+    "spatial_geometry": {
+      "mean": 3.259,
+      "p95": 4.319,
+      "n": 100
+    },
+    "frame_total": {
+      "mean": 24.121,
+      "p95": 32.294,
+      "n": 100
+    },
+    "frames_per_s": 41.45,
+    "effective_hz": {
+      "3a": 41.45,
+      "3b": 13.82
+    },
+    "process_cpu_percent_of_one_core": 790.2,
+    "process_rss_gb": 2.16
+  },
+  "cpu/e1_e4/1080x1920": {
+    "3a_preprocess": {
+      "mean": 0.819,
+      "p95": 0.985,
+      "n": 100
+    },
+    "3a_inference": {
+      "mean": 8.769,
+      "p95": 10.681,
+      "n": 100
+    },
+    "3a_postprocess": {
+      "mean": 0.406,
+      "p95": 0.507,
+      "n": 100
+    },
+    "3a_wrapper": {
+      "mean": 0.266,
+      "p95": 0.314,
+      "n": 100
+    },
+    "3a_total": {
+      "mean": 10.259,
+      "p95": 12.347,
+      "n": 100
+    },
+    "3b_preprocess": {
+      "mean": 0.763,
+      "p95": 0.925,
+      "n": 34
+    },
+    "3b_inference": {
+      "mean": 8.081,
+      "p95": 9.876,
+      "n": 34
+    },
+    "3b_postprocess": {
+      "mean": 0.243,
+      "p95": 0.271,
+      "n": 34
+    },
+    "3b_wrapper": {
+      "mean": 0.221,
+      "p95": 0.243,
+      "n": 34
+    },
+    "3b_total": {
+      "mean": 9.309,
+      "p95": 11.21,
+      "n": 34
+    },
+    "spatial": {
+      "mean": 17.43,
+      "p95": 19.535,
+      "n": 100
+    },
+    "spatial_tracking": {
+      "mean": 3.216,
+      "p95": 3.718,
+      "n": 100
+    },
+    "spatial_ground": {
+      "mean": 4.545,
+      "p95": 5.569,
+      "n": 100
+    },
+    "spatial_geometry": {
+      "mean": 3.228,
+      "p95": 4.171,
+      "n": 100
+    },
+    "frame_total": {
+      "mean": 30.888,
+      "p95": 39.58,
+      "n": 100
+    },
+    "frames_per_s": 32.37,
+    "effective_hz": {
+      "3a": 32.37,
+      "3b": 10.79
+    },
+    "process_cpu_percent_of_one_core": 797.7,
+    "process_rss_gb": 2.16
+  },
+  "note": "cpu rows: torch GPU-memory fields removed (they were the earlier GPU run's peaks; the script now records them for GPU runs only). spatial includes the vanishing-point horizon on every frame (no gravity input); spatial = sensors (horizon, walking) + tracking (incl. phase correlation) + ground + geometry."
+}

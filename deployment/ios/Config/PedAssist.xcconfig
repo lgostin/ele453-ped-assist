@@ -1,0 +1,13 @@
+// Shared build settings of the app and its tests. Signing is per developer: create the git-ignored file
+// Config/Signing.local.xcconfig with DEVELOPMENT_TEAM = <your team id> (and, for a personal team, a unique
+// PRODUCT_BUNDLE_IDENTIFIER). See deployment/ios/README.md.
+IPHONEOS_DEPLOYMENT_TARGET = 18.0
+SWIFT_VERSION = 5.0
+PRODUCT_BUNDLE_IDENTIFIER = edu.syr.ele453.PedAssist
+MARKETING_VERSION = 0.1.0
+CURRENT_PROJECT_VERSION = 1
+CODE_SIGN_STYLE = Automatic
+TARGETED_DEVICE_FAMILY = 1
+ENABLE_USER_SCRIPT_SANDBOXING = NO
+
+#include? "Signing.local.xcconfig"

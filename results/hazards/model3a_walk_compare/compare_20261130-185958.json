@@ -1,0 +1,710 @@
+{
+ "session": "20261130-185958",
+ "segments_table": "segments_20261130-185958.json",
+ "detections": {
+  "E7": {
+   "indoor": {
+    "frames": 1200,
+    "per_frame": {
+     "pole": 0.05,
+     "dog": 0.1742,
+     "trash_bin": 0.1942,
+     "person": 0.1267,
+     "two_wheeler": 0.0275,
+     "vehicle": 0.0358,
+     "cone_barrel": 0.0167,
+     "barrier": 0.0008,
+     "stairs": 0.0008,
+     "tree": 0.0008
+    },
+    "frame_filling_boxes": {
+     "dog": 100,
+     "trash_bin": 182,
+     "person": 32,
+     "two_wheeler": 28,
+     "vehicle": 39,
+     "cone_barrel": 1,
+     "tree": 1
+    },
+    "bollard_thin_per_frame": 0.0,
+    "bollard_stocky_per_frame": 0.0,
+    "median_conf_vehicle": 0.311,
+    "median_conf_person": 0.389
+   },
+   "outdoor": {
+    "frames": 10996,
+    "per_frame": {
+     "trash_bin": 0.0258,
+     "pole": 0.7255,
+     "vehicle": 0.6692,
+     "person": 0.7807,
+     "two_wheeler": 0.0186,
+     "cone_barrel": 0.0118,
+     "fire_hydrant": 0.0387,
+     "barrier": 0.0035,
+     "bollard": 0.0081,
+     "tree": 0.2991,
+     "dog": 0.0144,
+     "stairs": 0.014
+    },
+    "frame_filling_boxes": {
+     "trash_bin": 222,
+     "pole": 14,
+     "vehicle": 54,
+     "person": 57,
+     "two_wheeler": 1,
+     "cone_barrel": 45,
+     "fire_hydrant": 1,
+     "tree": 1,
+     "dog": 65,
+     "stairs": 6
+    },
+    "bollard_thin_per_frame": 0.0065,
+    "bollard_stocky_per_frame": 0.0016,
+    "median_conf_vehicle": 0.481,
+    "median_conf_person": 0.678
+   },
+   "crossing": {
+    "frames": 1977,
+    "per_frame": {
+     "person": 1.0678,
+     "pole": 1.1123,
+     "cone_barrel": 0.0152,
+     "vehicle": 1.5695,
+     "bollard": 0.002,
+     "tree": 0.1775,
+     "trash_bin": 0.0253,
+     "dog": 0.0061,
+     "two_wheeler": 0.088,
+     "fire_hydrant": 0.0688,
+     "stairs": 0.0167,
+     "barrier": 0.003
+    },
+    "frame_filling_boxes": {
+     "vehicle": 37,
+     "trash_bin": 18,
+     "dog": 5,
+     "two_wheeler": 3,
+     "stairs": 3
+    },
+    "bollard_thin_per_frame": 0.002,
+    "bollard_stocky_per_frame": 0.0,
+    "median_conf_vehicle": 0.691,
+    "median_conf_person": 0.712
+   },
+   "stairs": {
+    "frames": 1226,
+    "per_frame": {
+     "vehicle": 0.3785,
+     "person": 0.0253,
+     "pole": 0.4788,
+     "stairs": 0.1403,
+     "bollard": 0.1794,
+     "tree": 0.0024,
+     "cone_barrel": 0.0041,
+     "two_wheeler": 0.0041,
+     "trash_bin": 0.0147,
+     "barrier": 0.0024,
+     "dog": 0.0408
+    },
+    "frame_filling_boxes": {
+     "vehicle": 4,
+     "stairs": 36,
+     "trash_bin": 17,
+     "dog": 33
+    },
+    "bollard_thin_per_frame": 0.0122,
+    "bollard_stocky_per_frame": 0.1672,
+    "median_conf_vehicle": 0.646,
+    "median_conf_person": 0.37
+   },
+   "roadway": {
+    "frames": 1587,
+    "per_frame": {
+     "pole": 0.4739,
+     "trash_bin": 0.0195,
+     "vehicle": 0.7234,
+     "person": 0.0756,
+     "fire_hydrant": 0.0038,
+     "two_wheeler": 0.017,
+     "tree": 0.1468,
+     "dog": 0.034,
+     "cone_barrel": 0.0164
+    },
+    "frame_filling_boxes": {
+     "trash_bin": 18,
+     "vehicle": 32,
+     "person": 1,
+     "two_wheeler": 1,
+     "dog": 54
+    },
+    "bollard_thin_per_frame": 0.0,
+    "bollard_stocky_per_frame": 0.0,
+    "median_conf_vehicle": 0.394,
+    "median_conf_person": 0.573
+   },
+   "parking_lot": {
+    "frames": 629,
+    "per_frame": {
+     "person": 0.0986,
+     "pole": 0.0207,
+     "vehicle": 2.4595,
+     "two_wheeler": 0.3355,
+     "dog": 0.0302,
+     "tree": 0.0032,
+     "cone_barrel": 0.0016,
+     "trash_bin": 0.0064,
+     "fire_hydrant": 0.0238,
+     "stairs": 0.0254
+    },
+    "frame_filling_boxes": {
+     "dog": 9
+    },
+    "bollard_thin_per_frame": 0.0,
+    "bollard_stocky_per_frame": 0.0,
+    "median_conf_vehicle": 0.616,
+    "median_conf_person": 0.384
+   }
+  },
+  "A1": {
+   "indoor": {
+    "frames": 1200,
+    "per_frame": {
+     "pole": 0.0358,
+     "dog": 0.1608,
+     "trash_bin": 0.1117,
+     "vehicle": 0.0375,
+     "two_wheeler": 0.0433,
+     "person": 0.1125,
+     "bollard": 0.1858,
+     "barrier": 0.0008,
+     "cone_barrel": 0.02,
+     "stairs": 0.0008
+    },
+    "frame_filling_boxes": {
+     "dog": 105,
+     "trash_bin": 104,
+     "vehicle": 41,
+     "two_wheeler": 46,
+     "person": 31,
+     "bollard": 4,
+     "cone_barrel": 2
+    },
+    "bollard_thin_per_frame": 0.0292,
+    "bollard_stocky_per_frame": 0.1567,
+    "median_conf_vehicle": 0.326,
+    "median_conf_person": 0.38
+   },
+   "outdoor": {
+    "frames": 10996,
+    "per_frame": {
+     "vehicle": 0.6703,
+     "trash_bin": 0.0245,
+     "pole": 0.7065,
+     "person": 0.7761,
+     "two_wheeler": 0.0186,
+     "cone_barrel": 0.021,
+     "bollard": 0.0533,
+     "barrier": 0.0035,
+     "tree": 0.342,
+     "dog": 0.0136,
+     "fire_hydrant": 0.0348,
+     "stairs": 0.0146
+    },
+    "frame_filling_boxes": {
+     "vehicle": 78,
+     "trash_bin": 200,
+     "pole": 15,
+     "person": 54,
+     "two_wheeler": 4,
+     "cone_barrel": 155,
+     "bollard": 6,
+     "dog": 66,
+     "fire_hydrant": 7,
+     "stairs": 23
+    },
+    "bollard_thin_per_frame": 0.0231,
+    "bollard_stocky_per_frame": 0.0302,
+    "median_conf_vehicle": 0.489,
+    "median_conf_person": 0.689
+   },
+   "crossing": {
+    "frames": 1977,
+    "per_frame": {
+     "person": 1.0678,
+     "pole": 1.0698,
+     "cone_barrel": 0.0197,
+     "vehicle": 1.5615,
+     "two_wheeler": 0.0916,
+     "bollard": 0.0248,
+     "tree": 0.2099,
+     "trash_bin": 0.0197,
+     "stairs": 0.0152,
+     "dog": 0.0066,
+     "fire_hydrant": 0.0779,
+     "barrier": 0.0015
+    },
+    "frame_filling_boxes": {
+     "vehicle": 43,
+     "two_wheeler": 5,
+     "trash_bin": 15,
+     "stairs": 5,
+     "dog": 3
+    },
+    "bollard_thin_per_frame": 0.0126,
+    "bollard_stocky_per_frame": 0.0121,
+    "median_conf_vehicle": 0.676,
+    "median_conf_person": 0.723
+   },
+   "stairs": {
+    "frames": 1226,
+    "per_frame": {
+     "vehicle": 0.367,
+     "person": 0.0228,
+     "stairs": 0.1093,
+     "pole": 0.4315,
+     "bollard": 0.2308,
+     "tree": 0.0049,
+     "cone_barrel": 0.0041,
+     "trash_bin": 0.0163,
+     "two_wheeler": 0.0024,
+     "barrier": 0.0024,
+     "dog": 0.0424
+    },
+    "frame_filling_boxes": {
+     "vehicle": 6,
+     "stairs": 34,
+     "trash_bin": 19,
+     "dog": 33
+    },
+    "bollard_thin_per_frame": 0.022,
+    "bollard_stocky_per_frame": 0.2088,
+    "median_conf_vehicle": 0.675,
+    "median_conf_person": 0.408
+   },
+   "roadway": {
+    "frames": 1587,
+    "per_frame": {
+     "pole": 0.431,
+     "vehicle": 0.7001,
+     "bollard": 0.0435,
+     "person": 0.08,
+     "fire_hydrant": 0.0057,
+     "two_wheeler": 0.0189,
+     "trash_bin": 0.0158,
+     "tree": 0.1947,
+     "dog": 0.0491,
+     "cone_barrel": 0.017,
+     "stairs": 0.0013
+    },
+    "frame_filling_boxes": {
+     "vehicle": 32,
+     "person": 2,
+     "two_wheeler": 2,
+     "trash_bin": 18,
+     "dog": 78
+    },
+    "bollard_thin_per_frame": 0.0013,
+    "bollard_stocky_per_frame": 0.0422,
+    "median_conf_vehicle": 0.407,
+    "median_conf_person": 0.582
+   },
+   "parking_lot": {
+    "frames": 629,
+    "per_frame": {
+     "pole": 0.0238,
+     "person": 0.0811,
+     "two_wheeler": 0.2766,
+     "vehicle": 2.3768,
+     "dog": 0.0143,
+     "bollard": 0.1113,
+     "cone_barrel": 0.0048,
+     "tree": 0.0016,
+     "fire_hydrant": 0.0159,
+     "stairs": 0.0286
+    },
+    "frame_filling_boxes": {
+     "dog": 5
+    },
+    "bollard_thin_per_frame": 0.0111,
+    "bollard_stocky_per_frame": 0.1002,
+    "median_conf_vehicle": 0.624,
+    "median_conf_person": 0.396
+   }
+  },
+  "B2": {
+   "indoor": {
+    "frames": 1200,
+    "per_frame": {
+     "pole": 0.0383,
+     "bollard": 0.4492,
+     "trash_bin": 0.0975,
+     "dog": 0.1692,
+     "person": 0.1433,
+     "two_wheeler": 0.0542,
+     "vehicle": 0.0208,
+     "barrier": 0.0008,
+     "cone_barrel": 0.0308,
+     "stairs": 0.0017
+    },
+    "frame_filling_boxes": {
+     "bollard": 9,
+     "trash_bin": 86,
+     "dog": 108,
+     "person": 36,
+     "two_wheeler": 57,
+     "vehicle": 17,
+     "cone_barrel": 1
+    },
+    "bollard_thin_per_frame": 0.05,
+    "bollard_stocky_per_frame": 0.3992,
+    "median_conf_vehicle": 0.294,
+    "median_conf_person": 0.359
+   },
+   "outdoor": {
+    "frames": 10996,
+    "per_frame": {
+     "vehicle": 0.6913,
+     "trash_bin": 0.0145,
+     "bollard": 0.1038,
+     "pole": 0.7155,
+     "person": 0.8128,
+     "two_wheeler": 0.0256,
+     "cone_barrel": 0.0098,
+     "tree": 0.3394,
+     "fire_hydrant": 0.0317,
+     "dog": 0.0131,
+     "stairs": 0.0154,
+     "barrier": 0.0019
+    },
+    "frame_filling_boxes": {
+     "vehicle": 65,
+     "trash_bin": 116,
+     "bollard": 27,
+     "pole": 9,
+     "person": 55,
+     "two_wheeler": 15,
+     "cone_barrel": 42,
+     "fire_hydrant": 1,
+     "dog": 64,
+     "stairs": 37
+    },
+    "bollard_thin_per_frame": 0.0344,
+    "bollard_stocky_per_frame": 0.0694,
+    "median_conf_vehicle": 0.479,
+    "median_conf_person": 0.682
+   },
+   "crossing": {
+    "frames": 1977,
+    "per_frame": {
+     "person": 1.1361,
+     "pole": 1.0774,
+     "vehicle": 1.5407,
+     "cone_barrel": 0.0192,
+     "two_wheeler": 0.1892,
+     "bollard": 0.1128,
+     "tree": 0.2013,
+     "trash_bin": 0.0147,
+     "stairs": 0.0177,
+     "dog": 0.0071,
+     "fire_hydrant": 0.0718,
+     "barrier": 0.0025
+    },
+    "frame_filling_boxes": {
+     "person": 1,
+     "vehicle": 34,
+     "two_wheeler": 13,
+     "trash_bin": 3,
+     "stairs": 9,
+     "dog": 4
+    },
+    "bollard_thin_per_frame": 0.041,
+    "bollard_stocky_per_frame": 0.0718,
+    "median_conf_vehicle": 0.661,
+    "median_conf_person": 0.733
+   },
+   "stairs": {
+    "frames": 1226,
+    "per_frame": {
+     "vehicle": 0.3777,
+     "bollard": 0.2741,
+     "person": 0.0277,
+     "pole": 0.4331,
+     "stairs": 0.1166,
+     "tree": 0.0033,
+     "two_wheeler": 0.0106,
+     "cone_barrel": 0.0033,
+     "barrier": 0.0024,
+     "dog": 0.0179,
+     "trash_bin": 0.0098
+    },
+    "frame_filling_boxes": {
+     "vehicle": 3,
+     "pole": 1,
+     "stairs": 36,
+     "two_wheeler": 1,
+     "dog": 14,
+     "trash_bin": 11
+    },
+    "bollard_thin_per_frame": 0.0237,
+    "bollard_stocky_per_frame": 0.2504,
+    "median_conf_vehicle": 0.672,
+    "median_conf_person": 0.375
+   },
+   "roadway": {
+    "frames": 1587,
+    "per_frame": {
+     "pole": 0.436,
+     "vehicle": 0.7618,
+     "trash_bin": 0.0032,
+     "bollard": 0.0863,
+     "person": 0.0863,
+     "two_wheeler": 0.0428,
+     "tree": 0.1399,
+     "dog": 0.0693,
+     "fire_hydrant": 0.0006,
+     "cone_barrel": 0.0164,
+     "stairs": 0.0006
+    },
+    "frame_filling_boxes": {
+     "vehicle": 18,
+     "trash_bin": 1,
+     "person": 1,
+     "two_wheeler": 18,
+     "dog": 110
+    },
+    "bollard_thin_per_frame": 0.0,
+    "bollard_stocky_per_frame": 0.0863,
+    "median_conf_vehicle": 0.406,
+    "median_conf_person": 0.613
+   },
+   "parking_lot": {
+    "frames": 629,
+    "per_frame": {
+     "person": 0.0938,
+     "pole": 0.0223,
+     "bollard": 0.248,
+     "vehicle": 2.3529,
+     "two_wheeler": 0.4531,
+     "dog": 0.0095,
+     "cone_barrel": 0.0032,
+     "tree": 0.0016,
+     "fire_hydrant": 0.0064,
+     "stairs": 0.0254
+    },
+    "frame_filling_boxes": {
+     "bollard": 1,
+     "dog": 3,
+     "stairs": 3
+    },
+    "bollard_thin_per_frame": 0.0445,
+    "bollard_stocky_per_frame": 0.2035,
+    "median_conf_vehicle": 0.6,
+    "median_conf_person": 0.388
+   }
+  }
+ },
+ "events": {
+  "E7": {
+   "minutes": 9.79,
+   "eligible": 272,
+   "after_cooldown": 191,
+   "after_cooldown_per_min": 19.52,
+   "after_cooldown_by_class": {
+    "trash_bin": 16,
+    "pole": 31,
+    "dog": 16,
+    "surface_damage": 42,
+    "person": 24,
+    "vehicle": 33,
+    "cone_barrel": 7,
+    "two_wheeler": 4,
+    "stairs": 7,
+    "bollard": 1,
+    "fire_hydrant": 2,
+    "tree": 8
+   },
+   "frame_filling_after_cooldown_by_class": {
+    "trash_bin": 15,
+    "dog": 8,
+    "cone_barrel": 3,
+    "stairs": 2,
+    "surface_damage": 6,
+    "vehicle": 3,
+    "person": 1,
+    "two_wheeler": 1
+   },
+   "after_cooldown_by_segment": {
+    "indoor": 24,
+    "outdoor": 113,
+    "crossing": 23,
+    "stairs": 14,
+    "roadway": 10,
+    "parking_lot": 7
+   }
+  },
+  "A1": {
+   "minutes": 9.79,
+   "eligible": 312,
+   "after_cooldown": 226,
+   "after_cooldown_per_min": 23.09,
+   "after_cooldown_by_class": {
+    "trash_bin": 18,
+    "pole": 33,
+    "bollard": 17,
+    "surface_damage": 42,
+    "person": 25,
+    "cone_barrel": 10,
+    "vehicle": 37,
+    "two_wheeler": 7,
+    "stairs": 7,
+    "tree": 8,
+    "fire_hydrant": 2,
+    "dog": 20
+   },
+   "frame_filling_after_cooldown_by_class": {
+    "trash_bin": 15,
+    "cone_barrel": 6,
+    "vehicle": 3,
+    "stairs": 2,
+    "surface_damage": 6,
+    "dog": 11,
+    "two_wheeler": 2,
+    "bollard": 1,
+    "person": 1
+   },
+   "after_cooldown_by_segment": {
+    "indoor": 27,
+    "outdoor": 132,
+    "crossing": 28,
+    "stairs": 17,
+    "roadway": 14,
+    "parking_lot": 8
+   }
+  },
+  "B2": {
+   "minutes": 9.79,
+   "eligible": 318,
+   "after_cooldown": 212,
+   "after_cooldown_per_min": 21.66,
+   "after_cooldown_by_class": {
+    "trash_bin": 11,
+    "bollard": 26,
+    "pole": 32,
+    "surface_damage": 42,
+    "person": 26,
+    "vehicle": 31,
+    "two_wheeler": 12,
+    "stairs": 8,
+    "dog": 13,
+    "tree": 9,
+    "cone_barrel": 2
+   },
+   "frame_filling_after_cooldown_by_class": {
+    "trash_bin": 9,
+    "bollard": 2,
+    "stairs": 4,
+    "surface_damage": 6,
+    "dog": 6,
+    "person": 1,
+    "vehicle": 1,
+    "two_wheeler": 1
+   },
+   "after_cooldown_by_segment": {
+    "indoor": 26,
+    "outdoor": 127,
+    "crossing": 26,
+    "stairs": 13,
+    "roadway": 14,
+    "parking_lot": 6
+   }
+  }
+ },
+ "disagreements": {
+  "E7_not_in_A1": {
+   "n": 14,
+   "by_class": {
+    "pole": 3,
+    "dog": 3,
+    "two_wheeler": 1,
+    "stairs": 2,
+    "trash_bin": 4,
+    "vehicle": 1
+   },
+   "frame_filling": 6
+  },
+  "E7_not_in_B2": {
+   "n": 26,
+   "by_class": {
+    "pole": 4,
+    "dog": 7,
+    "trash_bin": 7,
+    "cone_barrel": 2,
+    "stairs": 3,
+    "fire_hydrant": 2,
+    "vehicle": 1
+   },
+   "frame_filling": 14
+  },
+  "A1_not_in_E7": {
+   "n": 42,
+   "by_class": {
+    "pole": 2,
+    "bollard": 16,
+    "trash_bin": 3,
+    "cone_barrel": 6,
+    "vehicle": 4,
+    "two_wheeler": 2,
+    "stairs": 2,
+    "tree": 1,
+    "dog": 4,
+    "person": 2
+   },
+   "frame_filling": 13
+  },
+  "A1_not_in_B2": {
+   "n": 40,
+   "by_class": {
+    "pole": 4,
+    "trash_bin": 8,
+    "bollard": 5,
+    "cone_barrel": 7,
+    "vehicle": 4,
+    "stairs": 1,
+    "tree": 1,
+    "fire_hydrant": 2,
+    "dog": 7,
+    "person": 1
+   },
+   "frame_filling": 19
+  },
+  "B2_not_in_E7": {
+   "n": 49,
+   "by_class": {
+    "bollard": 25,
+    "two_wheeler": 8,
+    "person": 4,
+    "stairs": 3,
+    "vehicle": 3,
+    "dog": 3,
+    "tree": 2,
+    "trash_bin": 1
+   },
+   "frame_filling": 7
+  },
+  "B2_not_in_A1": {
+   "n": 36,
+   "by_class": {
+    "bollard": 15,
+    "two_wheeler": 7,
+    "person": 3,
+    "pole": 1,
+    "vehicle": 2,
+    "stairs": 2,
+    "tree": 3,
+    "dog": 3
+   },
+   "frame_filling": 4
+  }
+ }
+}

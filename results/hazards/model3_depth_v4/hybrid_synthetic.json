@@ -1,0 +1,44 @@
+{
+ "S1 slope -0.15 noisy=False": [],
+ "S1 slope -0.15 noisy=True": [],
+ "S1 slope -0.2 noisy=False": [],
+ "S1 slope -0.2 noisy=True": [],
+ "S1 slope -0.25 noisy=False": [],
+ "S1 slope -0.25 noisy=True": [],
+ "S1 slope -0.3 noisy=False": [
+  2.0
+ ],
+ "S1 slope -0.3 noisy=True": [
+  0.8
+ ],
+ "S3 step_0.10m_crest_20pct": true,
+ "S3 step_0.15m_crest_10pct": true,
+ "S3 step_0.15m_crest_20pct": true,
+ "S3 kerb_0.12m_below_20pct_foot": true,
+ "S3 stairs_from_top_1.5m": true,
+ "S3 stairs_from_top_2.0m": true,
+ "S4 crest_20pct_at_1.8m noisy=False": [],
+ "S4 crest_20pct_at_1.8m noisy=True": [],
+ "S4 crest_30pct_at_1.8m noisy=False": [
+  2.0
+ ],
+ "S4 crest_30pct_at_1.8m noisy=True": [
+  2.0
+ ],
+ "S4 crest_20pct_at_2.5m noisy=False": [],
+ "S4 crest_20pct_at_2.5m noisy=True": [],
+ "S4 crest_30pct_at_2.5m noisy=False": [],
+ "S4 crest_30pct_at_2.5m noisy=True": [
+  2.6
+ ],
+ "S4 sag_20pct_to_1.5m noisy=False": [],
+ "S4 sag_20pct_to_1.5m noisy=True": [],
+ "S4 sag_30pct_to_1.5m noisy=False": [],
+ "S4 sag_30pct_to_1.5m noisy=True": [],
+ "S5 kerb 0.12 at 2.5 (camera 1.05)": false,
+ "S5 kerb 0.15 at 2.5 (camera 1.05)": true,
+ "S5 kerb 0.12 at 3.0 (camera 1.05)": false,
+ "S5 kerb 0.15 at 3.0 (camera 1.05)": true,
+ "S5 kerb 0.12 at 3.5 (camera 1.05)": false,
+ "S5 kerb 0.15 at 3.5 (camera 1.05)": false
+}

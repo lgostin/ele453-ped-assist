@@ -1,0 +1,24 @@
+{
+ "rule": "byte-identical (B_sha256) only; WOTR roadblock boxes valid and in bounds",
+ "excluded_phash_only_boxes": {
+  "test": 0,
+  "train": 22,
+  "val": 0
+ },
+ "train": {
+  "wotr_derived_byte_identical_images": 4554,
+  "images_with_restorable_bollards": 271,
+  "restorable_bollard_boxes": 1217
+ },
+ "val": {
+  "wotr_derived_byte_identical_images": 1096,
+  "images_with_restorable_bollards": 143,
+  "restorable_bollard_boxes": 542
+ },
+ "test": {
+  "wotr_derived_byte_identical_images": 1128,
+  "images_with_restorable_bollards": 43,
+  "restorable_bollard_boxes": 114
+ },
+ "all_provenance_images_restorable_boxes": 2016
+}

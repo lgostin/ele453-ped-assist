@@ -1,0 +1,32 @@
+{
+ "run": "3a_x1",
+ "epochs_completed": 15,
+ "source": "weights/epoch14.pt",
+ "sha256": "2fdab6781dc55703d56aad657c2a6fc9f5dd74bad4ee751143e36abab4e20712",
+ "bytes": 19173061,
+ "contents": {
+  "epoch": true,
+  "ema": true,
+  "updates": true,
+  "optimizer": true,
+  "scaler": true,
+  "train_args": true,
+  "stopper": true
+ },
+ "updates": 2384,
+ "optimizer_param_groups": 8,
+ "train_metrics": {
+  "metrics/precision(B)": 0.75004,
+  "metrics/recall(B)": 0.59782,
+  "metrics/mAP50(B)": 0.66057,
+  "metrics/mAP50-95(B)": 0.40542,
+  "val/box_loss": 1.36355,
+  "val/cls_loss": 1.10984,
+  "val/dfl_loss": 1.1836,
+  "fitness": 0.40542
+ },
+ "preserved": "2026-12-01 22:10:51",
+ "status": "selection candidate (passed the E7 val gate); not promoted",
+ "local_copy": "artifacts/runs/hazards_ft/3a_x1/candidates/epoch_015.pt (read-only, git-ignored)",
+ "evaluated_as": "results/hazards/model3a_finetune_v1/val_comparison.json: 3a_x1_epoch15"
+}

@@ -1,0 +1,301 @@
+{
+ "20261201-152305": {
+  "reference": {
+   "events_before_after": [
+    137,
+    137
+   ],
+   "short_before_after": {
+    "bollard": [
+     0,
+     0
+    ],
+    "cone_barrel": [
+     0,
+     0
+    ],
+    "dog": [
+     0,
+     0
+    ],
+    "fire_hydrant": [
+     1,
+     1
+    ],
+    "trash_bin": [
+     2,
+     2
+    ]
+   },
+   "other_kept": {
+    "reference_events": 134,
+    "variant_events": 134,
+    "matched_share": 1.0,
+    "matched_delay_mean_s": 0.0,
+    "matched_delay_p90_s": 0.0
+   },
+   "removed_short_events": [],
+   "stale_before_after": [
+    0,
+    0
+   ],
+   "events_by_class_before": {
+    "person": 96,
+    "tree": 1,
+    "pole": 5,
+    "surface_damage": 28,
+    "trash_bin": 2,
+    "fire_hydrant": 1,
+    "vehicle": 2,
+    "stairs": 2
+   }
+  },
+  "rate_15_5": {
+   "events_before_after": [
+    112,
+    112
+   ],
+   "short_before_after": {
+    "bollard": [
+     0,
+     0
+    ],
+    "cone_barrel": [
+     0,
+     0
+    ],
+    "dog": [
+     1,
+     1
+    ],
+    "fire_hydrant": [
+     0,
+     0
+    ],
+    "trash_bin": [
+     2,
+     2
+    ]
+   },
+   "other_kept": {
+    "reference_events": 109,
+    "variant_events": 109,
+    "matched_share": 1.0,
+    "matched_delay_mean_s": 0.0,
+    "matched_delay_p90_s": 0.0
+   },
+   "removed_short_events": [],
+   "stale_before_after": [
+    0,
+    0
+   ],
+   "events_by_class_before": {
+    "person": 95,
+    "pole": 4,
+    "surface_damage": 5,
+    "trash_bin": 2,
+    "vehicle": 2,
+    "tree": 1,
+    "stairs": 2,
+    "dog": 1
+   }
+  }
+ },
+ "20261201-173740": {
+  "reference": {
+   "events_before_after": [
+    98,
+    96
+   ],
+   "short_before_after": {
+    "bollard": [
+     0,
+     0
+    ],
+    "cone_barrel": [
+     0,
+     0
+    ],
+    "dog": [
+     5,
+     4
+    ],
+    "fire_hydrant": [
+     0,
+     0
+    ],
+    "trash_bin": [
+     13,
+     12
+    ]
+   },
+   "other_kept": {
+    "reference_events": 80,
+    "variant_events": 80,
+    "matched_share": 1.0,
+    "matched_delay_mean_s": 0.0,
+    "matched_delay_p90_s": 0.0
+   },
+   "removed_short_events": [
+    [
+     162.1,
+     "dog"
+    ],
+    [
+     165.5,
+     "trash_bin"
+    ]
+   ],
+   "stale_before_after": [
+    0,
+    0
+   ],
+   "events_by_class_before": {
+    "surface_damage": 17,
+    "trash_bin": 13,
+    "vehicle": 44,
+    "tree": 5,
+    "pole": 12,
+    "person": 1,
+    "stairs": 1,
+    "dog": 5
+   }
+  },
+  "rate_15_5": {
+   "events_before_after": [
+    61,
+    61
+   ],
+   "short_before_after": {
+    "bollard": [
+     0,
+     0
+    ],
+    "cone_barrel": [
+     0,
+     0
+    ],
+    "dog": [
+     3,
+     3
+    ],
+    "fire_hydrant": [
+     0,
+     0
+    ],
+    "trash_bin": [
+     6,
+     6
+    ]
+   },
+   "other_kept": {
+    "reference_events": 52,
+    "variant_events": 52,
+    "matched_share": 1.0,
+    "matched_delay_mean_s": 0.0,
+    "matched_delay_p90_s": 0.0
+   },
+   "removed_short_events": [],
+   "stale_before_after": [
+    0,
+    0
+   ],
+   "events_by_class_before": {
+    "trash_bin": 6,
+    "vehicle": 34,
+    "tree": 6,
+    "pole": 8,
+    "person": 1,
+    "surface_damage": 2,
+    "stairs": 1,
+    "dog": 3
+   }
+  }
+ },
+ "20261201-173734": {
+  "reference": {
+   "events_before_after": [
+    2,
+    2
+   ],
+   "short_before_after": {
+    "bollard": [
+     0,
+     0
+    ],
+    "cone_barrel": [
+     0,
+     0
+    ],
+    "dog": [
+     0,
+     0
+    ],
+    "fire_hydrant": [
+     0,
+     0
+    ],
+    "trash_bin": [
+     0,
+     0
+    ]
+   },
+   "other_kept": {
+    "reference_events": 2,
+    "variant_events": 2,
+    "matched_share": 1.0,
+    "matched_delay_mean_s": 0.0,
+    "matched_delay_p90_s": 0.0
+   },
+   "removed_short_events": [],
+   "stale_before_after": [
+    0,
+    0
+   ],
+   "events_by_class_before": {
+    "surface_damage": 2
+   }
+  },
+  "rate_15_5": {
+   "events_before_after": [
+    0,
+    0
+   ],
+   "short_before_after": {
+    "bollard": [
+     0,
+     0
+    ],
+    "cone_barrel": [
+     0,
+     0
+    ],
+    "dog": [
+     0,
+     0
+    ],
+    "fire_hydrant": [
+     0,
+     0
+    ],
+    "trash_bin": [
+     0,
+     0
+    ]
+   },
+   "other_kept": {
+    "reference_events": 0,
+    "variant_events": 0,
+    "matched_share": 0.0,
+    "matched_delay_mean_s": null,
+    "matched_delay_p90_s": null
+   },
+   "removed_short_events": [],
+   "stale_before_after": [
+    0,
+    0
+   ],
+   "events_by_class_before": {}
+  }
+ }
+}

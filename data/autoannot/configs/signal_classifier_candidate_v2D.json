@@ -1,0 +1,49 @@
+{
+ "name": "signal_classifier_candidate_v2D",
+ "status": "EXPERIMENTAL candidate, opt-in only (lola_signals.py --classifier v2d-candidate). NOT the default: signal_classifier_frozen_v1 stays the established classifier and its configuration is unchanged. NOT validated on private recordings and NOT validated on flashing pedestrian signals. Adoption as a frozen v2 needs a decision by Daniel.",
+ "created": "2026-12-02",
+ "configuration": {
+  "model": "Qwen/Qwen3-VL-4B-Instruct",
+  "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "precision": "bfloat16", "batch": 1, "decoding": "greedy, max_new_tokens 8",
+  "crop": "v1 crop (classify_signals.crop: pad 0.35 of the longer box side, upsample to min side 64, cap at 768) taken from the frame with a magenta (255, 0, 255) rectangle drawn just outside the box: line width max(2, round(0.04 * longer box side)) in original pixels, rectangle [x1-lw, y1-lw, x2+lw-1, y2+lw-1]",
+  "prompt": "Look at the traffic signal inside the magenta box in this image. Which symbol is lit, and in what colour?\nShapes: walking_person, raised_hand, circle, arrow, digits, nothing_lit, unclear\nColours: white, orange, red, yellow, green, none\nAnswer with exactly two words: <shape> <colour>",
+  "state_mapping": "v1 classify_signals.attr_state, unchanged",
+  "code": "scripts/signal_classifier_v2d.py d_input / d_prompt (pixel- and prompt-identical to crop_variants.py make_input('D') used in the benchmark; checked on 40 public boxes and by tests)"
+ },
+ "hashes": {
+  "d_input_sha256": "08a2fac407ee57d0e7a0088ebdada2b541486ff3ec31438c96a80ac4e4a1a776",
+  "d_prompt_sha256": "f4b05613a0617cf13dc500672b644549c80dab1106f782c58d684b33b0ed6a78",
+  "prompt_text_sha256": "7f8f23f248c427688139cf91e62a7d99da314b794acc67ce9b6f30d35700280f"
+ },
+ "benchmark": {
+  "report": "reports/CROP_VARIANTS.md (variant D); raw numbers runs/cropvar/report.json = results/autoannot/crop_variants_report.json",
+  "report_json_sha256": "87805c70edbf21d477e85152df629bdb9641390293d0019c51f4dbb17a3bbd56",
+  "registration": "reports/CROP_VARIANTS_REGISTRATION.md (written before any variant was run; Amendment 1 before any detected box was classified)",
+  "registration_sha256": "c0da5873805dd48abcecd9b27278a74975bb1552b162ef5ac282402bf1a9092d",
+  "data": "PUBLIC images only: prepared traffic_signals/yolo_v1 train + test (Roboflow ped-light, TLoNY); 1,655 GT heads and 600 LLMDet-large detections. No own footage, no evaluation recordings, val split excluded.",
+  "results_pooled_v1_vs_D": {
+   "false_walk_walk_neighbour_gt": ["7/57", "3/57"],
+   "walk_rate_fp_near_walk_detections": ["158/250 (63.2%)", "82/250 (32.8%)"],
+   "walk_recall_isolated": ["164/171 (95.9%)", "163/171 (95.3%)"],
+   "walk_recall_walk_target_with_neighbour": ["444/474 (93.7%)", "444/474 (93.7%)"],
+   "false_walk_all_non_walk_gt": ["47/1010 (4.7%)", "35/1010 (3.5%)"],
+   "dont_walk_as_walk": ["7/383", "5/383"],
+   "readable_accuracy_committed": ["1334/1443 (92.4%)", "1281/1414 (90.6%)"],
+   "abstention": ["124/1655 (7.5%)", "167/1655 (10.1%)"],
+   "unlit_ped_unknown_answered_dark": ["37/126", "51/126"],
+   "unlit_ped_unknown_answered_walk": ["21/126", "14/126"]
+  },
+  "tlony_readable_accuracy_committed_v1_vs_D": ["454/536 (84.7%)", "406/506 (80.2%)"]
+ },
+ "acceptance_criteria": {
+  "pre_registered_rule": "reduces neighbour confusion only if all hold: (1) false WALK on walk-neighbour GT heads falls; (2) WALK rate on fp_near_walk detections falls; (3) WALK recall on isolated and on walk-target-w-neighbour each falls by <= 2 points; (4) overall false WALK on GT heads does not rise. Applied pooled, Roboflow-only and TLoNY-only.",
+  "outcome": {"pooled": "pass", "roboflow_pedlight": "pass", "tlony": "pass (criterion 2 not measurable: 1 fp_near_walk detection)"},
+  "not_yet_met_before_adoption": [
+   "comparison with v1 on a human-reviewed development window (not evaluation recordings)",
+   "behaviour on real flashing DON'T WALK (only simulated logic and public unlit heads so far)",
+   "a decision by Daniel to freeze it as signal_classifier_frozen_v2"
+  ]
+ },
+ "known_costs": "readable accuracy on committed states -1.8 points pooled (TLoNY -4.5); abstention +2.6 points; image and prompt changed together, so their effects are confounded; small counts (walk-neighbour n = 57)."
+}

@@ -1,0 +1,381 @@
+{
+  "reference_valid_share": 0.9207,
+  "rejected_steps": 132,
+  "sources": {
+    "vio_raw": {
+      "all": {
+        "reference_frames": 23441,
+        "median_err_deg": 1.66,
+        "p95_err_deg": 6.99,
+        "err_over_10deg": 0.0252,
+        "within_2sd": 0.973,
+        "median_sd_deg": 2.89,
+        "states": {
+          "stationary": 0.0183,
+          "unknown": 0.0138,
+          "walking": 0.9679
+        }
+      },
+      "outdoor": {
+        "reference_frames": 18707,
+        "median_err_deg": 1.64,
+        "p95_err_deg": 6.91,
+        "err_over_10deg": 0.0246,
+        "within_2sd": 0.9729,
+        "median_sd_deg": 2.88,
+        "states": {
+          "stationary": 0.019,
+          "unknown": 0.0171,
+          "walking": 0.964
+        }
+      },
+      "indoor": {
+        "reference_frames": 4734,
+        "median_err_deg": 1.72,
+        "p95_err_deg": 7.27,
+        "err_over_10deg": 0.0272,
+        "within_2sd": 0.9734,
+        "median_sd_deg": 2.97,
+        "states": {
+          "stationary": 0.0156,
+          "walking": 0.9844
+        }
+      },
+      "stairs": {
+        "reference_frames": 404,
+        "median_err_deg": 3.97,
+        "p95_err_deg": 16.05,
+        "err_over_10deg": 0.1411,
+        "within_2sd": 0.9554,
+        "median_sd_deg": 5.43,
+        "states": {
+          "walking": 1.0
+        }
+      },
+      "straight": {
+        "reference_frames": 22132,
+        "median_err_deg": 1.6,
+        "p95_err_deg": 6.18,
+        "err_over_10deg": 0.017,
+        "within_2sd": 0.9813,
+        "median_sd_deg": 2.84,
+        "states": {
+          "stationary": 0.0191,
+          "unknown": 0.0144,
+          "walking": 0.9665
+        }
+      },
+      "turning": {
+        "reference_frames": 1309,
+        "median_err_deg": 3.84,
+        "p95_err_deg": 25.93,
+        "err_over_10deg": 0.1627,
+        "within_2sd": 0.8319,
+        "median_sd_deg": 6.66,
+        "states": {
+          "stationary": 0.0031,
+          "unknown": 0.0031,
+          "walking": 0.9939
+        }
+      },
+      "jump_window_heading_change_deg_s_p95": 601.54
+    },
+    "vio_filtered": {
+      "all": {
+        "reference_frames": 23441,
+        "median_err_deg": 1.66,
+        "p95_err_deg": 6.98,
+        "err_over_10deg": 0.0252,
+        "within_2sd": 0.9728,
+        "median_sd_deg": 2.89,
+        "states": {
+          "stationary": 0.0174,
+          "unknown": 0.0138,
+          "walking": 0.9688
+        }
+      },
+      "outdoor": {
+        "reference_frames": 18707,
+        "median_err_deg": 1.64,
+        "p95_err_deg": 6.9,
+        "err_over_10deg": 0.0246,
+        "within_2sd": 0.9727,
+        "median_sd_deg": 2.88,
+        "states": {
+          "stationary": 0.0178,
+          "unknown": 0.0171,
+          "walking": 0.9651
+        }
+      },
+      "indoor": {
+        "reference_frames": 4734,
+        "median_err_deg": 1.72,
+        "p95_err_deg": 7.27,
+        "err_over_10deg": 0.0272,
+        "within_2sd": 0.9734,
+        "median_sd_deg": 2.97,
+        "states": {
+          "stationary": 0.0156,
+          "walking": 0.9844
+        }
+      },
+      "stairs": {
+        "reference_frames": 404,
+        "median_err_deg": 3.97,
+        "p95_err_deg": 16.05,
+        "err_over_10deg": 0.1411,
+        "within_2sd": 0.9554,
+        "median_sd_deg": 5.43,
+        "states": {
+          "walking": 1.0
+        }
+      },
+      "straight": {
+        "reference_frames": 22132,
+        "median_err_deg": 1.6,
+        "p95_err_deg": 6.17,
+        "err_over_10deg": 0.017,
+        "within_2sd": 0.9812,
+        "median_sd_deg": 2.84,
+        "states": {
+          "stationary": 0.0182,
+          "unknown": 0.0144,
+          "walking": 0.9675
+        }
+      },
+      "turning": {
+        "reference_frames": 1309,
+        "median_err_deg": 3.83,
+        "p95_err_deg": 26.03,
+        "err_over_10deg": 0.1635,
+        "within_2sd": 0.8312,
+        "median_sd_deg": 6.65,
+        "states": {
+          "stationary": 0.0031,
+          "unknown": 0.0031,
+          "walking": 0.9939
+        }
+      },
+      "jump_window_heading_change_deg_s_p95": 275.46
+    },
+    "vio_degraded": {
+      "all": {
+        "reference_frames": 23441,
+        "median_err_deg": 1.66,
+        "p95_err_deg": 6.99,
+        "err_over_10deg": 0.0243,
+        "within_2sd": 0.9715,
+        "median_sd_deg": 2.89,
+        "states": {
+          "assumed": 0.0321,
+          "stationary": 0.0207,
+          "unknown": 0.0144,
+          "walking": 0.9329
+        }
+      },
+      "outdoor": {
+        "reference_frames": 18707,
+        "median_err_deg": 1.65,
+        "p95_err_deg": 6.92,
+        "err_over_10deg": 0.0235,
+        "within_2sd": 0.971,
+        "median_sd_deg": 2.88,
+        "states": {
+          "assumed": 0.0397,
+          "stationary": 0.0219,
+          "unknown": 0.0178,
+          "walking": 0.9207
+        }
+      },
+      "indoor": {
+        "reference_frames": 4734,
+        "median_err_deg": 1.72,
+        "p95_err_deg": 7.27,
+        "err_over_10deg": 0.0272,
+        "within_2sd": 0.9734,
+        "median_sd_deg": 2.97,
+        "states": {
+          "stationary": 0.0156,
+          "walking": 0.9844
+        }
+      },
+      "stairs": {
+        "reference_frames": 404,
+        "median_err_deg": 3.97,
+        "p95_err_deg": 16.05,
+        "err_over_10deg": 0.1411,
+        "within_2sd": 0.9554,
+        "median_sd_deg": 5.43,
+        "states": {
+          "walking": 1.0
+        }
+      },
+      "straight": {
+        "reference_frames": 22132,
+        "median_err_deg": 1.6,
+        "p95_err_deg": 6.2,
+        "err_over_10deg": 0.0163,
+        "within_2sd": 0.9799,
+        "median_sd_deg": 2.84,
+        "states": {
+          "assumed": 0.0338,
+          "stationary": 0.0216,
+          "unknown": 0.0147,
+          "walking": 0.9299
+        }
+      },
+      "turning": {
+        "reference_frames": 1309,
+        "median_err_deg": 3.84,
+        "p95_err_deg": 25.93,
+        "err_over_10deg": 0.1597,
+        "within_2sd": 0.8296,
+        "median_sd_deg": 6.63,
+        "states": {
+          "stationary": 0.0031,
+          "unknown": 0.0092,
+          "walking": 0.9878
+        }
+      },
+      "jump_window_heading_change_deg_s_p95": 63.45
+    },
+    "gyro": {
+      "all": {
+        "reference_frames": 23441,
+        "median_err_deg": 5.48,
+        "p95_err_deg": 21.81,
+        "err_over_10deg": 0.232,
+        "within_2sd": 0.6237,
+        "median_sd_deg": 2.91,
+        "states": {
+          "assumed": 1.0
+        }
+      },
+      "outdoor": {
+        "reference_frames": 18707,
+        "median_err_deg": 5.81,
+        "p95_err_deg": 19.48,
+        "err_over_10deg": 0.2368,
+        "within_2sd": 0.5906,
+        "median_sd_deg": 2.87,
+        "states": {
+          "assumed": 1.0
+        }
+      },
+      "indoor": {
+        "reference_frames": 4734,
+        "median_err_deg": 4.35,
+        "p95_err_deg": 33.48,
+        "err_over_10deg": 0.2131,
+        "within_2sd": 0.7541,
+        "median_sd_deg": 3.22,
+        "states": {
+          "assumed": 1.0
+        }
+      },
+      "stairs": {
+        "reference_frames": 404,
+        "median_err_deg": 3.79,
+        "p95_err_deg": 26.08,
+        "err_over_10deg": 0.2797,
+        "within_2sd": 0.9752,
+        "median_sd_deg": 4.41,
+        "states": {
+          "assumed": 1.0
+        }
+      },
+      "straight": {
+        "reference_frames": 22132,
+        "median_err_deg": 5.21,
+        "p95_err_deg": 16.85,
+        "err_over_10deg": 0.201,
+        "within_2sd": 0.6257,
+        "median_sd_deg": 2.84,
+        "states": {
+          "assumed": 1.0
+        }
+      },
+      "turning": {
+        "reference_frames": 1309,
+        "median_err_deg": 19.32,
+        "p95_err_deg": 42.34,
+        "err_over_10deg": 0.7571,
+        "within_2sd": 0.5898,
+        "median_sd_deg": 11.7,
+        "states": {
+          "assumed": 1.0
+        }
+      },
+      "jump_window_heading_change_deg_s_p95": 14.97
+    },
+    "none": {
+      "all": {
+        "reference_frames": 23441,
+        "median_err_deg": 5.23,
+        "p95_err_deg": 15.99,
+        "err_over_10deg": 0.2172,
+        "within_2sd": 0.9994,
+        "median_sd_deg": 25.0,
+        "states": {
+          "unknown": 1.0
+        }
+      },
+      "outdoor": {
+        "reference_frames": 18707,
+        "median_err_deg": 5.62,
+        "p95_err_deg": 16.57,
+        "err_over_10deg": 0.2427,
+        "within_2sd": 0.9992,
+        "median_sd_deg": 25.0,
+        "states": {
+          "unknown": 1.0
+        }
+      },
+      "indoor": {
+        "reference_frames": 4734,
+        "median_err_deg": 4.17,
+        "p95_err_deg": 12.78,
+        "err_over_10deg": 0.1164,
+        "within_2sd": 1.0,
+        "median_sd_deg": 25.0,
+        "states": {
+          "unknown": 1.0
+        }
+      },
+      "stairs": {
+        "reference_frames": 404,
+        "median_err_deg": 5.74,
+        "p95_err_deg": 38.12,
+        "err_over_10deg": 0.3663,
+        "within_2sd": 1.0,
+        "median_sd_deg": 25.0,
+        "states": {
+          "unknown": 1.0
+        }
+      },
+      "straight": {
+        "reference_frames": 22132,
+        "median_err_deg": 5.08,
+        "p95_err_deg": 15.49,
+        "err_over_10deg": 0.2033,
+        "within_2sd": 0.9999,
+        "median_sd_deg": 25.0,
+        "states": {
+          "unknown": 1.0
+        }
+      },
+      "turning": {
+        "reference_frames": 1309,
+        "median_err_deg": 9.07,
+        "p95_err_deg": 26.38,
+        "err_over_10deg": 0.4515,
+        "within_2sd": 0.9908,
+        "median_sd_deg": 25.0,
+        "states": {
+          "unknown": 1.0
+        }
+      },
+      "jump_window_heading_change_deg_s_p95": 38.65
+    }
+  }
+}

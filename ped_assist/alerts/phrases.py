@@ -24,6 +24,10 @@ TEMPLATES = {
     "person":         "Person ahead",
     "person_moved":   "Previously detected person moved {side}",
     "crowd":          "Crowded area ahead",
+    # Controlled-demonstration hazard phrases (team decision 2026-12-01; hazard_announcements.py)
+    "level_drop":     "Drop ahead",
+    "level_rise":     "Raised surface ahead",
+    "pole":           "Pole ahead",
 }
 
 _DIR_APS = {"left": "ahead left", "ahead": "ahead", "right": "ahead right"}

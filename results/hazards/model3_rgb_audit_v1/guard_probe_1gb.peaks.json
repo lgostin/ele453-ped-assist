@@ -1,0 +1,19 @@
+{
+ "command": [
+  "python",
+  "artifacts/hazards/model3_rgb_audit/tools/guard_probe.py",
+  "0",
+  "400"
+ ],
+ "exit_code": 0,
+ "stopped_by_guard": null,
+ "job_mem_cap_gb": 1.0,
+ "job_peak_commit_gb": 0.417,
+ "peaks": {
+  "ram_used_pct": 9.5,
+  "min_avail_gb": 84.62,
+  "job_rss_gb": 0.05,
+  "vram_mb": 884.0
+ },
+ "minutes": 0.02
+}

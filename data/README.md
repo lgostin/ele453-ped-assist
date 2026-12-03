@@ -55,6 +55,7 @@ Each developer can use a different path; no tracked file contains it.
 | `audit/` | `audit_datasets.py` (full decode, validation, duplicates, leakage), `imagescan`, `validate`, `dedup`, `viz`, `make_contact_sheets.py`, `make_figures.py`, `verify_prepared.py`, `cross_dataset_duplicates.py`; `contact_sheet.py` (baseline quick YOLO grid) | IMGVID_Final + baseline `tools/` |
 | `preparation/` | `prepare_traffic_signals.py` (Model 2), `prepare_crossing_context.py` (Model 1), `prepare_hazards_3a.py` / `plan_hazards_3a.py` (Model 3A), `prepare_hazards_3b.py` (Model 3B), `ontology`, `splits` (leak-aware), `export`; `merge_baseline.py` (baseline Model B set) | IMGVID_Final + baseline `data/merge_datasets.py` |
 | `manifests/` | small tracked summaries of the audit and prepared sets | copied from the data root |
+| `autoannot/` | offline automatic annotation: local teacher models propose Model 2 signal and Model 3A hazard labels; keyboard review turns them into human-verified YOLO labels (see [`autoannot/README.md`](autoannot/README.md)). Not part of the runtime | new |
 
 Configuration:
 

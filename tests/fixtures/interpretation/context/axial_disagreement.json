@@ -1,0 +1,88 @@
+{
+ "observations": [
+  {
+   "t": 0.0,
+   "present": true,
+   "fraction": 0.01,
+   "confidence": 0.0,
+   "components": 0,
+   "near": 3.0,
+   "far": null,
+   "lateral": null,
+   "side": "ahead",
+   "on_path": false,
+   "angle_deg": 0.0,
+   "elongation": null,
+   "aligned": true,
+   "truncated": false,
+   "walking_state": "unknown"
+  },
+  {
+   "t": 0.2,
+   "present": true,
+   "fraction": 0.01,
+   "confidence": 0.0,
+   "components": 0,
+   "near": 3.0,
+   "far": null,
+   "lateral": null,
+   "side": "ahead",
+   "on_path": false,
+   "angle_deg": 45.0,
+   "elongation": null,
+   "aligned": false,
+   "truncated": false,
+   "walking_state": "unknown"
+  },
+  {
+   "t": 0.4,
+   "present": true,
+   "fraction": 0.01,
+   "confidence": 0.0,
+   "components": 0,
+   "near": 3.0,
+   "far": null,
+   "lateral": null,
+   "side": "ahead",
+   "on_path": false,
+   "angle_deg": 90.0,
+   "elongation": null,
+   "aligned": false,
+   "truncated": false,
+   "walking_state": "unknown"
+  },
+  {
+   "t": 0.6000000000000001,
+   "present": true,
+   "fraction": 0.01,
+   "confidence": 0.0,
+   "components": 0,
+   "near": 3.0,
+   "far": null,
+   "lateral": null,
+   "side": "ahead",
+   "on_path": false,
+   "angle_deg": -45.0,
+   "elongation": null,
+   "aligned": false,
+   "truncated": false,
+   "walking_state": "unknown"
+  }
+ ],
+ "queries": [
+  {
+   "t": 0.6,
+   "expected": {
+    "t": 0.6,
+    "crossing_mode": true,
+    "reason": "crosswalk",
+    "near": 3.0,
+    "angle_deg": null,
+    "side": "ahead",
+    "aligned": null,
+    "angle_r": 0.3333,
+    "truncated": false
+   }
+  }
+ ]
+}

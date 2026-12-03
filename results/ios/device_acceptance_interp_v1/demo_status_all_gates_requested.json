@@ -1,0 +1,113 @@
+{
+  "alerts" : [
+    {
+      "key" : "crossing_ahead",
+      "message" : "Crossing ahead",
+      "t" : 79762.469059291005
+    }
+  ],
+  "camera" : "Camera running",
+  "camera_fps" : 30.000499987983861,
+  "capture_latency_ms" : 68.429458347964101,
+  "crossing" : true,
+  "crossing_reason" : "crosswalk",
+  "footprint_mb" : 478.70545196533203,
+  "frames_missed_by_arkit" : 0,
+  "inference_skipped" : 3,
+  "interpretation_ms" : 0.039418163223350858,
+  "lidar" : {
+    "every" : 1,
+    "evidence_fraction" : 0,
+    "ms_max" : 0.0031250092433765531,
+    "ms_mean" : 0.00044427840279356119,
+    "ms_p50" : 0.00033332617022097111,
+    "ms_p95" : 0.0013750104699283838,
+    "observations" : [
+
+    ],
+    "rate_hz" : 30.000502445618352,
+    "runs" : 504,
+    "samples" : 504
+  },
+  "models" : {
+    "model1_lraspp_512" : {
+      "age_s" : 0.29807387501932681,
+      "crosswalk_fraction" : 0.0054931640625,
+      "enabled" : true,
+      "infer_ms" : 4.4916409292526147,
+      "rate_hz" : 5.0271840442979379,
+      "results" : 84,
+      "state" : "ready"
+    },
+    "model2_yolov8s_480x640" : {
+      "age_s" : 0.23140833401703276,
+      "boxes_latest" : 0,
+      "enabled" : true,
+      "infer_ms" : 6.0018066442958844,
+      "latest_classes" : [
+
+      ],
+      "rate_hz" : 7.5172109588586515,
+      "results" : 126,
+      "state" : "ready"
+    },
+    "model3" : {
+      "age_s" : 0.13141000001633074,
+      "classes" : [
+
+      ],
+      "eligible" : 0,
+      "expired" : 0,
+      "hazards" : 0,
+      "horizon" : "imu",
+      "in_path" : 0,
+      "ms" : 0.016415579566402969,
+      "pose_degraded" : false,
+      "pose_offset_m" : 0,
+      "pose_rejections" : 0,
+      "walking" : "assumed",
+      "walking_sd_deg" : 2
+    },
+    "model3a_e7_736x960" : {
+      "age_s" : 0.098077250018832274,
+      "boxes_latest" : 0,
+      "enabled" : true,
+      "infer_ms" : 13.735485118497831,
+      "latest_classes" : [
+
+      ],
+      "rate_hz" : 14.99700154916561,
+      "results" : 253,
+      "state" : "ready"
+    },
+    "model3b_e3_480x640" : {
+      "age_s" : 0.098077250018832274,
+      "boxes_latest" : 0,
+      "enabled" : true,
+      "infer_ms" : 4.5940037142113717,
+      "latest_classes" : [
+
+      ],
+      "rate_hz" : 4.9936515614719426,
+      "results" : 85,
+      "state" : "ready"
+    }
+  },
+  "seconds_since_start" : 17.002585541660665,
+  "signal_speech_withheld" : 0,
+  "signal_state" : "none: no head",
+  "speech_gated" : 0,
+  "speech_gates" : [
+    "model1-crosswalk",
+    "model2-crossing",
+    "model2-pushbutton",
+    "model3a-people-vehicles",
+    "model3a-obstacles",
+    "model3b-surface-damage",
+    "lidar-level-change"
+  ],
+  "speech_on" : false,
+  "thermal" : "fair",
+  "tracking" : "limited:initializing",
+  "unspoken_hazards" : 0
+}

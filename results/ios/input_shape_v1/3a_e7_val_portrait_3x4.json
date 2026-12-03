@@ -1,0 +1,160 @@
+{
+ "weights_id": "model3a_e7_960",
+ "images": 341,
+ "image_source": "val_portrait_3x4.txt",
+ "conf": 0.25,
+ "nms_iou": 0.7,
+ "variants": {
+  "torch_rect": {
+   "mAP50": 0.6329,
+   "per_class_AP50": {
+    "person": 0.6556,
+    "two_wheeler": 0.6852,
+    "vehicle": 0.6538,
+    "dog": 0.5541,
+    "pole": 0.6307,
+    "cone_barrel": 0.6908,
+    "trash_bin": 0.6177,
+    "fire_hydrant": 0.4305,
+    "tree": 0.7779
+   },
+   "boxes": 4586,
+   "precision_at_0.25": 0.6987,
+   "recall_at_0.25": 0.6145,
+   "detections_at_0.25": 4033
+  },
+  "torch_square": {
+   "mAP50": 0.6448,
+   "per_class_AP50": {
+    "person": 0.6591,
+    "two_wheeler": 0.6888,
+    "vehicle": 0.6539,
+    "dog": 0.6027,
+    "pole": 0.6456,
+    "cone_barrel": 0.6975,
+    "trash_bin": 0.6177,
+    "fire_hydrant": 0.4571,
+    "tree": 0.7811
+   },
+   "boxes": 4586,
+   "precision_at_0.25": 0.7025,
+   "recall_at_0.25": 0.6173,
+   "detections_at_0.25": 4030,
+   "agreement_with_torch_rect": {
+    "boxes_a": 4033,
+    "boxes_b": 4030,
+    "matched": 3697,
+    "class_agreement": 0.9926967811739248,
+    "mean_iou": 0.9446265740168344,
+    "p05_iou": 0.8316250626662463,
+    "min_iou": 0.5013121393170508,
+    "mean_dconf": 0.04876636439803044,
+    "p95_dconf": 0.17793941497802734,
+    "max_dconf": 0.7563955783843994,
+    "threshold_crossings": 711,
+    "no_counterpart": 7,
+    "images_with_different_reports": 257
+   }
+  },
+  "coreml:model3a_e7_960": {
+   "mAP50": 0.643,
+   "per_class_AP50": {
+    "person": 0.6591,
+    "two_wheeler": 0.6857,
+    "vehicle": 0.6528,
+    "dog": 0.6051,
+    "pole": 0.6442,
+    "cone_barrel": 0.6969,
+    "trash_bin": 0.6159,
+    "fire_hydrant": 0.4491,
+    "tree": 0.7785
+   },
+   "boxes": 4586,
+   "precision_at_0.25": 0.6997,
+   "recall_at_0.25": 0.6204,
+   "detections_at_0.25": 4066,
+   "agreement_with_torch_rect": {
+    "boxes_a": 4033,
+    "boxes_b": 4066,
+    "matched": 3710,
+    "class_agreement": 0.9902964959568733,
+    "mean_iou": 0.9415997706279232,
+    "p05_iou": 0.8294378820368964,
+    "min_iou": 0.5113100197813935,
+    "mean_dconf": 0.04850235828399953,
+    "p95_dconf": 0.17626178562641096,
+    "max_dconf": 0.7570594549179077,
+    "threshold_crossings": 717,
+    "no_counterpart": 9,
+    "images_with_different_reports": 255
+   }
+  },
+  "coreml:model3a_e7_736x960": {
+   "mAP50": 0.6314,
+   "per_class_AP50": {
+    "person": 0.655,
+    "two_wheeler": 0.6865,
+    "vehicle": 0.6521,
+    "dog": 0.5511,
+    "pole": 0.6301,
+    "cone_barrel": 0.6893,
+    "trash_bin": 0.6144,
+    "fire_hydrant": 0.4289,
+    "tree": 0.7754
+   },
+   "boxes": 4586,
+   "precision_at_0.25": 0.6913,
+   "recall_at_0.25": 0.6167,
+   "detections_at_0.25": 4091,
+   "agreement_with_torch_rect": {
+    "boxes_a": 4033,
+    "boxes_b": 4091,
+    "matched": 4018,
+    "class_agreement": 0.9982578397212544,
+    "mean_iou": 0.9832566004805517,
+    "p05_iou": 0.9527163546680285,
+    "min_iou": 0.653838977902514,
+    "mean_dconf": 0.005043252011286925,
+    "p95_dconf": 0.013220131397247314,
+    "max_dconf": 0.4011818766593933,
+    "threshold_crossings": 82,
+    "no_counterpart": 0,
+    "images_with_different_reports": 71
+   }
+  }
+ },
+ "paired_bootstrap_mAP50": {
+  "torch_square minus torch_rect": {
+   "diff": 0.0119,
+   "ci95": [
+    0.0022,
+    0.021
+   ],
+   "resamples": 1000
+  },
+  "coreml:model3a_e7_960 minus coreml:model3a_e7_736x960": {
+   "diff": 0.0116,
+   "ci95": [
+    0.0017,
+    0.0214
+   ],
+   "resamples": 1000
+  },
+  "coreml:model3a_e7_960 minus torch_rect": {
+   "diff": 0.0101,
+   "ci95": [
+    0.0,
+    0.0196
+   ],
+   "resamples": 1000
+  },
+  "coreml:model3a_e7_736x960 minus torch_rect": {
+   "diff": -0.0015,
+   "ci95": [
+    -0.0031,
+    -0.0005
+   ],
+   "resamples": 1000
+  }
+ }
+}

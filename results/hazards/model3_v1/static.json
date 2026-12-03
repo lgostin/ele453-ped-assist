@@ -1,0 +1,242 @@
+{
+  "long_objects": {
+    "3a_v1_conf0.35": {
+      "images": 224,
+      "box/all": {
+        "objects": 784,
+        "false_in_path": 0.0044,
+        "missed_in_path": 0.0,
+        "mean_abs_relevance_err": 0.0209
+      },
+      "box/vehicle_barrier": {
+        "objects": 231,
+        "false_in_path": 0.0128,
+        "missed_in_path": 0.0,
+        "mean_abs_relevance_err": 0.0184
+      },
+      "profile/all": {
+        "objects": 784,
+        "false_in_path": 0.0044,
+        "missed_in_path": 0.0,
+        "mean_abs_relevance_err": 0.0231
+      },
+      "profile/vehicle_barrier": {
+        "objects": 231,
+        "false_in_path": 0.0128,
+        "missed_in_path": 0.0,
+        "mean_abs_relevance_err": 0.0199
+      },
+      "class_width/all": {
+        "objects": 784,
+        "false_in_path": 0.0415,
+        "missed_in_path": 0.0386,
+        "mean_abs_relevance_err": 0.0873
+      },
+      "class_width/vehicle_barrier": {
+        "objects": 231,
+        "false_in_path": 0.1218,
+        "missed_in_path": 0.0893,
+        "mean_abs_relevance_err": 0.1541
+      }
+    },
+    "3a_v1_conf0.25": {
+      "images": 224,
+      "box/all": {
+        "objects": 947,
+        "false_in_path": 0.0053,
+        "missed_in_path": 0.0,
+        "mean_abs_relevance_err": 0.0227
+      },
+      "box/vehicle_barrier": {
+        "objects": 269,
+        "false_in_path": 0.0109,
+        "missed_in_path": 0.0,
+        "mean_abs_relevance_err": 0.018
+      },
+      "profile/all": {
+        "objects": 947,
+        "false_in_path": 0.0053,
+        "missed_in_path": 0.0,
+        "mean_abs_relevance_err": 0.0248
+      },
+      "profile/vehicle_barrier": {
+        "objects": 269,
+        "false_in_path": 0.0109,
+        "missed_in_path": 0.0,
+        "mean_abs_relevance_err": 0.0199
+      },
+      "class_width/all": {
+        "objects": 947,
+        "false_in_path": 0.0463,
+        "missed_in_path": 0.0335,
+        "mean_abs_relevance_err": 0.0892
+      },
+      "class_width/vehicle_barrier": {
+        "objects": 269,
+        "false_in_path": 0.1421,
+        "missed_in_path": 0.0794,
+        "mean_abs_relevance_err": 0.1645
+      }
+    },
+    "3a_e7_conf0.35": {
+      "images": 224,
+      "box/all": {
+        "objects": 964,
+        "false_in_path": 0.0051,
+        "missed_in_path": 0.0,
+        "mean_abs_relevance_err": 0.0206
+      },
+      "box/vehicle_barrier": {
+        "objects": 280,
+        "false_in_path": 0.0104,
+        "missed_in_path": 0.0,
+        "mean_abs_relevance_err": 0.0172
+      },
+      "profile/all": {
+        "objects": 964,
+        "false_in_path": 0.0051,
+        "missed_in_path": 0.0,
+        "mean_abs_relevance_err": 0.0212
+      },
+      "profile/vehicle_barrier": {
+        "objects": 280,
+        "false_in_path": 0.0104,
+        "missed_in_path": 0.0,
+        "mean_abs_relevance_err": 0.0185
+      },
+      "class_width/all": {
+        "objects": 964,
+        "false_in_path": 0.0405,
+        "missed_in_path": 0.0178,
+        "mean_abs_relevance_err": 0.0801
+      },
+      "class_width/vehicle_barrier": {
+        "objects": 280,
+        "false_in_path": 0.1198,
+        "missed_in_path": 0.0323,
+        "mean_abs_relevance_err": 0.1432
+      }
+    },
+    "3a_e7_conf0.25": {
+      "images": 224,
+      "box/all": {
+        "objects": 1188,
+        "false_in_path": 0.0054,
+        "missed_in_path": 0.0,
+        "mean_abs_relevance_err": 0.0217
+      },
+      "box/vehicle_barrier": {
+        "objects": 340,
+        "false_in_path": 0.0085,
+        "missed_in_path": 0.0,
+        "mean_abs_relevance_err": 0.0155
+      },
+      "profile/all": {
+        "objects": 1188,
+        "false_in_path": 0.0054,
+        "missed_in_path": 0.0,
+        "mean_abs_relevance_err": 0.0219
+      },
+      "profile/vehicle_barrier": {
+        "objects": 340,
+        "false_in_path": 0.0085,
+        "missed_in_path": 0.0,
+        "mean_abs_relevance_err": 0.0167
+      },
+      "class_width/all": {
+        "objects": 1188,
+        "false_in_path": 0.0395,
+        "missed_in_path": 0.0187,
+        "mean_abs_relevance_err": 0.0852
+      },
+      "class_width/vehicle_barrier": {
+        "objects": 340,
+        "false_in_path": 0.1191,
+        "missed_in_path": 0.0294,
+        "mean_abs_relevance_err": 0.1509
+      }
+    }
+  },
+  "contact_by_class": {
+    "static_v1_0.35": {
+      "thin": {
+        "objects": 392,
+        "median_abs_row_err_pct_H": 0.177,
+        "distance_within_10pct": 0.877
+      },
+      "other": {
+        "objects": 456,
+        "median_abs_row_err_pct_H": 0.198,
+        "distance_within_10pct": 0.796
+      }
+    },
+    "static_e7_0.35": {
+      "thin": {
+        "objects": 441,
+        "median_abs_row_err_pct_H": 0.167,
+        "distance_within_10pct": 0.902
+      },
+      "other": {
+        "objects": 539,
+        "median_abs_row_err_pct_H": 0.167,
+        "distance_within_10pct": 0.837
+      }
+    },
+    "static_e7_0.25": {
+      "thin": {
+        "objects": 532,
+        "median_abs_row_err_pct_H": 0.177,
+        "distance_within_10pct": 0.886
+      },
+      "other": {
+        "objects": 633,
+        "median_abs_row_err_pct_H": 0.167,
+        "distance_within_10pct": 0.817
+      }
+    }
+  },
+  "damage_edges": {
+    "data": "IndianFootpath val, E3 selection data (not independent)",
+    "images": 81,
+    "labels": 112,
+    "matched_share": 0.545,
+    "horizon_sources": {
+      "vp": 58,
+      "prior": 23
+    },
+    "near_ratio_q25_50_75": [
+      0.865,
+      1.0,
+      1.018
+    ],
+    "far_ratio_q25_50_75": [
+      0.954,
+      1.01,
+      1.246
+    ],
+    "area_ratio_q25_50_75": [
+      0.878,
+      1.092,
+      1.841
+    ],
+    "near_within_10pct": 0.593,
+    "matched": 61,
+    "far_label_above_horizon": 36,
+    "far_pred_above_horizon_only": 2,
+    "far_overstated_25pct_of_defined": 0.32
+  },
+  "damage_rate": {
+    "e3_selection_negatives": {
+      "photos": 143,
+      "dets_per_photo_conf0.25": 0.021,
+      "dets_per_photo_conf0.35": 0.021,
+      "photos_with_a_detection": 3
+    },
+    "not_seen_by_e3": {
+      "photos": 81,
+      "dets_per_photo_conf0.25": 0.099,
+      "dets_per_photo_conf0.35": 0.086,
+      "photos_with_a_detection": 8
+    }
+  }
+}

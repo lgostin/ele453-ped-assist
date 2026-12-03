@@ -1,0 +1,218 @@
+{
+ "frame": [
+  1440,
+  1920
+ ],
+ "horizon": "prior (level camera)",
+ "walking": null,
+ "crossing_deg": null,
+ "runs": [
+  {
+   "t": 0.0,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "unknown",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 1,
+    "bearing_deg": 0.0,
+    "reason": ""
+   }
+  },
+  {
+   "t": 0.15,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "unknown",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 1,
+    "bearing_deg": 0.0,
+    "reason": ""
+   }
+  },
+  {
+   "t": 0.5,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "walk",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 1,
+    "bearing_deg": 0.0,
+    "reason": ""
+   }
+  },
+  {
+   "t": 0.55,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "walk",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 1,
+    "bearing_deg": 0.0,
+    "reason": ""
+   }
+  },
+  {
+   "t": 1.4,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "walk",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 1,
+    "bearing_deg": 0.0,
+    "reason": ""
+   }
+  },
+  {
+   "t": 1.45,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "walk",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 1,
+    "bearing_deg": 0.0,
+    "reason": ""
+   }
+  },
+  {
+   "t": 2.6,
+   "detections": [
+    {
+     "cls": "ped_go",
+     "conf": 0.8,
+     "xyxy": [
+      700.0,
+      680.0,
+      740.0,
+      720.0
+     ]
+    }
+   ],
+   "expected": {
+    "state": "walk",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 1,
+    "bearing_deg": 0.0,
+    "reason": ""
+   }
+  }
+ ],
+ "queries": [
+  {
+   "t": 1.0,
+   "expected": {
+    "state": "walk",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 1,
+    "bearing_deg": 0.0,
+    "reason": ""
+   }
+  },
+  {
+   "t": 2.0,
+   "expected": {
+    "state": "walk",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 1,
+    "bearing_deg": 0.0,
+    "reason": ""
+   }
+  },
+  {
+   "t": 2.6,
+   "expected": {
+    "state": "walk",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 1,
+    "bearing_deg": 0.0,
+    "reason": ""
+   }
+  },
+  {
+   "t": 4.2,
+   "expected": {
+    "state": "unknown",
+    "flashing": false,
+    "countdown": false,
+    "head_id": 1,
+    "bearing_deg": 0.0,
+    "reason": "stale: no recent Model 2 run"
+   }
+  }
+ ]
+}

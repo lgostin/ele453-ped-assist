@@ -1,0 +1,39 @@
+run,phase,objective,architecture,imgsz,batch,train_images,epochs_run,epoch_range,epochs_planned,gpu,date,train_loop_min,job_wall_min,job_records,job_records_missing,status
+3a_smoke,1 initial baselines,3A pipeline smoke test (3 epochs),yolov8n.pt,640,32,10684,3,1;3,3,NVIDIA GeForce RTX 5080,2026-11-29,2.08,,0,0,completed
+3a_resume_test,1 initial baselines,3A interrupt / resume test,last.pt,640,32,10684,2,1;2,2,NVIDIA GeForce RTX 5080,2026-11-29,1.57,,0,0,completed
+3a_guidecane_v1,1 initial baselines,"3A v1 baseline, GuideCaneOD, 12 classes",yolov8n.pt,640,32,10684,100,1;100,100,NVIDIA GeForce RTX 5080,2026-11-29,52.38,,0,0,completed
+3b_smoke,1 initial baselines,3B pipeline smoke test (3 epochs),yolov8n.pt,640,32,3340,3,1;3,3,NVIDIA GeForce RTX 5080,2026-11-29,0.76,,0,0,completed
+3b_surface_damage_v1,1 initial baselines,"3B v1, first attempt at batch 32 (crashed)",yolov8n.pt,640,32,3340,5,1;5,100,NVIDIA GeForce RTX 5080,2026-11-29,1.14,,0,0,ended at epoch 5 of 100 without a stop record (crash or interruption)
+3b_surface_damage_v1b,1 initial baselines,"3B v1 baseline, surface_damage, batch 16",yolov8n.pt,640,16,3340,72,1;72,100,NVIDIA GeForce RTX 5080,2026-11-29,11.0,11.58,1,0,early stop (patience)
+env_bench_cache_none,2 Phase 4 set-up,"data-loading benchmark, no cache",yolov8n.pt,640,16,3200,3,1;3,3,NVIDIA GeForce RTX 5080,2026-11-29,1.03,1.32,1,0,completed
+env_bench_cache_ram,2 Phase 4 set-up,"data-loading benchmark, RAM cache",yolov8n.pt,640,16,3200,3,1;3,3,NVIDIA GeForce RTX 5080,2026-11-29,0.97,1.12,1,0,completed
+env_bench_cache_disk,2 Phase 4 set-up,"data-loading benchmark, disk cache",yolov8n.pt,640,16,3200,3,1;3,3,NVIDIA GeForce RTX 5080,2026-11-29,1.1,1.3,1,0,completed
+env_smoke_masked,2 Phase 4 set-up,masked-loss smoke test,yolov8n.pt,640,16,1600,2,1;2,2,NVIDIA GeForce RTX 5080,2026-11-29,0.59,0.93,1,0,completed
+resume_check_ref,2 Phase 4 set-up,resume check: uninterrupted reference,yolov8n.pt,640,16,,4,1;4,4,not in record (RTX 5080 by machine and date),2026-11-29,0.87,1.32,1,0,completed
+resume_check,2 Phase 4 set-up,resume check: interrupted and resumed,last.pt,640,16,835,4,1;4,4,NVIDIA GeForce RTX 5080,2026-11-29,1.67,2.25,2,0,completed; 2 sessions (interrupted and resumed)
+E1_3a_v2_mosaic,3 Phase 4 campaign,"E1: 3A v2, mosaic",yolov8n.pt,640,16,10042,100,1;100,100,NVIDIA GeForce RTX 5080,2026-11-29,57.05,57.42,1,0,completed
+E2_3a_v2_nomosaic,3 Phase 4 campaign,"E2: 3A v2, no mosaic",yolov8n.pt,640,16,10042,100,1;100,100,NVIDIA GeForce RTX 5080,2026-11-29,55.5,55.87,1,0,completed
+E3_3b_v2a,3 Phase 4 campaign,E3: 3B v2a (deployed 3B),yolov8n.pt,640,16,3967,76,1;76,100,NVIDIA GeForce RTX 5080,2026-11-29,57.46,57.62,1,0,early stop (patience)
+E4_3b_v2b,3 Phase 4 campaign,"E4: 3B v2b, + RDD2022 potholes",yolov8n.pt,640,16,6649,72,1;72,100,NVIDIA GeForce RTX 5080,2026-11-29,61.04,61.37,1,0,early stop (patience)
+E5_env_v2b_masked,3 Phase 4 campaign,"E5: one 13-class network for 3A + 3B, masked loss",yolov8n.pt,640,16,16691,100,1;100,100,NVIDIA GeForce RTX 5080,2026-11-29,120.31,120.85,1,0,completed
+E6_3a_v3_masked,3 Phase 4 campaign,"E6: 3A v3, + ROD / COCO, masked loss",yolov8n.pt,640,16,11994,82,1;82,100,NVIDIA GeForce RTX 5080,2026-11-29,52.91,53.25,1,0,early stop (patience)
+E7_3a_v2_mosaic_960,3 Phase 4 campaign,E7: E1 at 960 px (deployed 3A),yolov8n.pt,960,16,10042,99,1;99,100,NVIDIA GeForce RTX 5080,2026-11-29,93.54,93.72,1,0,early stop (patience)
+ckpt_test_ref,5 fine-tune feasibility,checkpoint-recovery test: reference,yolov8n (from checkpoint),320,16,512,6,1;6,6,NVIDIA GeForce RTX 5080,2026-12-01,0.56,0.81,1,0,completed
+ckpt_test_int,5 fine-tune feasibility,checkpoint-recovery test: interrupted,epoch_004.pt,320,16,512,6,1;6,6,NVIDIA GeForce RTX 5080,2026-12-01,0.39,1.22,4,0,completed; 4 sessions (interrupted and resumed)
+smoke_tracker_fresh,5 fine-tune feasibility,"weight-tracker smoke test, fresh start",yolov8n (from checkpoint),320,16,512,2,1;2,2,NVIDIA GeForce RTX 5080,2026-12-01,0.44,0.74,1,0,completed
+smoke_tracker_continue,5 fine-tune feasibility,"weight-tracker smoke test, continuation",base_state.pt,960,16,512,1,87;87,100,NVIDIA GeForce RTX 5080,2026-12-01,0.47,0.67,1,0,stopped by design after 1 epochs (pilot / diagnostic); continuation from epoch 86
+3a_c1_attempt1_failed,6 fine-tune v1,3A-C first attempt (failed at start-up: memory cap),yolov8n (from checkpoint),960,16,10042,0,,20,NVIDIA GeForce RTX 5080,2026-12-01,,2.78,1,0,failed before epoch 1
+3a_c1,6 fine-tune v1,"3A-C: E7 fine-tuned on corrected labels, control",yolov8n (from checkpoint),960,16,10042,20,1;20,20,NVIDIA GeForce RTX 5080,2026-12-01,19.52,20.27,1,0,completed
+3a_x1,6 fine-tune v1,"3A-X: E7 fine-tuned, + expanded data",yolov8n (from checkpoint),960,16,9562,20,1;20,20,NVIDIA GeForce RTX 5080,2026-12-01,18.81,20.14,1,0,completed
+d1_corrected_lr002,7 optimisation diagnostics,D1: lr0 0.002,yolov8n (from checkpoint),960,16,10042,5,1;5,20,NVIDIA GeForce RTX 5080,2026-12-01,5.38,6.87,1,0,stopped by design after 5 epochs (pilot / diagnostic)
+d2_corrected_lr0005,7 optimisation diagnostics,D2: lr0 0.0005,yolov8n (from checkpoint),960,16,10042,5,1;5,20,NVIDIA GeForce RTX 5080,2026-12-01,5.42,5.93,1,0,stopped by design after 5 epochs (pilot / diagnostic)
+d3_lr0005_ema13632,7 optimisation diagnostics,"D3: lr0 0.0005, EMA counter preset",yolov8n (from checkpoint),960,16,10042,5,1;5,20,NVIDIA GeForce RTX 5080,2026-12-01,5.42,5.86,1,0,stopped by design after 5 epochs (pilot / diagnostic)
+d4_continue_e7ep86,7 optimisation diagnostics,D4: exact continuation of E7 from epoch 86,base_state.pt,960,16,10042,5,87;91,100,NVIDIA GeForce RTX 5080,2026-12-01,5.56,5.93,1,0,stopped by design after 5 epochs (pilot / diagnostic); continuation from epoch 86
+smoke_same_mask_a0,8 Stage A,"same-mask mosaic smoke test, A0 view",yolov8n (from checkpoint),320,16,512,2,1;2,2,NVIDIA GeForce RTX 5080,2026-12-01,0.37,0.67,1,0,completed
+smoke_same_mask_a1,8 Stage A,"same-mask mosaic smoke test, A1 view",yolov8n (from checkpoint),320,16,512,2,1;2,2,NVIDIA GeForce RTX 5080,2026-12-01,0.25,0.67,1,0,completed
+stage_a_a0,8 Stage A,"A0: corrected-label control (pilot 5 epochs, resumed to 20)",epoch_005.pt,960,32,10042,20,1;20,20,NVIDIA GeForce RTX 5080,2026-12-02,19.3,21.01,2,0,completed; 2 sessions (interrupted and resumed)
+stage_a_a1,8 Stage A,A1: + restored stone bollards (5-epoch pilot),yolov8n (from checkpoint),960,32,10042,5,1;5,20,NVIDIA GeForce RTX 5080,2026-12-02,5.24,6.03,1,0,stopped by design after 5 epochs (pilot / diagnostic)
+diag_a0_mosaic_off,9 mosaic diagnostic,"M-off: A0 epochs 16-20, mosaic closed",base_state.pt,960,32,10042,5,16;20,20,NVIDIA GeForce RTX 5080,2026-12-02,5.06,6.67,1,0,completed; continuation from epoch 15
+diag_a0_mosaic_on,9 mosaic diagnostic,"M-on: A0 epochs 16-20, mosaic kept",base_state.pt,960,32,10042,5,16;20,20,NVIDIA GeForce RTX 5080,2026-12-02,5.22,5.73,1,0,completed; continuation from epoch 15
+stage_c_b2,10 Stage C,"B2: + 1,563 new WOTR images, 20 epochs from E7",yolov8n (from checkpoint),960,32,11605,20,1;20,20,NVIDIA GeForce RTX 5080,2026-12-02,21.36,22.98,1,0,completed
+stage_c_a1,10 Stage C,"A1 continued, epochs 6-20, mosaic kept",base_state.pt,960,32,10042,15,6;20,20,NVIDIA GeForce RTX 5080,2026-12-02,14.32,15.35,1,0,completed; continuation from epoch 5

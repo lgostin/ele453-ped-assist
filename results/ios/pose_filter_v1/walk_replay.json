@@ -1,0 +1,81 @@
+{
+  "component_ms_simulator_debug" : {
+    "max" : 1.4260833559092134,
+    "mean" : 0.48630298520549026,
+    "p99" : 1.2195416784379631
+  },
+  "degraded_frames" : 816,
+  "eligible_tracks" : {
+    "live" : 448,
+    "live_not_in_reference" : 0,
+    "reference" : 456
+  },
+  "equivalence_pose_raw" : {
+    "differing_fields" : {
+
+    },
+    "first_difference" : "none",
+    "frames" : 25460,
+    "identical" : 25460
+  },
+  "equivalence_reference" : {
+    "differing_fields" : {
+
+    },
+    "first_difference" : "none",
+    "frames" : 25460,
+    "identical" : 25460
+  },
+  "newly_eligible_events" : {
+    "live (+ sigma floor)" : 448,
+    "raw" : 454,
+    "reference (filtered, degraded)" : 456
+  },
+  "newly_eligible_while_degraded" : {
+    "live" : 4,
+    "reference" : 12
+  },
+  "pose_filter_ms_simulator_debug" : {
+    "max" : 0.0046250061132013798,
+    "mean" : 0.00020745784881578147,
+    "p99" : 0.00033335527405142784
+  },
+  "psi_step_deg" : {
+    "live" : {
+      "elsewhere_max" : 150.53984517606622,
+      "elsewhere_p95" : 1.8706849646077768,
+      "near_frames" : 1182,
+      "near_max" : 53.956165167322503,
+      "near_p95" : 2.3980251322405484
+    },
+    "raw" : {
+      "elsewhere_max" : 150.53984517606622,
+      "elsewhere_p95" : 1.8706849646077768,
+      "near_frames" : 1182,
+      "near_max" : 176.22134390616802,
+      "near_p95" : 23.144452414427274
+    },
+    "reference" : {
+      "elsewhere_max" : 150.53984517606622,
+      "elsewhere_p95" : 1.8706849646077768,
+      "near_frames" : 1182,
+      "near_max" : 53.956165167322503,
+      "near_p95" : 2.3980251322405484
+    }
+  },
+  "psi_steps_over_10deg" : {
+    "live" : {
+      "assumed->stationary" : 5,
+      "stationary->assumed (degraded)" : 2,
+      "stationary->unknown" : 1,
+      "stationary->walking" : 15,
+      "walking->assumed (degraded)" : 5,
+      "walking->walking" : 60
+    },
+    "raw" : {
+      "stationary->unknown" : 1,
+      "stationary->walking" : 15,
+      "walking->walking" : 209
+    }
+  }
+}

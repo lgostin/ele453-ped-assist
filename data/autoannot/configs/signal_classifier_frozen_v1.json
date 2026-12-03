@@ -1,0 +1,12 @@
+{
+ "frozen_at": "2026-12-02 15:29:13",
+ "model": "Qwen/Qwen3-VL-4B-Instruct@ebb281ec70b0",
+ "decoding": "greedy, max_new_tokens 8",
+ "prompt_sha256": "059148f293a6a6d65330cfcb5bea0fc17487840ca2546fc398e2bdd3ca46585b",
+ "mapping_sha256": "d6d35a5603db443a5fd3ace089b41e7551808b4f8f715f8492042c50edf1d4d2",
+ "crop_sha256": "74fbc278731122855c734fb1e53bbbbff6214ad888e786d123e10fe50b285834",
+ "prompt": "ATTR_PROMPT = (\"Look at the traffic signal in this image. Which symbol is lit, and in what colour?\\n\"\n               \"Shapes: walking_person, raised_hand, circle, arrow, digits, nothing_lit, unclear\\n\"\n               \"Colours: white, orange, red, yellow, green, none\\n\"\n               \"Answer with exactly two words: <shape> <colour>\")",
+ "mapping": "def attr_state(ans):\n    w = ans.lower().replace(\",\", \" \").split()\n    shape, colour = (w + [\"\", \"\"])[:2]\n    if shape in (\"circle\", \"arrow\"):\n        return \"vehicle_signal\"\n    if shape == \"walking_person\" and colour in (\"white\", \"none\", \"green\"):\n        return \"walk\"                      # US WALK figure is white (lunar white); some cameras render it blue-green\n    if shape in (\"raised_hand\", \"walking_person\") and colour in (\"orange\", \"red\", \"yellow\"):\n        return \"dont_walk\"                 # a lit orange/red pedestrian symbol is the stop phase, whatever shape is named\n    if shape == \"digits\":\n        return \"countdown\"\n    if shape == \"nothing_lit\":\n        return \"dark\"\n    return \"unreadable\"",
+ "crop": "def crop(img, xyxy, pad=0.35, min_side=64, max_side=768):\n    # Context margin around the housing: the symbol is judged with its housing and surroundings visible\n    x1, y1, x2, y2 = xyxy\n    w, h = x2 - x1, y2 - y1\n    m = max(w, h) * pad\n    c = img.crop((max(0, x1 - m), max(0, y1 - m), min(img.width, x2 + m), min(img.height, y2 + m)))\n    # Tiny crops are upsampled so the vision tokens see something; huge ones are capped (vision tokens grow with area)\n    s = max(min_side / max(1, min(c.size)), 1.0) if max(c.size) < max_side else max_side / max(c.size)\n    return c.resize((max(1, round(c.width * s)), max(1, round(c.height * s))), Image.BICUBIC) if s != 1 else c",
+ "note": "Frozen before any Chipotle-window or other footage evaluation. Developed on the public proxy (runs/proxysig); the stop-colour rule was chosen after seeing proxy results, so proxy figures are optimistic. Any later change needs a new version and must not be tuned on evaluation data."
+}

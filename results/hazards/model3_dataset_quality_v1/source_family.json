@@ -1,0 +1,59 @@
+{
+ "train": {
+  "images_by_family": {
+   "walking_video_or_PTL": 5185,
+   "other_photos": 4202,
+   "small_portrait_le500": 655
+  },
+  "boxes": {
+   "dog|other_photos|boxes": 654,
+   "dog|other_photos|oversized": 185,
+   "dog|small_portrait_le500|boxes": 34,
+   "dog|small_portrait_le500|oversized": 10,
+   "dog|walking_video_or_PTL|boxes": 16,
+   "dog|walking_video_or_PTL|oversized": 3,
+   "trash_bin|other_photos|boxes": 731,
+   "trash_bin|other_photos|oversized": 68,
+   "trash_bin|small_portrait_le500|boxes": 384,
+   "trash_bin|small_portrait_le500|oversized": 230,
+   "trash_bin|walking_video_or_PTL|boxes": 349,
+   "trash_bin|walking_video_or_PTL|oversized": 1
+  }
+ },
+ "val": {
+  "images_by_family": {
+   "walking_video_or_PTL": 1268,
+   "other_photos": 964,
+   "small_portrait_le500": 27
+  },
+  "boxes": {
+   "dog|other_photos|boxes": 108,
+   "dog|other_photos|oversized": 6,
+   "dog|small_portrait_le500|boxes": 5,
+   "dog|small_portrait_le500|oversized": 2,
+   "dog|walking_video_or_PTL|boxes": 3,
+   "trash_bin|other_photos|boxes": 312,
+   "trash_bin|other_photos|oversized": 6,
+   "trash_bin|small_portrait_le500|boxes": 2,
+   "trash_bin|walking_video_or_PTL|boxes": 108
+  }
+ },
+ "test": {
+  "images_by_family": {
+   "other_photos": 815,
+   "walking_video_or_PTL": 1363,
+   "small_portrait_le500": 116
+  },
+  "boxes": {
+   "dog|other_photos|boxes": 173,
+   "dog|other_photos|oversized": 15,
+   "dog|small_portrait_le500|boxes": 3,
+   "dog|walking_video_or_PTL|boxes": 3,
+   "trash_bin|other_photos|boxes": 165,
+   "trash_bin|other_photos|oversized": 1,
+   "trash_bin|small_portrait_le500|boxes": 4,
+   "trash_bin|walking_video_or_PTL|boxes": 253,
+   "trash_bin|walking_video_or_PTL|oversized": 2
+  }
+ }
+}

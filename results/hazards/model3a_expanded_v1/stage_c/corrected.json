@@ -1,0 +1,2461 @@
+{
+ "eligible": {
+  "person": {
+   "set": "original",
+   "images": 2259,
+   "gt_boxes": 3132
+  },
+  "two_wheeler": {
+   "set": "original",
+   "images": 2259,
+   "gt_boxes": 1395
+  },
+  "vehicle": {
+   "set": "original",
+   "images": 2259,
+   "gt_boxes": 3510
+  },
+  "pole": {
+   "set": "original",
+   "images": 2259,
+   "gt_boxes": 3174
+  },
+  "cone_barrel": {
+   "set": "original",
+   "images": 2259,
+   "gt_boxes": 1267
+  },
+  "tree": {
+   "set": "original",
+   "images": 2259,
+   "gt_boxes": 2210
+  },
+  "dog": {
+   "set": "val_wotr",
+   "images": 1098,
+   "gt_boxes": 116
+  },
+  "trash_bin": {
+   "set": "val_wotr",
+   "images": 1098,
+   "gt_boxes": 422
+  },
+  "fire_hydrant": {
+   "set": "val_wotr",
+   "images": 1098,
+   "gt_boxes": 202
+  },
+  "barrier": {
+   "set": "val_other",
+   "images": 1161,
+   "gt_boxes": 622
+  },
+  "stairs": {
+   "set": "val_other",
+   "images": 1161,
+   "gt_boxes": 100
+  },
+  "bollard_thin": {
+   "set": "val_other",
+   "images": 1161,
+   "gt_boxes": 1236
+  },
+  "bollard_stone": {
+   "set": "val_wotr_restored",
+   "images": 1098,
+   "gt_boxes": 542
+  }
+ },
+ "E7": {
+  "cmAP50_95": 0.3907,
+  "cmAP50": 0.6329,
+  "original_mAP50_95": 0.4093,
+  "per_class": {
+   "person": {
+    "AP50_95": 0.4473,
+    "AP50": 0.7261,
+    "P": 0.6579,
+    "R": 0.7302,
+    "set": "original"
+   },
+   "two_wheeler": {
+    "AP50_95": 0.3552,
+    "AP50": 0.6373,
+    "P": 0.6199,
+    "R": 0.6151,
+    "set": "original"
+   },
+   "vehicle": {
+    "AP50_95": 0.5085,
+    "AP50": 0.7568,
+    "P": 0.6763,
+    "R": 0.7595,
+    "set": "original"
+   },
+   "pole": {
+    "AP50_95": 0.3665,
+    "AP50": 0.6304,
+    "P": 0.5168,
+    "R": 0.7505,
+    "set": "original"
+   },
+   "cone_barrel": {
+    "AP50_95": 0.4732,
+    "AP50": 0.7916,
+    "P": 0.8387,
+    "R": 0.7388,
+    "set": "original"
+   },
+   "tree": {
+    "AP50_95": 0.3502,
+    "AP50": 0.6503,
+    "P": 0.6484,
+    "R": 0.6158,
+    "set": "original"
+   },
+   "dog": {
+    "AP50_95": 0.3513,
+    "AP50": 0.5729,
+    "P": 0.6559,
+    "R": 0.5259,
+    "set": "val_wotr"
+   },
+   "trash_bin": {
+    "AP50_95": 0.4697,
+    "AP50": 0.6582,
+    "P": 0.7375,
+    "R": 0.5924,
+    "set": "val_wotr"
+   },
+   "fire_hydrant": {
+    "AP50_95": 0.4716,
+    "AP50": 0.679,
+    "P": 0.775,
+    "R": 0.6139,
+    "set": "val_wotr"
+   },
+   "barrier": {
+    "AP50_95": 0.369,
+    "AP50": 0.613,
+    "P": 0.5604,
+    "R": 0.619,
+    "set": "val_other"
+   },
+   "stairs": {
+    "AP50_95": 0.2907,
+    "AP50": 0.464,
+    "P": 0.7458,
+    "R": 0.44,
+    "set": "val_other"
+   },
+   "bollard": {
+    "AP50_95": 0.23495000000000002,
+    "AP50": 0.41464999999999996,
+    "components": {
+     "bollard_thin": {
+      "AP50_95": 0.467,
+      "AP50": 0.8248,
+      "P": 0.7386,
+      "R": 0.8228,
+      "set": "val_other"
+     },
+     "bollard_stone": {
+      "AP50_95": 0.0029,
+      "AP50": 0.0045,
+      "P": 0.0,
+      "R": 0.0,
+      "set": "val_wotr_restored"
+     }
+    }
+   }
+  }
+ },
+ "runs": {
+  "stage_c_b2": {
+   "ema": {
+    "10": {
+     "cmAP50_95": 0.4183,
+     "cmAP50": 0.6697,
+     "original_mAP50_95": 0.4014,
+     "per_class": {
+      "person": {
+       "AP50_95": 0.4509,
+       "AP50": 0.7353,
+       "P": 0.666,
+       "R": 0.743,
+       "set": "original"
+      },
+      "two_wheeler": {
+       "AP50_95": 0.4131,
+       "AP50": 0.7081,
+       "P": 0.604,
+       "R": 0.7118,
+       "set": "original"
+      },
+      "vehicle": {
+       "AP50_95": 0.5112,
+       "AP50": 0.7618,
+       "P": 0.6737,
+       "R": 0.7652,
+       "set": "original"
+      },
+      "pole": {
+       "AP50_95": 0.3743,
+       "AP50": 0.64,
+       "P": 0.5287,
+       "R": 0.7555,
+       "set": "original"
+      },
+      "cone_barrel": {
+       "AP50_95": 0.4951,
+       "AP50": 0.8155,
+       "P": 0.7935,
+       "R": 0.7703,
+       "set": "original"
+      },
+      "tree": {
+       "AP50_95": 0.383,
+       "AP50": 0.6827,
+       "P": 0.624,
+       "R": 0.691,
+       "set": "original"
+      },
+      "dog": {
+       "AP50_95": 0.3408,
+       "AP50": 0.5676,
+       "P": 0.7037,
+       "R": 0.4914,
+       "set": "val_wotr"
+      },
+      "trash_bin": {
+       "AP50_95": 0.4778,
+       "AP50": 0.6665,
+       "P": 0.7568,
+       "R": 0.59,
+       "set": "val_wotr"
+      },
+      "fire_hydrant": {
+       "AP50_95": 0.4715,
+       "AP50": 0.6871,
+       "P": 0.7725,
+       "R": 0.6386,
+       "set": "val_wotr"
+      },
+      "barrier": {
+       "AP50_95": 0.3695,
+       "AP50": 0.6175,
+       "P": 0.5769,
+       "R": 0.6334,
+       "set": "val_other"
+      },
+      "stairs": {
+       "AP50_95": 0.2826,
+       "AP50": 0.4474,
+       "P": 0.7333,
+       "R": 0.44,
+       "set": "val_other"
+      },
+      "bollard": {
+       "AP50_95": 0.45004999999999995,
+       "AP50": 0.7068000000000001,
+       "components": {
+        "bollard_thin": {
+         "AP50_95": 0.4634,
+         "AP50": 0.803,
+         "P": 0.6945,
+         "R": 0.8131,
+         "set": "val_other"
+        },
+        "bollard_stone": {
+         "AP50_95": 0.4367,
+         "AP50": 0.6106,
+         "P": 0.212,
+         "R": 0.786,
+         "set": "val_wotr_restored"
+        }
+       }
+      }
+     },
+     "gates": {
+      "cmAP_within_0.005": true,
+      "person_within_0.01": true,
+      "vehicle_within_0.01": true,
+      "pole_within_0.01": true,
+      "pass": true
+     },
+     "vs_E7": {
+      "cmAP50_95": 0.0276,
+      "person": 0.0036,
+      "two_wheeler": 0.0579,
+      "vehicle": 0.0027,
+      "pole": 0.0078,
+      "cone_barrel": 0.0219,
+      "tree": 0.0328,
+      "dog": -0.0105,
+      "trash_bin": 0.0081,
+      "fire_hydrant": -0.0001,
+      "barrier": 0.0005,
+      "stairs": -0.0081,
+      "bollard": 0.2151
+     }
+    },
+    "15": {
+     "cmAP50_95": 0.4195,
+     "cmAP50": 0.6706,
+     "original_mAP50_95": 0.402,
+     "per_class": {
+      "person": {
+       "AP50_95": 0.4549,
+       "AP50": 0.7394,
+       "P": 0.6696,
+       "R": 0.7487,
+       "set": "original"
+      },
+      "two_wheeler": {
+       "AP50_95": 0.4218,
+       "AP50": 0.7159,
+       "P": 0.6305,
+       "R": 0.7032,
+       "set": "original"
+      },
+      "vehicle": {
+       "AP50_95": 0.5132,
+       "AP50": 0.7653,
+       "P": 0.6912,
+       "R": 0.7533,
+       "set": "original"
+      },
+      "pole": {
+       "AP50_95": 0.3789,
+       "AP50": 0.6492,
+       "P": 0.5502,
+       "R": 0.7498,
+       "set": "original"
+      },
+      "cone_barrel": {
+       "AP50_95": 0.4917,
+       "AP50": 0.8133,
+       "P": 0.8109,
+       "R": 0.7719,
+       "set": "original"
+      },
+      "tree": {
+       "AP50_95": 0.3805,
+       "AP50": 0.6875,
+       "P": 0.6254,
+       "R": 0.6882,
+       "set": "original"
+      },
+      "dog": {
+       "AP50_95": 0.3472,
+       "AP50": 0.5577,
+       "P": 0.6512,
+       "R": 0.4828,
+       "set": "val_wotr"
+      },
+      "trash_bin": {
+       "AP50_95": 0.4814,
+       "AP50": 0.6683,
+       "P": 0.7928,
+       "R": 0.5711,
+       "set": "val_wotr"
+      },
+      "fire_hydrant": {
+       "AP50_95": 0.4676,
+       "AP50": 0.6816,
+       "P": 0.8025,
+       "R": 0.6238,
+       "set": "val_wotr"
+      },
+      "barrier": {
+       "AP50_95": 0.3694,
+       "AP50": 0.6233,
+       "P": 0.5821,
+       "R": 0.627,
+       "set": "val_other"
+      },
+      "stairs": {
+       "AP50_95": 0.2781,
+       "AP50": 0.4408,
+       "P": 0.7458,
+       "R": 0.44,
+       "set": "val_other"
+      },
+      "bollard": {
+       "AP50_95": 0.44925000000000004,
+       "AP50": 0.7054499999999999,
+       "components": {
+        "bollard_thin": {
+         "AP50_95": 0.4576,
+         "AP50": 0.8019,
+         "P": 0.7018,
+         "R": 0.8074,
+         "set": "val_other"
+        },
+        "bollard_stone": {
+         "AP50_95": 0.4409,
+         "AP50": 0.609,
+         "P": 0.199,
+         "R": 0.7934,
+         "set": "val_wotr_restored"
+        }
+       }
+      }
+     },
+     "gates": {
+      "cmAP_within_0.005": true,
+      "person_within_0.01": true,
+      "vehicle_within_0.01": true,
+      "pole_within_0.01": true,
+      "pass": true
+     },
+     "vs_E7": {
+      "cmAP50_95": 0.0288,
+      "person": 0.0076,
+      "two_wheeler": 0.0666,
+      "vehicle": 0.0047,
+      "pole": 0.0124,
+      "cone_barrel": 0.0185,
+      "tree": 0.0303,
+      "dog": -0.0041,
+      "trash_bin": 0.0117,
+      "fire_hydrant": -0.004,
+      "barrier": 0.0004,
+      "stairs": -0.0126,
+      "bollard": 0.2143
+     }
+    },
+    "20": {
+     "cmAP50_95": 0.4208,
+     "cmAP50": 0.6716,
+     "original_mAP50_95": 0.4028,
+     "per_class": {
+      "person": {
+       "AP50_95": 0.4544,
+       "AP50": 0.7387,
+       "P": 0.6605,
+       "R": 0.7577,
+       "set": "original"
+      },
+      "two_wheeler": {
+       "AP50_95": 0.4231,
+       "AP50": 0.7176,
+       "P": 0.6085,
+       "R": 0.7118,
+       "set": "original"
+      },
+      "vehicle": {
+       "AP50_95": 0.5143,
+       "AP50": 0.7642,
+       "P": 0.6741,
+       "R": 0.765,
+       "set": "original"
+      },
+      "pole": {
+       "AP50_95": 0.3736,
+       "AP50": 0.6418,
+       "P": 0.5359,
+       "R": 0.7618,
+       "set": "original"
+      },
+      "cone_barrel": {
+       "AP50_95": 0.4991,
+       "AP50": 0.8195,
+       "P": 0.8106,
+       "R": 0.7735,
+       "set": "original"
+      },
+      "tree": {
+       "AP50_95": 0.3842,
+       "AP50": 0.6898,
+       "P": 0.6373,
+       "R": 0.69,
+       "set": "original"
+      },
+      "dog": {
+       "AP50_95": 0.3441,
+       "AP50": 0.5566,
+       "P": 0.6506,
+       "R": 0.4655,
+       "set": "val_wotr"
+      },
+      "trash_bin": {
+       "AP50_95": 0.4849,
+       "AP50": 0.6729,
+       "P": 0.774,
+       "R": 0.5924,
+       "set": "val_wotr"
+      },
+      "fire_hydrant": {
+       "AP50_95": 0.4693,
+       "AP50": 0.6833,
+       "P": 0.7679,
+       "R": 0.6386,
+       "set": "val_wotr"
+      },
+      "barrier": {
+       "AP50_95": 0.371,
+       "AP50": 0.6239,
+       "P": 0.5774,
+       "R": 0.6238,
+       "set": "val_other"
+      },
+      "stairs": {
+       "AP50_95": 0.2781,
+       "AP50": 0.4414,
+       "P": 0.7719,
+       "R": 0.44,
+       "set": "val_other"
+      },
+      "bollard": {
+       "AP50_95": 0.45365,
+       "AP50": 0.7098,
+       "components": {
+        "bollard_thin": {
+         "AP50_95": 0.4591,
+         "AP50": 0.8063,
+         "P": 0.6898,
+         "R": 0.8131,
+         "set": "val_other"
+        },
+        "bollard_stone": {
+         "AP50_95": 0.4482,
+         "AP50": 0.6133,
+         "P": 0.1793,
+         "R": 0.8063,
+         "set": "val_wotr_restored"
+        }
+       }
+      }
+     },
+     "gates": {
+      "cmAP_within_0.005": true,
+      "person_within_0.01": true,
+      "vehicle_within_0.01": true,
+      "pole_within_0.01": true,
+      "pass": true
+     },
+     "vs_E7": {
+      "cmAP50_95": 0.0301,
+      "person": 0.0071,
+      "two_wheeler": 0.0679,
+      "vehicle": 0.0058,
+      "pole": 0.0071,
+      "cone_barrel": 0.0259,
+      "tree": 0.034,
+      "dog": -0.0072,
+      "trash_bin": 0.0152,
+      "fire_hydrant": -0.0023,
+      "barrier": 0.002,
+      "stairs": -0.0126,
+      "bollard": 0.2187
+     }
+    },
+    "5": {
+     "cmAP50_95": 0.418,
+     "cmAP50": 0.6667,
+     "original_mAP50_95": 0.4024,
+     "per_class": {
+      "person": {
+       "AP50_95": 0.4513,
+       "AP50": 0.7336,
+       "P": 0.6533,
+       "R": 0.7484,
+       "set": "original"
+      },
+      "two_wheeler": {
+       "AP50_95": 0.4014,
+       "AP50": 0.6974,
+       "P": 0.5998,
+       "R": 0.7047,
+       "set": "original"
+      },
+      "vehicle": {
+       "AP50_95": 0.5094,
+       "AP50": 0.7599,
+       "P": 0.6818,
+       "R": 0.7613,
+       "set": "original"
+      },
+      "pole": {
+       "AP50_95": 0.3765,
+       "AP50": 0.6432,
+       "P": 0.5273,
+       "R": 0.7647,
+       "set": "original"
+      },
+      "cone_barrel": {
+       "AP50_95": 0.486,
+       "AP50": 0.8052,
+       "P": 0.8189,
+       "R": 0.7601,
+       "set": "original"
+      },
+      "tree": {
+       "AP50_95": 0.3757,
+       "AP50": 0.6769,
+       "P": 0.5977,
+       "R": 0.6932,
+       "set": "original"
+      },
+      "dog": {
+       "AP50_95": 0.3537,
+       "AP50": 0.5682,
+       "P": 0.7105,
+       "R": 0.4655,
+       "set": "val_wotr"
+      },
+      "trash_bin": {
+       "AP50_95": 0.4892,
+       "AP50": 0.6797,
+       "P": 0.7806,
+       "R": 0.59,
+       "set": "val_wotr"
+      },
+      "fire_hydrant": {
+       "AP50_95": 0.4746,
+       "AP50": 0.6852,
+       "P": 0.7862,
+       "R": 0.6188,
+       "set": "val_wotr"
+      },
+      "barrier": {
+       "AP50_95": 0.3668,
+       "AP50": 0.609,
+       "P": 0.5719,
+       "R": 0.6077,
+       "set": "val_other"
+      },
+      "stairs": {
+       "AP50_95": 0.2871,
+       "AP50": 0.4377,
+       "P": 0.8077,
+       "R": 0.42,
+       "set": "val_other"
+      },
+      "bollard": {
+       "AP50_95": 0.44375,
+       "AP50": 0.70415,
+       "components": {
+        "bollard_thin": {
+         "AP50_95": 0.4625,
+         "AP50": 0.8038,
+         "P": 0.6851,
+         "R": 0.8115,
+         "set": "val_other"
+        },
+        "bollard_stone": {
+         "AP50_95": 0.425,
+         "AP50": 0.6045,
+         "P": 0.248,
+         "R": 0.7435,
+         "set": "val_wotr_restored"
+        }
+       }
+      }
+     },
+     "gates": {
+      "cmAP_within_0.005": true,
+      "person_within_0.01": true,
+      "vehicle_within_0.01": true,
+      "pole_within_0.01": true,
+      "pass": true
+     },
+     "vs_E7": {
+      "cmAP50_95": 0.0273,
+      "person": 0.004,
+      "two_wheeler": 0.0462,
+      "vehicle": 0.0009,
+      "pole": 0.01,
+      "cone_barrel": 0.0128,
+      "tree": 0.0255,
+      "dog": 0.0024,
+      "trash_bin": 0.0195,
+      "fire_hydrant": 0.003,
+      "barrier": -0.0022,
+      "stairs": -0.0036,
+      "bollard": 0.2088
+     }
+    }
+   },
+   "raw": {
+    "10": {
+     "cmAP50_95": 0.4179,
+     "cmAP50": 0.6691,
+     "original_mAP50_95": 0.4011,
+     "per_class": {
+      "person": {
+       "AP50_95": 0.4509,
+       "AP50": 0.7355,
+       "P": 0.6675,
+       "R": 0.7423,
+       "set": "original"
+      },
+      "two_wheeler": {
+       "AP50_95": 0.4131,
+       "AP50": 0.7076,
+       "P": 0.6106,
+       "R": 0.7104,
+       "set": "original"
+      },
+      "vehicle": {
+       "AP50_95": 0.5116,
+       "AP50": 0.7624,
+       "P": 0.6761,
+       "R": 0.7655,
+       "set": "original"
+      },
+      "pole": {
+       "AP50_95": 0.3741,
+       "AP50": 0.6398,
+       "P": 0.5299,
+       "R": 0.7549,
+       "set": "original"
+      },
+      "cone_barrel": {
+       "AP50_95": 0.4945,
+       "AP50": 0.8148,
+       "P": 0.7959,
+       "R": 0.7695,
+       "set": "original"
+      },
+      "tree": {
+       "AP50_95": 0.3835,
+       "AP50": 0.6822,
+       "P": 0.6292,
+       "R": 0.6873,
+       "set": "original"
+      },
+      "dog": {
+       "AP50_95": 0.3394,
+       "AP50": 0.564,
+       "P": 0.6951,
+       "R": 0.4914,
+       "set": "val_wotr"
+      },
+      "trash_bin": {
+       "AP50_95": 0.475,
+       "AP50": 0.6654,
+       "P": 0.7515,
+       "R": 0.5877,
+       "set": "val_wotr"
+      },
+      "fire_hydrant": {
+       "AP50_95": 0.4722,
+       "AP50": 0.6863,
+       "P": 0.7725,
+       "R": 0.6386,
+       "set": "val_wotr"
+      },
+      "barrier": {
+       "AP50_95": 0.3684,
+       "AP50": 0.6164,
+       "P": 0.5786,
+       "R": 0.6334,
+       "set": "val_other"
+      },
+      "stairs": {
+       "AP50_95": 0.2828,
+       "AP50": 0.4476,
+       "P": 0.7213,
+       "R": 0.44,
+       "set": "val_other"
+      },
+      "bollard": {
+       "AP50_95": 0.44905,
+       "AP50": 0.70685,
+       "components": {
+        "bollard_thin": {
+         "AP50_95": 0.463,
+         "AP50": 0.803,
+         "P": 0.6974,
+         "R": 0.8147,
+         "set": "val_other"
+        },
+        "bollard_stone": {
+         "AP50_95": 0.4351,
+         "AP50": 0.6107,
+         "P": 0.2108,
+         "R": 0.786,
+         "set": "val_wotr_restored"
+        }
+       }
+      }
+     },
+     "gates": {
+      "cmAP_within_0.005": true,
+      "person_within_0.01": true,
+      "vehicle_within_0.01": true,
+      "pole_within_0.01": true,
+      "pass": true
+     },
+     "vs_E7": {
+      "cmAP50_95": 0.0272,
+      "person": 0.0036,
+      "two_wheeler": 0.0579,
+      "vehicle": 0.0031,
+      "pole": 0.0076,
+      "cone_barrel": 0.0213,
+      "tree": 0.0333,
+      "dog": -0.0119,
+      "trash_bin": 0.0053,
+      "fire_hydrant": 0.0006,
+      "barrier": -0.0006,
+      "stairs": -0.0079,
+      "bollard": 0.2141
+     }
+    },
+    "15": {
+     "cmAP50_95": 0.4197,
+     "cmAP50": 0.6716,
+     "original_mAP50_95": 0.4022,
+     "per_class": {
+      "person": {
+       "AP50_95": 0.4544,
+       "AP50": 0.7395,
+       "P": 0.6688,
+       "R": 0.7497,
+       "set": "original"
+      },
+      "two_wheeler": {
+       "AP50_95": 0.4223,
+       "AP50": 0.7146,
+       "P": 0.6285,
+       "R": 0.7011,
+       "set": "original"
+      },
+      "vehicle": {
+       "AP50_95": 0.5137,
+       "AP50": 0.7664,
+       "P": 0.6911,
+       "R": 0.7541,
+       "set": "original"
+      },
+      "pole": {
+       "AP50_95": 0.3791,
+       "AP50": 0.6511,
+       "P": 0.5504,
+       "R": 0.7498,
+       "set": "original"
+      },
+      "cone_barrel": {
+       "AP50_95": 0.4924,
+       "AP50": 0.8133,
+       "P": 0.8081,
+       "R": 0.7743,
+       "set": "original"
+      },
+      "tree": {
+       "AP50_95": 0.3808,
+       "AP50": 0.6871,
+       "P": 0.6276,
+       "R": 0.6878,
+       "set": "original"
+      },
+      "dog": {
+       "AP50_95": 0.3484,
+       "AP50": 0.567,
+       "P": 0.6628,
+       "R": 0.4914,
+       "set": "val_wotr"
+      },
+      "trash_bin": {
+       "AP50_95": 0.4797,
+       "AP50": 0.668,
+       "P": 0.7973,
+       "R": 0.5687,
+       "set": "val_wotr"
+      },
+      "fire_hydrant": {
+       "AP50_95": 0.4678,
+       "AP50": 0.6826,
+       "P": 0.8077,
+       "R": 0.6238,
+       "set": "val_wotr"
+      },
+      "barrier": {
+       "AP50_95": 0.3702,
+       "AP50": 0.6234,
+       "P": 0.5775,
+       "R": 0.6286,
+       "set": "val_other"
+      },
+      "stairs": {
+       "AP50_95": 0.2776,
+       "AP50": 0.4418,
+       "P": 0.7458,
+       "R": 0.44,
+       "set": "val_other"
+      },
+      "bollard": {
+       "AP50_95": 0.4497,
+       "AP50": 0.70495,
+       "components": {
+        "bollard_thin": {
+         "AP50_95": 0.4589,
+         "AP50": 0.8022,
+         "P": 0.701,
+         "R": 0.8099,
+         "set": "val_other"
+        },
+        "bollard_stone": {
+         "AP50_95": 0.4405,
+         "AP50": 0.6077,
+         "P": 0.1954,
+         "R": 0.7934,
+         "set": "val_wotr_restored"
+        }
+       }
+      }
+     },
+     "gates": {
+      "cmAP_within_0.005": true,
+      "person_within_0.01": true,
+      "vehicle_within_0.01": true,
+      "pole_within_0.01": true,
+      "pass": true
+     },
+     "vs_E7": {
+      "cmAP50_95": 0.029,
+      "person": 0.0071,
+      "two_wheeler": 0.0671,
+      "vehicle": 0.0052,
+      "pole": 0.0126,
+      "cone_barrel": 0.0192,
+      "tree": 0.0306,
+      "dog": -0.0029,
+      "trash_bin": 0.01,
+      "fire_hydrant": -0.0038,
+      "barrier": 0.0012,
+      "stairs": -0.0131,
+      "bollard": 0.2147
+     }
+    },
+    "20": {
+     "cmAP50_95": 0.4206,
+     "cmAP50": 0.6716,
+     "original_mAP50_95": 0.4026,
+     "per_class": {
+      "person": {
+       "AP50_95": 0.455,
+       "AP50": 0.7383,
+       "P": 0.6575,
+       "R": 0.7583,
+       "set": "original"
+      },
+      "two_wheeler": {
+       "AP50_95": 0.4225,
+       "AP50": 0.7172,
+       "P": 0.6112,
+       "R": 0.7111,
+       "set": "original"
+      },
+      "vehicle": {
+       "AP50_95": 0.5134,
+       "AP50": 0.7638,
+       "P": 0.6744,
+       "R": 0.7652,
+       "set": "original"
+      },
+      "pole": {
+       "AP50_95": 0.3725,
+       "AP50": 0.6409,
+       "P": 0.535,
+       "R": 0.7624,
+       "set": "original"
+      },
+      "cone_barrel": {
+       "AP50_95": 0.4998,
+       "AP50": 0.82,
+       "P": 0.8149,
+       "R": 0.7751,
+       "set": "original"
+      },
+      "tree": {
+       "AP50_95": 0.3839,
+       "AP50": 0.6901,
+       "P": 0.6352,
+       "R": 0.691,
+       "set": "original"
+      },
+      "dog": {
+       "AP50_95": 0.3436,
+       "AP50": 0.5565,
+       "P": 0.6506,
+       "R": 0.4655,
+       "set": "val_wotr"
+      },
+      "trash_bin": {
+       "AP50_95": 0.4852,
+       "AP50": 0.6729,
+       "P": 0.7819,
+       "R": 0.5948,
+       "set": "val_wotr"
+      },
+      "fire_hydrant": {
+       "AP50_95": 0.4693,
+       "AP50": 0.6835,
+       "P": 0.7725,
+       "R": 0.6386,
+       "set": "val_wotr"
+      },
+      "barrier": {
+       "AP50_95": 0.3702,
+       "AP50": 0.6238,
+       "P": 0.574,
+       "R": 0.6238,
+       "set": "val_other"
+      },
+      "stairs": {
+       "AP50_95": 0.2785,
+       "AP50": 0.4422,
+       "P": 0.7586,
+       "R": 0.44,
+       "set": "val_other"
+      },
+      "bollard": {
+       "AP50_95": 0.45375,
+       "AP50": 0.7099,
+       "components": {
+        "bollard_thin": {
+         "AP50_95": 0.4598,
+         "AP50": 0.8069,
+         "P": 0.6907,
+         "R": 0.8131,
+         "set": "val_other"
+        },
+        "bollard_stone": {
+         "AP50_95": 0.4477,
+         "AP50": 0.6129,
+         "P": 0.18,
+         "R": 0.8063,
+         "set": "val_wotr_restored"
+        }
+       }
+      }
+     },
+     "gates": {
+      "cmAP_within_0.005": true,
+      "person_within_0.01": true,
+      "vehicle_within_0.01": true,
+      "pole_within_0.01": true,
+      "pass": true
+     },
+     "vs_E7": {
+      "cmAP50_95": 0.0299,
+      "person": 0.0077,
+      "two_wheeler": 0.0673,
+      "vehicle": 0.0049,
+      "pole": 0.006,
+      "cone_barrel": 0.0266,
+      "tree": 0.0337,
+      "dog": -0.0077,
+      "trash_bin": 0.0155,
+      "fire_hydrant": -0.0023,
+      "barrier": 0.0012,
+      "stairs": -0.0122,
+      "bollard": 0.2188
+     }
+    },
+    "5": {
+     "cmAP50_95": 0.4181,
+     "cmAP50": 0.6669,
+     "original_mAP50_95": 0.4027,
+     "per_class": {
+      "person": {
+       "AP50_95": 0.451,
+       "AP50": 0.7335,
+       "P": 0.6515,
+       "R": 0.7497,
+       "set": "original"
+      },
+      "two_wheeler": {
+       "AP50_95": 0.4013,
+       "AP50": 0.6979,
+       "P": 0.599,
+       "R": 0.7068,
+       "set": "original"
+      },
+      "vehicle": {
+       "AP50_95": 0.5095,
+       "AP50": 0.7596,
+       "P": 0.6821,
+       "R": 0.7618,
+       "set": "original"
+      },
+      "pole": {
+       "AP50_95": 0.3768,
+       "AP50": 0.6435,
+       "P": 0.5261,
+       "R": 0.7647,
+       "set": "original"
+      },
+      "cone_barrel": {
+       "AP50_95": 0.4866,
+       "AP50": 0.8066,
+       "P": 0.8164,
+       "R": 0.7616,
+       "set": "original"
+      },
+      "tree": {
+       "AP50_95": 0.3763,
+       "AP50": 0.6772,
+       "P": 0.595,
+       "R": 0.6946,
+       "set": "original"
+      },
+      "dog": {
+       "AP50_95": 0.3542,
+       "AP50": 0.5689,
+       "P": 0.7143,
+       "R": 0.4741,
+       "set": "val_wotr"
+      },
+      "trash_bin": {
+       "AP50_95": 0.4888,
+       "AP50": 0.6801,
+       "P": 0.7862,
+       "R": 0.5924,
+       "set": "val_wotr"
+      },
+      "fire_hydrant": {
+       "AP50_95": 0.4744,
+       "AP50": 0.6847,
+       "P": 0.7862,
+       "R": 0.6188,
+       "set": "val_wotr"
+      },
+      "barrier": {
+       "AP50_95": 0.3668,
+       "AP50": 0.6088,
+       "P": 0.5727,
+       "R": 0.6077,
+       "set": "val_other"
+      },
+      "stairs": {
+       "AP50_95": 0.2877,
+       "AP50": 0.4377,
+       "P": 0.8077,
+       "R": 0.42,
+       "set": "val_other"
+      },
+      "bollard": {
+       "AP50_95": 0.44394999999999996,
+       "AP50": 0.7042999999999999,
+       "components": {
+        "bollard_thin": {
+         "AP50_95": 0.4633,
+         "AP50": 0.8043,
+         "P": 0.6853,
+         "R": 0.8123,
+         "set": "val_other"
+        },
+        "bollard_stone": {
+         "AP50_95": 0.4246,
+         "AP50": 0.6043,
+         "P": 0.2488,
+         "R": 0.7472,
+         "set": "val_wotr_restored"
+        }
+       }
+      }
+     },
+     "gates": {
+      "cmAP_within_0.005": true,
+      "person_within_0.01": true,
+      "vehicle_within_0.01": true,
+      "pole_within_0.01": true,
+      "pass": true
+     },
+     "vs_E7": {
+      "cmAP50_95": 0.0274,
+      "person": 0.0037,
+      "two_wheeler": 0.0461,
+      "vehicle": 0.001,
+      "pole": 0.0103,
+      "cone_barrel": 0.0134,
+      "tree": 0.0261,
+      "dog": 0.0029,
+      "trash_bin": 0.0191,
+      "fire_hydrant": 0.0028,
+      "barrier": -0.0022,
+      "stairs": -0.003,
+      "bollard": 0.209
+     }
+    }
+   }
+  },
+  "stage_c_a1": {
+   "ema": {
+    "10": {
+     "cmAP50_95": 0.403,
+     "cmAP50": 0.6477,
+     "original_mAP50_95": 0.3952,
+     "per_class": {
+      "person": {
+       "AP50_95": 0.4446,
+       "AP50": 0.7276,
+       "P": 0.6665,
+       "R": 0.7299,
+       "set": "original"
+      },
+      "two_wheeler": {
+       "AP50_95": 0.3513,
+       "AP50": 0.6323,
+       "P": 0.5885,
+       "R": 0.6244,
+       "set": "original"
+      },
+      "vehicle": {
+       "AP50_95": 0.5098,
+       "AP50": 0.7572,
+       "P": 0.6829,
+       "R": 0.7533,
+       "set": "original"
+      },
+      "pole": {
+       "AP50_95": 0.3607,
+       "AP50": 0.6263,
+       "P": 0.5395,
+       "R": 0.7398,
+       "set": "original"
+      },
+      "cone_barrel": {
+       "AP50_95": 0.476,
+       "AP50": 0.7937,
+       "P": 0.8185,
+       "R": 0.7545,
+       "set": "original"
+      },
+      "tree": {
+       "AP50_95": 0.3481,
+       "AP50": 0.6448,
+       "P": 0.6512,
+       "R": 0.6149,
+       "set": "original"
+      },
+      "dog": {
+       "AP50_95": 0.349,
+       "AP50": 0.555,
+       "P": 0.6444,
+       "R": 0.5,
+       "set": "val_wotr"
+      },
+      "trash_bin": {
+       "AP50_95": 0.4658,
+       "AP50": 0.6518,
+       "P": 0.7262,
+       "R": 0.5972,
+       "set": "val_wotr"
+      },
+      "fire_hydrant": {
+       "AP50_95": 0.4782,
+       "AP50": 0.675,
+       "P": 0.7471,
+       "R": 0.6287,
+       "set": "val_wotr"
+      },
+      "barrier": {
+       "AP50_95": 0.3633,
+       "AP50": 0.6069,
+       "P": 0.569,
+       "R": 0.59,
+       "set": "val_other"
+      },
+      "stairs": {
+       "AP50_95": 0.277,
+       "AP50": 0.4439,
+       "P": 0.6875,
+       "R": 0.44,
+       "set": "val_other"
+      },
+      "bollard": {
+       "AP50_95": 0.4121,
+       "AP50": 0.6577,
+       "components": {
+        "bollard_thin": {
+         "AP50_95": 0.4668,
+         "AP50": 0.8107,
+         "P": 0.7416,
+         "R": 0.8083,
+         "set": "val_other"
+        },
+        "bollard_stone": {
+         "AP50_95": 0.3574,
+         "AP50": 0.5047,
+         "P": 0.5,
+         "R": 0.5074,
+         "set": "val_wotr_restored"
+        }
+       }
+      }
+     },
+     "gates": {
+      "cmAP_within_0.005": true,
+      "person_within_0.01": true,
+      "vehicle_within_0.01": true,
+      "pole_within_0.01": true,
+      "pass": true
+     },
+     "vs_E7": {
+      "cmAP50_95": 0.0123,
+      "person": -0.0027,
+      "two_wheeler": -0.0039,
+      "vehicle": 0.0013,
+      "pole": -0.0058,
+      "cone_barrel": 0.0028,
+      "tree": -0.0021,
+      "dog": -0.0023,
+      "trash_bin": -0.0039,
+      "fire_hydrant": 0.0066,
+      "barrier": -0.0057,
+      "stairs": -0.0137,
+      "bollard": 0.1772
+     }
+    },
+    "15": {
+     "cmAP50_95": 0.4045,
+     "cmAP50": 0.6511,
+     "original_mAP50_95": 0.3964,
+     "per_class": {
+      "person": {
+       "AP50_95": 0.4437,
+       "AP50": 0.726,
+       "P": 0.6495,
+       "R": 0.735,
+       "set": "original"
+      },
+      "two_wheeler": {
+       "AP50_95": 0.3483,
+       "AP50": 0.6309,
+       "P": 0.6269,
+       "R": 0.6057,
+       "set": "original"
+      },
+      "vehicle": {
+       "AP50_95": 0.5079,
+       "AP50": 0.7555,
+       "P": 0.6831,
+       "R": 0.7553,
+       "set": "original"
+      },
+      "pole": {
+       "AP50_95": 0.3634,
+       "AP50": 0.6269,
+       "P": 0.5309,
+       "R": 0.7439,
+       "set": "original"
+      },
+      "cone_barrel": {
+       "AP50_95": 0.4746,
+       "AP50": 0.7976,
+       "P": 0.8209,
+       "R": 0.7632,
+       "set": "original"
+      },
+      "tree": {
+       "AP50_95": 0.346,
+       "AP50": 0.6462,
+       "P": 0.6557,
+       "R": 0.6109,
+       "set": "original"
+      },
+      "dog": {
+       "AP50_95": 0.3587,
+       "AP50": 0.5823,
+       "P": 0.6556,
+       "R": 0.5086,
+       "set": "val_wotr"
+      },
+      "trash_bin": {
+       "AP50_95": 0.474,
+       "AP50": 0.6561,
+       "P": 0.744,
+       "R": 0.5924,
+       "set": "val_wotr"
+      },
+      "fire_hydrant": {
+       "AP50_95": 0.4782,
+       "AP50": 0.6797,
+       "P": 0.7572,
+       "R": 0.6485,
+       "set": "val_wotr"
+      },
+      "barrier": {
+       "AP50_95": 0.367,
+       "AP50": 0.6157,
+       "P": 0.5633,
+       "R": 0.6077,
+       "set": "val_other"
+      },
+      "stairs": {
+       "AP50_95": 0.2808,
+       "AP50": 0.4364,
+       "P": 0.7288,
+       "R": 0.43,
+       "set": "val_other"
+      },
+      "bollard": {
+       "AP50_95": 0.41115,
+       "AP50": 0.65965,
+       "components": {
+        "bollard_thin": {
+         "AP50_95": 0.462,
+         "AP50": 0.8109,
+         "P": 0.7068,
+         "R": 0.8131,
+         "set": "val_other"
+        },
+        "bollard_stone": {
+         "AP50_95": 0.3603,
+         "AP50": 0.5084,
+         "P": 0.4541,
+         "R": 0.5203,
+         "set": "val_wotr_restored"
+        }
+       }
+      }
+     },
+     "gates": {
+      "cmAP_within_0.005": true,
+      "person_within_0.01": true,
+      "vehicle_within_0.01": true,
+      "pole_within_0.01": true,
+      "pass": true
+     },
+     "vs_E7": {
+      "cmAP50_95": 0.0138,
+      "person": -0.0036,
+      "two_wheeler": -0.0069,
+      "vehicle": -0.0006,
+      "pole": -0.0031,
+      "cone_barrel": 0.0014,
+      "tree": -0.0042,
+      "dog": 0.0074,
+      "trash_bin": 0.0043,
+      "fire_hydrant": 0.0066,
+      "barrier": -0.002,
+      "stairs": -0.0099,
+      "bollard": 0.1762
+     }
+    },
+    "20": {
+     "cmAP50_95": 0.4046,
+     "cmAP50": 0.6509,
+     "original_mAP50_95": 0.3959,
+     "per_class": {
+      "person": {
+       "AP50_95": 0.4458,
+       "AP50": 0.7284,
+       "P": 0.6608,
+       "R": 0.7334,
+       "set": "original"
+      },
+      "two_wheeler": {
+       "AP50_95": 0.3533,
+       "AP50": 0.6338,
+       "P": 0.6202,
+       "R": 0.6158,
+       "set": "original"
+      },
+      "vehicle": {
+       "AP50_95": 0.5093,
+       "AP50": 0.7577,
+       "P": 0.6815,
+       "R": 0.757,
+       "set": "original"
+      },
+      "pole": {
+       "AP50_95": 0.3636,
+       "AP50": 0.629,
+       "P": 0.5351,
+       "R": 0.7448,
+       "set": "original"
+      },
+      "cone_barrel": {
+       "AP50_95": 0.4752,
+       "AP50": 0.7915,
+       "P": 0.8354,
+       "R": 0.7451,
+       "set": "original"
+      },
+      "tree": {
+       "AP50_95": 0.3454,
+       "AP50": 0.6453,
+       "P": 0.6479,
+       "R": 0.6136,
+       "set": "original"
+      },
+      "dog": {
+       "AP50_95": 0.3503,
+       "AP50": 0.5743,
+       "P": 0.6591,
+       "R": 0.5,
+       "set": "val_wotr"
+      },
+      "trash_bin": {
+       "AP50_95": 0.4718,
+       "AP50": 0.6536,
+       "P": 0.7382,
+       "R": 0.5948,
+       "set": "val_wotr"
+      },
+      "fire_hydrant": {
+       "AP50_95": 0.4733,
+       "AP50": 0.6732,
+       "P": 0.7576,
+       "R": 0.6188,
+       "set": "val_wotr"
+      },
+      "barrier": {
+       "AP50_95": 0.3721,
+       "AP50": 0.6222,
+       "P": 0.5783,
+       "R": 0.6174,
+       "set": "val_other"
+      },
+      "stairs": {
+       "AP50_95": 0.2818,
+       "AP50": 0.441,
+       "P": 0.7719,
+       "R": 0.44,
+       "set": "val_other"
+      },
+      "bollard": {
+       "AP50_95": 0.41305000000000003,
+       "AP50": 0.66115,
+       "components": {
+        "bollard_thin": {
+         "AP50_95": 0.4614,
+         "AP50": 0.8121,
+         "P": 0.73,
+         "R": 0.8139,
+         "set": "val_other"
+        },
+        "bollard_stone": {
+         "AP50_95": 0.3647,
+         "AP50": 0.5102,
+         "P": 0.4686,
+         "R": 0.524,
+         "set": "val_wotr_restored"
+        }
+       }
+      }
+     },
+     "gates": {
+      "cmAP_within_0.005": true,
+      "person_within_0.01": true,
+      "vehicle_within_0.01": true,
+      "pole_within_0.01": true,
+      "pass": true
+     },
+     "vs_E7": {
+      "cmAP50_95": 0.0139,
+      "person": -0.0015,
+      "two_wheeler": -0.0019,
+      "vehicle": 0.0008,
+      "pole": -0.0029,
+      "cone_barrel": 0.002,
+      "tree": -0.0048,
+      "dog": -0.001,
+      "trash_bin": 0.0021,
+      "fire_hydrant": 0.0017,
+      "barrier": 0.0031,
+      "stairs": -0.0089,
+      "bollard": 0.1781
+     }
+    }
+   },
+   "raw": {
+    "10": {
+     "cmAP50_95": 0.4029,
+     "cmAP50": 0.6479,
+     "original_mAP50_95": 0.3953,
+     "per_class": {
+      "person": {
+       "AP50_95": 0.4447,
+       "AP50": 0.7279,
+       "P": 0.6701,
+       "R": 0.7283,
+       "set": "original"
+      },
+      "two_wheeler": {
+       "AP50_95": 0.3524,
+       "AP50": 0.6323,
+       "P": 0.5863,
+       "R": 0.6237,
+       "set": "original"
+      },
+      "vehicle": {
+       "AP50_95": 0.5093,
+       "AP50": 0.7575,
+       "P": 0.6854,
+       "R": 0.7516,
+       "set": "original"
+      },
+      "pole": {
+       "AP50_95": 0.361,
+       "AP50": 0.6269,
+       "P": 0.5391,
+       "R": 0.7385,
+       "set": "original"
+      },
+      "cone_barrel": {
+       "AP50_95": 0.4754,
+       "AP50": 0.7934,
+       "P": 0.8188,
+       "R": 0.7561,
+       "set": "original"
+      },
+      "tree": {
+       "AP50_95": 0.3482,
+       "AP50": 0.6444,
+       "P": 0.6499,
+       "R": 0.6131,
+       "set": "original"
+      },
+      "dog": {
+       "AP50_95": 0.3487,
+       "AP50": 0.5558,
+       "P": 0.6404,
+       "R": 0.4914,
+       "set": "val_wotr"
+      },
+      "trash_bin": {
+       "AP50_95": 0.4671,
+       "AP50": 0.6527,
+       "P": 0.7326,
+       "R": 0.5972,
+       "set": "val_wotr"
+      },
+      "fire_hydrant": {
+       "AP50_95": 0.4771,
+       "AP50": 0.6745,
+       "P": 0.7515,
+       "R": 0.6287,
+       "set": "val_wotr"
+      },
+      "barrier": {
+       "AP50_95": 0.3629,
+       "AP50": 0.6091,
+       "P": 0.5721,
+       "R": 0.5932,
+       "set": "val_other"
+      },
+      "stairs": {
+       "AP50_95": 0.2763,
+       "AP50": 0.4431,
+       "P": 0.6667,
+       "R": 0.44,
+       "set": "val_other"
+      },
+      "bollard": {
+       "AP50_95": 0.41169999999999995,
+       "AP50": 0.6573,
+       "components": {
+        "bollard_thin": {
+         "AP50_95": 0.4669,
+         "AP50": 0.8097,
+         "P": 0.744,
+         "R": 0.8066,
+         "set": "val_other"
+        },
+        "bollard_stone": {
+         "AP50_95": 0.3565,
+         "AP50": 0.5049,
+         "P": 0.5027,
+         "R": 0.5074,
+         "set": "val_wotr_restored"
+        }
+       }
+      }
+     },
+     "gates": {
+      "cmAP_within_0.005": true,
+      "person_within_0.01": true,
+      "vehicle_within_0.01": true,
+      "pole_within_0.01": true,
+      "pass": true
+     },
+     "vs_E7": {
+      "cmAP50_95": 0.0122,
+      "person": -0.0026,
+      "two_wheeler": -0.0028,
+      "vehicle": 0.0008,
+      "pole": -0.0055,
+      "cone_barrel": 0.0022,
+      "tree": -0.002,
+      "dog": -0.0026,
+      "trash_bin": -0.0026,
+      "fire_hydrant": 0.0055,
+      "barrier": -0.0061,
+      "stairs": -0.0144,
+      "bollard": 0.1767
+     }
+    },
+    "15": {
+     "cmAP50_95": 0.4048,
+     "cmAP50": 0.6515,
+     "original_mAP50_95": 0.3966,
+     "per_class": {
+      "person": {
+       "AP50_95": 0.4437,
+       "AP50": 0.7258,
+       "P": 0.6489,
+       "R": 0.736,
+       "set": "original"
+      },
+      "two_wheeler": {
+       "AP50_95": 0.3483,
+       "AP50": 0.6309,
+       "P": 0.6225,
+       "R": 0.6065,
+       "set": "original"
+      },
+      "vehicle": {
+       "AP50_95": 0.5084,
+       "AP50": 0.7556,
+       "P": 0.6812,
+       "R": 0.7567,
+       "set": "original"
+      },
+      "pole": {
+       "AP50_95": 0.3636,
+       "AP50": 0.6271,
+       "P": 0.5281,
+       "R": 0.7442,
+       "set": "original"
+      },
+      "cone_barrel": {
+       "AP50_95": 0.4748,
+       "AP50": 0.7993,
+       "P": 0.8216,
+       "R": 0.7632,
+       "set": "original"
+      },
+      "tree": {
+       "AP50_95": 0.3472,
+       "AP50": 0.6474,
+       "P": 0.6557,
+       "R": 0.6127,
+       "set": "original"
+      },
+      "dog": {
+       "AP50_95": 0.361,
+       "AP50": 0.5839,
+       "P": 0.6556,
+       "R": 0.5086,
+       "set": "val_wotr"
+      },
+      "trash_bin": {
+       "AP50_95": 0.4726,
+       "AP50": 0.6544,
+       "P": 0.744,
+       "R": 0.5924,
+       "set": "val_wotr"
+      },
+      "fire_hydrant": {
+       "AP50_95": 0.4788,
+       "AP50": 0.6798,
+       "P": 0.7572,
+       "R": 0.6485,
+       "set": "val_wotr"
+      },
+      "barrier": {
+       "AP50_95": 0.3676,
+       "AP50": 0.6162,
+       "P": 0.5646,
+       "R": 0.6045,
+       "set": "val_other"
+      },
+      "stairs": {
+       "AP50_95": 0.2812,
+       "AP50": 0.4374,
+       "P": 0.7414,
+       "R": 0.43,
+       "set": "val_other"
+      },
+      "bollard": {
+       "AP50_95": 0.41085,
+       "AP50": 0.66015,
+       "components": {
+        "bollard_thin": {
+         "AP50_95": 0.4612,
+         "AP50": 0.8111,
+         "P": 0.7089,
+         "R": 0.8139,
+         "set": "val_other"
+        },
+        "bollard_stone": {
+         "AP50_95": 0.3605,
+         "AP50": 0.5092,
+         "P": 0.453,
+         "R": 0.524,
+         "set": "val_wotr_restored"
+        }
+       }
+      }
+     },
+     "gates": {
+      "cmAP_within_0.005": true,
+      "person_within_0.01": true,
+      "vehicle_within_0.01": true,
+      "pole_within_0.01": true,
+      "pass": true
+     },
+     "vs_E7": {
+      "cmAP50_95": 0.0141,
+      "person": -0.0036,
+      "two_wheeler": -0.0069,
+      "vehicle": -0.0001,
+      "pole": -0.0029,
+      "cone_barrel": 0.0016,
+      "tree": -0.003,
+      "dog": 0.0097,
+      "trash_bin": 0.0029,
+      "fire_hydrant": 0.0072,
+      "barrier": -0.0014,
+      "stairs": -0.0095,
+      "bollard": 0.1759
+     }
+    },
+    "20": {
+     "cmAP50_95": 0.4039,
+     "cmAP50": 0.6504,
+     "original_mAP50_95": 0.3952,
+     "per_class": {
+      "person": {
+       "AP50_95": 0.4457,
+       "AP50": 0.7279,
+       "P": 0.6628,
+       "R": 0.7324,
+       "set": "original"
+      },
+      "two_wheeler": {
+       "AP50_95": 0.3522,
+       "AP50": 0.6335,
+       "P": 0.6197,
+       "R": 0.6143,
+       "set": "original"
+      },
+      "vehicle": {
+       "AP50_95": 0.5089,
+       "AP50": 0.7579,
+       "P": 0.6824,
+       "R": 0.7573,
+       "set": "original"
+      },
+      "pole": {
+       "AP50_95": 0.3638,
+       "AP50": 0.6292,
+       "P": 0.538,
+       "R": 0.7432,
+       "set": "original"
+      },
+      "cone_barrel": {
+       "AP50_95": 0.475,
+       "AP50": 0.7915,
+       "P": 0.8354,
+       "R": 0.7451,
+       "set": "original"
+      },
+      "tree": {
+       "AP50_95": 0.3448,
+       "AP50": 0.6446,
+       "P": 0.6497,
+       "R": 0.6118,
+       "set": "original"
+      },
+      "dog": {
+       "AP50_95": 0.3464,
+       "AP50": 0.5749,
+       "P": 0.6517,
+       "R": 0.5,
+       "set": "val_wotr"
+      },
+      "trash_bin": {
+       "AP50_95": 0.4725,
+       "AP50": 0.6533,
+       "P": 0.7353,
+       "R": 0.5924,
+       "set": "val_wotr"
+      },
+      "fire_hydrant": {
+       "AP50_95": 0.4706,
+       "AP50": 0.6714,
+       "P": 0.753,
+       "R": 0.6188,
+       "set": "val_wotr"
+      },
+      "barrier": {
+       "AP50_95": 0.3711,
+       "AP50": 0.619,
+       "P": 0.5738,
+       "R": 0.6125,
+       "set": "val_other"
+      },
+      "stairs": {
+       "AP50_95": 0.2821,
+       "AP50": 0.4419,
+       "P": 0.7719,
+       "R": 0.44,
+       "set": "val_other"
+      },
+      "bollard": {
+       "AP50_95": 0.4134,
+       "AP50": 0.6597,
+       "components": {
+        "bollard_thin": {
+         "AP50_95": 0.4624,
+         "AP50": 0.81,
+         "P": 0.7289,
+         "R": 0.8115,
+         "set": "val_other"
+        },
+        "bollard_stone": {
+         "AP50_95": 0.3644,
+         "AP50": 0.5094,
+         "P": 0.4682,
+         "R": 0.5166,
+         "set": "val_wotr_restored"
+        }
+       }
+      }
+     },
+     "gates": {
+      "cmAP_within_0.005": true,
+      "person_within_0.01": true,
+      "vehicle_within_0.01": true,
+      "pole_within_0.01": true,
+      "pass": true
+     },
+     "vs_E7": {
+      "cmAP50_95": 0.0132,
+      "person": -0.0016,
+      "two_wheeler": -0.003,
+      "vehicle": 0.0004,
+      "pole": -0.0027,
+      "cone_barrel": 0.0018,
+      "tree": -0.0054,
+      "dog": -0.0049,
+      "trash_bin": 0.0028,
+      "fire_hydrant": -0.001,
+      "barrier": 0.0021,
+      "stairs": -0.0086,
+      "bollard": 0.1784
+     }
+    }
+   }
+  },
+  "diag_a0_mosaic_on": {
+   "ema": {
+    "18": {
+     "cmAP50_95": 0.3906,
+     "cmAP50": 0.6287,
+     "original_mAP50_95": 0.4092,
+     "per_class": {
+      "person": {
+       "AP50_95": 0.4444,
+       "AP50": 0.7279,
+       "P": 0.6551,
+       "R": 0.7385,
+       "set": "original"
+      },
+      "two_wheeler": {
+       "AP50_95": 0.3573,
+       "AP50": 0.6369,
+       "P": 0.6088,
+       "R": 0.6179,
+       "set": "original"
+      },
+      "vehicle": {
+       "AP50_95": 0.5087,
+       "AP50": 0.7567,
+       "P": 0.6731,
+       "R": 0.7578,
+       "set": "original"
+      },
+      "pole": {
+       "AP50_95": 0.3619,
+       "AP50": 0.6251,
+       "P": 0.5307,
+       "R": 0.7335,
+       "set": "original"
+      },
+      "cone_barrel": {
+       "AP50_95": 0.4803,
+       "AP50": 0.7903,
+       "P": 0.8336,
+       "R": 0.7395,
+       "set": "original"
+      },
+      "tree": {
+       "AP50_95": 0.3454,
+       "AP50": 0.6452,
+       "P": 0.6467,
+       "R": 0.6104,
+       "set": "original"
+      },
+      "dog": {
+       "AP50_95": 0.3503,
+       "AP50": 0.5654,
+       "P": 0.6667,
+       "R": 0.4828,
+       "set": "val_wotr"
+      },
+      "trash_bin": {
+       "AP50_95": 0.4746,
+       "AP50": 0.6561,
+       "P": 0.7515,
+       "R": 0.5948,
+       "set": "val_wotr"
+      },
+      "fire_hydrant": {
+       "AP50_95": 0.4753,
+       "AP50": 0.682,
+       "P": 0.7622,
+       "R": 0.6188,
+       "set": "val_wotr"
+      },
+      "barrier": {
+       "AP50_95": 0.3709,
+       "AP50": 0.6149,
+       "P": 0.5663,
+       "R": 0.6109,
+       "set": "val_other"
+      },
+      "stairs": {
+       "AP50_95": 0.2845,
+       "AP50": 0.4331,
+       "P": 0.7818,
+       "R": 0.43,
+       "set": "val_other"
+      },
+      "bollard": {
+       "AP50_95": 0.23325,
+       "AP50": 0.4109,
+       "components": {
+        "bollard_thin": {
+         "AP50_95": 0.4641,
+         "AP50": 0.8185,
+         "P": 0.7388,
+         "R": 0.8172,
+         "set": "val_other"
+        },
+        "bollard_stone": {
+         "AP50_95": 0.0024,
+         "AP50": 0.0033,
+         "P": 0.0,
+         "R": 0.0,
+         "set": "val_wotr_restored"
+        }
+       }
+      }
+     },
+     "gates": {
+      "cmAP_within_0.005": true,
+      "person_within_0.01": true,
+      "vehicle_within_0.01": true,
+      "pole_within_0.01": true,
+      "pass": true
+     },
+     "vs_E7": {
+      "cmAP50_95": -0.0001,
+      "person": -0.0029,
+      "two_wheeler": 0.0021,
+      "vehicle": 0.0002,
+      "pole": -0.0046,
+      "cone_barrel": 0.0071,
+      "tree": -0.0048,
+      "dog": -0.001,
+      "trash_bin": 0.0049,
+      "fire_hydrant": 0.0037,
+      "barrier": 0.0019,
+      "stairs": -0.0062,
+      "bollard": -0.0017
+     }
+    },
+    "20": {
+     "cmAP50_95": 0.3908,
+     "cmAP50": 0.6289,
+     "original_mAP50_95": 0.4095,
+     "per_class": {
+      "person": {
+       "AP50_95": 0.4457,
+       "AP50": 0.7295,
+       "P": 0.671,
+       "R": 0.7324,
+       "set": "original"
+      },
+      "two_wheeler": {
+       "AP50_95": 0.3585,
+       "AP50": 0.634,
+       "P": 0.6217,
+       "R": 0.6151,
+       "set": "original"
+      },
+      "vehicle": {
+       "AP50_95": 0.5095,
+       "AP50": 0.7577,
+       "P": 0.6821,
+       "R": 0.7556,
+       "set": "original"
+      },
+      "pole": {
+       "AP50_95": 0.3617,
+       "AP50": 0.6242,
+       "P": 0.5294,
+       "R": 0.7426,
+       "set": "original"
+      },
+      "cone_barrel": {
+       "AP50_95": 0.476,
+       "AP50": 0.7885,
+       "P": 0.8392,
+       "R": 0.7372,
+       "set": "original"
+      },
+      "tree": {
+       "AP50_95": 0.346,
+       "AP50": 0.6458,
+       "P": 0.6512,
+       "R": 0.61,
+       "set": "original"
+      },
+      "dog": {
+       "AP50_95": 0.353,
+       "AP50": 0.5699,
+       "P": 0.6404,
+       "R": 0.4914,
+       "set": "val_wotr"
+      },
+      "trash_bin": {
+       "AP50_95": 0.4772,
+       "AP50": 0.6573,
+       "P": 0.7404,
+       "R": 0.5948,
+       "set": "val_wotr"
+      },
+      "fire_hydrant": {
+       "AP50_95": 0.4773,
+       "AP50": 0.6795,
+       "P": 0.7576,
+       "R": 0.6188,
+       "set": "val_wotr"
+      },
+      "barrier": {
+       "AP50_95": 0.3663,
+       "AP50": 0.6123,
+       "P": 0.5655,
+       "R": 0.6109,
+       "set": "val_other"
+      },
+      "stairs": {
+       "AP50_95": 0.2843,
+       "AP50": 0.439,
+       "P": 0.7414,
+       "R": 0.43,
+       "set": "val_other"
+      },
+      "bollard": {
+       "AP50_95": 0.23365,
+       "AP50": 0.4088,
+       "components": {
+        "bollard_thin": {
+         "AP50_95": 0.4647,
+         "AP50": 0.8136,
+         "P": 0.7368,
+         "R": 0.8107,
+         "set": "val_other"
+        },
+        "bollard_stone": {
+         "AP50_95": 0.0026,
+         "AP50": 0.004,
+         "P": 0.0,
+         "R": 0.0,
+         "set": "val_wotr_restored"
+        }
+       }
+      }
+     },
+     "gates": {
+      "cmAP_within_0.005": true,
+      "person_within_0.01": true,
+      "vehicle_within_0.01": true,
+      "pole_within_0.01": true,
+      "pass": true
+     },
+     "vs_E7": {
+      "cmAP50_95": 0.0001,
+      "person": -0.0016,
+      "two_wheeler": 0.0033,
+      "vehicle": 0.001,
+      "pole": -0.0048,
+      "cone_barrel": 0.0028,
+      "tree": -0.0042,
+      "dog": 0.0017,
+      "trash_bin": 0.0075,
+      "fire_hydrant": 0.0057,
+      "barrier": -0.0027,
+      "stairs": -0.0064,
+      "bollard": -0.0013
+     }
+    }
+   },
+   "raw": {
+    "18": {
+     "cmAP50_95": 0.3908,
+     "cmAP50": 0.6293,
+     "original_mAP50_95": 0.4094,
+     "per_class": {
+      "person": {
+       "AP50_95": 0.4443,
+       "AP50": 0.7275,
+       "P": 0.6508,
+       "R": 0.7401,
+       "set": "original"
+      },
+      "two_wheeler": {
+       "AP50_95": 0.3578,
+       "AP50": 0.6391,
+       "P": 0.608,
+       "R": 0.6215,
+       "set": "original"
+      },
+      "vehicle": {
+       "AP50_95": 0.5086,
+       "AP50": 0.7564,
+       "P": 0.6728,
+       "R": 0.7604,
+       "set": "original"
+      },
+      "pole": {
+       "AP50_95": 0.3614,
+       "AP50": 0.6244,
+       "P": 0.527,
+       "R": 0.7347,
+       "set": "original"
+      },
+      "cone_barrel": {
+       "AP50_95": 0.4803,
+       "AP50": 0.7901,
+       "P": 0.8339,
+       "R": 0.7411,
+       "set": "original"
+      },
+      "tree": {
+       "AP50_95": 0.3455,
+       "AP50": 0.6461,
+       "P": 0.647,
+       "R": 0.6104,
+       "set": "original"
+      },
+      "dog": {
+       "AP50_95": 0.3499,
+       "AP50": 0.5655,
+       "P": 0.6829,
+       "R": 0.4828,
+       "set": "val_wotr"
+      },
+      "trash_bin": {
+       "AP50_95": 0.4741,
+       "AP50": 0.6548,
+       "P": 0.744,
+       "R": 0.5924,
+       "set": "val_wotr"
+      },
+      "fire_hydrant": {
+       "AP50_95": 0.4778,
+       "AP50": 0.6867,
+       "P": 0.7636,
+       "R": 0.6238,
+       "set": "val_wotr"
+      },
+      "barrier": {
+       "AP50_95": 0.371,
+       "AP50": 0.6146,
+       "P": 0.5663,
+       "R": 0.6109,
+       "set": "val_other"
+      },
+      "stairs": {
+       "AP50_95": 0.2849,
+       "AP50": 0.4347,
+       "P": 0.7679,
+       "R": 0.43,
+       "set": "val_other"
+      },
+      "bollard": {
+       "AP50_95": 0.23345,
+       "AP50": 0.41115,
+       "components": {
+        "bollard_thin": {
+         "AP50_95": 0.4647,
+         "AP50": 0.8192,
+         "P": 0.7378,
+         "R": 0.8196,
+         "set": "val_other"
+        },
+        "bollard_stone": {
+         "AP50_95": 0.0022,
+         "AP50": 0.0031,
+         "P": 0.0,
+         "R": 0.0,
+         "set": "val_wotr_restored"
+        }
+       }
+      }
+     },
+     "gates": {
+      "cmAP_within_0.005": true,
+      "person_within_0.01": true,
+      "vehicle_within_0.01": true,
+      "pole_within_0.01": true,
+      "pass": true
+     },
+     "vs_E7": {
+      "cmAP50_95": 0.0001,
+      "person": -0.003,
+      "two_wheeler": 0.0026,
+      "vehicle": 0.0001,
+      "pole": -0.0051,
+      "cone_barrel": 0.0071,
+      "tree": -0.0047,
+      "dog": -0.0014,
+      "trash_bin": 0.0044,
+      "fire_hydrant": 0.0062,
+      "barrier": 0.002,
+      "stairs": -0.0058,
+      "bollard": -0.0015
+     }
+    },
+    "20": {
+     "cmAP50_95": 0.3908,
+     "cmAP50": 0.6289,
+     "original_mAP50_95": 0.4095,
+     "per_class": {
+      "person": {
+       "AP50_95": 0.4453,
+       "AP50": 0.7298,
+       "P": 0.6721,
+       "R": 0.7318,
+       "set": "original"
+      },
+      "two_wheeler": {
+       "AP50_95": 0.3586,
+       "AP50": 0.6339,
+       "P": 0.6213,
+       "R": 0.6151,
+       "set": "original"
+      },
+      "vehicle": {
+       "AP50_95": 0.509,
+       "AP50": 0.757,
+       "P": 0.6821,
+       "R": 0.7561,
+       "set": "original"
+      },
+      "pole": {
+       "AP50_95": 0.3614,
+       "AP50": 0.6241,
+       "P": 0.5284,
+       "R": 0.742,
+       "set": "original"
+      },
+      "cone_barrel": {
+       "AP50_95": 0.4758,
+       "AP50": 0.7885,
+       "P": 0.8359,
+       "R": 0.7395,
+       "set": "original"
+      },
+      "tree": {
+       "AP50_95": 0.346,
+       "AP50": 0.646,
+       "P": 0.6515,
+       "R": 0.6109,
+       "set": "original"
+      },
+      "dog": {
+       "AP50_95": 0.3535,
+       "AP50": 0.5704,
+       "P": 0.6404,
+       "R": 0.4914,
+       "set": "val_wotr"
+      },
+      "trash_bin": {
+       "AP50_95": 0.4771,
+       "AP50": 0.6562,
+       "P": 0.7361,
+       "R": 0.5948,
+       "set": "val_wotr"
+      },
+      "fire_hydrant": {
+       "AP50_95": 0.4771,
+       "AP50": 0.6794,
+       "P": 0.7576,
+       "R": 0.6188,
+       "set": "val_wotr"
+      },
+      "barrier": {
+       "AP50_95": 0.3679,
+       "AP50": 0.6131,
+       "P": 0.5618,
+       "R": 0.6141,
+       "set": "val_other"
+      },
+      "stairs": {
+       "AP50_95": 0.2834,
+       "AP50": 0.439,
+       "P": 0.7414,
+       "R": 0.43,
+       "set": "val_other"
+      },
+      "bollard": {
+       "AP50_95": 0.23424999999999999,
+       "AP50": 0.40905,
+       "components": {
+        "bollard_thin": {
+         "AP50_95": 0.4659,
+         "AP50": 0.8142,
+         "P": 0.7375,
+         "R": 0.8115,
+         "set": "val_other"
+        },
+        "bollard_stone": {
+         "AP50_95": 0.0026,
+         "AP50": 0.0039,
+         "P": 0.0,
+         "R": 0.0,
+         "set": "val_wotr_restored"
+        }
+       }
+      }
+     },
+     "gates": {
+      "cmAP_within_0.005": true,
+      "person_within_0.01": true,
+      "vehicle_within_0.01": true,
+      "pole_within_0.01": true,
+      "pass": true
+     },
+     "vs_E7": {
+      "cmAP50_95": 0.0001,
+      "person": -0.002,
+      "two_wheeler": 0.0034,
+      "vehicle": 0.0005,
+      "pole": -0.0051,
+      "cone_barrel": 0.0026,
+      "tree": -0.0042,
+      "dog": 0.0022,
+      "trash_bin": 0.0074,
+      "fire_hydrant": 0.0055,
+      "barrier": -0.0011,
+      "stairs": -0.0073,
+      "bollard": -0.0007
+     }
+    }
+   }
+  }
+ }
+}

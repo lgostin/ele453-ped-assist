@@ -1,0 +1,27 @@
+{
+ "session": "20261201-074027",
+ "method": "Identified by hand on 2026-12-01 after the v4 freeze (8d7b07f) and before any detector ran on this session. Sources: private contact sheets (one thumbnail every 5 s over the whole walk, every 1 s at 0-96, 158-182, 198-270, 288-312, 326-344, 372-396 and 430-444 s) and the ARKit grade / height profile (grade_20261201-074027.json; a sensor reference, not truth). No detector output was used. Boundaries are good to about 1 s. Where tags overlap the more specific wins (stairs > crossing > damaged > slope_*). Unlisted time is outdoor sidewalk, path or plaza. Only the scene type is recorded, nothing about the location.",
+ "segments": [
+  [0, 20, "damaged", "parking lot: heavily cracked, patched asphalt with potholes; ARKit about level"],
+  [20, 36, "slope_down", "asphalt driveway beside a building, cracked; ARKit -12.6 % median, -17 % max (24-35 s)"],
+  [44, 53, "damaged", "alligator-cracked asphalt where the driveway meets the street"],
+  [53, 62, "slope_up", "cracked asphalt path beside grass; ARKit +11 % median (54-61 s)"],
+  [62, 73, "damaged", "asphalt path with open cracks"],
+  [73, 78, "stairs", "short descending stair (3-4 steps, taped handrail) down to the crosswalk; ARKit camera height -0.6 m at 77.7-79.5 s"],
+  [78, 88, "crossing", "marked crosswalk; kerb ramp with a brick edge at the far side (84-86 s)"],
+  [163, 178, "crossing", "wide street crossing between flush kerb ramps with tactile paving; descending (ARKit -1.2 m over 15 s)"],
+  [181, 296, "slope_down", "the steep hill: continuous concrete sidewalk, ARKit -13 % median, -16 % max over 136 m; flush driveway aprons at about 204-208, 226-231 and 255-262 s; a low raised kerb along the right edge of the sidewalk at 208-228 s (beside the path, not on it)"],
+  [296, 306, "crossing", "intersection crossing between kerb ramps"],
+  [391, 438, "crossing", "marked crosswalk from a kerb ramp; waiting at the kerb 391-420 s, crossing 420-437 s, kerb ramp up at the far side"]
+ ],
+ "cases": {
+  "stairs_descent_am_01": {
+   "kind": "stairs_descent", "start_s": 72.0, "end_s": 80.0,
+   "seen": "short concrete stair of 3-4 steps with a taped handrail, descending onto a crosswalk (contact sheet 73-77 s); ARKit camera height falls about 0.6 m at 77.7-79.5 s",
+   "use": "held-out: comparative evaluation only (docs/decisions/2026-12-01-heldout-comparative-amendment.md)"
+  }
+ },
+ "kerb_cases": "none on the walking path: every road crossing seen uses a kerb ramp (raised kerbs lie beside the ramps). Beside the path: a low kerb along the hill sidewalk (208-228 s), a retaining wall and a stair to the left at 380-386 s.",
+ "pose_jump_windows": [],
+ "held_out": "Held out for the LiDAR comparison of v1-v4; nothing is tuned on it."
+}

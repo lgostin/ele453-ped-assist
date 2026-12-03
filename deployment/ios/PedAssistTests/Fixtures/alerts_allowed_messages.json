@@ -1,0 +1,30 @@
+{
+ "source": "ped_assist/alerts/phrases.py ALLOWED_MESSAGES",
+ "banned_words": [
+  "clear",
+  "safe",
+  "no car",
+  "no vehicle",
+  "nothing",
+  "empty"
+ ],
+ "allowed": [
+  "Crossing ahead",
+  "Crowded area ahead",
+  "Don't walk signal detected",
+  "Drop ahead",
+  "Pedestrian button detected ahead",
+  "Pedestrian button detected ahead left",
+  "Pedestrian button detected ahead right",
+  "Pedestrian walk signal detected",
+  "Person ahead",
+  "Pole ahead",
+  "Previously detected person moved left",
+  "Previously detected person moved right",
+  "Raised surface ahead",
+  "Unable to confidently determine pedestrian signal state",
+  "Vehicle detected ahead",
+  "Vehicle detected to your left",
+  "Vehicle detected to your right"
+ ]
+}

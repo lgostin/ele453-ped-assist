@@ -1,0 +1,14 @@
+{
+  "detector": "models/hazards/spatial/depth_hazards_v2.py, DEPTH_V2 (iteration 2); v1 frozen and unchanged",
+  "sessions": "20261130-151440 (day) and 20261130-185958 (night), both development data for v2",
+  "device": "AMD Ryzen 9 9950X3D, CPU only, one thread per process",
+  "derived_private": "artifacts/hazards/model3_depth_v2/{day,night}/ (v2 depth caches, replays; git-ignored); RGB-only runs copied from the v1 evaluations",
+  "commands": [
+    "python -m pytest tests/models/test_depth_hazards_v2.py",
+    "python models/hazards/experiments/model3_depth_detect.py --session <session> --ios-tools <deployment/ios> --detector v2 --out artifacts/hazards/model3_depth_v2/<walk>/depth_v2.jsonl",
+    "python models/hazards/experiments/model3_ios_eval.py --session <session> --ios-tools <deployment/ios> --cache <RGB dets.jsonl> --depth-cache <depth_v2.jsonl> --out artifacts/hazards/model3_depth_v2/<walk>/runs --config lidar_only,lidar_only_15hz,fused,fused_15_5_lidar15,fused_15_5_lidar30",
+    "python models/hazards/experiments/model3_depth_eval.py --session <session> --ios-tools <deployment/ios> --runs <runs> --depth-cache <depth_v2.jsonl> [--segments <night table>] --out results/hazards/model3_depth_v2/<walk>_evaluation.json",
+    "python models/hazards/experiments/model3_depth_v2_cost.py --sessions <day> <night> --ios-tools <deployment/ios> --out results/hazards/model3_depth_v2/cost.json"
+  ],
+  "not_done": "no deployment, no Swift port requested, no training, no change to v1, its tags or results"
+}

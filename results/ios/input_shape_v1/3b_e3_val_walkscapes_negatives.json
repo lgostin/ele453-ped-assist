@@ -1,0 +1,58 @@
+{
+ "weights_id": "model3b_e3_epoch70",
+ "images": 143,
+ "image_source": "val_walkscapes_local.txt",
+ "conf": 0.25,
+ "nms_iou": 0.5,
+ "variants": {
+  "torch_rect": {
+   "boxes": 0,
+   "detections_at_0.25": 3,
+   "images_with_detection_at_0.25": 3,
+   "images": 143
+  },
+  "torch_square": {
+   "boxes": 0,
+   "detections_at_0.25": 2,
+   "images_with_detection_at_0.25": 2,
+   "images": 143,
+   "agreement_with_torch_rect": {
+    "boxes_a": 3,
+    "boxes_b": 2,
+    "matched": 2,
+    "class_agreement": 1.0,
+    "mean_iou": 0.9809608380230174,
+    "p05_iou": 0.9609217009878268,
+    "min_iou": 0.9555197064795468,
+    "mean_dconf": 0.17065080404281616,
+    "p95_dconf": 0.2786330163478851,
+    "max_dconf": 0.28122127056121826,
+    "threshold_crossings": 1,
+    "no_counterpart": 0,
+    "images_with_different_reports": 1
+   }
+  },
+  "coreml:model3b_e3_epoch70": {
+   "boxes": 0,
+   "detections_at_0.25": 2,
+   "images_with_detection_at_0.25": 2,
+   "images": 143,
+   "agreement_with_torch_rect": {
+    "boxes_a": 3,
+    "boxes_b": 2,
+    "matched": 2,
+    "class_agreement": 1.0,
+    "mean_iou": 0.9772580242996334,
+    "p05_iou": 0.9601404510850429,
+    "min_iou": 0.9546969288670227,
+    "mean_dconf": 0.17266804575920106,
+    "p95_dconf": 0.2904989361763,
+    "max_dconf": 0.3002711236476898,
+    "threshold_crossings": 1,
+    "no_counterpart": 0,
+    "images_with_different_reports": 1
+   }
+  }
+ },
+ "paired_bootstrap_mAP50": {}
+}

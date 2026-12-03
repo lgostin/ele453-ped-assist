@@ -1,0 +1,8 @@
+{
+ "what": "distinct 2-s windows of development sessions in which the frozen detectors produced a given output (fresh CUDA caches; detector output, not ground truth; misses cannot be counted this way)",
+ "definitions": {"3a_short_frame_filling": "dog / trash_bin / bollard / cone_barrel / fire_hydrant box covering > 30 % of the image",
+                 "3a_person_near / 3a_vehicle_near": "box taller than half the image", "3b_any": "any 3B box"},
+ "20261130-151440 (day, 848.6 s)": {"3a_short_frame_filling": 69, "3a_person_near": 37, "3a_vehicle_near": 11, "3a_stairs": 23, "3a_barrier": 25, "3b_any": 198},
+ "20261130-185958 (night, 589.1 s; informed the audit)": {"3a_short_frame_filling": 114, "3a_person_near": 30, "3a_vehicle_near": 53, "3a_stairs": 40, "3a_barrier": 17, "3b_any": 176},
+ "20261201-171451 (night, Chipotle walk, 592.8 s)": {"3a_short_frame_filling": 39, "3a_person_near": 22, "3a_vehicle_near": 34, "3a_stairs": 22, "3a_barrier": 16, "3b_any": 162}
+}

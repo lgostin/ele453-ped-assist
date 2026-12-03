@@ -1,0 +1,2147 @@
+{
+ "session": "20261130-151440",
+ "seed": 20261130,
+ "sequence_s": 3.0,
+ "every_nth_frame": 6,
+ "plan": {
+  "outdoor": 10,
+  "crossing": 6,
+  "indoor": 6,
+  "parking_lot": 2,
+  "stairs": 2
+ },
+ "sequences": [
+  {
+   "sequence": "outdoor_00",
+   "segment": "outdoor",
+   "start_s": 72.592,
+   "frames": [
+    {
+     "frame_id": 11832,
+     "video_index": 2178,
+     "t": 72.6006
+    },
+    {
+     "frame_id": 11838,
+     "video_index": 2184,
+     "t": 72.8006
+    },
+    {
+     "frame_id": 11844,
+     "video_index": 2190,
+     "t": 73.0006
+    },
+    {
+     "frame_id": 11850,
+     "video_index": 2196,
+     "t": 73.2006
+    },
+    {
+     "frame_id": 11856,
+     "video_index": 2202,
+     "t": 73.4006
+    },
+    {
+     "frame_id": 11862,
+     "video_index": 2208,
+     "t": 73.6006
+    },
+    {
+     "frame_id": 11868,
+     "video_index": 2214,
+     "t": 73.8006
+    },
+    {
+     "frame_id": 11874,
+     "video_index": 2220,
+     "t": 74.0006
+    },
+    {
+     "frame_id": 11880,
+     "video_index": 2226,
+     "t": 74.2006
+    },
+    {
+     "frame_id": 11886,
+     "video_index": 2232,
+     "t": 74.4006
+    },
+    {
+     "frame_id": 11892,
+     "video_index": 2238,
+     "t": 74.6006
+    },
+    {
+     "frame_id": 11898,
+     "video_index": 2244,
+     "t": 74.8006
+    },
+    {
+     "frame_id": 11904,
+     "video_index": 2250,
+     "t": 75.0006
+    },
+    {
+     "frame_id": 11910,
+     "video_index": 2256,
+     "t": 75.2006
+    },
+    {
+     "frame_id": 11916,
+     "video_index": 2262,
+     "t": 75.4006
+    }
+   ]
+  },
+  {
+   "sequence": "outdoor_01",
+   "segment": "outdoor",
+   "start_s": 119.845,
+   "frames": [
+    {
+     "frame_id": 13250,
+     "video_index": 3596,
+     "t": 119.8677
+    },
+    {
+     "frame_id": 13256,
+     "video_index": 3602,
+     "t": 120.0677
+    },
+    {
+     "frame_id": 13262,
+     "video_index": 3608,
+     "t": 120.2677
+    },
+    {
+     "frame_id": 13268,
+     "video_index": 3614,
+     "t": 120.4677
+    },
+    {
+     "frame_id": 13274,
+     "video_index": 3620,
+     "t": 120.6677
+    },
+    {
+     "frame_id": 13280,
+     "video_index": 3626,
+     "t": 120.8677
+    },
+    {
+     "frame_id": 13286,
+     "video_index": 3632,
+     "t": 121.0677
+    },
+    {
+     "frame_id": 13292,
+     "video_index": 3638,
+     "t": 121.2677
+    },
+    {
+     "frame_id": 13298,
+     "video_index": 3644,
+     "t": 121.4677
+    },
+    {
+     "frame_id": 13304,
+     "video_index": 3650,
+     "t": 121.6677
+    },
+    {
+     "frame_id": 13310,
+     "video_index": 3656,
+     "t": 121.8677
+    },
+    {
+     "frame_id": 13316,
+     "video_index": 3662,
+     "t": 122.0678
+    },
+    {
+     "frame_id": 13322,
+     "video_index": 3668,
+     "t": 122.2678
+    },
+    {
+     "frame_id": 13328,
+     "video_index": 3674,
+     "t": 122.4678
+    },
+    {
+     "frame_id": 13334,
+     "video_index": 3680,
+     "t": 122.6678
+    }
+   ]
+  },
+  {
+   "sequence": "outdoor_02",
+   "segment": "outdoor",
+   "start_s": 181.036,
+   "frames": [
+    {
+     "frame_id": 15086,
+     "video_index": 5432,
+     "t": 181.0684
+    },
+    {
+     "frame_id": 15092,
+     "video_index": 5438,
+     "t": 181.2684
+    },
+    {
+     "frame_id": 15098,
+     "video_index": 5444,
+     "t": 181.4684
+    },
+    {
+     "frame_id": 15104,
+     "video_index": 5450,
+     "t": 181.6684
+    },
+    {
+     "frame_id": 15110,
+     "video_index": 5456,
+     "t": 181.8684
+    },
+    {
+     "frame_id": 15116,
+     "video_index": 5462,
+     "t": 182.0684
+    },
+    {
+     "frame_id": 15122,
+     "video_index": 5468,
+     "t": 182.2684
+    },
+    {
+     "frame_id": 15128,
+     "video_index": 5474,
+     "t": 182.4684
+    },
+    {
+     "frame_id": 15134,
+     "video_index": 5480,
+     "t": 182.6684
+    },
+    {
+     "frame_id": 15140,
+     "video_index": 5486,
+     "t": 182.8684
+    },
+    {
+     "frame_id": 15146,
+     "video_index": 5492,
+     "t": 183.0684
+    },
+    {
+     "frame_id": 15152,
+     "video_index": 5498,
+     "t": 183.2684
+    },
+    {
+     "frame_id": 15158,
+     "video_index": 5504,
+     "t": 183.4684
+    },
+    {
+     "frame_id": 15164,
+     "video_index": 5510,
+     "t": 183.6684
+    },
+    {
+     "frame_id": 15170,
+     "video_index": 5516,
+     "t": 183.8684
+    }
+   ]
+  },
+  {
+   "sequence": "outdoor_03",
+   "segment": "outdoor",
+   "start_s": 219.661,
+   "frames": [
+    {
+     "frame_id": 16244,
+     "video_index": 6590,
+     "t": 219.6688
+    },
+    {
+     "frame_id": 16250,
+     "video_index": 6596,
+     "t": 219.8688
+    },
+    {
+     "frame_id": 16256,
+     "video_index": 6602,
+     "t": 220.0688
+    },
+    {
+     "frame_id": 16262,
+     "video_index": 6608,
+     "t": 220.2688
+    },
+    {
+     "frame_id": 16268,
+     "video_index": 6614,
+     "t": 220.4688
+    },
+    {
+     "frame_id": 16274,
+     "video_index": 6620,
+     "t": 220.6688
+    },
+    {
+     "frame_id": 16280,
+     "video_index": 6626,
+     "t": 220.8688
+    },
+    {
+     "frame_id": 16286,
+     "video_index": 6632,
+     "t": 221.0688
+    },
+    {
+     "frame_id": 16292,
+     "video_index": 6638,
+     "t": 221.2688
+    },
+    {
+     "frame_id": 16298,
+     "video_index": 6644,
+     "t": 221.4688
+    },
+    {
+     "frame_id": 16304,
+     "video_index": 6650,
+     "t": 221.6688
+    },
+    {
+     "frame_id": 16310,
+     "video_index": 6656,
+     "t": 221.8688
+    },
+    {
+     "frame_id": 16316,
+     "video_index": 6662,
+     "t": 222.0688
+    },
+    {
+     "frame_id": 16322,
+     "video_index": 6668,
+     "t": 222.2688
+    },
+    {
+     "frame_id": 16328,
+     "video_index": 6674,
+     "t": 222.4688
+    }
+   ]
+  },
+  {
+   "sequence": "outdoor_04",
+   "segment": "outdoor",
+   "start_s": 305.233,
+   "frames": [
+    {
+     "frame_id": 18811,
+     "video_index": 9157,
+     "t": 305.2364
+    },
+    {
+     "frame_id": 18817,
+     "video_index": 9163,
+     "t": 305.4364
+    },
+    {
+     "frame_id": 18823,
+     "video_index": 9169,
+     "t": 305.6364
+    },
+    {
+     "frame_id": 18829,
+     "video_index": 9175,
+     "t": 305.8364
+    },
+    {
+     "frame_id": 18835,
+     "video_index": 9181,
+     "t": 306.0364
+    },
+    {
+     "frame_id": 18841,
+     "video_index": 9187,
+     "t": 306.2364
+    },
+    {
+     "frame_id": 18847,
+     "video_index": 9193,
+     "t": 306.4364
+    },
+    {
+     "frame_id": 18853,
+     "video_index": 9199,
+     "t": 306.6364
+    },
+    {
+     "frame_id": 18859,
+     "video_index": 9205,
+     "t": 306.8364
+    },
+    {
+     "frame_id": 18865,
+     "video_index": 9211,
+     "t": 307.0364
+    },
+    {
+     "frame_id": 18871,
+     "video_index": 9217,
+     "t": 307.2364
+    },
+    {
+     "frame_id": 18877,
+     "video_index": 9223,
+     "t": 307.4364
+    },
+    {
+     "frame_id": 18883,
+     "video_index": 9229,
+     "t": 307.6364
+    },
+    {
+     "frame_id": 18889,
+     "video_index": 9235,
+     "t": 307.8364
+    },
+    {
+     "frame_id": 18895,
+     "video_index": 9241,
+     "t": 308.0364
+    }
+   ]
+  },
+  {
+   "sequence": "outdoor_05",
+   "segment": "outdoor",
+   "start_s": 377.377,
+   "frames": [
+    {
+     "frame_id": 20976,
+     "video_index": 11322,
+     "t": 377.4039
+    },
+    {
+     "frame_id": 20982,
+     "video_index": 11328,
+     "t": 377.6039
+    },
+    {
+     "frame_id": 20988,
+     "video_index": 11334,
+     "t": 377.8039
+    },
+    {
+     "frame_id": 20994,
+     "video_index": 11340,
+     "t": 378.0039
+    },
+    {
+     "frame_id": 21000,
+     "video_index": 11346,
+     "t": 378.204
+    },
+    {
+     "frame_id": 21006,
+     "video_index": 11352,
+     "t": 378.404
+    },
+    {
+     "frame_id": 21012,
+     "video_index": 11358,
+     "t": 378.604
+    },
+    {
+     "frame_id": 21018,
+     "video_index": 11364,
+     "t": 378.804
+    },
+    {
+     "frame_id": 21024,
+     "video_index": 11370,
+     "t": 379.004
+    },
+    {
+     "frame_id": 21030,
+     "video_index": 11376,
+     "t": 379.204
+    },
+    {
+     "frame_id": 21036,
+     "video_index": 11382,
+     "t": 379.404
+    },
+    {
+     "frame_id": 21042,
+     "video_index": 11388,
+     "t": 379.604
+    },
+    {
+     "frame_id": 21048,
+     "video_index": 11394,
+     "t": 379.804
+    },
+    {
+     "frame_id": 21054,
+     "video_index": 11400,
+     "t": 380.004
+    },
+    {
+     "frame_id": 21060,
+     "video_index": 11406,
+     "t": 380.204
+    }
+   ]
+  },
+  {
+   "sequence": "outdoor_06",
+   "segment": "outdoor",
+   "start_s": 432.579,
+   "frames": [
+    {
+     "frame_id": 22632,
+     "video_index": 12978,
+     "t": 432.6046
+    },
+    {
+     "frame_id": 22638,
+     "video_index": 12984,
+     "t": 432.8046
+    },
+    {
+     "frame_id": 22644,
+     "video_index": 12990,
+     "t": 433.0046
+    },
+    {
+     "frame_id": 22650,
+     "video_index": 12996,
+     "t": 433.2046
+    },
+    {
+     "frame_id": 22656,
+     "video_index": 13002,
+     "t": 433.4046
+    },
+    {
+     "frame_id": 22662,
+     "video_index": 13008,
+     "t": 433.6046
+    },
+    {
+     "frame_id": 22668,
+     "video_index": 13014,
+     "t": 433.8046
+    },
+    {
+     "frame_id": 22674,
+     "video_index": 13020,
+     "t": 434.0046
+    },
+    {
+     "frame_id": 22680,
+     "video_index": 13026,
+     "t": 434.2047
+    },
+    {
+     "frame_id": 22686,
+     "video_index": 13032,
+     "t": 434.4047
+    },
+    {
+     "frame_id": 22692,
+     "video_index": 13038,
+     "t": 434.6047
+    },
+    {
+     "frame_id": 22698,
+     "video_index": 13044,
+     "t": 434.8047
+    },
+    {
+     "frame_id": 22704,
+     "video_index": 13050,
+     "t": 435.0047
+    },
+    {
+     "frame_id": 22710,
+     "video_index": 13056,
+     "t": 435.2047
+    },
+    {
+     "frame_id": 22716,
+     "video_index": 13062,
+     "t": 435.4047
+    }
+   ]
+  },
+  {
+   "sequence": "outdoor_07",
+   "segment": "outdoor",
+   "start_s": 542.589,
+   "frames": [
+    {
+     "frame_id": 25932,
+     "video_index": 16278,
+     "t": 542.606
+    },
+    {
+     "frame_id": 25938,
+     "video_index": 16284,
+     "t": 542.806
+    },
+    {
+     "frame_id": 25944,
+     "video_index": 16290,
+     "t": 543.006
+    },
+    {
+     "frame_id": 25950,
+     "video_index": 16296,
+     "t": 543.206
+    },
+    {
+     "frame_id": 25956,
+     "video_index": 16302,
+     "t": 543.406
+    },
+    {
+     "frame_id": 25962,
+     "video_index": 16308,
+     "t": 543.606
+    },
+    {
+     "frame_id": 25968,
+     "video_index": 16314,
+     "t": 543.806
+    },
+    {
+     "frame_id": 25974,
+     "video_index": 16320,
+     "t": 544.006
+    },
+    {
+     "frame_id": 25980,
+     "video_index": 16326,
+     "t": 544.206
+    },
+    {
+     "frame_id": 25986,
+     "video_index": 16332,
+     "t": 544.406
+    },
+    {
+     "frame_id": 25992,
+     "video_index": 16338,
+     "t": 544.606
+    },
+    {
+     "frame_id": 25998,
+     "video_index": 16344,
+     "t": 544.806
+    },
+    {
+     "frame_id": 26004,
+     "video_index": 16350,
+     "t": 545.0061
+    },
+    {
+     "frame_id": 26010,
+     "video_index": 16356,
+     "t": 545.2061
+    },
+    {
+     "frame_id": 26016,
+     "video_index": 16362,
+     "t": 545.4061
+    }
+   ]
+  },
+  {
+   "sequence": "outdoor_08",
+   "segment": "outdoor",
+   "start_s": 729.844,
+   "frames": [
+    {
+     "frame_id": 31550,
+     "video_index": 21896,
+     "t": 729.8751
+    },
+    {
+     "frame_id": 31556,
+     "video_index": 21902,
+     "t": 730.0751
+    },
+    {
+     "frame_id": 31562,
+     "video_index": 21908,
+     "t": 730.2751
+    },
+    {
+     "frame_id": 31568,
+     "video_index": 21914,
+     "t": 730.4751
+    },
+    {
+     "frame_id": 31574,
+     "video_index": 21920,
+     "t": 730.6751
+    },
+    {
+     "frame_id": 31580,
+     "video_index": 21926,
+     "t": 730.8751
+    },
+    {
+     "frame_id": 31586,
+     "video_index": 21932,
+     "t": 731.0751
+    },
+    {
+     "frame_id": 31592,
+     "video_index": 21938,
+     "t": 731.2751
+    },
+    {
+     "frame_id": 31598,
+     "video_index": 21944,
+     "t": 731.4751
+    },
+    {
+     "frame_id": 31604,
+     "video_index": 21950,
+     "t": 731.6751
+    },
+    {
+     "frame_id": 31610,
+     "video_index": 21956,
+     "t": 731.8751
+    },
+    {
+     "frame_id": 31616,
+     "video_index": 21962,
+     "t": 732.0751
+    },
+    {
+     "frame_id": 31622,
+     "video_index": 21968,
+     "t": 732.2751
+    },
+    {
+     "frame_id": 31628,
+     "video_index": 21974,
+     "t": 732.4751
+    },
+    {
+     "frame_id": 31634,
+     "video_index": 21980,
+     "t": 732.6751
+    }
+   ]
+  },
+  {
+   "sequence": "outdoor_09",
+   "segment": "outdoor",
+   "start_s": 788.356,
+   "frames": [
+    {
+     "frame_id": 33305,
+     "video_index": 23651,
+     "t": 788.3758
+    },
+    {
+     "frame_id": 33311,
+     "video_index": 23657,
+     "t": 788.5758
+    },
+    {
+     "frame_id": 33317,
+     "video_index": 23663,
+     "t": 788.7758
+    },
+    {
+     "frame_id": 33323,
+     "video_index": 23669,
+     "t": 788.9758
+    },
+    {
+     "frame_id": 33329,
+     "video_index": 23675,
+     "t": 789.1758
+    },
+    {
+     "frame_id": 33335,
+     "video_index": 23681,
+     "t": 789.3758
+    },
+    {
+     "frame_id": 33341,
+     "video_index": 23687,
+     "t": 789.5758
+    },
+    {
+     "frame_id": 33347,
+     "video_index": 23693,
+     "t": 789.7758
+    },
+    {
+     "frame_id": 33353,
+     "video_index": 23699,
+     "t": 789.9758
+    },
+    {
+     "frame_id": 33359,
+     "video_index": 23705,
+     "t": 790.1758
+    },
+    {
+     "frame_id": 33365,
+     "video_index": 23711,
+     "t": 790.3758
+    },
+    {
+     "frame_id": 33371,
+     "video_index": 23717,
+     "t": 790.5758
+    },
+    {
+     "frame_id": 33377,
+     "video_index": 23723,
+     "t": 790.7758
+    },
+    {
+     "frame_id": 33383,
+     "video_index": 23729,
+     "t": 790.9758
+    },
+    {
+     "frame_id": 33389,
+     "video_index": 23735,
+     "t": 791.1758
+    }
+   ]
+  },
+  {
+   "sequence": "crossing_00",
+   "segment": "crossing",
+   "start_s": 201.912,
+   "frames": [
+    {
+     "frame_id": 15712,
+     "video_index": 6058,
+     "t": 201.9352
+    },
+    {
+     "frame_id": 15718,
+     "video_index": 6064,
+     "t": 202.1353
+    },
+    {
+     "frame_id": 15724,
+     "video_index": 6070,
+     "t": 202.3353
+    },
+    {
+     "frame_id": 15730,
+     "video_index": 6076,
+     "t": 202.5353
+    },
+    {
+     "frame_id": 15736,
+     "video_index": 6082,
+     "t": 202.7353
+    },
+    {
+     "frame_id": 15742,
+     "video_index": 6088,
+     "t": 202.9353
+    },
+    {
+     "frame_id": 15748,
+     "video_index": 6094,
+     "t": 203.1353
+    },
+    {
+     "frame_id": 15754,
+     "video_index": 6100,
+     "t": 203.3353
+    },
+    {
+     "frame_id": 15760,
+     "video_index": 6106,
+     "t": 203.5353
+    },
+    {
+     "frame_id": 15766,
+     "video_index": 6112,
+     "t": 203.7353
+    },
+    {
+     "frame_id": 15772,
+     "video_index": 6118,
+     "t": 203.9353
+    },
+    {
+     "frame_id": 15778,
+     "video_index": 6124,
+     "t": 204.1353
+    },
+    {
+     "frame_id": 15784,
+     "video_index": 6130,
+     "t": 204.3353
+    },
+    {
+     "frame_id": 15790,
+     "video_index": 6136,
+     "t": 204.5353
+    },
+    {
+     "frame_id": 15796,
+     "video_index": 6142,
+     "t": 204.7353
+    }
+   ]
+  },
+  {
+   "sequence": "crossing_01",
+   "segment": "crossing",
+   "start_s": 465.598,
+   "frames": [
+    {
+     "frame_id": 23622,
+     "video_index": 13968,
+     "t": 465.605
+    },
+    {
+     "frame_id": 23628,
+     "video_index": 13974,
+     "t": 465.8051
+    },
+    {
+     "frame_id": 23634,
+     "video_index": 13980,
+     "t": 466.0051
+    },
+    {
+     "frame_id": 23640,
+     "video_index": 13986,
+     "t": 466.2051
+    },
+    {
+     "frame_id": 23646,
+     "video_index": 13992,
+     "t": 466.4051
+    },
+    {
+     "frame_id": 23652,
+     "video_index": 13998,
+     "t": 466.6051
+    },
+    {
+     "frame_id": 23658,
+     "video_index": 14004,
+     "t": 466.8051
+    },
+    {
+     "frame_id": 23664,
+     "video_index": 14010,
+     "t": 467.0051
+    },
+    {
+     "frame_id": 23670,
+     "video_index": 14016,
+     "t": 467.2051
+    },
+    {
+     "frame_id": 23676,
+     "video_index": 14022,
+     "t": 467.4051
+    },
+    {
+     "frame_id": 23682,
+     "video_index": 14028,
+     "t": 467.6051
+    },
+    {
+     "frame_id": 23688,
+     "video_index": 14034,
+     "t": 467.8051
+    },
+    {
+     "frame_id": 23694,
+     "video_index": 14040,
+     "t": 468.0051
+    },
+    {
+     "frame_id": 23700,
+     "video_index": 14046,
+     "t": 468.2051
+    },
+    {
+     "frame_id": 23706,
+     "video_index": 14052,
+     "t": 468.4051
+    }
+   ]
+  },
+  {
+   "sequence": "crossing_02",
+   "segment": "crossing",
+   "start_s": 478.123,
+   "frames": [
+    {
+     "frame_id": 23998,
+     "video_index": 14344,
+     "t": 478.1385
+    },
+    {
+     "frame_id": 24004,
+     "video_index": 14350,
+     "t": 478.3385
+    },
+    {
+     "frame_id": 24010,
+     "video_index": 14356,
+     "t": 478.5385
+    },
+    {
+     "frame_id": 24016,
+     "video_index": 14362,
+     "t": 478.7385
+    },
+    {
+     "frame_id": 24022,
+     "video_index": 14368,
+     "t": 478.9385
+    },
+    {
+     "frame_id": 24028,
+     "video_index": 14374,
+     "t": 479.1386
+    },
+    {
+     "frame_id": 24034,
+     "video_index": 14380,
+     "t": 479.3386
+    },
+    {
+     "frame_id": 24040,
+     "video_index": 14386,
+     "t": 479.5386
+    },
+    {
+     "frame_id": 24046,
+     "video_index": 14392,
+     "t": 479.7386
+    },
+    {
+     "frame_id": 24052,
+     "video_index": 14398,
+     "t": 479.9386
+    },
+    {
+     "frame_id": 24058,
+     "video_index": 14404,
+     "t": 480.1386
+    },
+    {
+     "frame_id": 24064,
+     "video_index": 14410,
+     "t": 480.3386
+    },
+    {
+     "frame_id": 24070,
+     "video_index": 14416,
+     "t": 480.5386
+    },
+    {
+     "frame_id": 24076,
+     "video_index": 14422,
+     "t": 480.7386
+    },
+    {
+     "frame_id": 24082,
+     "video_index": 14428,
+     "t": 480.9386
+    }
+   ]
+  },
+  {
+   "sequence": "crossing_03",
+   "segment": "crossing",
+   "start_s": 485.2,
+   "frames": [
+    {
+     "frame_id": 24210,
+     "video_index": 14556,
+     "t": 485.2053
+    },
+    {
+     "frame_id": 24216,
+     "video_index": 14562,
+     "t": 485.4053
+    },
+    {
+     "frame_id": 24222,
+     "video_index": 14568,
+     "t": 485.6053
+    },
+    {
+     "frame_id": 24228,
+     "video_index": 14574,
+     "t": 485.8053
+    },
+    {
+     "frame_id": 24234,
+     "video_index": 14580,
+     "t": 486.0053
+    },
+    {
+     "frame_id": 24240,
+     "video_index": 14586,
+     "t": 486.2053
+    },
+    {
+     "frame_id": 24246,
+     "video_index": 14592,
+     "t": 486.4053
+    },
+    {
+     "frame_id": 24252,
+     "video_index": 14598,
+     "t": 486.6053
+    },
+    {
+     "frame_id": 24258,
+     "video_index": 14604,
+     "t": 486.8053
+    },
+    {
+     "frame_id": 24264,
+     "video_index": 14610,
+     "t": 487.0053
+    },
+    {
+     "frame_id": 24270,
+     "video_index": 14616,
+     "t": 487.2053
+    },
+    {
+     "frame_id": 24276,
+     "video_index": 14622,
+     "t": 487.4053
+    },
+    {
+     "frame_id": 24282,
+     "video_index": 14628,
+     "t": 487.6053
+    },
+    {
+     "frame_id": 24288,
+     "video_index": 14634,
+     "t": 487.8053
+    },
+    {
+     "frame_id": 24294,
+     "video_index": 14640,
+     "t": 488.0053
+    }
+   ]
+  },
+  {
+   "sequence": "crossing_04",
+   "segment": "crossing",
+   "start_s": 499.434,
+   "frames": [
+    {
+     "frame_id": 24637,
+     "video_index": 14983,
+     "t": 499.4388
+    },
+    {
+     "frame_id": 24643,
+     "video_index": 14989,
+     "t": 499.6388
+    },
+    {
+     "frame_id": 24649,
+     "video_index": 14995,
+     "t": 499.8388
+    },
+    {
+     "frame_id": 24655,
+     "video_index": 15001,
+     "t": 500.0388
+    },
+    {
+     "frame_id": 24661,
+     "video_index": 15007,
+     "t": 500.2388
+    },
+    {
+     "frame_id": 24667,
+     "video_index": 15013,
+     "t": 500.4388
+    },
+    {
+     "frame_id": 24673,
+     "video_index": 15019,
+     "t": 500.6388
+    },
+    {
+     "frame_id": 24679,
+     "video_index": 15025,
+     "t": 500.8388
+    },
+    {
+     "frame_id": 24685,
+     "video_index": 15031,
+     "t": 501.0388
+    },
+    {
+     "frame_id": 24691,
+     "video_index": 15037,
+     "t": 501.2388
+    },
+    {
+     "frame_id": 24697,
+     "video_index": 15043,
+     "t": 501.4388
+    },
+    {
+     "frame_id": 24703,
+     "video_index": 15049,
+     "t": 501.6388
+    },
+    {
+     "frame_id": 24709,
+     "video_index": 15055,
+     "t": 501.8388
+    },
+    {
+     "frame_id": 24715,
+     "video_index": 15061,
+     "t": 502.0388
+    },
+    {
+     "frame_id": 24721,
+     "video_index": 15067,
+     "t": 502.2388
+    }
+   ]
+  },
+  {
+   "sequence": "crossing_05",
+   "segment": "crossing",
+   "start_s": 718.009,
+   "frames": [
+    {
+     "frame_id": 31195,
+     "video_index": 21541,
+     "t": 718.0416
+    },
+    {
+     "frame_id": 31201,
+     "video_index": 21547,
+     "t": 718.2416
+    },
+    {
+     "frame_id": 31207,
+     "video_index": 21553,
+     "t": 718.4416
+    },
+    {
+     "frame_id": 31213,
+     "video_index": 21559,
+     "t": 718.6416
+    },
+    {
+     "frame_id": 31219,
+     "video_index": 21565,
+     "t": 718.8416
+    },
+    {
+     "frame_id": 31225,
+     "video_index": 21571,
+     "t": 719.0416
+    },
+    {
+     "frame_id": 31231,
+     "video_index": 21577,
+     "t": 719.2416
+    },
+    {
+     "frame_id": 31237,
+     "video_index": 21583,
+     "t": 719.4416
+    },
+    {
+     "frame_id": 31243,
+     "video_index": 21589,
+     "t": 719.6416
+    },
+    {
+     "frame_id": 31249,
+     "video_index": 21595,
+     "t": 719.8416
+    },
+    {
+     "frame_id": 31255,
+     "video_index": 21601,
+     "t": 720.0416
+    },
+    {
+     "frame_id": 31261,
+     "video_index": 21607,
+     "t": 720.2416
+    },
+    {
+     "frame_id": 31267,
+     "video_index": 21613,
+     "t": 720.4416
+    },
+    {
+     "frame_id": 31273,
+     "video_index": 21619,
+     "t": 720.6416
+    },
+    {
+     "frame_id": 31279,
+     "video_index": 21625,
+     "t": 720.8416
+    }
+   ]
+  },
+  {
+   "sequence": "indoor_00",
+   "segment": "indoor",
+   "start_s": 572.383,
+   "frames": [
+    {
+     "frame_id": 26826,
+     "video_index": 17172,
+     "t": 572.4064
+    },
+    {
+     "frame_id": 26832,
+     "video_index": 17178,
+     "t": 572.6064
+    },
+    {
+     "frame_id": 26838,
+     "video_index": 17184,
+     "t": 572.8064
+    },
+    {
+     "frame_id": 26844,
+     "video_index": 17190,
+     "t": 573.0064
+    },
+    {
+     "frame_id": 26850,
+     "video_index": 17196,
+     "t": 573.2064
+    },
+    {
+     "frame_id": 26856,
+     "video_index": 17202,
+     "t": 573.4064
+    },
+    {
+     "frame_id": 26862,
+     "video_index": 17208,
+     "t": 573.6064
+    },
+    {
+     "frame_id": 26868,
+     "video_index": 17214,
+     "t": 573.8064
+    },
+    {
+     "frame_id": 26874,
+     "video_index": 17220,
+     "t": 574.0064
+    },
+    {
+     "frame_id": 26880,
+     "video_index": 17226,
+     "t": 574.2064
+    },
+    {
+     "frame_id": 26886,
+     "video_index": 17232,
+     "t": 574.4064
+    },
+    {
+     "frame_id": 26892,
+     "video_index": 17238,
+     "t": 574.6064
+    },
+    {
+     "frame_id": 26898,
+     "video_index": 17244,
+     "t": 574.8064
+    },
+    {
+     "frame_id": 26904,
+     "video_index": 17250,
+     "t": 575.0064
+    },
+    {
+     "frame_id": 26910,
+     "video_index": 17256,
+     "t": 575.2064
+    }
+   ]
+  },
+  {
+   "sequence": "indoor_01",
+   "segment": "indoor",
+   "start_s": 607.486,
+   "frames": [
+    {
+     "frame_id": 27879,
+     "video_index": 18225,
+     "t": 607.5068
+    },
+    {
+     "frame_id": 27885,
+     "video_index": 18231,
+     "t": 607.7068
+    },
+    {
+     "frame_id": 27891,
+     "video_index": 18237,
+     "t": 607.9069
+    },
+    {
+     "frame_id": 27897,
+     "video_index": 18243,
+     "t": 608.1069
+    },
+    {
+     "frame_id": 27903,
+     "video_index": 18249,
+     "t": 608.3069
+    },
+    {
+     "frame_id": 27909,
+     "video_index": 18255,
+     "t": 608.5069
+    },
+    {
+     "frame_id": 27915,
+     "video_index": 18261,
+     "t": 608.7069
+    },
+    {
+     "frame_id": 27921,
+     "video_index": 18267,
+     "t": 608.9069
+    },
+    {
+     "frame_id": 27927,
+     "video_index": 18273,
+     "t": 609.1069
+    },
+    {
+     "frame_id": 27933,
+     "video_index": 18279,
+     "t": 609.3069
+    },
+    {
+     "frame_id": 27939,
+     "video_index": 18285,
+     "t": 609.5069
+    },
+    {
+     "frame_id": 27945,
+     "video_index": 18291,
+     "t": 609.7069
+    },
+    {
+     "frame_id": 27951,
+     "video_index": 18297,
+     "t": 609.9069
+    },
+    {
+     "frame_id": 27957,
+     "video_index": 18303,
+     "t": 610.1069
+    },
+    {
+     "frame_id": 27963,
+     "video_index": 18309,
+     "t": 610.3069
+    }
+   ]
+  },
+  {
+   "sequence": "indoor_02",
+   "segment": "indoor",
+   "start_s": 617.865,
+   "frames": [
+    {
+     "frame_id": 28190,
+     "video_index": 18536,
+     "t": 617.8736
+    },
+    {
+     "frame_id": 28196,
+     "video_index": 18542,
+     "t": 618.0736
+    },
+    {
+     "frame_id": 28202,
+     "video_index": 18548,
+     "t": 618.2736
+    },
+    {
+     "frame_id": 28208,
+     "video_index": 18554,
+     "t": 618.4737
+    },
+    {
+     "frame_id": 28214,
+     "video_index": 18560,
+     "t": 618.6737
+    },
+    {
+     "frame_id": 28220,
+     "video_index": 18566,
+     "t": 618.8737
+    },
+    {
+     "frame_id": 28226,
+     "video_index": 18572,
+     "t": 619.0737
+    },
+    {
+     "frame_id": 28232,
+     "video_index": 18578,
+     "t": 619.2737
+    },
+    {
+     "frame_id": 28238,
+     "video_index": 18584,
+     "t": 619.4737
+    },
+    {
+     "frame_id": 28244,
+     "video_index": 18590,
+     "t": 619.6737
+    },
+    {
+     "frame_id": 28250,
+     "video_index": 18596,
+     "t": 619.8737
+    },
+    {
+     "frame_id": 28256,
+     "video_index": 18602,
+     "t": 620.0737
+    },
+    {
+     "frame_id": 28262,
+     "video_index": 18608,
+     "t": 620.2737
+    },
+    {
+     "frame_id": 28268,
+     "video_index": 18614,
+     "t": 620.4737
+    },
+    {
+     "frame_id": 28274,
+     "video_index": 18620,
+     "t": 620.6737
+    }
+   ]
+  },
+  {
+   "sequence": "indoor_03",
+   "segment": "indoor",
+   "start_s": 652.09,
+   "frames": [
+    {
+     "frame_id": 29217,
+     "video_index": 19563,
+     "t": 652.1074
+    },
+    {
+     "frame_id": 29223,
+     "video_index": 19569,
+     "t": 652.3074
+    },
+    {
+     "frame_id": 29229,
+     "video_index": 19575,
+     "t": 652.5074
+    },
+    {
+     "frame_id": 29235,
+     "video_index": 19581,
+     "t": 652.7074
+    },
+    {
+     "frame_id": 29241,
+     "video_index": 19587,
+     "t": 652.9074
+    },
+    {
+     "frame_id": 29247,
+     "video_index": 19593,
+     "t": 653.1074
+    },
+    {
+     "frame_id": 29253,
+     "video_index": 19599,
+     "t": 653.3074
+    },
+    {
+     "frame_id": 29259,
+     "video_index": 19605,
+     "t": 653.5074
+    },
+    {
+     "frame_id": 29265,
+     "video_index": 19611,
+     "t": 653.7074
+    },
+    {
+     "frame_id": 29271,
+     "video_index": 19617,
+     "t": 653.9074
+    },
+    {
+     "frame_id": 29277,
+     "video_index": 19623,
+     "t": 654.1074
+    },
+    {
+     "frame_id": 29283,
+     "video_index": 19629,
+     "t": 654.3074
+    },
+    {
+     "frame_id": 29289,
+     "video_index": 19635,
+     "t": 654.5074
+    },
+    {
+     "frame_id": 29295,
+     "video_index": 19641,
+     "t": 654.7074
+    },
+    {
+     "frame_id": 29301,
+     "video_index": 19647,
+     "t": 654.9075
+    }
+   ]
+  },
+  {
+   "sequence": "indoor_04",
+   "segment": "indoor",
+   "start_s": 669.008,
+   "frames": [
+    {
+     "frame_id": 29725,
+     "video_index": 20071,
+     "t": 669.041
+    },
+    {
+     "frame_id": 29731,
+     "video_index": 20077,
+     "t": 669.241
+    },
+    {
+     "frame_id": 29737,
+     "video_index": 20083,
+     "t": 669.441
+    },
+    {
+     "frame_id": 29743,
+     "video_index": 20089,
+     "t": 669.641
+    },
+    {
+     "frame_id": 29749,
+     "video_index": 20095,
+     "t": 669.841
+    },
+    {
+     "frame_id": 29755,
+     "video_index": 20101,
+     "t": 670.041
+    },
+    {
+     "frame_id": 29761,
+     "video_index": 20107,
+     "t": 670.241
+    },
+    {
+     "frame_id": 29767,
+     "video_index": 20113,
+     "t": 670.441
+    },
+    {
+     "frame_id": 29773,
+     "video_index": 20119,
+     "t": 670.641
+    },
+    {
+     "frame_id": 29779,
+     "video_index": 20125,
+     "t": 670.841
+    },
+    {
+     "frame_id": 29785,
+     "video_index": 20131,
+     "t": 671.041
+    },
+    {
+     "frame_id": 29791,
+     "video_index": 20137,
+     "t": 671.241
+    },
+    {
+     "frame_id": 29797,
+     "video_index": 20143,
+     "t": 671.441
+    },
+    {
+     "frame_id": 29803,
+     "video_index": 20149,
+     "t": 671.641
+    },
+    {
+     "frame_id": 29809,
+     "video_index": 20155,
+     "t": 671.841
+    }
+   ]
+  },
+  {
+   "sequence": "indoor_05",
+   "segment": "indoor",
+   "start_s": 841.84,
+   "frames": [
+    {
+     "frame_id": 34909,
+     "video_index": 25255,
+     "t": 841.8431
+    },
+    {
+     "frame_id": 34915,
+     "video_index": 25261,
+     "t": 842.0431
+    },
+    {
+     "frame_id": 34921,
+     "video_index": 25267,
+     "t": 842.2431
+    },
+    {
+     "frame_id": 34927,
+     "video_index": 25273,
+     "t": 842.4431
+    },
+    {
+     "frame_id": 34933,
+     "video_index": 25279,
+     "t": 842.6431
+    },
+    {
+     "frame_id": 34939,
+     "video_index": 25285,
+     "t": 842.8431
+    },
+    {
+     "frame_id": 34945,
+     "video_index": 25291,
+     "t": 843.0431
+    },
+    {
+     "frame_id": 34951,
+     "video_index": 25297,
+     "t": 843.2431
+    },
+    {
+     "frame_id": 34957,
+     "video_index": 25303,
+     "t": 843.4431
+    },
+    {
+     "frame_id": 34963,
+     "video_index": 25309,
+     "t": 843.6431
+    },
+    {
+     "frame_id": 34969,
+     "video_index": 25315,
+     "t": 843.8431
+    },
+    {
+     "frame_id": 34975,
+     "video_index": 25321,
+     "t": 844.0431
+    },
+    {
+     "frame_id": 34981,
+     "video_index": 25327,
+     "t": 844.2432
+    },
+    {
+     "frame_id": 34987,
+     "video_index": 25333,
+     "t": 844.4432
+    },
+    {
+     "frame_id": 34993,
+     "video_index": 25339,
+     "t": 844.6432
+    }
+   ]
+  },
+  {
+   "sequence": "parking_lot_00",
+   "segment": "parking_lot",
+   "start_s": 10.047,
+   "frames": [
+    {
+     "frame_id": 9956,
+     "video_index": 302,
+     "t": 10.0667
+    },
+    {
+     "frame_id": 9962,
+     "video_index": 308,
+     "t": 10.2667
+    },
+    {
+     "frame_id": 9968,
+     "video_index": 314,
+     "t": 10.4667
+    },
+    {
+     "frame_id": 9974,
+     "video_index": 320,
+     "t": 10.6667
+    },
+    {
+     "frame_id": 9980,
+     "video_index": 326,
+     "t": 10.8667
+    },
+    {
+     "frame_id": 9986,
+     "video_index": 332,
+     "t": 11.0668
+    },
+    {
+     "frame_id": 9992,
+     "video_index": 338,
+     "t": 11.2668
+    },
+    {
+     "frame_id": 9998,
+     "video_index": 344,
+     "t": 11.4668
+    },
+    {
+     "frame_id": 10004,
+     "video_index": 350,
+     "t": 11.6668
+    },
+    {
+     "frame_id": 10010,
+     "video_index": 356,
+     "t": 11.8668
+    },
+    {
+     "frame_id": 10016,
+     "video_index": 362,
+     "t": 12.0668
+    },
+    {
+     "frame_id": 10022,
+     "video_index": 368,
+     "t": 12.2668
+    },
+    {
+     "frame_id": 10028,
+     "video_index": 374,
+     "t": 12.4668
+    },
+    {
+     "frame_id": 10034,
+     "video_index": 380,
+     "t": 12.6668
+    },
+    {
+     "frame_id": 10040,
+     "video_index": 386,
+     "t": 12.8668
+    }
+   ]
+  },
+  {
+   "sequence": "parking_lot_01",
+   "segment": "parking_lot",
+   "start_s": 21.76,
+   "frames": [
+    {
+     "frame_id": 10307,
+     "video_index": 653,
+     "t": 21.7668
+    },
+    {
+     "frame_id": 10313,
+     "video_index": 659,
+     "t": 21.9668
+    },
+    {
+     "frame_id": 10319,
+     "video_index": 665,
+     "t": 22.1668
+    },
+    {
+     "frame_id": 10325,
+     "video_index": 671,
+     "t": 22.3668
+    },
+    {
+     "frame_id": 10331,
+     "video_index": 677,
+     "t": 22.5668
+    },
+    {
+     "frame_id": 10337,
+     "video_index": 683,
+     "t": 22.7668
+    },
+    {
+     "frame_id": 10343,
+     "video_index": 689,
+     "t": 22.9668
+    },
+    {
+     "frame_id": 10349,
+     "video_index": 695,
+     "t": 23.1668
+    },
+    {
+     "frame_id": 10355,
+     "video_index": 701,
+     "t": 23.3668
+    },
+    {
+     "frame_id": 10361,
+     "video_index": 707,
+     "t": 23.5668
+    },
+    {
+     "frame_id": 10367,
+     "video_index": 713,
+     "t": 23.7668
+    },
+    {
+     "frame_id": 10373,
+     "video_index": 719,
+     "t": 23.9669
+    },
+    {
+     "frame_id": 10379,
+     "video_index": 725,
+     "t": 24.1669
+    },
+    {
+     "frame_id": 10385,
+     "video_index": 731,
+     "t": 24.3669
+    },
+    {
+     "frame_id": 10391,
+     "video_index": 737,
+     "t": 24.5669
+    }
+   ]
+  },
+  {
+   "sequence": "stairs_00",
+   "segment": "stairs",
+   "start_s": 325.503,
+   "frames": [
+    {
+     "frame_id": 19419,
+     "video_index": 9765,
+     "t": 325.5033
+    },
+    {
+     "frame_id": 19425,
+     "video_index": 9771,
+     "t": 325.7033
+    },
+    {
+     "frame_id": 19431,
+     "video_index": 9777,
+     "t": 325.9033
+    },
+    {
+     "frame_id": 19437,
+     "video_index": 9783,
+     "t": 326.1033
+    },
+    {
+     "frame_id": 19443,
+     "video_index": 9789,
+     "t": 326.3033
+    },
+    {
+     "frame_id": 19449,
+     "video_index": 9795,
+     "t": 326.5033
+    },
+    {
+     "frame_id": 19455,
+     "video_index": 9801,
+     "t": 326.7033
+    },
+    {
+     "frame_id": 19461,
+     "video_index": 9807,
+     "t": 326.9033
+    },
+    {
+     "frame_id": 19467,
+     "video_index": 9813,
+     "t": 327.1033
+    },
+    {
+     "frame_id": 19473,
+     "video_index": 9819,
+     "t": 327.3033
+    },
+    {
+     "frame_id": 19479,
+     "video_index": 9825,
+     "t": 327.5033
+    },
+    {
+     "frame_id": 19485,
+     "video_index": 9831,
+     "t": 327.7033
+    },
+    {
+     "frame_id": 19491,
+     "video_index": 9837,
+     "t": 327.9033
+    },
+    {
+     "frame_id": 19497,
+     "video_index": 9843,
+     "t": 328.1033
+    },
+    {
+     "frame_id": 19503,
+     "video_index": 9849,
+     "t": 328.3033
+    }
+   ]
+  },
+  {
+   "sequence": "stairs_01",
+   "segment": "stairs",
+   "start_s": 331.979,
+   "frames": [
+    {
+     "frame_id": 19614,
+     "video_index": 9960,
+     "t": 332.0034
+    },
+    {
+     "frame_id": 19620,
+     "video_index": 9966,
+     "t": 332.2034
+    },
+    {
+     "frame_id": 19626,
+     "video_index": 9972,
+     "t": 332.4034
+    },
+    {
+     "frame_id": 19632,
+     "video_index": 9978,
+     "t": 332.6034
+    },
+    {
+     "frame_id": 19638,
+     "video_index": 9984,
+     "t": 332.8034
+    },
+    {
+     "frame_id": 19644,
+     "video_index": 9990,
+     "t": 333.0034
+    },
+    {
+     "frame_id": 19650,
+     "video_index": 9996,
+     "t": 333.2034
+    },
+    {
+     "frame_id": 19656,
+     "video_index": 10002,
+     "t": 333.4034
+    },
+    {
+     "frame_id": 19662,
+     "video_index": 10008,
+     "t": 333.6034
+    },
+    {
+     "frame_id": 19668,
+     "video_index": 10014,
+     "t": 333.8034
+    },
+    {
+     "frame_id": 19674,
+     "video_index": 10020,
+     "t": 334.0034
+    },
+    {
+     "frame_id": 19680,
+     "video_index": 10026,
+     "t": 334.2034
+    },
+    {
+     "frame_id": 19686,
+     "video_index": 10032,
+     "t": 334.4034
+    },
+    {
+     "frame_id": 19692,
+     "video_index": 10038,
+     "t": 334.6034
+    },
+    {
+     "frame_id": 19698,
+     "video_index": 10044,
+     "t": 334.8034
+    }
+   ]
+  }
+ ]
+}

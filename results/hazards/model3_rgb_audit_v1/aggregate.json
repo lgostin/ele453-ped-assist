@@ -1,0 +1,281 @@
+{
+ "day": {
+  "subset_sequences_reviewed": 15,
+  "subset_frames_viewed": 73,
+  "3a_totals": {
+   "correct": 337,
+   "fp": 10,
+   "wrong_class": 2,
+   "duplicate": 14,
+   "poor_loc": 2,
+   "indeterminate": 43
+  },
+  "3a_per_class": {
+   "correct": {
+    "pole": 69,
+    "person": 127,
+    "fire_hydrant": 4,
+    "vehicle": 99,
+    "tree": 37,
+    "trash_bin": 1
+   },
+   "fp": {
+    "person": 2,
+    "trash_bin": 4,
+    "tree": 2,
+    "dog": 1,
+    "pole": 1
+   },
+   "wrong_class": {
+    "fire_hydrant->person": 2
+   },
+   "duplicate": {
+    "pole": 5,
+    "vehicle": 5,
+    "person": 1,
+    "tree": 3
+   },
+   "indeterminate": {
+    "pole": 7,
+    "vehicle": 8,
+    "person": 17,
+    "two_wheeler": 4,
+    "fire_hydrant": 3,
+    "cone_barrel": 1,
+    "trash_bin": 1,
+    "bollard": 2
+   }
+  },
+  "3a_misses_frames_by_class": {
+   "stairs": 10,
+   "pole": 3,
+   "tree": 2,
+   "person": 1,
+   "trash_bin": 7,
+   "bollard": 3
+  },
+  "3a_in_path_miss_frames": 9,
+  "3b_subset_boxes": 11,
+  "3b_subset_verdicts": {
+   "fp": 9,
+   "duplicate": 2
+  },
+  "3b_all_judged_boxes": 15,
+  "3b_all_verdicts": {
+   "fp": 12,
+   "duplicate": 2,
+   "indeterminate": 1
+  },
+  "3b_conf_by_verdict": {
+   "duplicate": [
+    0.28,
+    0.32
+   ],
+   "fp": [
+    0.31,
+    0.31,
+    0.32,
+    0.33,
+    0.33,
+    0.35,
+    0.37,
+    0.37,
+    0.41,
+    0.45,
+    0.75,
+    0.78
+   ],
+   "indeterminate": [
+    0.62
+   ]
+  },
+  "3b_episodes": 223,
+  "3b_episode_frames_median_p90_max": [
+   2.0,
+   14.800000000000011,
+   91
+  ],
+  "eligibility_events_by_class": {
+   "reference": {
+    "vehicle": 96,
+    "surface_damage": 74,
+    "pole": 69,
+    "person": 137,
+    "trash_bin": 23,
+    "dog": 7,
+    "tree": 23,
+    "stairs": 2,
+    "cone_barrel": 5,
+    "fire_hydrant": 5,
+    "two_wheeler": 13,
+    "bollard": 1,
+    "barrier": 1
+   },
+   "rate_15_5": {
+    "vehicle": 88,
+    "pole": 59,
+    "person": 127,
+    "trash_bin": 24,
+    "dog": 5,
+    "tree": 16,
+    "fire_hydrant": 4,
+    "surface_damage": 6,
+    "cone_barrel": 2,
+    "two_wheeler": 6,
+    "bollard": 1,
+    "barrier": 1
+   }
+  },
+  "mobile_keeps_every_frame_events": {
+   "reference_events": 456,
+   "variant_events": 339,
+   "matched_share": 0.6469,
+   "matched_delay_mean_s": 0.23,
+   "matched_delay_p90_s": 0.953
+  },
+  "stale_eligible": {
+   "reference": 0,
+   "rate_15_5": 0
+  }
+ },
+ "night": {
+  "subset_sequences_reviewed": 12,
+  "subset_frames_viewed": 62,
+  "3a_totals": {
+   "correct": 139,
+   "fp": 13,
+   "wrong_class": 5,
+   "duplicate": 3,
+   "poor_loc": 0,
+   "indeterminate": 18
+  },
+  "3a_per_class": {
+   "correct": {
+    "vehicle": 51,
+    "pole": 41,
+    "stairs": 2,
+    "person": 44,
+    "tree": 1
+   },
+   "fp": {
+    "dog": 7,
+    "person": 1,
+    "cone_barrel": 2,
+    "trash_bin": 1,
+    "pole": 2
+   },
+   "wrong_class": {
+    "trash_bin->vehicle": 1,
+    "vehicle->cone_barrel": 1,
+    "vehicle->barrier": 3
+   },
+   "duplicate": {
+    "two_wheeler": 1,
+    "pole": 1,
+    "vehicle": 1
+   },
+   "indeterminate": {
+    "vehicle": 2,
+    "two_wheeler": 1,
+    "pole": 7,
+    "fire_hydrant": 2,
+    "bollard": 6
+   }
+  },
+  "3a_misses_frames_by_class": {
+   "barrier": 7,
+   "vehicle": 5,
+   "stairs": 22,
+   "cone_barrel": 5,
+   "pole": 1
+  },
+  "3a_in_path_miss_frames": 14,
+  "3b_subset_boxes": 15,
+  "3b_subset_verdicts": {
+   "poor_loc": 3,
+   "fp": 10,
+   "indeterminate": 2
+  },
+  "3b_all_judged_boxes": 20,
+  "3b_all_verdicts": {
+   "poor_loc": 5,
+   "fp": 13,
+   "indeterminate": 2
+  },
+  "3b_conf_by_verdict": {
+   "poor_loc": [
+    0.26,
+    0.47,
+    0.55,
+    0.56,
+    0.76
+   ],
+   "fp": [
+    0.25,
+    0.26,
+    0.26,
+    0.3,
+    0.37,
+    0.42,
+    0.53,
+    0.54,
+    0.56,
+    0.56,
+    0.68,
+    0.71,
+    0.82
+   ],
+   "indeterminate": [
+    0.31,
+    0.64
+   ]
+  },
+  "3b_episodes": 182,
+  "3b_episode_frames_median_p90_max": [
+   2.0,
+   21.700000000000017,
+   121
+  ],
+  "eligibility_events_by_class": {
+   "reference": {
+    "trash_bin": 22,
+    "pole": 34,
+    "dog": 25,
+    "surface_damage": 56,
+    "person": 46,
+    "vehicle": 55,
+    "cone_barrel": 8,
+    "two_wheeler": 4,
+    "stairs": 8,
+    "bollard": 1,
+    "fire_hydrant": 2,
+    "tree": 11
+   },
+   "rate_15_5": {
+    "trash_bin": 18,
+    "pole": 29,
+    "person": 40,
+    "vehicle": 48,
+    "cone_barrel": 3,
+    "surface_damage": 15,
+    "stairs": 7,
+    "bollard": 1,
+    "fire_hydrant": 2,
+    "tree": 11,
+    "dog": 14,
+    "two_wheeler": 1
+   }
+  },
+  "mobile_keeps_every_frame_events": {
+   "reference_events": 272,
+   "variant_events": 189,
+   "matched_share": 0.6324,
+   "matched_delay_mean_s": 0.275,
+   "matched_delay_p90_s": 1.027
+  },
+  "stale_eligible": {
+   "reference": 0,
+   "rate_15_5": 0
+  }
+ }
+}

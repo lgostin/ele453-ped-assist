@@ -1,0 +1,1344 @@
+{
+  "detections": {
+    "outdoor": {
+      "frames": 20580,
+      "per_frame": {
+        "barrier": [
+          0.005,
+          0.002
+        ],
+        "bollard": [
+          0.009,
+          0.005
+        ],
+        "cone_barrel": [
+          0.021,
+          0.013
+        ],
+        "dog": [
+          0.012,
+          0.008
+        ],
+        "fire_hydrant": [
+          0.081,
+          0.069
+        ],
+        "person": [
+          1.565,
+          1.37
+        ],
+        "pole": [
+          2.005,
+          1.676
+        ],
+        "stairs": [
+          0.003,
+          0.002
+        ],
+        "surface_damage": [
+          0.063,
+          0.039
+        ],
+        "trash_bin": [
+          0.05,
+          0.036
+        ],
+        "tree": [
+          1.305,
+          0.982
+        ],
+        "two_wheeler": [
+          0.065,
+          0.041
+        ],
+        "vehicle": [
+          1.97,
+          1.683
+        ]
+      },
+      "frames_with_3b": 0.0599
+    },
+    "indoor": {
+      "frames": 4880,
+      "per_frame": {
+        "barrier": [
+          0.0,
+          0.0
+        ],
+        "bollard": [
+          0.032,
+          0.019
+        ],
+        "cone_barrel": [
+          0.007,
+          0.003
+        ],
+        "dog": [
+          0.002,
+          0.002
+        ],
+        "person": [
+          1.596,
+          1.457
+        ],
+        "pole": [
+          0.085,
+          0.052
+        ],
+        "stairs": [
+          0.002,
+          0.001
+        ],
+        "surface_damage": [
+          0.008,
+          0.004
+        ],
+        "trash_bin": [
+          0.103,
+          0.073
+        ],
+        "tree": [
+          0.006,
+          0.004
+        ],
+        "two_wheeler": [
+          0.038,
+          0.025
+        ],
+        "vehicle": [
+          0.005,
+          0.003
+        ]
+      },
+      "frames_with_3b": 0.0078
+    },
+    "3a_gpu_ms": {
+      "pre_inf_post_mean": [
+        1.588,
+        4.451,
+        1.042
+      ],
+      "total_mean": 7.081,
+      "total_p95": 9.381
+    },
+    "3b_gpu_ms": {
+      "pre_inf_post_mean": [
+        0.99,
+        4.078,
+        0.773
+      ],
+      "total_mean": 5.841,
+      "total_p95": 7.83
+    }
+  },
+  "3b_every3": {
+    "indoor": {
+      "minutes": 2.71,
+      "hazards_per_frame": 3.0793,
+      "status_share": {
+        "observed": 0.5334,
+        "persisted": 0.1605,
+        "predicted": 0.3061
+      },
+      "path_share": {
+        "in": 0.3003,
+        "out": 0.4916,
+        "uncertain": 0.208
+      },
+      "walking_state_share": {
+        "stationary": 0.0156,
+        "walking": 0.9844
+      },
+      "confirmed_tracks_per_min": 57.2,
+      "track_life_median_s": 2.07,
+      "track_life_p90_s": 8.01,
+      "short_track_share": 0.0194,
+      "breaks_per_min": 4.06,
+      "duplicates_per_frame": 0.1195,
+      "expired_per_min": 54.2,
+      "eligible_events_per_min": 22.13,
+      "eligible_after_cooldown_per_min": 11.8,
+      "eligible_repeats": 3,
+      "eligible_stale": 0,
+      "confirm_delay_s_median_p90": [
+        0.067,
+        0.1
+      ],
+      "eligible_delay_s_median_p90": [
+        0.267,
+        2.0
+      ],
+      "component_ms_mean": 1.1005
+    },
+    "outdoor": {
+      "minutes": 11.43,
+      "hazards_per_frame": 10.157,
+      "status_share": {
+        "observed": 0.6032,
+        "persisted": 0.2095,
+        "predicted": 0.1873
+      },
+      "path_share": {
+        "in": 0.0827,
+        "out": 0.7441,
+        "uncertain": 0.1732
+      },
+      "walking_state_share": {
+        "assumed": 0.0397,
+        "stationary": 0.0219,
+        "unknown": 0.0178,
+        "walking": 0.9207
+      },
+      "confirmed_tracks_per_min": 148.6,
+      "track_life_median_s": 2.13,
+      "track_life_p90_s": 9.44,
+      "short_track_share": 0.0035,
+      "breaks_per_min": 18.02,
+      "duplicates_per_frame": 0.2491,
+      "expired_per_min": 148.9,
+      "eligible_events_per_min": 30.35,
+      "eligible_after_cooldown_per_min": 17.67,
+      "eligible_repeats": 9,
+      "eligible_stale": 0,
+      "confirm_delay_s_median_p90": [
+        0.067,
+        0.1
+      ],
+      "eligible_delay_s_median_p90": [
+        0.8,
+        5.6
+      ],
+      "component_ms_mean": 3.2894
+    }
+  },
+  "announce_0.25": {
+    "indoor": {
+      "minutes": 2.71,
+      "hazards_per_frame": 3.1088,
+      "status_share": {
+        "observed": 0.5292,
+        "persisted": 0.1676,
+        "predicted": 0.3032
+      },
+      "path_share": {
+        "in": 0.302,
+        "out": 0.4913,
+        "uncertain": 0.2067
+      },
+      "walking_state_share": {
+        "stationary": 0.0156,
+        "walking": 0.9844
+      },
+      "confirmed_tracks_per_min": 58.6,
+      "track_life_median_s": 2.03,
+      "track_life_p90_s": 7.89,
+      "short_track_share": 0.0189,
+      "breaks_per_min": 4.06,
+      "duplicates_per_frame": 0.1195,
+      "expired_per_min": 55.7,
+      "eligible_events_per_min": 23.61,
+      "eligible_after_cooldown_per_min": 12.54,
+      "eligible_repeats": 4,
+      "eligible_stale": 0,
+      "confirm_delay_s_median_p90": [
+        0.067,
+        0.1
+      ],
+      "eligible_delay_s_median_p90": [
+        0.133,
+        1.907
+      ],
+      "component_ms_mean": 1.096
+    },
+    "outdoor": {
+      "minutes": 11.43,
+      "hazards_per_frame": 10.2782,
+      "status_share": {
+        "observed": 0.5978,
+        "persisted": 0.2171,
+        "predicted": 0.1851
+      },
+      "path_share": {
+        "in": 0.0929,
+        "out": 0.7358,
+        "uncertain": 0.1713
+      },
+      "walking_state_share": {
+        "assumed": 0.0397,
+        "stationary": 0.0219,
+        "unknown": 0.0178,
+        "walking": 0.9207
+      },
+      "confirmed_tracks_per_min": 153.1,
+      "track_life_median_s": 2.1,
+      "track_life_p90_s": 9.07,
+      "short_track_share": 0.0034,
+      "breaks_per_min": 18.8,
+      "duplicates_per_frame": 0.2522,
+      "expired_per_min": 153.3,
+      "eligible_events_per_min": 37.08,
+      "eligible_after_cooldown_per_min": 21.34,
+      "eligible_repeats": 15,
+      "eligible_stale": 0,
+      "confirm_delay_s_median_p90": [
+        0.067,
+        0.1
+      ],
+      "eligible_delay_s_median_p90": [
+        0.4,
+        4.767
+      ],
+      "component_ms_mean": 3.3424
+    }
+  },
+  "floor_0.35": {
+    "indoor": {
+      "minutes": 2.71,
+      "hazards_per_frame": 2.6984,
+      "status_share": {
+        "observed": 0.5482,
+        "persisted": 0.1334,
+        "predicted": 0.3184
+      },
+      "path_share": {
+        "in": 0.3167,
+        "out": 0.4698,
+        "uncertain": 0.2135
+      },
+      "walking_state_share": {
+        "stationary": 0.0156,
+        "walking": 0.9844
+      },
+      "confirmed_tracks_per_min": 49.8,
+      "track_life_median_s": 2.03,
+      "track_life_p90_s": 7.69,
+      "short_track_share": 0.0074,
+      "breaks_per_min": 4.8,
+      "duplicates_per_frame": 0.1031,
+      "expired_per_min": 47.2,
+      "eligible_events_per_min": 22.87,
+      "eligible_after_cooldown_per_min": 12.54,
+      "eligible_repeats": 6,
+      "eligible_stale": 0,
+      "confirm_delay_s_median_p90": [
+        0.067,
+        0.1
+      ],
+      "eligible_delay_s_median_p90": [
+        0.267,
+        2.073
+      ],
+      "component_ms_mean": 0.9166
+    },
+    "outdoor": {
+      "minutes": 11.43,
+      "hazards_per_frame": 8.6631,
+      "status_share": {
+        "observed": 0.6144,
+        "persisted": 0.2069,
+        "predicted": 0.1787
+      },
+      "path_share": {
+        "in": 0.0886,
+        "out": 0.7383,
+        "uncertain": 0.1731
+      },
+      "walking_state_share": {
+        "assumed": 0.0397,
+        "stationary": 0.0219,
+        "unknown": 0.0178,
+        "walking": 0.9207
+      },
+      "confirmed_tracks_per_min": 123.2,
+      "track_life_median_s": 2.2,
+      "track_life_p90_s": 9.64,
+      "short_track_share": 0.0043,
+      "breaks_per_min": 13.82,
+      "duplicates_per_frame": 0.1849,
+      "expired_per_min": 123.5,
+      "eligible_events_per_min": 29.65,
+      "eligible_after_cooldown_per_min": 18.1,
+      "eligible_repeats": 9,
+      "eligible_stale": 0,
+      "confirm_delay_s_median_p90": [
+        0.067,
+        0.1
+      ],
+      "eligible_delay_s_median_p90": [
+        0.7,
+        5.397
+      ],
+      "component_ms_mean": 2.6813
+    }
+  },
+  "no_pre_merge": {
+    "indoor": {
+      "minutes": 2.71,
+      "hazards_per_frame": 3.2152,
+      "status_share": {
+        "observed": 0.5136,
+        "persisted": 0.1636,
+        "predicted": 0.3228
+      },
+      "path_share": {
+        "in": 0.2971,
+        "out": 0.502,
+        "uncertain": 0.2009
+      },
+      "walking_state_share": {
+        "stationary": 0.0156,
+        "walking": 0.9844
+      },
+      "confirmed_tracks_per_min": 67.5,
+      "track_life_median_s": 1.97,
+      "track_life_p90_s": 7.23,
+      "short_track_share": 0.0219,
+      "breaks_per_min": 6.27,
+      "duplicates_per_frame": 0.265,
+      "expired_per_min": 63.8,
+      "eligible_events_per_min": 25.08,
+      "eligible_after_cooldown_per_min": 13.28,
+      "eligible_repeats": 7,
+      "eligible_stale": 0,
+      "confirm_delay_s_median_p90": [
+        0.067,
+        0.133
+      ],
+      "eligible_delay_s_median_p90": [
+        0.3,
+        2.187
+      ],
+      "component_ms_mean": 1.1636
+    },
+    "outdoor": {
+      "minutes": 11.43,
+      "hazards_per_frame": 11.1103,
+      "status_share": {
+        "observed": 0.5538,
+        "persisted": 0.2288,
+        "predicted": 0.2174
+      },
+      "path_share": {
+        "in": 0.0909,
+        "out": 0.7399,
+        "uncertain": 0.1692
+      },
+      "walking_state_share": {
+        "assumed": 0.0397,
+        "stationary": 0.0219,
+        "unknown": 0.0178,
+        "walking": 0.9207
+      },
+      "confirmed_tracks_per_min": 205.8,
+      "track_life_median_s": 1.93,
+      "track_life_p90_s": 7.97,
+      "short_track_share": 0.0166,
+      "breaks_per_min": 31.92,
+      "duplicates_per_frame": 1.5931,
+      "expired_per_min": 207.4,
+      "eligible_events_per_min": 40.15,
+      "eligible_after_cooldown_per_min": 21.25,
+      "eligible_repeats": 13,
+      "eligible_stale": 0,
+      "confirm_delay_s_median_p90": [
+        0.067,
+        0.167
+      ],
+      "eligible_delay_s_median_p90": [
+        0.45,
+        5.073
+      ],
+      "component_ms_mean": 3.9537
+    }
+  },
+  "pose_filtered": {
+    "indoor": {
+      "minutes": 2.71,
+      "hazards_per_frame": 3.1088,
+      "status_share": {
+        "observed": 0.5292,
+        "persisted": 0.1676,
+        "predicted": 0.3032
+      },
+      "path_share": {
+        "in": 0.302,
+        "out": 0.4913,
+        "uncertain": 0.2067
+      },
+      "walking_state_share": {
+        "stationary": 0.0156,
+        "walking": 0.9844
+      },
+      "confirmed_tracks_per_min": 58.6,
+      "track_life_median_s": 2.03,
+      "track_life_p90_s": 7.89,
+      "short_track_share": 0.0189,
+      "breaks_per_min": 4.06,
+      "duplicates_per_frame": 0.1195,
+      "expired_per_min": 55.7,
+      "eligible_events_per_min": 22.5,
+      "eligible_after_cooldown_per_min": 12.17,
+      "eligible_repeats": 3,
+      "eligible_stale": 0,
+      "confirm_delay_s_median_p90": [
+        0.067,
+        0.1
+      ],
+      "eligible_delay_s_median_p90": [
+        0.267,
+        1.977
+      ],
+      "component_ms_mean": 1.1057
+    },
+    "outdoor": {
+      "minutes": 11.43,
+      "hazards_per_frame": 10.2782,
+      "status_share": {
+        "observed": 0.5978,
+        "persisted": 0.2171,
+        "predicted": 0.1851
+      },
+      "path_share": {
+        "in": 0.0909,
+        "out": 0.7376,
+        "uncertain": 0.1715
+      },
+      "walking_state_share": {
+        "stationary": 0.0178,
+        "unknown": 0.0171,
+        "walking": 0.9651
+      },
+      "confirmed_tracks_per_min": 153.1,
+      "track_life_median_s": 2.1,
+      "track_life_p90_s": 9.07,
+      "short_track_share": 0.0034,
+      "breaks_per_min": 18.8,
+      "duplicates_per_frame": 0.2522,
+      "expired_per_min": 153.3,
+      "eligible_events_per_min": 34.37,
+      "eligible_after_cooldown_per_min": 20.29,
+      "eligible_repeats": 14,
+      "eligible_stale": 0,
+      "confirm_delay_s_median_p90": [
+        0.067,
+        0.1
+      ],
+      "eligible_delay_s_median_p90": [
+        0.533,
+        5.193
+      ],
+      "component_ms_mean": 3.3002
+    }
+  },
+  "pose_raw": {
+    "indoor": {
+      "minutes": 2.71,
+      "hazards_per_frame": 3.1088,
+      "status_share": {
+        "observed": 0.5292,
+        "persisted": 0.1676,
+        "predicted": 0.3032
+      },
+      "path_share": {
+        "in": 0.302,
+        "out": 0.4913,
+        "uncertain": 0.2067
+      },
+      "walking_state_share": {
+        "stationary": 0.0156,
+        "walking": 0.9844
+      },
+      "confirmed_tracks_per_min": 58.6,
+      "track_life_median_s": 2.03,
+      "track_life_p90_s": 7.89,
+      "short_track_share": 0.0189,
+      "breaks_per_min": 4.06,
+      "duplicates_per_frame": 0.1195,
+      "expired_per_min": 55.7,
+      "eligible_events_per_min": 22.5,
+      "eligible_after_cooldown_per_min": 12.17,
+      "eligible_repeats": 3,
+      "eligible_stale": 0,
+      "confirm_delay_s_median_p90": [
+        0.067,
+        0.1
+      ],
+      "eligible_delay_s_median_p90": [
+        0.267,
+        1.977
+      ],
+      "component_ms_mean": 1.0855
+    },
+    "outdoor": {
+      "minutes": 11.43,
+      "hazards_per_frame": 10.2782,
+      "status_share": {
+        "observed": 0.5978,
+        "persisted": 0.2171,
+        "predicted": 0.1851
+      },
+      "path_share": {
+        "in": 0.0902,
+        "out": 0.7374,
+        "uncertain": 0.1725
+      },
+      "walking_state_share": {
+        "stationary": 0.019,
+        "unknown": 0.0171,
+        "walking": 0.964
+      },
+      "confirmed_tracks_per_min": 153.1,
+      "track_life_median_s": 2.1,
+      "track_life_p90_s": 9.07,
+      "short_track_share": 0.0034,
+      "breaks_per_min": 18.8,
+      "duplicates_per_frame": 0.2522,
+      "expired_per_min": 153.3,
+      "eligible_events_per_min": 34.37,
+      "eligible_after_cooldown_per_min": 20.29,
+      "eligible_repeats": 14,
+      "eligible_stale": 0,
+      "confirm_delay_s_median_p90": [
+        0.067,
+        0.1
+      ],
+      "eligible_delay_s_median_p90": [
+        0.567,
+        5.19
+      ],
+      "component_ms_mean": 3.2999
+    }
+  },
+  "rate_10_3": {
+    "indoor": {
+      "minutes": 2.71,
+      "hazards_per_frame": 2.3092,
+      "status_share": {
+        "observed": 0.6471,
+        "persisted": 0.1006,
+        "predicted": 0.2523
+      },
+      "path_share": {
+        "in": 0.3494,
+        "out": 0.427,
+        "uncertain": 0.2236
+      },
+      "walking_state_share": {
+        "stationary": 0.0156,
+        "walking": 0.9844
+      },
+      "confirmed_tracks_per_min": 36.5,
+      "track_life_median_s": 2.57,
+      "track_life_p90_s": 7.85,
+      "short_track_share": 0.0101,
+      "breaks_per_min": 3.32,
+      "duplicates_per_frame": 0.1051,
+      "expired_per_min": 34.7,
+      "eligible_events_per_min": 18.81,
+      "eligible_after_cooldown_per_min": 11.8,
+      "eligible_repeats": 6,
+      "eligible_stale": 0,
+      "confirm_delay_s_median_p90": [
+        0.2,
+        0.3
+      ],
+      "eligible_delay_s_median_p90": [
+        0.4,
+        1.967
+      ],
+      "component_ms_mean": 0.8227
+    },
+    "outdoor": {
+      "minutes": 11.43,
+      "hazards_per_frame": 8.1517,
+      "status_share": {
+        "observed": 0.6914,
+        "persisted": 0.1613,
+        "predicted": 0.1473
+      },
+      "path_share": {
+        "in": 0.0781,
+        "out": 0.7407,
+        "uncertain": 0.1812
+      },
+      "walking_state_share": {
+        "assumed": 0.0397,
+        "stationary": 0.0219,
+        "unknown": 0.0178,
+        "walking": 0.9207
+      },
+      "confirmed_tracks_per_min": 103.6,
+      "track_life_median_s": 2.57,
+      "track_life_p90_s": 11.17,
+      "short_track_share": 0.0034,
+      "breaks_per_min": 10.32,
+      "duplicates_per_frame": 0.1655,
+      "expired_per_min": 103.7,
+      "eligible_events_per_min": 23.35,
+      "eligible_after_cooldown_per_min": 14.69,
+      "eligible_repeats": 6,
+      "eligible_stale": 0,
+      "confirm_delay_s_median_p90": [
+        0.2,
+        0.3
+      ],
+      "eligible_delay_s_median_p90": [
+        1.5,
+        6.18
+      ],
+      "component_ms_mean": 2.6012
+    }
+  },
+  "rate_10_3_late": {
+    "indoor": {
+      "minutes": 2.71,
+      "hazards_per_frame": 2.0361,
+      "status_share": {
+        "observed": 0.692,
+        "persisted": 0.073,
+        "predicted": 0.235
+      },
+      "path_share": {
+        "in": 0.3674,
+        "out": 0.4049,
+        "uncertain": 0.2278
+      },
+      "walking_state_share": {
+        "stationary": 0.0156,
+        "walking": 0.9844
+      },
+      "confirmed_tracks_per_min": 37.3,
+      "track_life_median_s": 2.2,
+      "track_life_p90_s": 8.47,
+      "short_track_share": 0.0099,
+      "breaks_per_min": 4.43,
+      "duplicates_per_frame": 0.0793,
+      "expired_per_min": 35.4,
+      "eligible_events_per_min": 19.18,
+      "eligible_after_cooldown_per_min": 11.8,
+      "eligible_repeats": 6,
+      "eligible_stale": 0,
+      "confirm_delay_s_median_p90": [
+        0.367,
+        0.5
+      ],
+      "eligible_delay_s_median_p90": [
+        0.6,
+        1.94
+      ],
+      "component_ms_mean": 0.7071
+    },
+    "outdoor": {
+      "minutes": 11.43,
+      "hazards_per_frame": 7.2367,
+      "status_share": {
+        "observed": 0.7448,
+        "persisted": 0.134,
+        "predicted": 0.1212
+      },
+      "path_share": {
+        "in": 0.0813,
+        "out": 0.7277,
+        "uncertain": 0.191
+      },
+      "walking_state_share": {
+        "assumed": 0.0397,
+        "stationary": 0.0219,
+        "unknown": 0.0178,
+        "walking": 0.9207
+      },
+      "confirmed_tracks_per_min": 97.4,
+      "track_life_median_s": 2.35,
+      "track_life_p90_s": 10.2,
+      "short_track_share": 0.0054,
+      "breaks_per_min": 14.87,
+      "duplicates_per_frame": 0.1126,
+      "expired_per_min": 97.7,
+      "eligible_events_per_min": 22.83,
+      "eligible_after_cooldown_per_min": 14.26,
+      "eligible_repeats": 5,
+      "eligible_stale": 0,
+      "confirm_delay_s_median_p90": [
+        0.367,
+        0.5
+      ],
+      "eligible_delay_s_median_p90": [
+        1.567,
+        5.693
+      ],
+      "component_ms_mean": 2.2844
+    }
+  },
+  "rate_10_3_late_fail10": {
+    "indoor": {
+      "minutes": 2.71,
+      "hazards_per_frame": 1.9635,
+      "status_share": {
+        "observed": 0.7071,
+        "persisted": 0.0683,
+        "predicted": 0.2247
+      },
+      "path_share": {
+        "in": 0.3736,
+        "out": 0.397,
+        "uncertain": 0.2294
+      },
+      "walking_state_share": {
+        "stationary": 0.0156,
+        "walking": 0.9844
+      },
+      "confirmed_tracks_per_min": 36.9,
+      "track_life_median_s": 2.0,
+      "track_life_p90_s": 7.45,
+      "short_track_share": 0.03,
+      "breaks_per_min": 5.16,
+      "duplicates_per_frame": 0.0717,
+      "expired_per_min": 35.0,
+      "eligible_events_per_min": 18.44,
+      "eligible_after_cooldown_per_min": 11.43,
+      "eligible_repeats": 7,
+      "eligible_stale": 0,
+      "confirm_delay_s_median_p90": [
+        0.367,
+        0.633
+      ],
+      "eligible_delay_s_median_p90": [
+        0.633,
+        1.273
+      ],
+      "component_ms_mean": 0.6667
+    },
+    "outdoor": {
+      "minutes": 11.43,
+      "hazards_per_frame": 6.9458,
+      "status_share": {
+        "observed": 0.7578,
+        "persisted": 0.1266,
+        "predicted": 0.1156
+      },
+      "path_share": {
+        "in": 0.0819,
+        "out": 0.7226,
+        "uncertain": 0.1955
+      },
+      "walking_state_share": {
+        "assumed": 0.0397,
+        "stationary": 0.0219,
+        "unknown": 0.0178,
+        "walking": 0.9207
+      },
+      "confirmed_tracks_per_min": 96.1,
+      "track_life_median_s": 2.33,
+      "track_life_p90_s": 9.69,
+      "short_track_share": 0.0036,
+      "breaks_per_min": 14.87,
+      "duplicates_per_frame": 0.1066,
+      "expired_per_min": 96.4,
+      "eligible_events_per_min": 21.6,
+      "eligible_after_cooldown_per_min": 13.64,
+      "eligible_repeats": 6,
+      "eligible_stale": 0,
+      "confirm_delay_s_median_p90": [
+        0.367,
+        0.5
+      ],
+      "eligible_delay_s_median_p90": [
+        1.733,
+        5.96
+      ],
+      "component_ms_mean": 2.1001
+    }
+  },
+  "rate_10_3_late_hits2": {
+    "indoor": {
+      "minutes": 2.71,
+      "hazards_per_frame": 2.3914,
+      "status_share": {
+        "observed": 0.6514,
+        "persisted": 0.0995,
+        "predicted": 0.2491
+      },
+      "path_share": {
+        "in": 0.3301,
+        "out": 0.4545,
+        "uncertain": 0.2154
+      },
+      "walking_state_share": {
+        "stationary": 0.0156,
+        "walking": 0.9844
+      },
+      "confirmed_tracks_per_min": 49.1,
+      "track_life_median_s": 1.67,
+      "track_life_p90_s": 7.96,
+      "short_track_share": 0.0376,
+      "breaks_per_min": 9.59,
+      "duplicates_per_frame": 0.0945,
+      "expired_per_min": 46.8,
+      "eligible_events_per_min": 20.29,
+      "eligible_after_cooldown_per_min": 12.54,
+      "eligible_repeats": 8,
+      "eligible_stale": 0,
+      "confirm_delay_s_median_p90": [
+        0.233,
+        0.367
+      ],
+      "eligible_delay_s_median_p90": [
+        0.483,
+        1.9
+      ],
+      "component_ms_mean": 0.7842
+    },
+    "outdoor": {
+      "minutes": 11.43,
+      "hazards_per_frame": 8.2578,
+      "status_share": {
+        "observed": 0.7037,
+        "persisted": 0.1562,
+        "predicted": 0.1401
+      },
+      "path_share": {
+        "in": 0.0826,
+        "out": 0.7318,
+        "uncertain": 0.1856
+      },
+      "walking_state_share": {
+        "assumed": 0.0397,
+        "stationary": 0.0219,
+        "unknown": 0.0178,
+        "walking": 0.9207
+      },
+      "confirmed_tracks_per_min": 132.4,
+      "track_life_median_s": 1.93,
+      "track_life_p90_s": 8.7,
+      "short_track_share": 0.004,
+      "breaks_per_min": 26.33,
+      "duplicates_per_frame": 0.1443,
+      "expired_per_min": 132.6,
+      "eligible_events_per_min": 26.68,
+      "eligible_after_cooldown_per_min": 16.27,
+      "eligible_repeats": 5,
+      "eligible_stale": 0,
+      "confirm_delay_s_median_p90": [
+        0.233,
+        0.367
+      ],
+      "eligible_delay_s_median_p90": [
+        1.167,
+        5.547
+      ],
+      "component_ms_mean": 2.4128
+    }
+  },
+  "rate_15_5": {
+    "indoor": {
+      "minutes": 2.71,
+      "hazards_per_frame": 2.5895,
+      "status_share": {
+        "observed": 0.6004,
+        "persisted": 0.1174,
+        "predicted": 0.2823
+      },
+      "path_share": {
+        "in": 0.3272,
+        "out": 0.4528,
+        "uncertain": 0.22
+      },
+      "walking_state_share": {
+        "stationary": 0.0156,
+        "walking": 0.9844
+      },
+      "confirmed_tracks_per_min": 44.6,
+      "track_life_median_s": 1.97,
+      "track_life_p90_s": 8.9,
+      "short_track_share": 0.0248,
+      "breaks_per_min": 4.43,
+      "duplicates_per_frame": 0.1246,
+      "expired_per_min": 42.8,
+      "eligible_events_per_min": 20.66,
+      "eligible_after_cooldown_per_min": 13.28,
+      "eligible_repeats": 8,
+      "eligible_stale": 0,
+      "confirm_delay_s_median_p90": [
+        0.133,
+        0.2
+      ],
+      "eligible_delay_s_median_p90": [
+        0.317,
+        2.2
+      ],
+      "component_ms_mean": 0.9261
+    },
+    "outdoor": {
+      "minutes": 11.43,
+      "hazards_per_frame": 8.8787,
+      "status_share": {
+        "observed": 0.6615,
+        "persisted": 0.1775,
+        "predicted": 0.161
+      },
+      "path_share": {
+        "in": 0.0769,
+        "out": 0.7439,
+        "uncertain": 0.1792
+      },
+      "walking_state_share": {
+        "assumed": 0.0397,
+        "stationary": 0.0219,
+        "unknown": 0.0178,
+        "walking": 0.9207
+      },
+      "confirmed_tracks_per_min": 120.2,
+      "track_life_median_s": 2.43,
+      "track_life_p90_s": 10.21,
+      "short_track_share": 0.0022,
+      "breaks_per_min": 14.43,
+      "duplicates_per_frame": 0.1903,
+      "expired_per_min": 120.3,
+      "eligible_events_per_min": 24.75,
+      "eligible_after_cooldown_per_min": 14.61,
+      "eligible_repeats": 7,
+      "eligible_stale": 0,
+      "confirm_delay_s_median_p90": [
+        0.133,
+        0.2
+      ],
+      "eligible_delay_s_median_p90": [
+        1.267,
+        5.793
+      ],
+      "component_ms_mean": 2.8338
+    }
+  },
+  "reference": {
+    "indoor": {
+      "minutes": 2.71,
+      "hazards_per_frame": 3.1088,
+      "status_share": {
+        "observed": 0.5292,
+        "persisted": 0.1676,
+        "predicted": 0.3032
+      },
+      "path_share": {
+        "in": 0.302,
+        "out": 0.4913,
+        "uncertain": 0.2067
+      },
+      "walking_state_share": {
+        "stationary": 0.0156,
+        "walking": 0.9844
+      },
+      "confirmed_tracks_per_min": 58.6,
+      "track_life_median_s": 2.03,
+      "track_life_p90_s": 7.89,
+      "short_track_share": 0.0189,
+      "breaks_per_min": 4.06,
+      "duplicates_per_frame": 0.1195,
+      "expired_per_min": 55.7,
+      "eligible_events_per_min": 22.5,
+      "eligible_after_cooldown_per_min": 12.17,
+      "eligible_repeats": 3,
+      "eligible_stale": 0,
+      "confirm_delay_s_median_p90": [
+        0.067,
+        0.1
+      ],
+      "eligible_delay_s_median_p90": [
+        0.267,
+        1.977
+      ],
+      "component_ms_mean": 1.0874
+    },
+    "outdoor": {
+      "minutes": 11.43,
+      "hazards_per_frame": 10.2782,
+      "status_share": {
+        "observed": 0.5978,
+        "persisted": 0.2171,
+        "predicted": 0.1851
+      },
+      "path_share": {
+        "in": 0.0929,
+        "out": 0.7358,
+        "uncertain": 0.1713
+      },
+      "walking_state_share": {
+        "assumed": 0.0397,
+        "stationary": 0.0219,
+        "unknown": 0.0178,
+        "walking": 0.9207
+      },
+      "confirmed_tracks_per_min": 153.1,
+      "track_life_median_s": 2.1,
+      "track_life_p90_s": 9.07,
+      "short_track_share": 0.0034,
+      "breaks_per_min": 18.8,
+      "duplicates_per_frame": 0.2522,
+      "expired_per_min": 153.3,
+      "eligible_events_per_min": 34.55,
+      "eligible_after_cooldown_per_min": 20.38,
+      "eligible_repeats": 13,
+      "eligible_stale": 0,
+      "confirm_delay_s_median_p90": [
+        0.067,
+        0.1
+      ],
+      "eligible_delay_s_median_p90": [
+        0.483,
+        5.08
+      ],
+      "component_ms_mean": 3.3052
+    }
+  },
+  "reference_profile": {
+    "indoor": {
+      "minutes": 2.71,
+      "hazards_per_frame": 3.1088,
+      "status_share": {
+        "observed": 0.5292,
+        "persisted": 0.1676,
+        "predicted": 0.3032
+      },
+      "path_share": {
+        "in": 0.277,
+        "out": 0.5014,
+        "uncertain": 0.2216
+      },
+      "walking_state_share": {
+        "stationary": 0.0156,
+        "walking": 0.9844
+      },
+      "confirmed_tracks_per_min": 58.6,
+      "track_life_median_s": 2.03,
+      "track_life_p90_s": 7.89,
+      "short_track_share": 0.0189,
+      "breaks_per_min": 4.06,
+      "duplicates_per_frame": 0.1195,
+      "expired_per_min": 55.7,
+      "eligible_events_per_min": 21.76,
+      "eligible_after_cooldown_per_min": 11.8,
+      "eligible_repeats": 3,
+      "eligible_stale": 0,
+      "confirm_delay_s_median_p90": [
+        0.067,
+        0.1
+      ],
+      "eligible_delay_s_median_p90": [
+        0.367,
+        2.967
+      ],
+      "component_ms_mean": 4.9414
+    },
+    "outdoor": {
+      "minutes": 11.43,
+      "hazards_per_frame": 10.2782,
+      "status_share": {
+        "observed": 0.5978,
+        "persisted": 0.2171,
+        "predicted": 0.1851
+      },
+      "path_share": {
+        "in": 0.0919,
+        "out": 0.7351,
+        "uncertain": 0.1729
+      },
+      "walking_state_share": {
+        "assumed": 0.0397,
+        "stationary": 0.0219,
+        "unknown": 0.0178,
+        "walking": 0.9207
+      },
+      "confirmed_tracks_per_min": 153.1,
+      "track_life_median_s": 2.1,
+      "track_life_p90_s": 9.07,
+      "short_track_share": 0.0034,
+      "breaks_per_min": 18.8,
+      "duplicates_per_frame": 0.2522,
+      "expired_per_min": 153.3,
+      "eligible_events_per_min": 34.99,
+      "eligible_after_cooldown_per_min": 20.9,
+      "eligible_repeats": 13,
+      "eligible_stale": 0,
+      "confirm_delay_s_median_p90": [
+        0.067,
+        0.1
+      ],
+      "eligible_delay_s_median_p90": [
+        0.433,
+        5.33
+      ],
+      "component_ms_mean": 7.3118
+    }
+  },
+  "vs_reference_all_events": {
+    "3b_every3": {
+      "reference_events": 456,
+      "variant_events": 407,
+      "matched_share": 0.8882,
+      "matched_delay_mean_s": 0.054,
+      "matched_delay_p90_s": 0.0
+    },
+    "announce_0.25": {
+      "reference_events": 456,
+      "variant_events": 488,
+      "matched_share": 0.9561,
+      "matched_delay_mean_s": 0.005,
+      "matched_delay_p90_s": 0.0
+    },
+    "floor_0.35": {
+      "reference_events": 456,
+      "variant_events": 401,
+      "matched_share": 0.8026,
+      "matched_delay_mean_s": 0.187,
+      "matched_delay_p90_s": 0.55
+    },
+    "no_pre_merge": {
+      "reference_events": 456,
+      "variant_events": 527,
+      "matched_share": 0.9496,
+      "matched_delay_mean_s": 0.033,
+      "matched_delay_p90_s": 0.0
+    },
+    "pose_filtered": {
+      "reference_events": 456,
+      "variant_events": 454,
+      "matched_share": 0.9781,
+      "matched_delay_mean_s": 0.024,
+      "matched_delay_p90_s": 0.0
+    },
+    "pose_raw": {
+      "reference_events": 456,
+      "variant_events": 454,
+      "matched_share": 0.9715,
+      "matched_delay_mean_s": 0.022,
+      "matched_delay_p90_s": 0.0
+    },
+    "rate_10_3": {
+      "reference_events": 456,
+      "variant_events": 318,
+      "matched_share": 0.5789,
+      "matched_delay_mean_s": 0.297,
+      "matched_delay_p90_s": 1.29
+    },
+    "rate_10_3_late": {
+      "reference_events": 456,
+      "variant_events": 313,
+      "matched_share": 0.511,
+      "matched_delay_mean_s": 0.409,
+      "matched_delay_p90_s": 1.56
+    },
+    "rate_10_3_late_fail10": {
+      "reference_events": 456,
+      "variant_events": 297,
+      "matched_share": 0.4934,
+      "matched_delay_mean_s": 0.416,
+      "matched_delay_p90_s": 1.607
+    },
+    "rate_10_3_late_hits2": {
+      "reference_events": 456,
+      "variant_events": 360,
+      "matched_share": 0.5877,
+      "matched_delay_mean_s": 0.37,
+      "matched_delay_p90_s": 1.367
+    },
+    "rate_15_5": {
+      "reference_events": 456,
+      "variant_events": 339,
+      "matched_share": 0.6469,
+      "matched_delay_mean_s": 0.23,
+      "matched_delay_p90_s": 0.953
+    },
+    "reference_profile": {
+      "reference_events": 456,
+      "variant_events": 459,
+      "matched_share": 0.9803,
+      "matched_delay_mean_s": 0.008,
+      "matched_delay_p90_s": 0.0
+    }
+  },
+  "vs_reference_after_cooldown": {
+    "3b_every3": {
+      "reference_events": 266,
+      "variant_events": 234,
+      "matched_share": 0.8684,
+      "matched_delay_mean_s": 0.084,
+      "matched_delay_p90_s": 0.0
+    },
+    "announce_0.25": {
+      "reference_events": 266,
+      "variant_events": 278,
+      "matched_share": 0.9323,
+      "matched_delay_mean_s": -0.021,
+      "matched_delay_p90_s": 0.0
+    },
+    "floor_0.35": {
+      "reference_events": 266,
+      "variant_events": 241,
+      "matched_share": 0.7932,
+      "matched_delay_mean_s": 0.147,
+      "matched_delay_p90_s": 0.3
+    },
+    "no_pre_merge": {
+      "reference_events": 266,
+      "variant_events": 279,
+      "matched_share": 0.9173,
+      "matched_delay_mean_s": 0.03,
+      "matched_delay_p90_s": 0.0
+    },
+    "pose_filtered": {
+      "reference_events": 266,
+      "variant_events": 265,
+      "matched_share": 0.9624,
+      "matched_delay_mean_s": 0.007,
+      "matched_delay_p90_s": 0.0
+    },
+    "pose_raw": {
+      "reference_events": 266,
+      "variant_events": 265,
+      "matched_share": 0.9549,
+      "matched_delay_mean_s": -0.005,
+      "matched_delay_p90_s": 0.0
+    },
+    "rate_10_3": {
+      "reference_events": 266,
+      "variant_events": 200,
+      "matched_share": 0.5714,
+      "matched_delay_mean_s": 0.3,
+      "matched_delay_p90_s": 1.033
+    },
+    "rate_10_3_late": {
+      "reference_events": 266,
+      "variant_events": 195,
+      "matched_share": 0.4812,
+      "matched_delay_mean_s": 0.379,
+      "matched_delay_p90_s": 1.463
+    },
+    "rate_10_3_late_fail10": {
+      "reference_events": 266,
+      "variant_events": 187,
+      "matched_share": 0.4737,
+      "matched_delay_mean_s": 0.396,
+      "matched_delay_p90_s": 1.55
+    },
+    "rate_10_3_late_hits2": {
+      "reference_events": 266,
+      "variant_events": 220,
+      "matched_share": 0.5338,
+      "matched_delay_mean_s": 0.339,
+      "matched_delay_p90_s": 1.157
+    },
+    "rate_15_5": {
+      "reference_events": 266,
+      "variant_events": 203,
+      "matched_share": 0.6053,
+      "matched_delay_mean_s": 0.222,
+      "matched_delay_p90_s": 0.6
+    },
+    "reference_profile": {
+      "reference_events": 266,
+      "variant_events": 271,
+      "matched_share": 0.9699,
+      "matched_delay_mean_s": 0.023,
+      "matched_delay_p90_s": 0.0
+    }
+  }
+}

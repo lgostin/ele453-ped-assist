@@ -1,0 +1,14 @@
+{
+  "command": "python models/hazards/experiments/model3_benchmark.py --weights-dir <artifacts/weights/model3> --out results/hazards/model3_v1/benchmark.json",
+  "exit_code": 0,
+  "peaks": {
+    "ram_used_pct": 20.2,
+    "ram_avail_gb": 74.6,
+    "pagefile_pct": 0.9,
+    "pages_per_sec": 1.981237,
+    "vram_used_mb": 1378,
+    "job_ram_gb": 2.2
+  },
+  "suspended": false,
+  "leftover_children": []
+}

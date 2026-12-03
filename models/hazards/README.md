@@ -3,7 +3,8 @@
 **Owner:** Daniel (confirmed). **Status:** training and held-out evaluation complete, selection frozen
 (`results/hazards/phase4_final/`, handoff `docs/decisions/2026-11-30-model3-deployment-handoff.md`): 3A = E7 (YOLOv8n,
 960 px, conf 0.25, NMS IoU 0.7), 3B = E3 epoch 70 (640 px, conf 0.25, NMS IoU 0.5). Not yet integrated: the runtime
-still runs COCO yolov8n as Model A. Spatial perception: standalone prototype v2 in `spatial/` (ADR 0008, proposed).
+still runs COCO yolov8n as Model A. Spatial perception: v2 in `spatial/`; frozen detectors + spatial perception as
+one standalone component in `perception/` (phase 6B, `results/hazards/model3_v1/`; ADR 0008 Revision 3, proposed).
 
 ## Responsibility
 
@@ -67,6 +68,20 @@ Tracking, geometry and alerts are **shared runtime**. Agree changes to them with
 | `spatial/depth_plane.py` | optional: RANSAC ground plane from a depth map, camera height in metres, horizon $K^{-T}n$ |
 | `spatial/frame.py`, `spatial/overlay.py` | the standalone pipeline step (per-source trackers, duplicate merge, ranking, timings); diagnostic overlay |
 | `spatial/synthetic.py` | synthetic 3-D street scenes with exact truth and a detector simulator (tests and evaluation only) |
+| `perception/detectors.py` | the frozen 3A / 3B detectors from the manifest (SHA-256 and class names checked; E1 / E4 as alternatives) |
+| `perception/model3.py`, `perception/interface.py` | the Model 3 component: `FrameInput` (per-source run states, sensors) -> tracked hazards with status, path state, eligibility; its interface in `perception/README.md` |
+| `perception/recording.py`, `perception/fixtures.py` | ARKit metadata -> `FrameInput`; JSON form of the Swift equivalence fixtures (`tests/fixtures/model3/`) |
+| `spatial/depth_hazards.py`, `spatial/depth_synthetic.py`, `spatial/DEPTH_HAZARDS_SPEC.md` | LiDAR level changes (descending edges, stairs, kerbs) by classical geometry, frozen development baseline `lidar_levelchange_dev_v1`; synthetic terrains for tests and fixtures; the specification for the Swift port |
+| `spatial/depth_hazards_v2.py` | experimental v2 (steep-slope correction in the hidden-gap branch only; not deployed); `results/hazards/model3_depth_v2/` |
+| `perception/lidar.py` | the observation interface of the independent source `lidar` (agreed field names, skipped without evidence) |
+| `experiments/model3_depth_detect.py`, `model3_depth_eval.py`, `model3_depth_cost.py`, `model3_depth_fixtures.py`, `model3_depth_sequence.py`, `model3_depth_diagnose.py`, `model3_depth_v2_cost.py` | depth characterisation and detections over a session, RGB / LiDAR / fused comparison (every frame and the iPhone rates), cost at 5 Hz, Swift fixtures |
+| `perception/pose_filter.py` | causal rejection of ARKit position discontinuities before the walking direction uses them |
+| `experiments/model3_recording_check.py`, `model3_walking_check.py`, `model3_pose_check.py` | iPhone session checks: manifest, conventions, pose discontinuities, walking direction against ARKit's trajectory, rejection side effects |
+| `experiments/model3_ios_detect.py`, `model3_ios_eval.py`, `model3_ios_metrics.py` | frozen detectors over a whole session (cached), replay of 13 configurations, consistency / eligibility / latency summaries |
+| `viz/walk_viewer.py`, `walk_data.py`, `walk_draw.py`, `walk_video.py`, `clips.json` | offline viewer and annotated MP4 export of recorded walks from the cached detections, LiDAR v1-v4 caches and replays (CPU only, no network); `viz/README.md` |
+| `viz/presentation_figures.py`, `figure_style.py`, `fig_*.py` | presentation figures (SVG + PNG) from committed results, and overlay stills from cached results; `viz/README.md` |
+| `experiments/model3_segments.py`, `model3_annotation.py` | manually identified scene segments and development cases; the fixed annotation subset, its private export and CVAT import |
+| `experiments/model3_*.py` | detection caches of the frozen models, replay under detector schedules, animated-still / synthetic / static evaluation, benchmark, fixtures, checkpoint verification |
 | `experiments/spatial_*.py` | CPU detection cache, horizon tuning, static evaluation, camera-motion sequences, figures (v0); synthetic scenes and renderer, temporal evaluation, orientation sensitivity, real-detector sequences, demo videos (v1); robustness and long-object evaluations (v2) |
 
 ```powershell
@@ -95,8 +110,13 @@ Results: `results/hazards/obstacles_pretrained_v0/` (3A benchmark and failure ca
 `results/hazards/phase4_final/` (frozen selection, test leakage check, held-out test results),
 `results/hazards/spatial_v0/` (spatial perception prototype: algorithms, WalkScapes / IndianFootpath / camera-motion results, latency, limitations),
 `results/hazards/spatial_v1/` (standalone pipeline: persistence, scheduling, uncertainty, temporal and sensitivity evaluation, demo),
-`results/hazards/spatial_v2/` (robustness: walking direction, long objects, class flips, persistence, announcement gating; iPhone capture spec in `docs/datasets/IPHONE_SPATIAL_CAPTURE.md`).
-The spatial results used the earlier 3A v1 / 3B v1 detections (640 px), not the frozen selection.
+`results/hazards/spatial_v2/` (robustness: walking direction, long objects, class flips, persistence, announcement gating; iPhone capture spec in `docs/datasets/IPHONE_SPATIAL_CAPTURE.md`),
+`results/hazards/model3_v1/` (the component with the frozen E7 / E3: re-evaluation, confidence and duplicates, schedules, benchmark),
+`results/hazards/model3_rgb_v1/` (Phase 6C.1: the RGB baseline on the first real iPhone walk, no depth, no labels yet),
+`results/hazards/model3_depth_v1/` (Phase 6C: LiDAR level-change perception, RGB vs LiDAR vs fused on the first walk),
+`results/hazards/model3_night_v1/` (the frozen evaluation of the held-out night walk, reported apart);
+`results/hazards/MODEL3_DAY_NIGHT_COMPARISON.md` (a one-page comparison of the two walks).
+spatial_v0–v2 used the earlier 3A v1 / 3B v1 detections (640 px); model3_v1 uses the frozen selection.
 Incoming data: `docs/datasets/HAZARDS_DATA_PLAN.md`.
 
 Evaluation, segmentation, classification and export scripts are added when those stages start.

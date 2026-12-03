@@ -1,0 +1,158 @@
+{
+ "B2": {
+  "run": "stage_c_b2",
+  "files": {
+   "full_checkpoint_epoch20.pt": {
+    "source": "artifacts/runs/hazards_ft/stage_c_b2/resume/epoch_020.pt",
+    "sha256": "86c5cba723ff3273da7fa94048815e0f7432cacd4872fcc57e489458e858ff83",
+    "bytes": 19173957
+   },
+   "ema_epoch20.pt": {
+    "source": "artifacts/runs/hazards_ft/stage_c_b2/weights/epoch19.pt",
+    "sha256": "86c5cba723ff3273da7fa94048815e0f7432cacd4872fcc57e489458e858ff83",
+    "bytes": 19173957
+   },
+   "raw_epoch20.pt": {
+    "source": "artifacts/runs/hazards_ft/stage_c_b2/raw/epoch_020.pt",
+    "sha256": "8aa1ffaabc0a03eafb194dfa6a2862681fa17deb7b25539c381f5a5b1c5df196",
+    "bytes": 6473291
+   },
+   "run_manifest.json": {
+    "source": "artifacts/runs/hazards_ft/stage_c_b2/run_manifest.json",
+    "sha256": "b8ee57303d0a04c2a2c8135b2ef244dc75ce59d7eb591fbe79954abc8557b478",
+    "bytes": 3017
+   },
+   "config_check.json": {
+    "source": "artifacts/runs/hazards_ft/stage_c_b2/config_check.json",
+    "sha256": "91d57f3a3b5fbf407296b54935371f5e1d985e286c4f7c1dcc9c04f3496042c1",
+    "bytes": 7193
+   },
+   "args.yaml": {
+    "source": "artifacts/runs/hazards_ft/stage_c_b2/args.yaml",
+    "sha256": "299272f43ef4e52a43257606e5a2a6e66bd89a80e9a0fde9a3571bde1f21bbfc",
+    "bytes": 1978
+   },
+   "dataset_manifest.tsv": {
+    "source": "artifacts/runs/hazards_ft/stage_c_b2/dataset_manifest.tsv",
+    "sha256": "2e7339f09068ee76dede55fde02ef950ec5618c4c2cf3fbcbf6d5dd1147c777f",
+    "bytes": 2829355
+   },
+   "done.json": {
+    "source": "artifacts/runs/hazards_ft/stage_c_b2/done.json",
+    "sha256": "3a4eda6f56c1738249a251ea39f8f6fbc79a65a9b6a057e8d196c02b20fb313f",
+    "bytes": 235
+   },
+   "lr_trace.csv": {
+    "source": "artifacts/runs/hazards_ft/stage_c_b2/lr_trace.csv",
+    "sha256": "7adfb1361408105e805ffbd903291bb1b37e8433601f2e2a88baa7ba1970a3d4",
+    "bytes": 16762
+   },
+   "weight_drift.csv": {
+    "source": "artifacts/runs/hazards_ft/stage_c_b2/weight_drift.csv",
+    "sha256": "8d1771299b9a468fb68be4c4118d796498413a2fad6849ed74049129f0dcb8bc",
+    "bytes": 1931
+   },
+   "results.csv": {
+    "source": "artifacts/runs/hazards_ft/stage_c_b2/results.csv",
+    "sha256": "6d42ebb552164a3c231d0dcef1d4fb3d28cc3d81a85244e8000199027486327c",
+    "bytes": 3537
+   }
+  },
+  "full_checkpoint": {
+   "epoch_index": 19,
+   "updates": 3721,
+   "has": {
+    "model": false,
+    "ema": true,
+    "optimizer": true,
+    "scaler": true,
+    "train_args": true
+   },
+   "close_mosaic": 0,
+   "epochs": 20,
+   "seed": 42
+  },
+  "ema_weights": {
+   "epoch_index": 19,
+   "has_optimizer": true
+  }
+ },
+ "A1": {
+  "run": "stage_c_a1",
+  "files": {
+   "full_checkpoint_epoch20.pt": {
+    "source": "artifacts/runs/hazards_ft/stage_c_a1/resume/epoch_020.pt",
+    "sha256": "a5b009506595e5fc7f593da4605a7a1f701e0f95127a2d60966faf0b39e11ca3",
+    "bytes": 19173253
+   },
+   "ema_epoch20.pt": {
+    "source": "artifacts/runs/hazards_ft/stage_c_a1/weights/epoch19.pt",
+    "sha256": "a5b009506595e5fc7f593da4605a7a1f701e0f95127a2d60966faf0b39e11ca3",
+    "bytes": 19173253
+   },
+   "raw_epoch20.pt": {
+    "source": "artifacts/runs/hazards_ft/stage_c_a1/raw/epoch_020.pt",
+    "sha256": "46f89f38e56d1ba3053e989bcc38192057f8797d2e7e68cd4073bb63596b202b",
+    "bytes": 6473355
+   },
+   "run_manifest.json": {
+    "source": "artifacts/runs/hazards_ft/stage_c_a1/run_manifest.json",
+    "sha256": "744559624e3a43def0fdf0f0fd357a13a095f0d3774df76fa3a08d69beb794c0",
+    "bytes": 2598
+   },
+   "config_check.json": {
+    "source": "artifacts/runs/hazards_ft/stage_c_a1/config_check.json",
+    "sha256": "2c8e544777549ac9d2e8bcb48e48bcd1030049a76c7aeaa7e96bdb01a9dea2fa",
+    "bytes": 3015
+   },
+   "args.yaml": {
+    "source": "artifacts/runs/hazards_ft/stage_c_a1/args.yaml",
+    "sha256": "ebad7ea1505e8431aa625625b0746136717180faff272c9c0011de8855d1658b",
+    "bytes": 2056
+   },
+   "dataset_manifest.tsv": {
+    "source": "artifacts/runs/hazards_ft/stage_c_a1/dataset_manifest.tsv",
+    "sha256": "a3e963c71acb578d4b6d5f57f574c889d9a5df4da709c4c78823d6dbd9a3e679",
+    "bytes": 2568334
+   },
+   "done.json": {
+    "source": "artifacts/runs/hazards_ft/stage_c_a1/done.json",
+    "sha256": "edf90df5c04cc348f142fd37154c72a7f9ce1c766424cf2496884b22b48c0055",
+    "bytes": 154
+   },
+   "lr_trace.csv": {
+    "source": "artifacts/runs/hazards_ft/stage_c_a1/lr_trace.csv",
+    "sha256": "9051d2e753fa7c1ef7a4517b7c025144ce08ce753461613eafa8f7f384569a0b",
+    "bytes": 11946
+   },
+   "weight_drift.csv": {
+    "source": "artifacts/runs/hazards_ft/stage_c_a1/weight_drift.csv",
+    "sha256": "3154cedb4bc06d3f3101e5f52dc4dde21e4a899ba230c23a827e6c52d226a4a1",
+    "bytes": 1545
+   },
+   "results.csv": {
+    "source": "artifacts/runs/hazards_ft/stage_c_a1/results.csv",
+    "sha256": "a6d4a6762919d60625f3a63e45c1a8e959899e84b4040f6c891ff99a1880515a",
+    "bytes": 2694
+   }
+  },
+  "full_checkpoint": {
+   "epoch_index": 19,
+   "updates": 3218,
+   "has": {
+    "model": false,
+    "ema": true,
+    "optimizer": true,
+    "scaler": true,
+    "train_args": true
+   },
+   "close_mosaic": 0,
+   "epochs": 20,
+   "seed": 42
+  },
+  "ema_weights": {
+   "epoch_index": 19,
+   "has_optimizer": true
+  }
+ }
+}
