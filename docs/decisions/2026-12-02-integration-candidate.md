@@ -1,7 +1,10 @@
 # Integration candidate `integration/final-2026-12-02` (2026-12-02, for review before `main`)
 
 **Status:** candidate, pushed to `origin` for review. Nothing has been merged into `main`.
-- Accepted by Daniel on 2 December 2026, pending Windows validation.
+- Accepted by Daniel on 2 December 2026, pending Windows validation. `543f84b` was accepted as the base for the
+  final integration.
+- **Final freeze:** steps 1–13. No further features or training are integrated. Only the final Windows validation
+  and the pre-merge review remain.
 - Merging into `main` needs Windows validation, a final pre-merge review, and Daniel's explicit approval.
 - Scope approved by Daniel on 2 December 2026.
 - Base: `main` at `7ea4908`. Every merge is a `--no-ff` merge commit, so each branch stays visible in the history.
@@ -21,6 +24,9 @@
 | 9 | `fix/runtime-path-portability` | `9212c62` | `load_detectors` treats Windows-style weights paths as paths on every OS (`ntpath.dirname`), with a regression test |
 | 10 | `data/automatic-annotation` update | `e312ffa` | classifier candidate D kept as an opt-in experiment (v1 stays the default); seven Model 2 development WALK windows for `lola_signals.py --window` |
 | 11 | `exp/m2-f1-f2` update | `16e0244` | `results/training_campaign_audit.md` only: deployed Model 2 checkpoint is epoch 116; M1 / M2 campaign 17 runs, about 13.7 GPU-hours |
+
+| 12 | `fix/autoannot-portability` | `c3bab1a` | annotation tool: repository dependencies resolve inside the running checkout; configurable model cache (`hf_home`); offline cache checksum check (`fetch_models.py --verify-only`); output folders created; guard launches in isolated mode (`-I`). Based directly on `543f84b` |
+| 13 | `audit/model3-rgb-visual` update | `9d5b547` (remote head re-checked; contains `59d96d3` and `e785409`) | Model 3 measured compute history (`results/hazards/model3_compute_history/`) and the whole-project training total |
 
 After step 10, one integration commit (`3cbf332`) restricts the seven windows to onset − 10 s to onset + 20 s, as
 Daniel decided. The contribution had + 30 s. See "Review of steps 9–11".
@@ -121,6 +127,58 @@ template; the real `site.json` is git-ignored.
 - 251 tests passed on Windows, as reported with this update. It is the contributor's report: it is not in the commit
   and was not reproduced here.
 
+## Review of steps 12–13 (the final freeze)
+
+`543f84b` was accepted by Daniel as the base for the rest of the integration.
+
+**Step 12, the annotation portability repair** (8 files, all under `data/autoannot/` and
+`tests/data/test_autoannot.py`):
+- **What it fixes:** the three problems found by the preliminary Windows validation of `676dd4a`.
+  - **Dependencies:** `site_paths.py` now defaults `guard`, `labelme_launcher`, `decoder_dir` and `review_repo` to
+    the running checkout's own files. `selftest.py` fails any of them that resolves into another checkout.
+  - **`psutil`:** every guard launch uses `python -I`, so a `psutil` found only in the user site-packages can no longer
+    hide a missing install. `psutil` stays pinned.
+  - **Model cache:** the site key `hf_home` (default `cache/hf`) names the model cache for `lola_signals.py`,
+    `selftest.py` and `fetch_models.py`. `fetch_models.py --verify-only` checks an existing cache against the pinned
+    sizes and SHA-256 offline, with nothing downloaded or copied.
+  - **Output folders:** `out_root` and the child jobs' cache folders are created when missing.
+- **Unchanged:** the classifiers, the frozen v1 configuration and code, candidate D, the window list (onset − 10 s
+  to onset + 20 s, 30 s) and the session lists.
+- **Tests:** 16 new regression tests (`TestPortability`). One of them needs `huggingface_hub` and is skipped on the
+  Mac.
+- **Reported by the contributor** (not reproduced here):
+  - selftest 40 / 40 on the CPU and 43 / 43 on the GPU, at the 13 GB ceiling;
+  - all pinned model hashes verified;
+  - Windows `pytest` 542 passed, 9 skipped, 5 expected failures.
+- **Known limitation, documented and not changed:** in a minimal environment, six interpretation-fixture tests
+  differed from the fixtures in the fourth decimal place. They pass in the project environment. The fixture
+  tolerances were left as they are.
+- The cache-link workaround in the Windows handoff is no longer needed. `hf_home` replaces it.
+
+**Step 13, the Model 3 compute history** (fast-forward of the audited `ed04e1e`; 4 new files, all under
+`models/hazards/experiments/` and `results/hazards/model3_compute_history/`):
+- It was made read-only from the run records. No run, log or checkpoint was changed, and nothing outside those two
+  folders changed.
+- **Model 3:** 38 training runs, 982 epochs, 11.8 h of measured training loop (12.1 h job wall time), on the
+  RTX 5080. All measured Model 3 GPU work, including calibration, validation and walking-footage inference, is about
+  17.7 h.
+- **Models 1 / 2:** 17 runs, about 13.7 GPU-hours (`results/training_campaign_audit.md`, step 11). This replaces the
+  earlier 13.4 h.
+- **Whole project, recorded training only:** 55 runs, about 25.5 GPU-hours.
+- **How the times were measured (qualification kept):**
+  - Model 3 and the YOLO runs of Models 1 / 2 use the training loop's `results.csv` time column.
+  - Some Model 1 (segmentation) durations were reconstructed from log and file timestamps, and they include data
+    loading.
+  - Some phases are lower bounds where no resource monitor ran (the report's "Missing records").
+- **Privacy:** no machine paths, user names or e-mail addresses in the report, the JSON or the script.
+
+**Attribution lines:** `c3bab1a`, `59d96d3`, `e785409` and `9d5b547` carry `Co-Authored-By` lines, like `e312ffa`.
+They are already published, and history is not rewritten.
+
+**Out of scope here:** the dataset agent rebuilds Lola's package and synchronises the installed annotation tooling,
+with the 30 s windows, the portability fixes and unchanged classifier configurations. That work is not part of this
+branch.
+
 **Points for the reviewers, and Daniel's decisions (2 December 2026):**
 - **Three resource tools with overlapping purpose:** `scripts/resource_monitor.py` (project rule in `CLAUDE.md`),
   `scripts/guarded_run.py` (audit; Windows Job Objects) and `models/signals/monitor_resources.py` (PR #8).
@@ -165,7 +223,18 @@ There is no duplicated code to merge. The three tools have different inputs and 
 
 ## Validation (macOS, M3 Max)
 
-**Final candidate (steps 1–11 and `3cbf332`):**
+**Final freeze (steps 1–13):**
+
+| check | result |
+|---|---|
+| `python -m pytest -q` | **539 passed, 12 skipped, 5 expected failures, 0 failed.** The skips: 8 LiDAR v3 / v4 cases not required by design, 3 guard tests that need Windows Job Objects, and 1 annotation cache test that needs `huggingface_hub` (not in the Mac environment) |
+| changes since `543f84b` | 12 files, all under `data/autoannot/`, `tests/data/`, `models/hazards/experiments/` and `results/hazards/model3_compute_history/`. `ped_assist/`, `run.py`, `configs/`, `deployment/`, `models/*/perception`, `models/signals/` and `models/baseline/` are unchanged |
+| iPhone app | `deployment/ios/PedAssist`, the Xcode project and `PedAssistTests` byte-identical to `c261866`. IPA `ios-2026-12-01-interp` SHA-256 `140160732c3a6f65e5ac20530cc62eb4f9202405e6f7d9753e1ce0c993998791`, unchanged |
+| deployed checkpoints | local files match their recorded SHA-256: Model 1 `d6bf7675…`, Model 2 `76159fc4…`, 3A E7 `6c5b4431…`, 3B E3 `f30719b5…`. `ModelCatalog.json` and `PRIMARY` (3A E7, 3B E3) are unchanged |
+| speech | `ped_assist/alerts/` and the iPhone sources are unchanged since `543f84b`. The phrase tests pass, and pedestrian-signal speech stays hard-disabled |
+| outgoing privacy review | no absolute user paths, e-mail addresses, keys, tokens, private keys or device ids in any commit after `543f84b` |
+
+**Final candidate before the freeze (steps 1–11 and `3cbf332`, `543f84b`):**
 
 | check | result |
 |---|---|
@@ -198,8 +267,20 @@ There is no duplicated code to merge. The three tools have different inputs and 
 
 Windows validation is assigned to the Windows spatial agent (handoff in
 `G:\Projects\IMGVID_Final\handoff\integration_validation_20261202\`, 13 GB VRAM limit). The handoff now targets the
-final candidate, the commit that adds this record update. Results from `676dd4a` count only as preliminary evidence,
-because steps 9–11 and `3cbf332` changed code. Its results are to be added here.
+final freeze, the commit that adds this record update.
+
+**Earlier Windows evidence (kept):**
+- **`676dd4a`, preliminary:**
+  - `pytest` 526 passed, 8 skipped, 5 expected failures, 0 failed;
+  - the three guard tests ran and passed;
+  - the annotation selftest exposed the three environment problems that step 12 fixes.
+
+  Report: `G:\Projects\IMGVID_Final\handoff\integration_validation_20261202\RESULTS.md`.
+- **`c3bab1a` (= `543f84b` + step 12), reported by its contributor:**
+  - `pytest` 542 passed, 9 skipped, 5 expected failures;
+  - selftest 40 / 40 on the CPU and 43 / 43 on the GPU.
+
+The final Windows results are to be added here.
 
 ## Before merging into `main`
 
@@ -209,7 +290,7 @@ because steps 9–11 and `3cbf332` changed code. Its results are to be added her
    git log --first-parent main..integration/final-2026-12-02
    ```
 
-2. Windows validation on the workstation of the final candidate (not `676dd4a`), in a separate worktree of this branch:
+2. Windows validation on the workstation of the final freeze (not `676dd4a` or `543f84b`), in a separate worktree of this branch:
    - `python -m pytest -q`: everything should pass, including the guard tests;
    - `data/autoannot/scripts/selftest.py`.
 3. With Daniel's explicit approval: open a pull request into `main` and merge it without rewriting history.
