@@ -95,6 +95,14 @@ Everything the installer creates is inside `data\autoannot\` and git-ignored: `.
   `cache\hf` and checks every large file against `configs\model_files.json`. It is resumable; run it again after an
   interruption. The loaders pass the same revisions (`model_pins.py`) and run with `HF_HUB_OFFLINE=1` when
   `hf_offline` is set.
+- **Reusing an existing install from another checkout or worktree:** the model cache is `hf_home` in `site.json`
+  (default `cache\hf`). Set it to the existing cache and check it with `scripts\fetch_models.py --verify-only`, which
+  uses no network and copies nothing. Set `python` and `labelme_python` to the existing interpreters.
+  - Leave out `guard`, `labelme_launcher`, `decoder_dir` and `review_repo`: they default to this checkout's own
+    files.
+  - `selftest.py` fails a repository dependency that points into another checkout.
+  - Guard jobs run in Python isolated mode (`-I`), so `psutil` must be installed in that venv (it is pinned in
+    `requirements.txt`).
 - **Model 3A:** additionally `pip install -r requirements-3a.txt`, then
   `.\.venv\Scripts\python.exe scripts\fetch_weights.py --yoloe yoloe-26x-seg.pt` (into `weights\`). Check the
   SHA-256 above.

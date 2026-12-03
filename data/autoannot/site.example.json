@@ -1,4 +1,4 @@
-{"note": "Machine-specific settings: copy to site.json (git-ignored) and EDIT data_root, prepared_root and acquisition_handoff. Relative paths are relative to data/autoannot/. guard and labelme_launcher come from scripts/ (branch audit/model3-rgb-visual) and decoder_dir from deployment/ios/ (feat/ios-* branches); until those are on main, point these keys at a checkout of those branches or at the vendor/ folder of the Lola package.",
+{"note": "Machine-specific settings: copy to site.json (git-ignored) and EDIT data_root, prepared_root and acquisition_handoff. Relative paths are relative to data/autoannot/ of the checkout that runs the tool. guard, labelme_launcher, decoder_dir and review_repo default to this checkout's own files (the values below); leave them out or relative, never point them into another checkout. To reuse an existing environment and model cache from a worktree, set python and labelme_python to those interpreters and hf_home to that cache (absolute paths), then check it with scripts/fetch_models.py --verify-only (no download).",
  "data_root": "D:/PedAssist/iphone_spatial",
  "prepared_root": "D:/PedAssist/prepared",
  "acquisition_handoff": "D:/PedAssist/datasets/acquisition/handoff",
@@ -9,6 +9,7 @@
  "review_repo": "../..",
  "python": ".venv/Scripts/python.exe",
  "out_root": "work",
+ "hf_home": "cache/hf",
  "max_vram_gb": 13,
  "gpu_job_mem_gb": 16,
  "hf_offline": true}

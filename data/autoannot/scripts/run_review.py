@@ -18,7 +18,7 @@ S = ROOT / "scripts"
 
 
 def light(log, args):
-    cmd = [sys.executable, str(site_paths.path("guard")), "--light", "--job-mem-gb", "3", "--log", str(log), "--", PY, "-I", *args]
+    cmd = [sys.executable, "-I", str(site_paths.path("guard")), "--light", "--job-mem-gb", "3", "--log", str(log), "--", PY, "-I", *args]
     return subprocess.run(cmd, cwd=ROOT).returncode
 
 

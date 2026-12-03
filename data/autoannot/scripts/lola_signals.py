@@ -84,14 +84,7 @@ CLASSIFIERS = {"v1": ("scripts/classify_signals.py", "signal_classifier_frozen_v
 
 
 def env():
-    e = dict(os.environ)
-    for k, v in {"HF_HOME": "cache/hf", "TORCH_HOME": "cache/torch", "YOLO_CONFIG_DIR": "cache/ultralytics", "TMP": "cache/tmp",
-                 "TEMP": "cache/tmp"}.items():
-        e[k] = str(ROOT / v)
-    e.update(HF_HUB_DISABLE_TELEMETRY="1", PYTHONUTF8="1")
-    if site_paths.value("hf_offline"):
-        e["HF_HUB_OFFLINE"] = "1"                        # models were fetched at their pinned revisions; never re-resolve
-    return e
+    return site_paths.tool_env()              # model cache from site.json hf_home; other caches created under cache/
 
 
 def list_sessions():
@@ -111,11 +104,11 @@ def list_sessions():
 def guarded(log_dir, args, gpu=True):
     log_dir.mkdir(parents=True, exist_ok=True)
     if gpu:
-        cmd = [sys.executable, str(ROOT / "scripts" / "guarded_infer.py"), "--max-vram-gb", str(site_paths.value("max_vram_gb", 13)),
+        cmd = [sys.executable, "-I", str(ROOT / "scripts" / "guarded_infer.py"), "--max-vram-gb", str(site_paths.value("max_vram_gb", 13)),
                "--shared-limit-mb", "512", "--", "--gpu", "--job-mem-gb", str(site_paths.value("gpu_job_mem_gb", 24)),
                "--log", str(log_dir / "guard.csv"), "--", PY, "-I", *args]
     else:
-        cmd = [sys.executable, GUARD, "--light", "--job-mem-gb", "4", "--log", str(log_dir / "guard.csv"), "--", PY, "-I", *args]
+        cmd = [sys.executable, "-I", GUARD, "--light", "--job-mem-gb", "4", "--log", str(log_dir / "guard.csv"), "--", PY, "-I", *args]
     with open(log_dir / "log.txt", "w") as f:
         code = subprocess.run(cmd, cwd=ROOT, env=env(), stdout=f, stderr=subprocess.STDOUT).returncode
     if code:
