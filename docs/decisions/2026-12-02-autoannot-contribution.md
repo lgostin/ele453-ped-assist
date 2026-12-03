@@ -106,7 +106,8 @@ the GPU checks. These tests cannot run in CI because they need a GPU, the models
 **The seven development WALK windows are open to `lola_signals.py --window` only.**
 - These are the windows the F2 tracker could not recover: `exp/m2-f1-f2`, `results/m2_f2/f2_manifest.json`
   `not_recovered`.
-- They are listed in `data/autoannot/configs/m2_dev_windows.json`. Each window runs from onset − 10 s to onset + 30 s.
+- They are listed in `data/autoannot/configs/m2_dev_windows.json`. Each window runs from onset − 10 s to onset + 20 s (set at integration by Daniel's decision; the contribution had
+  + 30 s).
 - Session ids come from Lola's private `intervals.json`.
 - **Still refused:** walk4, walk6 and walk16, and every other 2 December session or time. The Model 3 / LiDAR
   hold-out of the 2 December walks is unchanged.

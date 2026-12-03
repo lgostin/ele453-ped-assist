@@ -116,7 +116,7 @@ class TestModel2Windows(unittest.TestCase):
 
     def test_listed_window_resolves(self):
         p = self.intervals({"walk7": {"session": "20261202-093816", "onsets": ["02:07", "03:31"]}})
-        self.assertEqual(lola_signals.window("walk7_03m31", p), ("20261202-093816", 201.0, 241.0))
+        self.assertEqual(lola_signals.window("walk7_03m31", p), ("20261202-093816", 201.0, 231.0))
 
     def test_refusals(self):
         cases = [
@@ -134,6 +134,7 @@ class TestModel2Windows(unittest.TestCase):
     def test_seven_windows_listed(self):
         cfg = json.loads((TOOL / "configs" / "m2_dev_windows.json").read_text())
         self.assertEqual(len(cfg["windows"]), 7)
+        self.assertEqual((cfg["pre_s"], cfg["post_s"]), (10, 20))       # onset - 10 s to onset + 20 s (Daniel, 2 Dec)
         self.assertFalse({w["walk"] for w in cfg["windows"]} & set(cfg["held_out_walks"]))
 
 

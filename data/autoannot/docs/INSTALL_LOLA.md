@@ -142,8 +142,8 @@ These are the seven development intervals that the F2 tracker could not recover,
 | `walk17_03m40` | walk17 | 03:40 |
 
 **How the windows are defined** (`configs\m2_dev_windows.json`):
-- Each window runs from 10 s before the onset to 30 s after it (40 s): the end of the DON'T WALK wait, the WALK onset,
-  and the WALK / countdown phase.
+- Each window runs from 10 s before the onset to 20 s after it (30 s): the end of the DON'T WALK wait, the WALK onset,
+  and the start of the WALK / countdown phase.
 - The tool reads each walk's session id from **your own `intervals.json`** (the human-annotated WALK onsets used by
   `propose_signal_boxes.py`). The onset must be listed there.
 
@@ -166,7 +166,8 @@ foreach ($w in $windows) {
 ```
 
 - Each window goes to `work\<window>_<session>_mr\`, for example `work\walk7_03m31_20261202-093816_mr\`.
-- **Time:** expect about 10–15 min per window on the RTX 5060 Ti, so about 1.5–2 h for all seven.
+- **Time:** about 10–15 min per window on the RTX 5060 Ti was estimated for 40 s windows; the 30 s windows should take
+  about three quarters of that (not measured).
 - **If the run stops:** fix the cause (see section 6) and start the same loop again. Finished windows and stages are
   skipped.
 

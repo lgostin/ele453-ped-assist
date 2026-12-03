@@ -4,7 +4,7 @@
  "held_out_walks": {"walk4": "20261202-092337", "walk6": "20261202-093322", "walk16": "20261202-101430"},
  "session_prefix": "20261202-",
  "pre_s": 10,
- "post_s": 30,
+ "post_s": 20,
  "windows": [
   {"name": "walk5_03m07", "walk": "walk5", "onset": "03:07"},
   {"name": "walk7_03m31", "walk": "walk7", "onset": "03:31"},
