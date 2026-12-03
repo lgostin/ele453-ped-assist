@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import ntpath
 import os
 import time
 from collections import defaultdict
@@ -38,8 +39,9 @@ def load_detectors(cfg):
             continue
         w = m["weights"]
         # bare names like "yolov8n.pt" are auto-downloaded by ultralytics.
-        # dirname() accepts "/" and "\" on Windows; os.sep alone missed "a/b.pt" there.
-        if os.path.dirname(w) and not os.path.exists(w):
+        # ntpath.dirname() splits on "/" and "\" on every OS, so a Windows-style path in a config is still a path
+        # on macOS / Linux (os.path.dirname there splits on "/" only)
+        if ntpath.dirname(w) and not os.path.exists(w):
             # skipped, not fatal, but never silent: its detections and alerts are absent from this run
             print(f"[run] WARNING: skipping {m['role']} model, weights not found: {w}. "
                   f"This run has no {m['role']} detections or alerts.")

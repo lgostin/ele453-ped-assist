@@ -22,3 +22,15 @@ def test_partial_load_reports_the_missing_model(monkeypatch, capsys):
     assert [d.name for d in dets] == ["yolov8n.pt"]
     assert missing == [{"role": "infra", "weights": "artifacts/missing/best.pt"}]
     assert "WARNING: skipping infra model" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("path", ["yolov8n.pt", "artifacts/missing/best.pt", "artifacts\\missing\\best.pt"])
+def test_only_bare_model_names_reach_the_loader(path, monkeypatch, capsys):
+    # Regression for the macOS / Linux case: a path with either separator is a file to check, on every OS;
+    # only a bare name (which Ultralytics downloads) goes to the loader without an existence check.
+    monkeypatch.setattr("ped_assist.pipeline.build_detector", lambda m: type("Stub", (), {"name": m["weights"]})())
+    cfg = {"models": [{"role": "hazard", "weights": "yolov8n.pt"}, {"role": "infra", "weights": path}]}
+    dets, missing = load_detectors(cfg)
+    bare = path == "yolov8n.pt"
+    assert [d.name for d in dets] == ["yolov8n.pt"] + ([path] if bare else [])
+    assert missing == ([] if bare else [{"role": "infra", "weights": path}])
