@@ -1,0 +1,1141 @@
+{
+ "runs": [
+  {
+   "run": "3a_smoke",
+   "phase": "1 initial baselines",
+   "objective": "3A pipeline smoke test (3 epochs)",
+   "architecture": "yolov8n.pt",
+   "imgsz": 640,
+   "batch": 32,
+   "train_images": [
+    10684
+   ],
+   "epochs_run": 3,
+   "epoch_range": [
+    1,
+    3
+   ],
+   "epochs_planned": 3,
+   "gpu": [
+    "NVIDIA GeForce RTX 5080"
+   ],
+   "date": "2026-11-29",
+   "train_loop_min": 2.08,
+   "job_wall_min": null,
+   "job_records": 0,
+   "job_records_missing": 0,
+   "status": "completed"
+  },
+  {
+   "run": "3a_resume_test",
+   "phase": "1 initial baselines",
+   "objective": "3A interrupt / resume test",
+   "architecture": "last.pt",
+   "imgsz": 640,
+   "batch": 32,
+   "train_images": [
+    10684
+   ],
+   "epochs_run": 2,
+   "epoch_range": [
+    1,
+    2
+   ],
+   "epochs_planned": 2,
+   "gpu": [
+    "NVIDIA GeForce RTX 5080"
+   ],
+   "date": "2026-11-29",
+   "train_loop_min": 1.57,
+   "job_wall_min": null,
+   "job_records": 0,
+   "job_records_missing": 0,
+   "status": "completed"
+  },
+  {
+   "run": "3a_guidecane_v1",
+   "phase": "1 initial baselines",
+   "objective": "3A v1 baseline, GuideCaneOD, 12 classes",
+   "architecture": "yolov8n.pt",
+   "imgsz": 640,
+   "batch": 32,
+   "train_images": [
+    10684
+   ],
+   "epochs_run": 100,
+   "epoch_range": [
+    1,
+    100
+   ],
+   "epochs_planned": 100,
+   "gpu": [
+    "NVIDIA GeForce RTX 5080"
+   ],
+   "date": "2026-11-29",
+   "train_loop_min": 52.38,
+   "job_wall_min": null,
+   "job_records": 0,
+   "job_records_missing": 0,
+   "status": "completed"
+  },
+  {
+   "run": "3b_smoke",
+   "phase": "1 initial baselines",
+   "objective": "3B pipeline smoke test (3 epochs)",
+   "architecture": "yolov8n.pt",
+   "imgsz": 640,
+   "batch": 32,
+   "train_images": [
+    3340
+   ],
+   "epochs_run": 3,
+   "epoch_range": [
+    1,
+    3
+   ],
+   "epochs_planned": 3,
+   "gpu": [
+    "NVIDIA GeForce RTX 5080"
+   ],
+   "date": "2026-11-29",
+   "train_loop_min": 0.76,
+   "job_wall_min": null,
+   "job_records": 0,
+   "job_records_missing": 0,
+   "status": "completed"
+  },
+  {
+   "run": "3b_surface_damage_v1",
+   "phase": "1 initial baselines",
+   "objective": "3B v1, first attempt at batch 32 (crashed)",
+   "architecture": "yolov8n.pt",
+   "imgsz": 640,
+   "batch": 32,
+   "train_images": [
+    3340
+   ],
+   "epochs_run": 5,
+   "epoch_range": [
+    1,
+    5
+   ],
+   "epochs_planned": 100,
+   "gpu": [
+    "NVIDIA GeForce RTX 5080"
+   ],
+   "date": "2026-11-29",
+   "train_loop_min": 1.14,
+   "job_wall_min": null,
+   "job_records": 0,
+   "job_records_missing": 0,
+   "status": "ended at epoch 5 of 100 without a stop record (crash or interruption)"
+  },
+  {
+   "run": "3b_surface_damage_v1b",
+   "phase": "1 initial baselines",
+   "objective": "3B v1 baseline, surface_damage, batch 16",
+   "architecture": "yolov8n.pt",
+   "imgsz": 640,
+   "batch": 16,
+   "train_images": [
+    3340
+   ],
+   "epochs_run": 72,
+   "epoch_range": [
+    1,
+    72
+   ],
+   "epochs_planned": 100,
+   "gpu": [
+    "NVIDIA GeForce RTX 5080"
+   ],
+   "date": "2026-11-29",
+   "train_loop_min": 11.0,
+   "job_wall_min": 11.58,
+   "job_records": 1,
+   "job_records_missing": 0,
+   "status": "early stop (patience)"
+  },
+  {
+   "run": "env_bench_cache_none",
+   "phase": "2 Phase 4 set-up",
+   "objective": "data-loading benchmark, no cache",
+   "architecture": "yolov8n.pt",
+   "imgsz": 640,
+   "batch": 16,
+   "train_images": [
+    3200
+   ],
+   "epochs_run": 3,
+   "epoch_range": [
+    1,
+    3
+   ],
+   "epochs_planned": 3,
+   "gpu": [
+    "NVIDIA GeForce RTX 5080"
+   ],
+   "date": "2026-11-29",
+   "train_loop_min": 1.03,
+   "job_wall_min": 1.32,
+   "job_records": 1,
+   "job_records_missing": 0,
+   "status": "completed"
+  },
+  {
+   "run": "env_bench_cache_ram",
+   "phase": "2 Phase 4 set-up",
+   "objective": "data-loading benchmark, RAM cache",
+   "architecture": "yolov8n.pt",
+   "imgsz": 640,
+   "batch": 16,
+   "train_images": [
+    3200
+   ],
+   "epochs_run": 3,
+   "epoch_range": [
+    1,
+    3
+   ],
+   "epochs_planned": 3,
+   "gpu": [
+    "NVIDIA GeForce RTX 5080"
+   ],
+   "date": "2026-11-29",
+   "train_loop_min": 0.97,
+   "job_wall_min": 1.12,
+   "job_records": 1,
+   "job_records_missing": 0,
+   "status": "completed"
+  },
+  {
+   "run": "env_bench_cache_disk",
+   "phase": "2 Phase 4 set-up",
+   "objective": "data-loading benchmark, disk cache",
+   "architecture": "yolov8n.pt",
+   "imgsz": 640,
+   "batch": 16,
+   "train_images": [
+    3200
+   ],
+   "epochs_run": 3,
+   "epoch_range": [
+    1,
+    3
+   ],
+   "epochs_planned": 3,
+   "gpu": [
+    "NVIDIA GeForce RTX 5080"
+   ],
+   "date": "2026-11-29",
+   "train_loop_min": 1.1,
+   "job_wall_min": 1.3,
+   "job_records": 1,
+   "job_records_missing": 0,
+   "status": "completed"
+  },
+  {
+   "run": "env_smoke_masked",
+   "phase": "2 Phase 4 set-up",
+   "objective": "masked-loss smoke test",
+   "architecture": "yolov8n.pt",
+   "imgsz": 640,
+   "batch": 16,
+   "train_images": [
+    1600
+   ],
+   "epochs_run": 2,
+   "epoch_range": [
+    1,
+    2
+   ],
+   "epochs_planned": 2,
+   "gpu": [
+    "NVIDIA GeForce RTX 5080"
+   ],
+   "date": "2026-11-29",
+   "train_loop_min": 0.59,
+   "job_wall_min": 0.93,
+   "job_records": 1,
+   "job_records_missing": 0,
+   "status": "completed"
+  },
+  {
+   "run": "resume_check_ref",
+   "phase": "2 Phase 4 set-up",
+   "objective": "resume check: uninterrupted reference",
+   "architecture": "yolov8n.pt",
+   "imgsz": 640,
+   "batch": 16,
+   "train_images": [],
+   "epochs_run": 4,
+   "epoch_range": [
+    1,
+    4
+   ],
+   "epochs_planned": 4,
+   "gpu": [
+    "not in record (RTX 5080 by machine and date)"
+   ],
+   "date": "2026-11-29",
+   "train_loop_min": 0.87,
+   "job_wall_min": 1.32,
+   "job_records": 1,
+   "job_records_missing": 0,
+   "status": "completed"
+  },
+  {
+   "run": "resume_check",
+   "phase": "2 Phase 4 set-up",
+   "objective": "resume check: interrupted and resumed",
+   "architecture": "last.pt",
+   "imgsz": 640,
+   "batch": 16,
+   "train_images": [
+    835
+   ],
+   "epochs_run": 4,
+   "epoch_range": [
+    1,
+    4
+   ],
+   "epochs_planned": 4,
+   "gpu": [
+    "NVIDIA GeForce RTX 5080"
+   ],
+   "date": "2026-11-29",
+   "train_loop_min": 1.67,
+   "job_wall_min": 2.25,
+   "job_records": 2,
+   "job_records_missing": 0,
+   "status": "completed; 2 sessions (interrupted and resumed)"
+  },
+  {
+   "run": "E1_3a_v2_mosaic",
+   "phase": "3 Phase 4 campaign",
+   "objective": "E1: 3A v2, mosaic",
+   "architecture": "yolov8n.pt",
+   "imgsz": 640,
+   "batch": 16,
+   "train_images": [
+    10042
+   ],
+   "epochs_run": 100,
+   "epoch_range": [
+    1,
+    100
+   ],
+   "epochs_planned": 100,
+   "gpu": [
+    "NVIDIA GeForce RTX 5080"
+   ],
+   "date": "2026-11-29",
+   "train_loop_min": 57.05,
+   "job_wall_min": 57.42,
+   "job_records": 1,
+   "job_records_missing": 0,
+   "status": "completed"
+  },
+  {
+   "run": "E2_3a_v2_nomosaic",
+   "phase": "3 Phase 4 campaign",
+   "objective": "E2: 3A v2, no mosaic",
+   "architecture": "yolov8n.pt",
+   "imgsz": 640,
+   "batch": 16,
+   "train_images": [
+    10042
+   ],
+   "epochs_run": 100,
+   "epoch_range": [
+    1,
+    100
+   ],
+   "epochs_planned": 100,
+   "gpu": [
+    "NVIDIA GeForce RTX 5080"
+   ],
+   "date": "2026-11-29",
+   "train_loop_min": 55.5,
+   "job_wall_min": 55.87,
+   "job_records": 1,
+   "job_records_missing": 0,
+   "status": "completed"
+  },
+  {
+   "run": "E3_3b_v2a",
+   "phase": "3 Phase 4 campaign",
+   "objective": "E3: 3B v2a (deployed 3B)",
+   "architecture": "yolov8n.pt",
+   "imgsz": 640,
+   "batch": 16,
+   "train_images": [
+    3967
+   ],
+   "epochs_run": 76,
+   "epoch_range": [
+    1,
+    76
+   ],
+   "epochs_planned": 100,
+   "gpu": [
+    "NVIDIA GeForce RTX 5080"
+   ],
+   "date": "2026-11-29",
+   "train_loop_min": 57.46,
+   "job_wall_min": 57.62,
+   "job_records": 1,
+   "job_records_missing": 0,
+   "status": "early stop (patience)"
+  },
+  {
+   "run": "E4_3b_v2b",
+   "phase": "3 Phase 4 campaign",
+   "objective": "E4: 3B v2b, + RDD2022 potholes",
+   "architecture": "yolov8n.pt",
+   "imgsz": 640,
+   "batch": 16,
+   "train_images": [
+    6649
+   ],
+   "epochs_run": 72,
+   "epoch_range": [
+    1,
+    72
+   ],
+   "epochs_planned": 100,
+   "gpu": [
+    "NVIDIA GeForce RTX 5080"
+   ],
+   "date": "2026-11-29",
+   "train_loop_min": 61.04,
+   "job_wall_min": 61.37,
+   "job_records": 1,
+   "job_records_missing": 0,
+   "status": "early stop (patience)"
+  },
+  {
+   "run": "E5_env_v2b_masked",
+   "phase": "3 Phase 4 campaign",
+   "objective": "E5: one 13-class network for 3A + 3B, masked loss",
+   "architecture": "yolov8n.pt",
+   "imgsz": 640,
+   "batch": 16,
+   "train_images": [
+    16691
+   ],
+   "epochs_run": 100,
+   "epoch_range": [
+    1,
+    100
+   ],
+   "epochs_planned": 100,
+   "gpu": [
+    "NVIDIA GeForce RTX 5080"
+   ],
+   "date": "2026-11-29",
+   "train_loop_min": 120.31,
+   "job_wall_min": 120.85,
+   "job_records": 1,
+   "job_records_missing": 0,
+   "status": "completed"
+  },
+  {
+   "run": "E6_3a_v3_masked",
+   "phase": "3 Phase 4 campaign",
+   "objective": "E6: 3A v3, + ROD / COCO, masked loss",
+   "architecture": "yolov8n.pt",
+   "imgsz": 640,
+   "batch": 16,
+   "train_images": [
+    11994
+   ],
+   "epochs_run": 82,
+   "epoch_range": [
+    1,
+    82
+   ],
+   "epochs_planned": 100,
+   "gpu": [
+    "NVIDIA GeForce RTX 5080"
+   ],
+   "date": "2026-11-29",
+   "train_loop_min": 52.91,
+   "job_wall_min": 53.25,
+   "job_records": 1,
+   "job_records_missing": 0,
+   "status": "early stop (patience)"
+  },
+  {
+   "run": "E7_3a_v2_mosaic_960",
+   "phase": "3 Phase 4 campaign",
+   "objective": "E7: E1 at 960 px (deployed 3A)",
+   "architecture": "yolov8n.pt",
+   "imgsz": 960,
+   "batch": 16,
+   "train_images": [
+    10042
+   ],
+   "epochs_run": 99,
+   "epoch_range": [
+    1,
+    99
+   ],
+   "epochs_planned": 100,
+   "gpu": [
+    "NVIDIA GeForce RTX 5080"
+   ],
+   "date": "2026-11-29",
+   "train_loop_min": 93.54,
+   "job_wall_min": 93.72,
+   "job_records": 1,
+   "job_records_missing": 0,
+   "status": "early stop (patience)"
+  },
+  {
+   "run": "ckpt_test_ref",
+   "phase": "5 fine-tune feasibility",
+   "objective": "checkpoint-recovery test: reference",
+   "architecture": "yolov8n (from checkpoint)",
+   "imgsz": 320,
+   "batch": 16,
+   "train_images": [
+    512
+   ],
+   "epochs_run": 6,
+   "epoch_range": [
+    1,
+    6
+   ],
+   "epochs_planned": 6,
+   "gpu": [
+    "NVIDIA GeForce RTX 5080"
+   ],
+   "date": "2026-12-01",
+   "train_loop_min": 0.56,
+   "job_wall_min": 0.81,
+   "job_records": 1,
+   "job_records_missing": 0,
+   "status": "completed"
+  },
+  {
+   "run": "ckpt_test_int",
+   "phase": "5 fine-tune feasibility",
+   "objective": "checkpoint-recovery test: interrupted",
+   "architecture": "epoch_004.pt",
+   "imgsz": 320,
+   "batch": 16,
+   "train_images": [
+    512
+   ],
+   "epochs_run": 6,
+   "epoch_range": [
+    1,
+    6
+   ],
+   "epochs_planned": 6,
+   "gpu": [
+    "NVIDIA GeForce RTX 5080"
+   ],
+   "date": "2026-12-01",
+   "train_loop_min": 0.39,
+   "job_wall_min": 1.22,
+   "job_records": 4,
+   "job_records_missing": 0,
+   "status": "completed; 4 sessions (interrupted and resumed)"
+  },
+  {
+   "run": "smoke_tracker_fresh",
+   "phase": "5 fine-tune feasibility",
+   "objective": "weight-tracker smoke test, fresh start",
+   "architecture": "yolov8n (from checkpoint)",
+   "imgsz": 320,
+   "batch": 16,
+   "train_images": [
+    512
+   ],
+   "epochs_run": 2,
+   "epoch_range": [
+    1,
+    2
+   ],
+   "epochs_planned": 2,
+   "gpu": [
+    "NVIDIA GeForce RTX 5080"
+   ],
+   "date": "2026-12-01",
+   "train_loop_min": 0.44,
+   "job_wall_min": 0.74,
+   "job_records": 1,
+   "job_records_missing": 0,
+   "status": "completed"
+  },
+  {
+   "run": "smoke_tracker_continue",
+   "phase": "5 fine-tune feasibility",
+   "objective": "weight-tracker smoke test, continuation",
+   "architecture": "base_state.pt",
+   "imgsz": 960,
+   "batch": 16,
+   "train_images": [
+    512
+   ],
+   "epochs_run": 1,
+   "epoch_range": [
+    87,
+    87
+   ],
+   "epochs_planned": 100,
+   "gpu": [
+    "NVIDIA GeForce RTX 5080"
+   ],
+   "date": "2026-12-01",
+   "train_loop_min": 0.47,
+   "job_wall_min": 0.67,
+   "job_records": 1,
+   "job_records_missing": 0,
+   "status": "stopped by design after 1 epochs (pilot / diagnostic); continuation from epoch 86"
+  },
+  {
+   "run": "3a_c1_attempt1_failed",
+   "phase": "6 fine-tune v1",
+   "objective": "3A-C first attempt (failed at start-up: memory cap)",
+   "architecture": "yolov8n (from checkpoint)",
+   "imgsz": 960,
+   "batch": 16,
+   "train_images": [
+    10042
+   ],
+   "epochs_run": 0,
+   "epoch_range": null,
+   "epochs_planned": 20,
+   "gpu": [
+    "NVIDIA GeForce RTX 5080"
+   ],
+   "date": "2026-12-01",
+   "train_loop_min": null,
+   "job_wall_min": 2.78,
+   "job_records": 1,
+   "job_records_missing": 0,
+   "status": "failed before epoch 1"
+  },
+  {
+   "run": "3a_c1",
+   "phase": "6 fine-tune v1",
+   "objective": "3A-C: E7 fine-tuned on corrected labels, control",
+   "architecture": "yolov8n (from checkpoint)",
+   "imgsz": 960,
+   "batch": 16,
+   "train_images": [
+    10042
+   ],
+   "epochs_run": 20,
+   "epoch_range": [
+    1,
+    20
+   ],
+   "epochs_planned": 20,
+   "gpu": [
+    "NVIDIA GeForce RTX 5080"
+   ],
+   "date": "2026-12-01",
+   "train_loop_min": 19.52,
+   "job_wall_min": 20.27,
+   "job_records": 1,
+   "job_records_missing": 0,
+   "status": "completed"
+  },
+  {
+   "run": "3a_x1",
+   "phase": "6 fine-tune v1",
+   "objective": "3A-X: E7 fine-tuned, + expanded data",
+   "architecture": "yolov8n (from checkpoint)",
+   "imgsz": 960,
+   "batch": 16,
+   "train_images": [
+    9562
+   ],
+   "epochs_run": 20,
+   "epoch_range": [
+    1,
+    20
+   ],
+   "epochs_planned": 20,
+   "gpu": [
+    "NVIDIA GeForce RTX 5080"
+   ],
+   "date": "2026-12-01",
+   "train_loop_min": 18.81,
+   "job_wall_min": 20.14,
+   "job_records": 1,
+   "job_records_missing": 0,
+   "status": "completed"
+  },
+  {
+   "run": "d1_corrected_lr002",
+   "phase": "7 optimisation diagnostics",
+   "objective": "D1: lr0 0.002",
+   "architecture": "yolov8n (from checkpoint)",
+   "imgsz": 960,
+   "batch": 16,
+   "train_images": [
+    10042
+   ],
+   "epochs_run": 5,
+   "epoch_range": [
+    1,
+    5
+   ],
+   "epochs_planned": 20,
+   "gpu": [
+    "NVIDIA GeForce RTX 5080"
+   ],
+   "date": "2026-12-01",
+   "train_loop_min": 5.38,
+   "job_wall_min": 6.87,
+   "job_records": 1,
+   "job_records_missing": 0,
+   "status": "stopped by design after 5 epochs (pilot / diagnostic)"
+  },
+  {
+   "run": "d2_corrected_lr0005",
+   "phase": "7 optimisation diagnostics",
+   "objective": "D2: lr0 0.0005",
+   "architecture": "yolov8n (from checkpoint)",
+   "imgsz": 960,
+   "batch": 16,
+   "train_images": [
+    10042
+   ],
+   "epochs_run": 5,
+   "epoch_range": [
+    1,
+    5
+   ],
+   "epochs_planned": 20,
+   "gpu": [
+    "NVIDIA GeForce RTX 5080"
+   ],
+   "date": "2026-12-01",
+   "train_loop_min": 5.42,
+   "job_wall_min": 5.93,
+   "job_records": 1,
+   "job_records_missing": 0,
+   "status": "stopped by design after 5 epochs (pilot / diagnostic)"
+  },
+  {
+   "run": "d3_lr0005_ema13632",
+   "phase": "7 optimisation diagnostics",
+   "objective": "D3: lr0 0.0005, EMA counter preset",
+   "architecture": "yolov8n (from checkpoint)",
+   "imgsz": 960,
+   "batch": 16,
+   "train_images": [
+    10042
+   ],
+   "epochs_run": 5,
+   "epoch_range": [
+    1,
+    5
+   ],
+   "epochs_planned": 20,
+   "gpu": [
+    "NVIDIA GeForce RTX 5080"
+   ],
+   "date": "2026-12-01",
+   "train_loop_min": 5.42,
+   "job_wall_min": 5.86,
+   "job_records": 1,
+   "job_records_missing": 0,
+   "status": "stopped by design after 5 epochs (pilot / diagnostic)"
+  },
+  {
+   "run": "d4_continue_e7ep86",
+   "phase": "7 optimisation diagnostics",
+   "objective": "D4: exact continuation of E7 from epoch 86",
+   "architecture": "base_state.pt",
+   "imgsz": 960,
+   "batch": 16,
+   "train_images": [
+    10042
+   ],
+   "epochs_run": 5,
+   "epoch_range": [
+    87,
+    91
+   ],
+   "epochs_planned": 100,
+   "gpu": [
+    "NVIDIA GeForce RTX 5080"
+   ],
+   "date": "2026-12-01",
+   "train_loop_min": 5.56,
+   "job_wall_min": 5.93,
+   "job_records": 1,
+   "job_records_missing": 0,
+   "status": "stopped by design after 5 epochs (pilot / diagnostic); continuation from epoch 86"
+  },
+  {
+   "run": "smoke_same_mask_a0",
+   "phase": "8 Stage A",
+   "objective": "same-mask mosaic smoke test, A0 view",
+   "architecture": "yolov8n (from checkpoint)",
+   "imgsz": 320,
+   "batch": 16,
+   "train_images": [
+    512
+   ],
+   "epochs_run": 2,
+   "epoch_range": [
+    1,
+    2
+   ],
+   "epochs_planned": 2,
+   "gpu": [
+    "NVIDIA GeForce RTX 5080"
+   ],
+   "date": "2026-12-01",
+   "train_loop_min": 0.37,
+   "job_wall_min": 0.67,
+   "job_records": 1,
+   "job_records_missing": 0,
+   "status": "completed"
+  },
+  {
+   "run": "smoke_same_mask_a1",
+   "phase": "8 Stage A",
+   "objective": "same-mask mosaic smoke test, A1 view",
+   "architecture": "yolov8n (from checkpoint)",
+   "imgsz": 320,
+   "batch": 16,
+   "train_images": [
+    512
+   ],
+   "epochs_run": 2,
+   "epoch_range": [
+    1,
+    2
+   ],
+   "epochs_planned": 2,
+   "gpu": [
+    "NVIDIA GeForce RTX 5080"
+   ],
+   "date": "2026-12-01",
+   "train_loop_min": 0.25,
+   "job_wall_min": 0.67,
+   "job_records": 1,
+   "job_records_missing": 0,
+   "status": "completed"
+  },
+  {
+   "run": "stage_a_a0",
+   "phase": "8 Stage A",
+   "objective": "A0: corrected-label control (pilot 5 epochs, resumed to 20)",
+   "architecture": "epoch_005.pt",
+   "imgsz": 960,
+   "batch": 32,
+   "train_images": [
+    10042
+   ],
+   "epochs_run": 20,
+   "epoch_range": [
+    1,
+    20
+   ],
+   "epochs_planned": 20,
+   "gpu": [
+    "NVIDIA GeForce RTX 5080"
+   ],
+   "date": "2026-12-02",
+   "train_loop_min": 19.3,
+   "job_wall_min": 21.01,
+   "job_records": 2,
+   "job_records_missing": 0,
+   "status": "completed; 2 sessions (interrupted and resumed)"
+  },
+  {
+   "run": "stage_a_a1",
+   "phase": "8 Stage A",
+   "objective": "A1: + restored stone bollards (5-epoch pilot)",
+   "architecture": "yolov8n (from checkpoint)",
+   "imgsz": 960,
+   "batch": 32,
+   "train_images": [
+    10042
+   ],
+   "epochs_run": 5,
+   "epoch_range": [
+    1,
+    5
+   ],
+   "epochs_planned": 20,
+   "gpu": [
+    "NVIDIA GeForce RTX 5080"
+   ],
+   "date": "2026-12-02",
+   "train_loop_min": 5.24,
+   "job_wall_min": 6.03,
+   "job_records": 1,
+   "job_records_missing": 0,
+   "status": "stopped by design after 5 epochs (pilot / diagnostic)"
+  },
+  {
+   "run": "diag_a0_mosaic_off",
+   "phase": "9 mosaic diagnostic",
+   "objective": "M-off: A0 epochs 16-20, mosaic closed",
+   "architecture": "base_state.pt",
+   "imgsz": 960,
+   "batch": 32,
+   "train_images": [
+    10042
+   ],
+   "epochs_run": 5,
+   "epoch_range": [
+    16,
+    20
+   ],
+   "epochs_planned": 20,
+   "gpu": [
+    "NVIDIA GeForce RTX 5080"
+   ],
+   "date": "2026-12-02",
+   "train_loop_min": 5.06,
+   "job_wall_min": 6.67,
+   "job_records": 1,
+   "job_records_missing": 0,
+   "status": "completed; continuation from epoch 15"
+  },
+  {
+   "run": "diag_a0_mosaic_on",
+   "phase": "9 mosaic diagnostic",
+   "objective": "M-on: A0 epochs 16-20, mosaic kept",
+   "architecture": "base_state.pt",
+   "imgsz": 960,
+   "batch": 32,
+   "train_images": [
+    10042
+   ],
+   "epochs_run": 5,
+   "epoch_range": [
+    16,
+    20
+   ],
+   "epochs_planned": 20,
+   "gpu": [
+    "NVIDIA GeForce RTX 5080"
+   ],
+   "date": "2026-12-02",
+   "train_loop_min": 5.22,
+   "job_wall_min": 5.73,
+   "job_records": 1,
+   "job_records_missing": 0,
+   "status": "completed; continuation from epoch 15"
+  },
+  {
+   "run": "stage_c_b2",
+   "phase": "10 Stage C",
+   "objective": "B2: + 1,563 new WOTR images, 20 epochs from E7",
+   "architecture": "yolov8n (from checkpoint)",
+   "imgsz": 960,
+   "batch": 32,
+   "train_images": [
+    11605
+   ],
+   "epochs_run": 20,
+   "epoch_range": [
+    1,
+    20
+   ],
+   "epochs_planned": 20,
+   "gpu": [
+    "NVIDIA GeForce RTX 5080"
+   ],
+   "date": "2026-12-02",
+   "train_loop_min": 21.36,
+   "job_wall_min": 22.98,
+   "job_records": 1,
+   "job_records_missing": 0,
+   "status": "completed"
+  },
+  {
+   "run": "stage_c_a1",
+   "phase": "10 Stage C",
+   "objective": "A1 continued, epochs 6-20, mosaic kept",
+   "architecture": "base_state.pt",
+   "imgsz": 960,
+   "batch": 32,
+   "train_images": [
+    10042
+   ],
+   "epochs_run": 15,
+   "epoch_range": [
+    6,
+    20
+   ],
+   "epochs_planned": 20,
+   "gpu": [
+    "NVIDIA GeForce RTX 5080"
+   ],
+   "date": "2026-12-02",
+   "train_loop_min": 14.32,
+   "job_wall_min": 15.35,
+   "job_records": 1,
+   "job_records_missing": 0,
+   "status": "completed; continuation from epoch 5"
+  }
+ ],
+ "throughput_benchmark_runs": [
+  {
+   "run": "s1_workers/runs/b16_w12_pf4_pin1_m1.0_640",
+   "epochs": 2,
+   "train_loop_min": 1.82
+  },
+  {
+   "run": "s1_workers/runs/b16_w16_pf4_pin1_m1.0_640",
+   "epochs": 2,
+   "train_loop_min": 2.02
+  },
+  {
+   "run": "s1_workers/runs/b16_w4_pf4_pin1_m1.0_640",
+   "epochs": 2,
+   "train_loop_min": 1.23
+  },
+  {
+   "run": "s1_workers/runs/b16_w8_pf4_pin1_m1.0_640",
+   "epochs": 2,
+   "train_loop_min": 1.43
+  },
+  {
+   "run": "s2_batch/runs/b16_w8_pf4_pin1_m1.0_640",
+   "epochs": 2,
+   "train_loop_min": 1.27
+  },
+  {
+   "run": "s2_batch/runs/b32_w8_pf4_pin1_m1.0_640",
+   "epochs": 2,
+   "train_loop_min": 1.41
+  },
+  {
+   "run": "s2_batch/runs/b64_w8_pf4_pin1_m1.0_640",
+   "epochs": 2,
+   "train_loop_min": 1.35
+  },
+  {
+   "run": "s3_workers_b64/runs/b64_w12_pf4_pin1_m1.0_640",
+   "epochs": 2,
+   "train_loop_min": 1.36
+  },
+  {
+   "run": "s3_workers_b64/runs/b64_w4_pf4_pin1_m1.0_640",
+   "epochs": 2,
+   "train_loop_min": 1.16
+  },
+  {
+   "run": "s3_workers_b64/runs/b64_w6_pf4_pin1_m1.0_640",
+   "epochs": 2,
+   "train_loop_min": 1.15
+  },
+  {
+   "run": "s4_prefetch/runs/b64_w8_pf2_pin1_m1.0_640",
+   "epochs": 2,
+   "train_loop_min": 1.39
+  },
+  {
+   "run": "s4_prefetch/runs/b64_w8_pf8_pin1_m1.0_640",
+   "epochs": 2,
+   "train_loop_min": 1.33
+  },
+  {
+   "run": "s5_pin/runs/b64_w8_pf4_pin0_m1.0_640",
+   "epochs": 2,
+   "train_loop_min": 1.51
+  },
+  {
+   "run": "s6_nomosaic/runs/b64_w6_pf4_pin1_m0.0_640",
+   "epochs": 2,
+   "train_loop_min": 1.17
+  },
+  {
+   "run": "s7_960/runs/b16_w8_pf4_pin1_m1.0_960",
+   "epochs": 2,
+   "train_loop_min": 1.73
+  },
+  {
+   "run": "s7_960/runs/b24_w8_pf4_pin1_m1.0_960",
+   "epochs": 2,
+   "train_loop_min": 1.91
+  },
+  {
+   "run": "smoke/runs/b16_w4_pf4_pin1_m1.0_640",
+   "epochs": 2,
+   "train_loop_min": 1.02
+  },
+  {
+   "run": "clean/runs/b16_w4_pf4_pin1_m1.0_cnone_amp1_960",
+   "epochs": 2,
+   "train_loop_min": 1.86
+  },
+  {
+   "run": "clean/runs/b24_w4_pf4_pin1_m1.0_cnone_amp1_960",
+   "epochs": 2,
+   "train_loop_min": 1.74
+  },
+  {
+   "run": "clean/runs/b32_w4_pf4_pin1_m1.0_cnone_amp1_960",
+   "epochs": 2,
+   "train_loop_min": 1.89
+  },
+  {
+   "run": "confirm/runs/b32_w4_pf4_pin1_m1.0_cnone_amp1_960",
+   "epochs": 6,
+   "train_loop_min": 6.14
+  },
+  {
+   "run": "profile/runs/b16_w4_pf4_pin1_m1.0_cnone_amp1_960_prof",
+   "epochs": 2,
+   "train_loop_min": 1.9
+  },
+  {
+   "run": "profile/runs/b24_w4_pf4_pin1_m1.0_cnone_amp1_960_prof",
+   "epochs": 2,
+   "train_loop_min": 1.92
+  },
+  {
+   "run": "profile/runs/b32_w4_pf4_pin1_m1.0_cnone_amp1_960_prof",
+   "epochs": 2,
+   "train_loop_min": 2.13
+  }
+ ],
+ "other_gpu_jobs": {
+  "ped-assist validation / selection": {
+   "jobs": 14,
+   "minutes": 82.2,
+   "jobs_without_duration": 0
+  },
+  "ped-assist latency benchmarks": {
+   "jobs": 5,
+   "minutes": 0.0,
+   "jobs_without_duration": 5
+  },
+  "spatial validation (val_3a.py)": {
+   "jobs": 248,
+   "minutes": 122.3,
+   "jobs_without_duration": 0
+  },
+  "walking-footage inference (3A / 3B detection)": {
+   "jobs": 25,
+   "minutes": 85.6,
+   "jobs_without_duration": 0
+  },
+  "fine-tune configuration checks (dry runs)": {
+   "jobs": 5,
+   "minutes": 0.9,
+   "jobs_without_duration": 0
+  },
+  "throughput benchmarks": {
+   "jobs": 7,
+   "minutes": 20.3,
+   "jobs_without_duration": 0
+  }
+ }
+}
