@@ -30,7 +30,14 @@ limits, commit caps). The frozen release copy and the archived ele453 guard are 
 
 ## Evidence
 
-CPU-only tests in `research/phase1/code/test_guard_race.py` and `test_guard_telemetry.py`, results under
-`research/phase1/audit/guard_race/` and `audit/guard_telemetry/` (`before_fix/` = previous commit, all
-failure cases fail; `after_fix/` = this commit, all pass). Before the fix, an end-to-end job whose telemetry
-thread failed ran its full 90 s unenforced with exit 0; after it, the job was ended in 6 s.
+CPU-only regression tests (Windows; no GPU, no data, real lock files untouched: `LOCALAPPDATA` points at a temp
+directory) in `tests/guards/`:
+
+    python -X utf8 tests/guards/test_guard_race.py --out <dir>                 # R1-R3: process-exit race, stale/empty lock
+    python -X utf8 tests/guards/test_guard_telemetry.py --out <dir>            # T1-T8: spill rule fails closed
+    python -X utf8 tests/guards/test_guard_race.py --impl main --out <dir>     # same cases against the pre-fix scripts
+    python -X utf8 tests/guards/test_guard_telemetry.py --impl main --out <dir>
+
+Against the pre-fix scripts the failure cases fail; with this fix all pass (the T7 control is never killed). Before
+the fix, an end-to-end job whose telemetry thread failed ran its full 90 s unenforced with exit 0; after it, the job
+was ended in 6 s.
