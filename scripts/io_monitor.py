@@ -48,6 +48,16 @@ def gpu_cpu_sampler(path, alive):
             f.flush()
 
 
+def live_guard_pid():
+    """PID in the heavy-job lock if it is a running guard. None for no lock, a lock not yet written, or a stale lock
+    whose PID is dead or was reused by another program (following it would stop the monitor at once)."""
+    try:
+        pid = int(LOCK.read_text().split()[0])
+        return pid if "guarded" in " ".join(psutil.Process(pid).cmdline()) else None
+    except (OSError, IndexError, ValueError, psutil.Error):
+        return None
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--log", type=Path, required=True)
@@ -56,12 +66,12 @@ def main():
     ap.add_argument("--gpu-log", type=Path)
     a = ap.parse_args()
     for _ in range(60):                     # start it first: wait up to 2 min for the heavy job, then follow it
-        if LOCK.exists():
+        heavy = live_guard_pid()
+        if heavy:
             break
         time.sleep(2)
     else:
         raise SystemExit("no heavy job appeared within 2 min; nothing recorded")
-    heavy = int(LOCK.read_text().split()[0])
     t0, prev = time.time(), psutil.disk_io_counters(perdisk=True)
     if a.gpu_log:
         threading.Thread(target=gpu_cpu_sampler, args=(a.gpu_log, lambda: psutil.pid_exists(heavy) and time.time() - t0 < 3600 * a.hours),

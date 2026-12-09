@@ -20,6 +20,7 @@ Logs one CSV row per sample and <log>.peaks.json. Limits follow CLAUDE.md and th
 from __future__ import annotations
 
 import argparse
+import atexit
 import csv
 import ctypes
 import ctypes.wintypes as wt
@@ -91,6 +92,18 @@ def job_pids(job):
     k32.QueryInformationJobObject(job, JobObjectBasicProcessIdList, buf, ctypes.sizeof(buf), None)
     n = ctypes.cast(buf, ctypes.POINTER(wt.DWORD))[1]
     return [int(buf[1 + i]) for i in range(n)]
+
+
+def tree_rss_gb(pids):
+    """Resident memory of the job's processes. A process can exit between job_pids() and this read (nvidia-smi calls,
+    dataloader workers); it then counts as 0 instead of crashing the guard (P3 C0/T3 io_monitor guards, 2026-12-08)."""
+    total = 0
+    for p in pids:
+        try:
+            total += psutil.Process(p).memory_info().rss
+        except (psutil.NoSuchProcess, psutil.AccessDenied):
+            pass
+    return total / 2**30
 
 
 def vram_mb():
@@ -174,6 +187,7 @@ def main():
     my_lock = LOCK.parent / f"light_{os.getpid()}.lock" if a.light else LOCK
     my_lock.parent.mkdir(parents=True, exist_ok=True)
     my_lock.write_text(f"{os.getpid()} cap={a.job_mem_gb} log={a.log.resolve()} {' '.join(cmd)[:200]}")
+    atexit.register(my_lock.unlink, missing_ok=True)   # also on an unexpected exception, so no stale lock is left
     job = create_job(int(a.job_mem_gb * 2**30))
     # PEDASSIST_GUARD_PID lets a child check that it runs under this guard (models/hazards/finetune.py refuses otherwise)
     proc = subprocess.Popen(cmd, creationflags=CREATE_SUSPENDED, env={**os.environ, "PEDASSIST_GUARD_PID": str(os.getpid())})
@@ -189,7 +203,7 @@ def main():
         while proc.poll() is None:
             vm, sw = psutil.virtual_memory(), psutil.swap_memory()
             pids = job_pids(job)
-            rss = sum(psutil.Process(p).memory_info().rss for p in pids if psutil.pid_exists(p)) / 2**30
+            rss = tree_rss_gb(pids)
             v = vram_mb() if time.time() - last_v >= 10 else None
             last_v = time.time() if v is not None else last_v
             peak_commit = job_info(job).PeakJobMemoryUsed / 2**30
